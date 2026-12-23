@@ -1,0 +1,177 @@
+{
+ "problem": 17,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:50:21Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-08-06, Public solver 5HL9WM…BWnfnW (Lean submission): This attempt failed Lean verification. No conclusion about the problem follows.",
+   "url": "https://conjectures.io/results/ff00bd05-358e-4258-8cf8-9ea6d20f3b8a"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2003, Christian Elsholtz (Bound report): For every fixed 0<c<1/8, the number of cluster primes ≤x is O_c(x exp(−c(log log x)^2)). The published main theorem states c=1/60, and the final section gives the 1/8−ε refinement and refers to the habilitation thesis for details.",
+   "url": "https://doi.org/10.4064/aa109-3-6"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 1999-01, Richard Blecksmith, Paul Erdős, John L. Selfridge (Special case or related result): The published enumeration reports 1,061,375,739 cluster primes at most 10^13, excluding 2, and a longest observed run of 10,543 consecutive noncluster primes below that limit. The paper also proves that their reciprocal sum converges.",
+   "url": "https://doi.org/10.1080/00029890.1999.12005005"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos17.erdos_17.variants.upper_Elsholtz: solved",
+   "url": "https://lefttosolve.com/p/Erdos17.erdos_17.variants.upper_Elsholtz"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos17.erdos_17.variants.upper_BES: solved",
+   "url": "https://lefttosolve.com/p/Erdos17.erdos_17.variants.upper_BES"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_17.variants.upper_BES solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/17.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_17.variants.upper_Elsholtz solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/17.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: arxiv-2512.17451, arxiv-2610.26409, arxiv-2610.27437, arxiv-2512.22413 (+12 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292850"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: proof: Erdos17.erdos_17.R1.H1 (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/190353"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: proof: Erdos17.erdos_17.R1.H1 (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/190137"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 15 verified Lean 4 files: arxiv-2602.07331, arxiv-2602.08286, arxiv-2602.21578, arxiv-2603.05100 (+10 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/293001"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos17.erdos_17.R2.H3.R1.H2 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/35293"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 40 files: Erdos17.erdos_17.R1.H1.R1.H2.R1.H1, Erdos17.erdos_17.R1.H1.R1.H2.R1.H2, Erdos17.erdos_17.R1.H1.R1.H2.R1.H3, OeisA228425.co (2026-12-11)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/253482"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 149 files: Erdos137.erdos_137.variants.multiple_powerful_factors.R1.H2.R1, Erdos137.erdos_137.variants.multiple_powerful_factors.R1. (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277120"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: arxiv-2203.14815, arxiv-2604.11922, arxiv-2608.18054, Erdos101.erdos_101.R9.H2.R3.H2.R1.H3, Erdos17.erdos_17.variants.uppe (2026-12-07)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/225212"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 84 files: Erdos10.erdos_10.R1.H2.R1.H2.R1, Erdos10.erdos_10.R1.H2.R1.H2.R1.H1, Erdos10.erdos_10.R1.H2.R2.H2.R1, Erdos10.erdos_10.R1. (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/283081"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos17.erdos_17.variants.upper_BES (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/318809"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos17.erdos_17.variants.upper_Elsholtz (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/313724"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos17.erdos_17.R1.H1.R1.H2.R1.H3 (2026-12-21)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/330460"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos17.erdos_17.R1.H1.R1.H2.R1.H2 (2026-12-21)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/330455"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos17.erdos_17.R1.H1.R1.H2.R1.H1 (2026-12-21)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/330440"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos17.erdos_17.R1.H1.R1.H2.R1.H4.R1.H1 (2026-12-23)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/338894"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos17.erdos_17.R3 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/120802"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos17.erdos_17.R2.H3.R1.H2 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/273870"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos17.erdos_17.variants.upper_Elsholtz (2026-12-07)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/222004"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 3 files: Erdos17.erdos_17.R1.H1.R1.H2.R1, oeis-a002620.R2.H1.R1.H2.R1, oeis-a249061.R1.H2.R1 (2026-12-09)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/234980"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos17.erdos_17.variants.upper_Elsholtz (2026-12-05)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/199645"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-17-erd-s-problem-17-667083df: Vibe Mathing single-problem candidate research: Erdős Problem #17",
+   "url": "https://github.com/vibemathing/problem-um-ep-17-erd-s-problem-17-667083df"
+  }
+ ],
+ "failed_sources": {}
+}
