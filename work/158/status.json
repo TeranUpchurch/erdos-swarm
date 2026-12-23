@@ -1,0 +1,267 @@
+{
+ "problem": 158,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:53:29Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (claimed, proved, partial): An infinite two-representation set with counting exponent root six minus two by Plasma AI",
+   "url": "https://erdosledger.com/problems/158"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Erdős's liminf theorem for Sidon sets by P. Erdős",
+   "url": "https://erdosledger.com/problems/158"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-15, Skyler Niedzielski (formalization) (Variant): Lean-checked scope · The registered proof bundle includes isSidon'.",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000008&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-12, Cinna Davis and OpenAI Codex (project curators) (Infinite sets with two representations): A proposed construction has counting function at least x^(√6−2) exp(−C√log x) for all sufficiently large x.",
+   "url": "https://itsdavis.com/solved-conjectures/results/erdos-158-two-representations/"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-02-01, Zeraoulia Rafik (Research lead): Reports the first 2,000 terms of the greedy B₂[2] sequence, ending at 7,445,662 with normalized count 0.7330 at that cutoff.",
+   "url": "https://zenodo.org/records/18452185"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1955_01_01_erdos.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/additive_bases/E0158/claims/1955_01_01_erdos.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2026_10_19_plasma_ai.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/additive_bases/E0158/claims/2026_10_19_plasma_ai.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page evidence",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/additive_bases/E0158/claims/evidence"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page evidence/assets",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/additive_bases/E0158/claims/evidence/assets"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page evidence/assets/second_reader_sqrt6_construction",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/additive_bases/E0158/claims/evidence/assets/second_reader_sqrt6_construction"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page evidence/assets/second_reader_sqrt6_construction/entry.md.txt",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/additive_bases/E0158/claims/evidence/assets/second_reader_sqrt6_construction/entry.md.txt"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page evidence/verify",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/additive_bases/E0158/claims/evidence/verify"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page evidence/verify/second_reader_sqrt6_construction",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/additive_bases/E0158/claims/evidence/verify/second_reader_sqrt6_construction"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page evidence/verify/second_reader_sqrt6_construction/report.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/additive_bases/E0158/claims/evidence/verify/second_reader_sqrt6_construction/report.md"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos158.erdos_158.variants.isSidon-prime: solved",
+   "url": "https://lefttosolve.com/p/Erdos158.erdos_158.variants.isSidon-prime"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_158.variants.isSidon' solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/158.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_158.variants.isSidon solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/158.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 4 files: Erdos1191.erdos_1191.parts.i.R3.H1, Erdos1191.erdos_1191.variants.liminf_le, Erdos158.erdos_158.variants.isSidon-prime, Erd (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/294234"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems/41,1191,158): link PALOMAR-2026-12-22-000017 formal proofs (2026-12-22)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/11095"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten three limit and density proofs for Erdos 770, 158 and 9 (2026-12-22)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/334249"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: arxiv-2610.32694, Erdos461.erdos_461, arxiv-2208.14359, Erdos830.erdos_830.parts.ii (+14 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292175"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems/1191, 158, 1194, 329, 41): add formal_proof links for Sidon liminf results (2026-11-25)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/8280"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 149 files: Erdos137.erdos_137.variants.multiple_powerful_factors.R1.H2.R1, Erdos137.erdos_137.variants.multiple_powerful_factors.R1. (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277120"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos158.erdos_158.R1.H1 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277895"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos158.erdos_158.R2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/110830"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos158.erdos_158.R2.H1 (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/171806"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos158.erdos_158.R1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/20895"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos158.erdos_158.R2.H1 (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/165535"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos158.erdos_158.variants.isSidon-prime (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/192762"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos158.erdos_158.R2.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/110907"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos158.erdos_158.R1.H1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/28912"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos158.erdos_158.R1.H2.R1 (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/169000"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos158.erdos_158.variants.isSidon-prime (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/104543"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Prove Erdos158.erdos_158.R1.H1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/27798"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos158.erdos_158.variants.isSidon-prime (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/1357"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(Palomar): link PALOMAR-2026-12-15-000008 (`AdditiveSidonLcmAndRamseyI`, 26 theorems) (2026-12-15)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/10550"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000156: Lean formalization, Erdős 158, the Sidon-set case: liminf |A∩[0,N)|·√(log N / N) < ∞ for infinite Sidon sets (2026-09-17)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/393"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-158-erd-s-problem-158-8689c791: Vibe Mathing single-problem candidate research: Erdős Problem #158",
+   "url": "https://github.com/vibemathing/problem-um-ep-158-erd-s-problem-158-8689c791"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Svyable/erdos-158: Erdős 158 (B₂[2] sets): liminf thinness. Watchlist — the open argument is missing. Conjectures.io bounty repo.",
+   "url": "https://github.com/Svyable/erdos-158"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo itsfinidi/erdos-158-b2-2-sets: Erdős Problem #158 (Infinite B_2[2] sets): exact Sidon-minus-one difference loci, sparse-heavy-difference resolution, liminf <= 4/sqrt(pi) ceiling, and all 80 canonical optimal B_2[2] sets (k=1..16)",
+   "url": "https://github.com/itsfinidi/erdos-158-b2-2-sets"
+  },
+  {
+   "source": "catalogues",
+   "level": "lead",
+   "text": "solved-conjectures catalogue: - **Erdős 158 on infinite sets with at most two representations (partial).** A [construction](results/erdos-158-two-representations/power.md) gives $`A(x)\\ge x^{\\sqrt6-2}\\exp(-C\\sqrt{\\log x})`$ for every sufficiently large $x$ with at most two unordered repres",
+   "url": "https://raw.githubusercontent.com/1337isnot1337/solved-conjectures/main/CONTENTS.md"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Erdős Problems #41, #1191, and #158: Unconditional < 53/46 Infinite B_3 Lower-Density Bound, Odd B_{2k+1} Regular-Growth Impossibility, and 2/sqrt(log 2) Sidon / Golomb Lower-Density Bound",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20158"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Sidon Sets, Locally Ramsey Graphs, Sunflowers, and Harmonic LCM Bounds",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20158"
+  }
+ ],
+ "failed_sources": {}
+}

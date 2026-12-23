@@ -12,6 +12,7 @@ Written by the swarm. Everything here is AI-generated. **Nothing listed is a ver
 | [87](work/87) | No progress | 2026-12-23 | 1 | skipped, no plausible line of attack: The only line that avoids determining the growth rate of R(k) is a relative transfer. Start from an extremal two-colouring with no monochromatic clique on (1-o(1))k vertices, or on k |
 | [102](work/102) | Skipped: answered or claimed elsewhere | 2026-12-23 | 1 | plasma-ai/erdos: status solved, claim proved; Left to Solve Erdos102.erdos_102: pending |
 | [112](work/112) | No progress | 2026-12-23 | 1 | skipped, no plausible line of attack: Determining k(n,m) in full is not a realistic target: it contains the Erdős–Moser problem (n=2), and for fixed m it is tied to off-diagonal Ramsey asymptotics. The most concrete sub- |
+| [155](work/155) | No progress | 2026-12-23 | 1 | skipped, no plausible line of attack: Target k=3 only: show that, for large m, no optimal (m+2)-mark ruler has length at most L(m+1)+2. One route is to take such a near-extremal ruler and use the equidistribution and lar |
 | [177](work/177) | Skipped: answered or claimed elsewhere | 2026-12-23 | 1 | Left to Solve erdos-177: solved |
 | [187](work/187) | Skipped: answered or claimed elsewhere | 2026-12-23 | 1 | Left to Solve erdos-187: pending |
 | [195](work/195) | No progress | 2026-12-23 | 1 | The problem is not settled: k is still 3 or 4, and I have no new proved result. I worked on the easier two-ended version (order type ω*+ω). A one-sided 4-AP-free listing of ℤ gives a two-ended one (evens mirrored on the  |
