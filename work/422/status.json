@@ -1,0 +1,267 @@
+{
+ "problem": 422,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T20:14:01Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-16, Dr.Jo (Preprint): “Multi-Generation Sub-2 Obstructions, Dual-Run Rigidity, a Two-Generation mu = 15/8 Adversary, and an Integer Degree-5 Dyadic Breakthrough for Hofstadter's Q-Sequence”",
+   "url": "https://zenodo.org/records/25304837"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-15, Contributed by Dr.Jo (no human authorship claimed) (Missed values · occupancy approach): Studies barriers to an occupancy argument under hypotheses including global existence and a linear lower bound for Hofstadter’s Q.",
+   "url": "https://hexagonmath.org/abs/2612.02369v1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-14, Marco Mantovanelli (Research lead): Mantovanelli reports that the original Hofstadter Q recurrence is well-defined through index 440,955,568,128.",
+   "url": "https://oeis.org/A005185/internal"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-14, Dr.Jo (Preprint): “Obstructions to {1, 2}-Underdispersion in Hofstadter's Q-Sequence: A Sub-2 One-Generation Adversary, Destruction of the mu = 3/2 Barrier, and an Exact Dual Packing…”",
+   "url": "https://zenodo.org/records/25226444"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-06, Dr.Jo (Preprint): “Midpoint-Clopen-Vollbeweis für T⁴(C), gekoppelte Unmöglichkeit von P = 8, 10, aperiodische Bandbreite W ≤ 7, unbedingtes L²-Heisenberg-Gesetz und…”",
+   "url": "https://zenodo.org/records/24904280"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-06, Dr.Jo (Preprint): “Zertifizierte 2-adische Block-Transducer, einseitige Brücke S^m(C) → Q^(1), nicht-affine Galois-Familie A_{6k+4}, 9×-Heisenberg-Dichotomie und Chirurgie-Barrieren…”",
+   "url": "https://zenodo.org/records/24904276"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-06, Dr.Jo (Preprint): “2-adische Vollbeweise für T²(C) und T³(C), gekoppelte Hexagon-Kontraktion von Q⁽¹⁾ und unbedingte Kern-2-Elimination (W ≤ 5, P = 6, 4N³ < 9 S_Q S_2) für Erdős #422”",
+   "url": "https://zenodo.org/records/24904270"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-06, Dr.Jo (Preprint): “Der Operator-Turm K^m(C) für Erdős #422: Conolly-Palindromie, Soliton-Blockwand, Q^(1) ↪ Q^(2)-Einbettung, kausale Rechts-Tiefe und unbedingte…”",
+   "url": "https://zenodo.org/records/24904262"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-06, Dr.Jo (Preprint): “2-adische Blockautomaten für T^(1)(C), kanonischer Todes-Hals, Galois-Resonanzspektrum und aperiodische Obstruktionen für Erdős #422”",
+   "url": "https://zenodo.org/records/24904258"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-06, Dr.Jo (Preprint): “Neue strukturelle Methoden für Erdős #422: Unbedingte Nicht-Monotonie, scharfe Dual-Alter-Energie, Mod-3-Resonanzbarriere, Operator-Turm Q^(1) und superharmonische…”",
+   "url": "https://zenodo.org/records/24903246"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-04, Dr.Jo (Preprint): “Structural Theory, Entropy Dissipation, and Exact Primal-Dual Moment Certificates for Hofstadter's Q-Sequence (Erdős #422)”",
+   "url": "https://zenodo.org/records/24839632"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu (Special case or related result): For a globally valid Hofstadter Q function, each index m≥3 with Q(m)−Q(m−1) outside {0,1} has another such index in (m,3m]. A globally valid function consequently has infinitely many decreases.",
+   "url": "https://zenodo.org/records/24703462"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Two-Sided Deviation Bounds and Polynomial Extension from One-Sided Jump Bounds”",
+   "url": "https://zenodo.org/records/24721854"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Conditional · preprint): “Conditional Gap Bounds for Decreases and Exceptional Differences in the Hofstadter \\(Q\\)-Sequence (Erdos Problem 422, OEIS A005185)”",
+   "url": "https://zenodo.org/records/24705920"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “The Hofstadter Q-sequence (OEIS A005185, Erdos Problem 422): a factor-three gap lemma for irregular jumps, and infinitely many decreases”",
+   "url": "https://zenodo.org/records/24703462"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “One-Sided Growth Bounds for Finite Hofstadter \\(Q\\)-Prefixes (Erdos Problem 422, OEIS A005185)”",
+   "url": "https://zenodo.org/records/24701620"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: Erdos422.erdos_422.R1.H2.R1, Erdos422.erdos_422.R1.H2.R1.H1, Erdos422.erdos_422.R2.H2.R1, Erdos422.erdos_422.R2.H2.R1.H3,  (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/280255"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 3 files: Erdos373.erdos_373.variants.maximal_solution.R1.H2.R2.H2.R1.H1, Erdos422.erdos_422.variants.well_defined.R1.H2.R1.H2.R1.H1, (2026-12-22)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/333728"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 13 files: Erdos410.erdos_410.R3.H1.R1, Erdos410.erdos_410.R3.H1.R1.H2, Erdos422.erdos_422.R2.H1.R1, Erdos422.erdos_422.R2.H1.R1.H1,  (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/278247"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 2 files: Erdos422.erdos_422.variants.well_defined.R1.H2.R1.H2.R1, MathOverflow434111.restricted_prime_number_theorem.R1.H2.R1 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/287917"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 1 files: Erdos422.erdos_422.variants.growth_rate (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/189982"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos422.erdos_422.variants.surjective.R1.H1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/20994"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Prove Erdos422 iteration step (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/193715"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos422.erdos_422.variants.well_defined.R1.H1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/6543"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 16 files: Erdos422.erdos_422.variants.well_defined.R1.H2.R1.H1, Erdos835.chromaticNumber_johnson_2k_k_lower_bound, Erdos835.johnsonG (2026-12-21)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/329820"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten intermediate proofs for Erdős 81, 295 and 422 (2026-12-22)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/333680"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R3.H1.R3.H3, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R (2026-12-17)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/306462"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 83 files: Erdos213.erdos_213.R1.H2.R1.H2.R1, Erdos213.erdos_213.R1.H2.R1.H2.R1.H1, Erdos322.erdos_322.R1.H2.R1.H2.R1, Erdos322.erdos (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/285190"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos422.erdos_422.R2 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/161358"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos422.erdos_422.R2.H3 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/202620"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos422.erdos_422.variants.well_defined.R1.H2.R1.H2.R1.H1 (2026-12-23)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/344148"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos422.erdos_422.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/88364"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos422.erdos_422.variants.surjective.R1 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/203757"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos422.erdos_422.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/116038"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos422.erdos_422.variants.surjective.R1.H1.R1 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/268373"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos422.erdos_422.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/89985"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-422-erd-s-problem-422-4991facd: Vibe Mathing single-problem candidate research: Erdős Problem #422",
+   "url": "https://github.com/vibemathing/problem-um-ep-422-erd-s-problem-422-4991facd"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Conditional Gap Bounds for Decreases and Exceptional Differences in the Hofstadter \\(Q\\)-Sequence (Erdos Problem 422, OEIS A005185)",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24705919"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Conditional Gap Bounds for Decreases and Exceptional Differences in the Hofstadter \\(Q\\)-Sequence (Erdos Problem 422, OEIS A005185)",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24705920"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: The Hofstadter Q-sequence (OEIS A005185, Erdos Problem 422):  a factor-three gap lemma for irregular jumps, and infinitely many decreases",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24703462"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: The Hofstadter Q-sequence (OEIS A005185, Erdos Problem 422):  a factor-three gap lemma for irregular jumps, and infinitely many decreases",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24703461"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: One-Sided Growth Bounds for Finite Hofstadter \\(Q\\)-Prefixes  (Erdos Problem 422, OEIS A005185)",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701619"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: One-Sided Growth Bounds for Finite Hofstadter \\(Q\\)-Prefixes  (Erdos Problem 422, OEIS A005185)",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701620"
+  }
+ ],
+ "failed_sources": {}
+}
