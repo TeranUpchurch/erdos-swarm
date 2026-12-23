@@ -1,0 +1,147 @@
+{
+ "problem": 544,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T23:51:08Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-12, Cinna Davis, with OpenAI Codex (Claimed sharp uniform gap of four): Davis reports R(3,k+1)−R(3,k)≥4 for all k≥4, with known equality 18−14=4 at k=5. Earlier unconditional work gave at least three in this range; Zhu, Xu and Radziszowski give at least four under additional conditions. The new argument reports finite gadget checks, not a separate Lean replay, and does ",
+   "url": "https://itsdavis.com/solved-conjectures/results/erdos-544-ramsey-gaps/"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 17 files: Erdos406.erdos_406.R1.H2.R1, Erdos406.erdos_406.R1.H2.R1.H1, Erdos456.erdos_456.parts.ii.R1.H2.R1, Erdos456.erdos_456.part (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277843"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 1 files: Erdos544.erdos_544.parts.i.R2.H1.R1.H2 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/285387"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos544.erdos_544.parts.ii.R2.H1 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/211074"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: Erdos420.erdos_420.parts.ii.R1.H2.R1, Erdos420.erdos_420.parts.ii.R1.H2.R1.H2, Erdos423.erdos_423.R3.H2.R1, Erdos423.erdos (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/281157"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos544.erdos_544.parts.ii.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/105791"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 83 files: Erdos213.erdos_213.R1.H2.R1.H2.R1, Erdos213.erdos_213.R1.H2.R1.H2.R1.H1, Erdos322.erdos_322.R1.H2.R1.H2.R1, Erdos322.erdos (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/285190"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 16 verified Lean 4 files: Bugeaud61.problem_10_61, Erdos562.erdos_562, Erdos1106.erdos_1106.parts.ii, ErdosMoser.erdos_moser_conject (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/290593"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 41 files: arxiv-2110.02175.R1.H1, arxiv-2402.01471.R1.H1, Erdos101.erdos_101.R3.H2.R1.H2.R1.H2.R3.H3.R2.H1, Erdos101.erdos_101.R5.H2 (2026-12-17)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/309131"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos544.erdos_544.parts.i.R3.H2 (2026-12-15)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/298127"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos544.erdos_544.parts.i.R3 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/263828"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos544.erdos_544.parts.ii.R1.H2.R1.H2.R1 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/262033"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos544.erdos_544.parts.i.R3.H2 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/285984"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos544.erdos_544.parts.i.R2.H1 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/267122"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Prove Erdos544.erdos_544.parts.i.R3.H2 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/280148"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 1 files: Erdos544.erdos_544.parts.i.R2.H2 (2026-12-02)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/177528"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Proof: Erdos544.erdos_544.parts.i.R3.H2 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/280158"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos544.erdos_544.parts.ii.R2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/117221"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos544.erdos_544.parts.i.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/83472"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos544.erdos_544.parts.ii.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/82427"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos544.erdos_544.parts.i.R2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/96820"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-544-erd-s-problem-544-1a34ab6f: Vibe Mathing single-problem candidate research: Erdős Problem #544",
+   "url": "https://github.com/vibemathing/problem-um-ep-544-erd-s-problem-544-1a34ab6f"
+  },
+  {
+   "source": "catalogues",
+   "level": "lead",
+   "text": "solved-conjectures catalogue: - **Erdős–Sós on gaps between triangle Ramsey numbers.** Replacing a four-cycle by the Wagner graph or separating the neighbors of a vertex gives $`R(3,k+1)-R(3,k)\\ge4`$ for every $`k\\ge4`$. The bound is sharp at $`k=5`$. The limit in [Erdős 544(i)](https://ww",
+   "url": "https://raw.githubusercontent.com/1337isnot1337/solved-conjectures/main/CONTENTS.md"
+  }
+ ],
+ "failed_sources": {}
+}
