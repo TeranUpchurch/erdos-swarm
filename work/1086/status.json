@@ -1,0 +1,207 @@
+{
+ "problem": 1086,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:46:13Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-18, Kenneth A. Mendoza (Higher-dimensional equal-volume maxima checked): Palomar checked that the maximum number of unordered triangles of a common positive area in an n-point set in six dimensions is asymptotic to n³/27, and the maximum number of tetrahedra of a common positive volume in eight dimensions is asymptotic to n⁴/256. These are two higher-dimensional cases, n",
+   "url": "https://data.palomar-registry.org/entries/PALOMAR-2026-12-18-000174-v1.json"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-15, Skyler Niedzielski (formalization) (Independently checked planar n² log log n lower bound): For every sufficiently large n, some n-point planar set determines at least a positive constant times n² log log n unordered triangles of one common positive area. Rescaling makes the common area one. This lower bound does not match the separate O(n^(20/9)) upper bound and is not a higher-dimensiona",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000008&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-12, Cinna Davis with OpenAI Codex (Special case or related result): For fixed simplex dimension k, reports a power saving below the thresholds d=2k+2 for unrestricted equal-volume k-simplices and d=2k with a fixed extra vertex. At each threshold the exponent is respectively k+1 or k, with sharp leading coefficients through k=7.",
+   "url": "https://itsdavis.com/solved-conjectures/results/erdos-purdy-simplex-volumes/"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2017-04, Orit E. Raz, Micha Sharir and Ilya D. Shkredov (Improved upper bound on convex Cartesian grids): For an n-point Cartesian product A×B with √n real values in each factor and strictly increasing consecutive gaps in each sorted factor, the number of unit-area triangles is O(n^(37/17)(log n)^(2/17)). It improves the earlier O(n^(31/14)) bound for this grid class. A Cartesian product of these sets i",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0925772116301122"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2015-01-02, Orit E. Raz and Micha Sharir (Published planar upper bound and sharp three-line case): Theorem 1 bounds the number of triangles of any fixed positive area among n planar points by O(n^(20/9)); rescaling gives the unit-area case. Section 3 and Theorem 8 also give the sharp order Θ(n²) for unit-area triangles with one vertex assigned to each of any three fixed distinct lines: all choice",
+   "url": "https://arxiv.org/abs/1501.00379v2"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2007-10-22, Adrian Dumitrescu, Micha Sharir and Csaba D. Tóth (Superlinear unit-area count in strictly convex position): For every n≥3, some n-point planar set on a circle spans Ω(n log n) triangles of area exactly one. The points are in strictly convex position. Counting triangles of the particular set’s minimum positive area is a different question and has a linear bound in strictly convex position; this constructio",
+   "url": "https://arxiv.org/pdf/0710.4109#page=5"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos1086.erdos_1086.variants.erdos_purdy_lower: solved",
+   "url": "https://lefttosolve.com/p/Erdos1086.erdos_1086.variants.erdos_purdy_lower"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos1086.erdos_1086.variants.raz_sharir: solved",
+   "url": "https://lefttosolve.com/p/Erdos1086.erdos_1086.variants.raz_sharir"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_1086.variants.erdos_purdy_lower solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1086.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_1086.variants.raz_sharir solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1086.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 5 files: Erdos1086.erdos_1086, Erdos757.erdos_757, arxiv-2602.07331, mo-200568, oeis-a273458 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/261682"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos1086.erdos_1086.variants.raz_sharir.R2.H1 (2026-12-02)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/183978"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1086.erdos_1086.variants.raz_sharir (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/311916"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos1086.erdos_1086.variants.raz_sharir.R2.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/160674"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1086.erdos_1086.variants.raz_sharir (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/90339"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1086.erdos_1086.variants.raz_sharir.R1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/20023"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1086.erdos_1086.variants.raz_sharir.R2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/114140"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1086.erdos_1086.variants.erdos_purdy_lower (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/154486"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos1086.erdos_1086.variants.raz_sharir.R1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/13663"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1086.erdos_1086.variants.raz_sharir.R2.H2 (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/173704"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1086.erdos_1086.variants.raz_sharir.R2.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/114173"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1086.erdos_1086.variants.raz_sharir.R1.H2 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/143079"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1086.erdos_1086.variants.erdos_purdy_lower (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/2059"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1086.erdos_1086.variants.raz_sharir.R1.H1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/28317"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [batch] 10 shorter proofs (Erdos problems) (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/211346"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(Palomar): link PALOMAR-2026-12-15-000008 (`AdditiveSidonLcmAndRamseyI`, 26 theorems) (2026-12-15)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/10550"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems/1086): add Erdős Problem 1086 (2026-10-20)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/7483"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: feat(ErdosProblems): formalise Erdős Problem 1086 (2026-09-12)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/5867"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 1086 (2025-11-29)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/1286"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Equal-area triangle lower bounds for small n (2026-09-12)",
+   "url": "https://github.com/teorth/erdosproblems/pull/420"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-1086-erd-s-problem-1086-ec5bd301: Vibe Mathing single-problem candidate research: Erdős Problem #1086",
+   "url": "https://github.com/vibemathing/problem-um-ep-1086-erd-s-problem-1086-ec5bd301"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Equal-area triangles in six dimensions and equal-volume tetrahedra in eight",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%201086"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Sidon Sets, Locally Ramsey Graphs, Sunflowers, and Harmonic LCM Bounds",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%201086"
+  }
+ ],
+ "failed_sources": {}
+}
