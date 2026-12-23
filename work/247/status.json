@@ -1,0 +1,147 @@
+{
+ "problem": 247,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:07:51Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Erdős's transcendence for sequences beating every power of n by P. Erdős",
+   "url": "https://erdosledger.com/problems/247"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-15, Skyler Niedzielski (formalization) (Variant): Lean-checked scope · The registered proof bundle includes strong condition.",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000013&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2004, David H. Bailey, Jonathan M. Borwein, Richard E. Crandall, Carl Pomerance (Special case or related result): An algebraic irrational of degree D has at least cN^(1/D) ones through binary position N for sufficiently large N. Thus limsup a_n/n^D=∞ excludes degree D. Their Theorem 9.3 separately excludes quadratic irrationality for the square-indexed series a_n=n².",
+   "url": "https://numdam.org/articles/10.5802/jtnb.457/"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1956_12_29_erdos.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/irrationality/E0247/claims/1956_12_29_erdos.md"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos247.erdos_247.variants.strong_condition: solved",
+   "url": "https://lefttosolve.com/p/Erdos247.erdos_247.variants.strong_condition"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_247.variants.strong_condition solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/247.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos247.erdos_247.R1.H1 (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/312699"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos247.erdos_247.variants.strong_condition (2026-12-02)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/181941"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 150 files: Erdos236.erdos_236.R5.H2.R1, Erdos236.erdos_236.R5.H2.R1.H1, Erdos238.erdos_238.R1.H2.R2, Erdos238.erdos_238.R2.H2.R1, Er (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277125"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos247.erdos_247.R1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/20610"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos247.erdos_247.R1.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/153821"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos247.erdos_247.R1.H2 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/38301"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos247.erdos_247.variants.strong_condition (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/2993"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(Palomar): link PALOMAR-2026-12-15-000013 (`AnalyticSieveDominationAndGeometryI`, 23 theorems) (2026-12-15)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/10561"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: solve(ErdosProblems): formally solved strong_condition variant in 247 (2026-03-03)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/3065"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: solve(ErdosProblems): formally solved strong_condition variant in 247 (2026-03-03)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/2540"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős–Graham’s sparse binary series transcendence conjecture (2026-12-07)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/1284"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000247: register Lean formalization (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3080"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 247 (2026-02-02)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/2052"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-247-erd-s-problem-247-eeed2f60: Vibe Mathing single-problem candidate research: Erdős Problem #247",
+   "url": "https://github.com/vibemathing/problem-um-ep-247-erd-s-problem-247-eeed2f60"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo DavidDiazMerino/erdos-247-lean: Algebraic independence on thin additive bases. A formalized partial result for Erdős #247.",
+   "url": "https://github.com/DavidDiazMerino/erdos-247-lean"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo DavidDiazMerino/erdos-247-square-packets: Square subseries with free digit blocks. AI-assisted research draft and Lean proofs for a family of instances of Erdős 247.",
+   "url": "https://github.com/DavidDiazMerino/erdos-247-square-packets"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Analytic Number Theory, Domination, Equidistribution, and Lp Rogers-Shephard",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20247"
+  }
+ ],
+ "failed_sources": {}
+}
