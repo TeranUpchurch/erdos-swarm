@@ -1,0 +1,190 @@
+{
+ "problem": 1106,
+ "verdict": "BLOCKED",
+ "checked_at": "2026-12-23T14:52:01Z",
+ "blocks": [
+  {
+   "source": "lefttosolve",
+   "level": "claimed",
+   "text": "Left to Solve Erdos1106.erdos_1106.parts.i: solved",
+   "url": "https://lefttosolve.com/p/Erdos1106.erdos_1106.parts.i"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "settled",
+   "text": "formal-conjectures marks erdos_1106.parts.i solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1106.lean"
+  }
+ ],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Every prime divides some partition number by Ken Ono",
+   "url": "https://erdosledger.com/problems/1106"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (claimed, proved, partial): Schinzel's lemma that F(n) tends to infinity by Paul Erdős, Aleksandar Ivić",
+   "url": "https://erdosledger.com/problems/1106"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Many multiplicatively independent partition numbers by A. Schinzel, E. Wirsing",
+   "url": "https://erdosledger.com/problems/1106"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1987_12_01_schinzel_wirsing.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/arithmetic_functions/E1106/claims/1987_12_01_schinzel_wirsing.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1990_01_01_schinzel.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/arithmetic_functions/E1106/claims/1990_01_01_schinzel.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2000_01_01_ono.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/arithmetic_functions/E1106/claims/2000_01_01_ono.md"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 1 file: Erdos1106.erdos_1106.parts.ii.R1.H2.R2 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/276423"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 1 files: Erdos1106.erdos_1106.parts.ii.R1.H2.R1 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/265502"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 2 checked proofs (2026-12-10)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/244603"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 16 verified Lean 4 files: Bugeaud61.problem_10_61, Erdos562.erdos_562, Erdos1106.erdos_1106.parts.ii, ErdosMoser.erdos_moser_conject (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/290593"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 150 files: Erdos1095.erdos_1095.variants.log_equivalent.R1.H2.R1, Erdos1095.erdos_1095.variants.log_equivalent.R1.H2.R1.H1, Erdos109 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277112"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1106.erdos_1106.parts.ii.R1.H1 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/270408"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1106.erdos_1106.parts.i (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/10245"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: proof(Erdos1106.erdos_1106.parts.ii.R1.H1): prove Erdos1106.erdos_1106.parts.ii.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/112400"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1106.erdos_1106.parts.ii.R2 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/130896"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1106.erdos_1106.parts.ii.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/73751"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1106.erdos_1106.parts.ii.R1.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/134038"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos1106.erdos_1106.parts.ii.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/92631"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1106.erdos_1106.parts.ii.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/76210"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: ErdosProblems/1106: `erdos_1106.parts.i` is true (2026-09-30)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/6723"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: fix(ErdosProblems/1106): `erdos_1106.parts.i` is true (2026-09-30)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/6753"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: solve(ErdosProblems): formally solved `erdos_1106.variants.partition_pos` in 1106 (2026-03-03)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/3332"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: solve(ErdosProblems): formally solved `erdos_1106.variants.partition_pos` in 1106 (2026-03-03)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/2816"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 1106 (2025-11-29)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/1303"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Link #1106 to A194259, A194260 (2025-12-03)",
+   "url": "https://github.com/teorth/erdosproblems/pull/168"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Open statements with known solutions 3 (2026-09-25)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/6591"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-1106-erd-s-problem-1106-7b755bbc: Vibe Mathing single-problem candidate research: Erdős Problem #1106",
+   "url": "https://github.com/vibemathing/problem-um-ep-1106-erd-s-problem-1106-7b755bbc"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Sully2490/erdos-1106: Verified Lean 4 proofs and computational certificates for Erdős Problem #1106 Part (ii)",
+   "url": "https://github.com/Sully2490/erdos-1106"
+  }
+ ],
+ "failed_sources": {}
+}
