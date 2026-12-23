@@ -1,0 +1,208 @@
+{
+ "problem": 332,
+ "verdict": "BLOCKED",
+ "checked_at": "2026-12-23T09:58:07Z",
+ "blocks": [
+  {
+   "source": "lefttosolve",
+   "level": "claimed",
+   "text": "Left to Solve Erdos332.erdos_332: solved",
+   "url": "https://lefttosolve.com/p/Erdos332.erdos_332"
+  }
+ ],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (claimed, proved, partial): Bounded gaps under positive upper Banach density, with GPT 5.5 pro by ",
+   "url": "https://erdosledger.com/problems/332"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Stewart and Tijdeman's bounded gaps under positive upper density by C. L. Stewart, R. Tijdeman",
+   "url": "https://erdosledger.com/problems/332"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-16, Stefan Creadore (responsible author), with OpenAI Codex (Special case or related result): Characterizes bounded gaps of the signed recurring differences D(A) by the impossibility of choosing strictly increasing shifts tᵢ and cutoffs rᵢ so that the unions of intervals [a+tᵢ,a+tᵢ+i], a∈A and a≥rᵢ, are pairwise disjoint. Also reports the sharp K-window condition from recurring arbitrarily w",
+   "url": "https://github.com/Eldergenix/erdos-332/blob/main/README.md"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-15, Stefan Creadore (Related preprint): “Packing translated tails and sharp bounds for recurring differences”",
+   "url": "https://zenodo.org/records/25262788"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu (AI-assisted pipeline) (Special case or related result): For common-start progression pairs with both strides tending to infinity and cross-difference density at least δ over intervals of increasing length, claims that D(A) contains {hk: ‖kθ‖<hδ} for some h≤⌊1/δ⌋. If D(A) contains no nonzero subgroup its lower Banach density is at least 2δ; the note claim",
+   "url": "https://zenodo.org/records/24720989"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “A Sharp Bohr Radius for Two-Progression Cross-Differences”",
+   "url": "https://zenodo.org/records/24720989"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Related preprint): “Bohr Sets and Bounded-Index Subgroups from Two Progressions”",
+   "url": "https://zenodo.org/records/24705637"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-21, Contributed by Will Howe, Grant Huffman, Jensen Kohlmeyer, Liam Kruer (no human authorship claimed) (Sufficient conditions): Reports bounded gaps for recurring signed differences under overlap and coprimality conditions on arithmetic progressions.",
+   "url": "https://hexagonmath.org/abs/2611.00782v1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-11, Will Howe, Grant Huffman, Jensen Kohlmeyer and Liam Kruer · submitted by @Ghuffy1 (Solution and Lean): Open PR · Submitted as “progression-based solution and verified formalization”.",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/5566"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1979_10_01_stewart_tijdeman.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/integer_sequences/E0332/claims/1979_10_01_stewart_tijdeman.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2026_05_04_aditya.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/integer_sequences/E0332/claims/2026_05_04_aditya.md"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems/332): link Palomar formal proof for erdos_332.variants.sufficient_condition (2026-12-01)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/8880"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten 22 proofs including Ramsey bounds and the tree case of Meyniel’s conjecture (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/322218"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos332.erdos_332 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/125274"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos332.erdos_332 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/10136"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos332.erdos_332 (shorter proof) (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/86684"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000332: Lean formalization — prime power dividing sum of factorials (2026-09-21)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/2624"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000276: Lean formalization, Erdős 332, positive (upper Banach) density forces D(A) to have bounded gaps (2026-09-17)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/384"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [Recipient] JSP-000276: Lean formalization, Erdős 332, positive (upper Banach) density forces D(A) to have bounded gaps (2026-09-17)",
+   "url": "https://github.com/TheJustinSunPrize/awards/issues/385"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: solve(ErdosProblems): formally solved `erdos_332.variants.known_result` in 332 (2026-03-03)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/2884"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdős Problem 332 (2025-11-07)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/1179"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: JSP-000276 (Erdos 332): progression-based solution and verified formalization (2026-11-11)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/5566"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000332: register Lean formalization (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3130"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 332 (2025-07-29)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/492"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős–Hajnal set-mapping conjecture (2026-11-26)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/796"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-332-erd-s-problem-332-d167a528: Vibe Mathing single-problem candidate research: Erdős Problem #332",
+   "url": "https://github.com/vibemathing/problem-um-ep-332-erd-s-problem-332-d167a528"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Ghuffy1/erdos-332: Private preparation of the Erdos 332 / JSP-000276 mathematical and formal proof submission",
+   "url": "https://github.com/Ghuffy1/erdos-332"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Eldergenix/erdos-332: Lean 4 proofs of a packing characterization and a sharp sufficient condition for Erdős problem 332",
+   "url": "https://github.com/Eldergenix/erdos-332"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo srfahd/erdos-332: Proposed criteria for bounded gaps in recurrent differences. Erdős problem 332. Proofs and finite checks.",
+   "url": "https://github.com/srfahd/erdos-332"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Erdős Problem 332 Variant (Sufficient Progression Conditions for Syndetic D(A))",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20332"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem \\#332: Bohr Sets and Bounded-Index Subgroups from Two Progressions",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24705637"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem \\#332: Bohr Sets and Bounded-Index Subgroups from Two Progressions",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24705636"
+  }
+ ],
+ "failed_sources": {}
+}
