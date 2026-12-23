@@ -1,0 +1,292 @@
+{
+ "problem": 1088,
+ "verdict": "BLOCKED",
+ "checked_at": "2026-12-23T09:46:26Z",
+ "blocks": [
+  {
+   "source": "lefttosolve",
+   "level": "claimed",
+   "text": "Left to Solve Erdos1088.erdos_1088: solved",
+   "url": "https://lefttosolve.com/p/Erdos1088.erdos_1088"
+  }
+ ],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, answered, partial): Ionin's largest isosceles sets give f_d(3) for d up to eight by Yury J. Ionin",
+   "url": "https://erdosledger.com/problems/1088"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (claimed, proved, partial): Blokhuis's bound for isosceles sets settles the case n = 3 by A. Blokhuis",
+   "url": "https://erdosledger.com/problems/1088"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Komlós, Sulyok and Szemerédi fix the order of f_1(n) by J. Komlós, M. Sulyok, E. Szemerédi",
+   "url": "https://erdosledger.com/problems/1088"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, answered, partial): Croft's nine-point theorem in space by H. T. Croft",
+   "url": "https://erdosledger.com/problems/1088"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, answered, partial): Seven planar points always contain a non-isosceles triangle by P. Erdős, L. M. Kelly",
+   "url": "https://erdosledger.com/problems/1088"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-20, Pardhu Kandipati (project maintainer) · mathematical argument and Lean code by OpenAI Codex (Polynomial growth for fixed n · independently machine-checked): For n ≥ 3 and dimension d ≥ 1, put m = C(n,2) and h = n C(n−1,2). Then f_d(n) ≤ 4 + C(m,2) C(d+h−1,h−1), a polynomial of degree h−1 in d for fixed n. Palomar’s published receipt checks the exact squared-distance theorem with Lean, con-ron and Nanoda. The deposit’s stronger four-point estimate and in",
+   "url": "https://zenodo.org/records/25436226"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-18, Ahraz Arifuddin (AI-assisted) (Uniform bound · reviewed in Math0): Math0’s review checked the bookkeeping and the final revised halving lemma for the uniform proposed estimate log₂ f_d(n)≤2⁴⁴ n²√d in the stated range. This allows a subexponential estimate when n=o(d^(1/4)) and differs from earlier fixed-n results. The review is not an independent Lean replay or jou",
+   "url": "https://github.com/Foundation-0/math0/pull/164"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-16, Friedrich Eibl, following Will Howe, Grant Huffman, Jensen Kohlmeyer and Liam Kruer (Record update): For each fixed n≥3, f_d(n)≤2^(O_n(√d)), answering yes to Erdős’s explicit question f_d(n)=2^o(d). The best possible order remains open.",
+   "url": "https://github.com/pw/erdosproblemaday-verification/tree/main/1088/eibl-sqrt-d-lean-rebuilt"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-16, Friedrich Eibl with ChatGPT, following Will Howe, Grant Huffman, Jensen Kohlmeyer and Liam Kruer (Checked upper and lower constructions): For fixed n≥3, the rebuilt Lean proof and exact-statement bridge give f_d(n)≤2^(O_n(√d)). Let s=C(n,2)−1. A separate checked construction gives C(d+1,s)+1 points with no n-point subset having all distances distinct when d≥s. By monotonicity the reviewer deduces f_d(n)≥C(d+1,s)+2 on paper. The exact ",
+   "url": "https://www.erdosproblemaday.com/day/1088-distinct-distance-subsets-sqrt-d-lean-rebuilt"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu (Special case or related result): Claims the limiting minimum scalene-triple proportion is (4k²+1)/(2k²+1)² in dimension d=2k+1, k≥1; the lower bound within factor 1−ε holds from (12/ε)(72/ε²)^d points. The companion gives the sharp limit 4/d² for even d≥4.",
+   "url": "https://zenodo.org/records/24730609"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “The Sharp Limiting Density of Scalene Triples in Odd Dimensions”",
+   "url": "https://zenodo.org/records/24730609"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “The Sharp Limiting Density of Scalene Triples in Odd Dimensions”",
+   "url": "https://zenodo.org/records/24730559"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “A Density Bound for Scalene Triangles, Sharp in Even Dimensions”",
+   "url": "https://zenodo.org/records/24715048"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-21, Contributed by Will Howe, Grant Huffman, Jensen Kohlmeyer, Liam Kruer (no human authorship claimed) (Subexponential growth): Reports f_d(n) ≤ 2^(Cₙ√d log₂(d + 2)) for each fixed n ≥ 3.",
+   "url": "https://hexagonmath.org/abs/2611.00766v1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-10, Will Howe, Grant Huffman, Jensen Kohlmeyer and Liam Kruer · submitted by @H0W4RD-dev (Solution and Lean): Open PR · Submitted as “complete solution and Lean formalization (Erdős #1088, f_d(n) = 2^{o(d)})”.",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/5557"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2012-11-08, Marcos Charalambides (Published fixed-dimension distinct-distance subset guarantee): Every N-point planar set contains a subset of size Ω(N^(1/3)/log N) whose unordered pairwise distances are all distinct, giving f₂(k)=O(k³(log k)³). The same subset-size guarantee is proved separately for finite sets on the two-dimensional sphere, not for all of three-dimensional space. These are fi",
+   "url": "https://arxiv.org/abs/1211.1776v1"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1947_04_01_erdos_kelly.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/discrete_geometry/E1088/claims/1947_04_01_erdos_kelly.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1962_01_01_croft.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/discrete_geometry/E1088/claims/1962_01_01_croft.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1975_01_01_komlos_sulyok_szemeredi.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/discrete_geometry/E1088/claims/1975_01_01_komlos_sulyok_szemeredi.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1984_01_01_blokhuis.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/discrete_geometry/E1088/claims/1984_01_01_blokhuis.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2009_11_24_ionin.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/discrete_geometry/E1088/claims/2009_11_24_ionin.md"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos1088.f_isLeast: solved",
+   "url": "https://lefttosolve.com/p/Erdos1088.f_isLeast"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős 1088: mark solved and add √d upper-bound variant (2026-12-16)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/10674"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős 1088: mark solved and add √d upper-bound variant (2026-12-16)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/10672"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos1088.erdos_1088.R1.H2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/100841"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos1088.erdos_1088.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/100610"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: ErdosProblems/1088: `erdos_1088` has a Lean proof of the exact statement (2026-12-14)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/10546"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: JSP-000905: complete solution and Lean formalization (Erdős #1088, f_d(n) = 2^{o(d)}) (2026-11-10)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/5557"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1088.erdos_1088.R1.H2 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/265802"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos1088.erdos_1088 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/4602"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1088.erdos_1088 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/4640"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1088.erdos_1088.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/78991"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos1088.erdos_1088.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/101896"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1088.erdos_1088.R1.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/155942"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1088.f_isLeast.R1.H1 (shorter proof) (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/57234"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 1088 (2025-11-29)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/1288"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000905: Lean proof of a six-point planar set with all triangles isosceles (Erdős #503 d=2 / #1088 f₂(3) ≥ 7) (2026-09-16)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/269"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems): 1088, Distinct Distances Conjecture in ℝᵈ (2025-12-13)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/1386"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Filing-order credit review for OEIS A000139 and Erdős 1088 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/issues/21876"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorter proofs for Erdős 454 and 1088 (2026-12-21)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/331504"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: formal_proof links for 11 Erdős problem statements (2026-12-01)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/8908"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-1088-erd-s-problem-1088-12b6d4e8: Vibe Mathing single-problem candidate research: Erdős Problem #1088",
+   "url": "https://github.com/vibemathing/problem-um-ep-1088-erd-s-problem-1088-12b6d4e8"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo H0W4RD-dev/erdos-1088-lean: Lean 4 formalization of Erdős Problem #1088: f_d(n) = 2^{o(d)}",
+   "url": "https://github.com/H0W4RD-dev/erdos-1088-lean"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo pk2008uno-jpg/erdos-1088-polynomial-bound: A polynomial upper bound for distinct-distance subsets in high dimension. Lean formalization and verification.",
+   "url": "https://github.com/pk2008uno-jpg/erdos-1088-polynomial-bound"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo PalomarArchive/pk2008uno-jpg--erdos-1088-polynomial-bound--a01132faae0b: Palomar archive copy of pk2008uno-jpg/erdos-1088-polynomial-bound (preserved commits only)",
+   "url": "https://github.com/PalomarArchive/pk2008uno-jpg--erdos-1088-polynomial-bound--a01132faae0b"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: A polynomial bound for distinct-distance subsets in high dimension",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%201088"
+  }
+ ],
+ "failed_sources": {}
+}
