@@ -1,0 +1,213 @@
+{
+ "problem": 930,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T14:45:33Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Erdős and Selfridge's theorem that a product of consecutive integers is never a power by P. Erdős, J. L. Selfridge",
+   "url": "https://erdosledger.com/problems/930"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-18, Svyable (Special case or related result): Reports Lean proofs of a private-root lemma for two affine blocks with two consecutive intercepts and three affine blocks with four consecutive intercepts, yielding exclusion of direct polynomial perfect-power identities under the stated slope and disjointness conditions.",
+   "url": "https://github.com/Svyable/500/pull/215"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-13, Bennet Luis Koch (Bound report): For r disjoint intervals with longest length L and largest endpoint N≥3, a perfect power is claimed to imply log L=O_r((log N)^(2/3)(log log N)^(1/3)). A separate fixed-binary-form radical argument excludes exponents greater than r when the minimum length is sufficiently large.",
+   "url": "https://zenodo.org/records/25161432"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-13, Skyler Niedzielski (formalization) (Variants): Lean-checked scope · The registered proof bundle includes consecutive strong, consecutive integers.",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-13-000008&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-13, Bennet Luis Koch (Preprint): “Primes of valuation one in products over disjoint intervals”",
+   "url": "https://zenodo.org/records/25161432"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1975_06_01_erdos_selfridge.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/diophantine_problems/E0930/claims/1975_06_01_erdos_selfridge.md"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos930.erdos_930.variants.consecutive_integers: solved",
+   "url": "https://lefttosolve.com/p/Erdos930.erdos_930.variants.consecutive_integers"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos930.erdos_930.variants.consecutive_strong: solved",
+   "url": "https://lefttosolve.com/p/Erdos930.erdos_930.variants.consecutive_strong"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_930.variants.consecutive_strong solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/930.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_930.variants.consecutive_integers solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/930.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 1 files: Erdos930.erdos_930.R1.H1.R1 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/270640"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 3 files: Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H1.R2.H3.R2.H3.R1, Erdos396.erdos_396.R1.H2.R1.H2.R3.H2.R3.H3.R3.H2.R1, Erdos930.erdos_ (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/276521"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos930.erdos_930.R1.H2.R1.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/158353"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H4.R1.H1.R1.H1.R1.H1, Erdos1052.erdos_1052.R1.H2.R1.H1.R (2026-12-10)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/249829"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: Erdos387.erdos_387.variants.guy.R1.H2, Erdos636.erdos_636.variants.erdos_faudree_sos, Erdos687.erdos_687.variants.maier_po (2026-12-07)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/225450"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: Erdos839.erdos_839.parts.ii, EulerSumOfPowers.eulers_sum_of_powers_conjecture, wp-are-all-mersenne-numbers (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/290904"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Erdos930.erdos_930.R1.H2.R1.H2.R1 — large prime partners and endpoint bounds (2026-12-16)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/301113"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: Erdos137.erdos_137.variants.perfect_power.R1.H3.R1.H2, Erdos19.erdos_19.R1.H1.R1.H1.R1.H2.R1.H1, Erdos1.erdos_1.variants.l (2026-12-10)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/249967"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 27 files: AlspachConjecture.alspach_conjecture.R1.H3.R1.H1.R1.H2, arxiv-2402.01471.R3.H4.R1.H2.R1.H3.R1.H1, Arxiv.2501.03234.conject (2026-12-08)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/227687"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos930.erdos_930.R3.H1 (2026-12-21)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/333063"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos930.erdos_930.R2.H2.R1 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/286012"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos930.erdos_930.variants.consecutive_integers.R1.H4.R1.H1 (shorter proof: 6722 vs 7475 counted characters) (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/288786"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(Palomar): link PALOMAR-2026-12-13-000008 (`SumFreeLemniscatesPowersAndPackingI`, 30 theorems) (2026-12-13)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/10435"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos930.erdos_930.variants.consecutive_integers.R1.H4.R1.H2.R1.H1.R1.H1 (2026-12-23)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/339358"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos930.erdos_930.variants.consecutive_integers.R1.H4.R1.H3 (2026-12-20)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/327319"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos930.erdos_930.variants.consecutive_integers.R1.H4.R1.H2.R1.H2 (2026-12-20)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/327321"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos930.erdos_930.R2 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/30737"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos930.erdos_930.R1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/17422"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos930.erdos_930.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/70756"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos930.erdos_930.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/65824"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-930-erd-s-problem-930-4183adb0: Vibe Mathing single-problem candidate research: Erdős Problem #930",
+   "url": "https://github.com/vibemathing/problem-um-ep-930-erd-s-problem-930-4183adb0"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo jaredwilder/erdos930-consecutive-block-square: Two disjoint blocks of four consecutive integers whose product is a perfect square, plus six refuted dossiers.",
+   "url": "https://github.com/jaredwilder/erdos930-consecutive-block-square"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo rolottr/erdos-930-interval-squares: Lean 4 kernel-verified prescribed-r square-product lower bounds (pi(2rd)<=r, k>=9..14 for r=3..16) and separate C++ search for Erdős Problem #930",
+   "url": "https://github.com/rolottr/erdos-930-interval-squares"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Sum-Free Sets, Lemniscates, Consecutive Powers, Tree Packing, and Unit Distances",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20930"
+  }
+ ],
+ "failed_sources": {}
+}
