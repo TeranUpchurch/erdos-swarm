@@ -1,0 +1,178 @@
+{
+ "problem": 1055,
+ "verdict": "BLOCKED",
+ "checked_at": "2026-12-23T09:45:44Z",
+ "blocks": [
+  {
+   "source": "lefttosolve",
+   "level": "claimed",
+   "text": "Left to Solve Erdos1055.exists_p: solved",
+   "url": "https://lefttosolve.com/p/Erdos1055.exists_p"
+  }
+ ],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Bound report): If 2 is a primitive root for infinitely many primes, pᵣ ≫_A 2^r A^(log₂* r) for any fixed A > 1. If the product of such primes up to h is eventually ≥ 2^(δh) for some δ > 0, then pᵣ ≥ 2^(r+exp(c√log r)) eventually for some c > 0.",
+   "url": "https://zenodo.org/records/24730130"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Erdős's Least-Prime Problem for Erdős–Selfridge Classes: pᵣ ≥ c·2^(r+32 log₂* r): A log-star lower bound for the Erdős–Selfridge prime classes (Erdős Problem 1055;…”",
+   "url": "https://zenodo.org/records/24730130"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “An Iterated-Logarithm Gain in the Lower Bound for Class Primes”",
+   "url": "https://zenodo.org/records/24730076"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “A Log-Star Lower Bound for Erdős–Selfridge Prime Classes (Erdős Problem 1055, OEIS A005113)”",
+   "url": "https://zenodo.org/records/24714724"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems/1055): prove the textbook statement `exists_p` (2026-12-22)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/11225"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Problems whose statement uses a definition built on an upstream `sorry` can never pass the checker (8 problems) (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/issues/25807"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 17 verified Lean 4 files: arxiv-2502.13411, CarmichaelTotient.charmichaelTotient, OeisA105020.conjecture, Erdos680.erdos_680.parts.i (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292450"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 149 files: Erdos1052.erdos_1052.R12.H2.R1, Erdos1052.erdos_1052.R12.H2.R1.H1, Erdos1052.erdos_1052.R12.H3.R2, Erdos1052.erdos_1052.R (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277107"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 149 files: Erdos1052.erdos_1052.R12.H2.R1, Erdos1052.erdos_1052.R12.H2.R1.H1, Erdos1052.erdos_1052.R12.H3.R2, Erdos1052.erdos_1052.R (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277096"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1055.erdos_1055.R1.H1 (2026-12-07)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/220416"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1055.erdos_1055.R1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/159539"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1055.erdos_1055.R1.H3 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/206758"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [batch] 5 files: Erdos1003.erdos_1003.R2.H3, Erdos1055.erdos_1055.R1.H3, Erdos40.erdos_40.variants.weaker.R2.H1.R1.H2, mo-462321.R1.H1, oeis (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/202994"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 9 files: Erdos1003.erdos_1003.R2.H3, Erdos1055.erdos_1055.R1.H3, Erdos734.erdos_734.R2.H1, Erdos85.erdos_85.R1.H2.R1.H2, Erdos972.er (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/203444"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos1055.erdos_1055.variants.erdos_limit.R1.H1 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/204253"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos1055.erdos_1055.variants.selfridge_limit.R1.H1 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/203626"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 2 step proofs from jhkchan (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/193551"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Review: Erdos961 and Erdos1055 targets — f / p are defined from a sorry, so no proof can pass the axiom check (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/issues/120824"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [batch] 40 files: Erdos1003.erdos_1003.R2.H1, Erdos1003.erdos_1003.R2.H3, Erdos1055.erdos_1055.R1.H3, Erdos1065.erdos_1065.parts.i.R2.H1, Er (2026-12-05)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/195330"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős 1055: `IsOfClass` does not exclude lower classes, so `IsOfClass 2 2` holds and `p 2 = 2` instead of 13 (2026-08-15)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/4976"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: fix(ErdosProblems/1055): `IsOfClass` must exclude lower classes (`p 2 = 13`, not `2`) (2026-08-15)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/4988"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: solve(ErdosProblems): formally solved `erdos_1055.variants.class_one_infinite` in 1055 (2026-03-03)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/3306"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: solve(ErdosProblems): formally solved `erdos_1055.variants.class_one_infinite` in 1055 (2026-03-03)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/2790"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 1055 (2025-10-14)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/1098"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-1055-erd-s-problem-1055-251d6160: Vibe Mathing single-problem candidate research: Erdős Problem #1055",
+   "url": "https://github.com/vibemathing/problem-um-ep-1055-erd-s-problem-1055-251d6160"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo zero-context/erdos-1055-prime-classes: Erdos-Selfridge prime class census to 10^8 (Erdos problem #1055): code, data, and verification. AI-produced, unverified by the owner.",
+   "url": "https://github.com/zero-context/erdos-1055-prime-classes"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo rolottr/erdos-1055-prime-classes: Erdős Problem #1055: Lean 4 (v4.37.0) proof that every Erdős–Selfridge class contains a prime (Erdos1055.exists_p) and the least primes of the first seven classes (2, 13, 37, 73, 1021, 2917, 15013), s",
+   "url": "https://github.com/rolottr/erdos-1055-prime-classes"
+  }
+ ],
+ "failed_sources": {}
+}

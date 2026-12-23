@@ -43,3 +43,4 @@ Written by the swarm. Everything here is AI-generated. **Nothing listed is a ver
 | [893](work/893) | Skipped: answered or claimed elsewhere | 2026-12-23 | 1 | Ledger claim (accepted, proved, conditional): Kovač and Luca: divergence of the doubling ratios under either of two conjectures by Vjekoslav Kovač, Florian Luca |
 | [919](work/919) | Skipped: answered or claimed elsewhere | 2026-12-23 | 1 | formal-conjectures marks erdos_919 solved |
 | [969](work/969) | No progress | 2026-12-23 | 1 | skipped, no plausible line of attack: The only plausible line is under RH. Write E(x) = -sum_{d<=sqrt x} mu(d) psi(x/d^2) + O(1) and split d into short dyadic ranges. Use Vaaler/van der Corput exponential sums on sum mu( |
+| [1055](work/1055) | Skipped: answered or claimed elsewhere | 2026-12-23 | 1 | Left to Solve Erdos1055.exists_p: solved |
