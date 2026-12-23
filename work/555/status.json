@@ -1,0 +1,159 @@
+{
+ "problem": 555,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T13:56:43Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-15, Sarvesh Kapre (Exact period in the cyclic model): Let F_L(k) be the largest cyclic-group order with a translation-invariant colouring using at most k colours and avoiding monochromatic C_L. The paper gives least period lcm(1,…,L)/2 for F_L(k)−2k−1 when L≥6 is even. At L=4 the correction is zero. These give lower witnesses Rₖ(C_L)≥F_L(k)+1, not unre",
+   "url": "https://sarveshkapre.com/papers/erdos555-even-cycles/erdos555-even-cycles.pdf"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-12, Daniel Kirtchakov (Manuscript): “A 6-colouring of K_36 with no monochromatic 4-cycle: R_6(C_4) ≥ 37”",
+   "url": "https://zenodo.org/records/25110422"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Affine-plane extensions add at most n-1 vertices even with one freely recoloured line”",
+   "url": "https://zenodo.org/records/24722920"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Edit Resilience of the Affine-Plane Extension Bound for Even Cycles”",
+   "url": "https://zenodo.org/records/24706159"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “A Sharp Extension Threshold for the Affine-Plane Colouring”",
+   "url": "https://zenodo.org/records/24701755"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2018-01-12, Charlotte Knierim, Pascal Su (Published asymptotic upper bound): For fixed k ≥ 4 and n tending to infinity, R_k(C_{2n}) ≤ (k−1/2+o(1))2n. The January 2018 preprint reports the same estimate published on 22 February 2019 as Theorem 2. This is an upper bound, not an exact formula.",
+   "url": "https://arxiv.org/abs/1801.04128"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 1975, Fan R. K. Chung and Ronald L. Graham (Record update): The bound R_k(C4) ≤ k²+k+1 is for k ≥ 2. With one color the exact value is 4, so applying the bound at k = 1 would give 4 ≤ 3.",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/10736"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-19, Fan R. K. Chung and Ronald L. Graham (mathematics) · Tuna Ovul (formalization) (Registry check of the Chung–Graham upper bound for four-cycles): The December 19 registry records a December 16 pass for the Chung–Graham upper bound: for integers k≥2 and m≥k²+k+1, every k-edge coloring of K_m has a monochromatic four-cycle. This does not give the exact Ramsey number or address other even cycles. The one-color number is 4, outside the declaratio",
+   "url": "https://data.palomar-registry.org/entries/PALOMAR-2026-12-19-000142-v1.json"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_555.variants.chung_graham solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/555.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 6 files: Erdos555.erdos_555, arxiv-2412.06557, mo-362487, mo-76682, mse-69180 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/260921"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems/555): add Chung and Graham's bound as a solved variant (2026-12-17)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/10736"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000555: Lean formalization — smooth numbers (2026-09-21)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/2725"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Add Erdős problem 555 (2026-05-27)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/4080"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 555 (2025-10-06)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/787"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000555: register Lean formalization (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3188"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-555-erd-s-problem-555-8f190d8a: Vibe Mathing single-problem candidate research: Erdős Problem #555",
+   "url": "https://github.com/vibemathing/problem-um-ep-555-erd-s-problem-555-8f190d8a"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo tunaovul/erdos555-chung-graham-palomar: Palomar submission: R_k(C4) ≤ k² + k + 1 for k ≥ 2 (Erdős #555) in Lean 4, Mathlib-only Challenge",
+   "url": "https://github.com/tunaovul/erdos555-chung-graham-palomar"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo tunaovul/erdos555-chung-graham-lean: Lean 4 proof of R_k(C4) ≤ k² + k + 1 for k ≥ 2 (Chung 1974, Chung–Graham 1975), the solved part of Erdős #555",
+   "url": "https://github.com/tunaovul/erdos555-chung-graham-lean"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Ivaj1/erdos-555-even-cycles: Erdős Problem 555: two lower bounds for multicolour Ramsey numbers of even cycles, proved in Lean 4",
+   "url": "https://github.com/Ivaj1/erdos-555-even-cycles"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo PalomarArchive/tunaovul--erdos555-chung-graham-palomar--638177e047e6: Palomar archive copy of tunaovul/erdos555-chung-graham-palomar (preserved commits only)",
+   "url": "https://github.com/PalomarArchive/tunaovul--erdos555-chung-graham-palomar--638177e047e6"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Chung and Graham's bound R_k(C4) ≤ k² + k + 1 (Erdős Problem 555)",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20555"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 555: Edit Resilience of the Affine-Plane Extension Bound for Even Cycles",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24706158"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 555: Edit Resilience of the Affine-Plane Extension Bound for Even Cycles",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24706159"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 555: A Sharp Extension Threshold for the Affine-Plane Colouring",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701755"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 555: A Sharp Extension Threshold for the Affine-Plane Colouring",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701752"
+  }
+ ],
+ "failed_sources": {}
+}
