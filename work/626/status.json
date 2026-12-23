@@ -1,0 +1,237 @@
+{
+ "problem": 626,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:26:10Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-12, Skyler Niedzielski (formalization) (Variants): The registered variants include two eventual bounds on h^(m)(n), for each ε>0: h^(m)(n)≥n^(c/m−ε) for all fixed m≥1 with one absolute c>0, and h^(m)(n)≤n^(2/(m+1)+ε) for fixed odd m. These constrain the liminf and limsup of the exponent without establishing that they are equal. The same record also ",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-12-000080&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-03, Yi Yu · AI-assisted pipeline (Part (i) · preprint): “Erdős Problem 626(i) Has Unchanged Liminf and Limsup With Hamiltonian Expanding Witnesses”",
+   "url": "https://zenodo.org/records/24802060"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-03, Yi Yu · AI-assisted pipeline (Preprint): “A Reduction to Hamiltonian Witnesses with Arbitrarily Slowly Vanishing Expansion”",
+   "url": "https://zenodo.org/records/24766066"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Part (i) · preprint): “Hamiltonicity and Inverse-Logarithmic Expansion Preserve the Liminf and Limsup in Erdős Problem 626(i)”",
+   "url": "https://zenodo.org/records/24732927"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-19, Wentao Li (formalization) (Erdős girth upper bound for fixed chromatic number · independently checked): For each fixed integer k≥4, the comparator checked gₖ(n)≤2 log n/log(k−2)+1 for all sufficiently large n, with the threshold allowed to depend on k. Here gₖ(n) is the largest cycle-length cutoff attainable by an n-vertex graph of chromatic number exactly k. This bounds limsup gₖ(n)/log n by 2/log(k−",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-19-000004&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-07-27, Erdős Problem a Day (deduction from Moshe Morgenstern and Hoffman’s bound) (Bound report): For fixed k≥4, let Q_k be the least power of two with 1+(Q_k+1)/(2√Q_k)>k−1. The report derives liminf g_k(n)/log n≥2/(3 log Q_k); in particular k=4 gives 1/(6 log 2), with general coefficient (1+o(1))/(3 log k) as k grows.",
+   "url": "https://www.erdosproblemaday.com/report/626"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2019-03-05, Geoffrey Exoo and Jan Goedgebeur (Special case or related result): The paper reports 26≤n₆(4)≤66 and 30≤n₇(4)≤171, where n_g(k) is the minimum order of a k-chromatic graph of girth at least g. Thus g₄(n)≥5 for n≥66 and g₄(n)≥6 for n≥171.",
+   "url": "https://arxiv.org/abs/1805.06713v4"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-07-27, Erdős Problem a Day (deduction from Jeong Han Kim’s theorem) (Exact exponent for triangle-free graphs): For girth strictly greater than three, the working report derives h^(3)(n)=Θ(√(n/log n)) from Kim’s triangle Ramsey theorem and hence the exact logarithmic exponent limit 1/2. This is the triangle-free special case of part (ii), not its general limit question and not part (i).",
+   "url": "https://www.erdosproblemaday.com/report/626"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos626.erdos_626.variants.h_upper_odd: solved",
+   "url": "https://lefttosolve.com/p/Erdos626.erdos_626.variants.h_upper_odd"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos626.erdos_626.variants.h_lower: solved",
+   "url": "https://lefttosolve.com/p/Erdos626.erdos_626.variants.h_lower"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos626.erdos_626.variants.kostochka: solved",
+   "url": "https://lefttosolve.com/p/Erdos626.erdos_626.variants.kostochka"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_626.variants.kostochka solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/626.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_626.variants.erdos_upper solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/626.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_626.variants.h_lower solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/626.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_626.variants.h_upper_odd solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/626.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems/626): link verified Lean 4 proofs for h_upper_odd and h_lower (2026-12-07)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/9598"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 20 files: Erdos456.erdos_456.parts.i.R1.H2.R1, Erdos456.erdos_456.parts.i.R1.H2.R1.H1, Erdos59.erdos_59.variants.big_o.R3.H2.R1, Erd (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/278586"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 7 files: Erdos456.erdos_456.parts.ii.R2.H2.R1, Erdos456.erdos_456.parts.ii.R2.H2.R1.H3, Erdos59.erdos_59.variants.big_o.R2.H2.R1, Er (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/278435"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 22 files: Erdos501.erdos_501.R1.H2.R1, Erdos501.erdos_501.R1.H2.R1.H1, Erdos517.erdos_517.R1.H2.R1, Erdos517.erdos_517.R1.H2.R1.H1,  (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/280180"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 22 files: Erdos436.erdos_436.parts.ii.R1.H2.R2, Erdos436.erdos_436.parts.ii.R1.H2.R2.H1, Erdos5.erdos_5.variants.banks_freiberg_mayn (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/280040"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 30 files: Erdos408.erdos_408.parts.ii.R2.H2.R1, Erdos408.erdos_408.parts.ii.R2.H2.R1.H1, Erdos425.erdos_425.parts.ii.R3.H2.R1, Erdos (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/280964"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Prove finite transversal obstruction and graph padding steps (2026-12-22)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/334431"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos626.erdos_626.variants.h_even_conjecture.R1.H2.R1.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/159046"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: arxiv-2602.07331, arxiv-2610.37207, arxiv-2206.08606, Arxiv.1207.5099.conjecture (+13 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292680"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: erdos-1200, erdos-84, Erdos770.erdos_770.parts.ii, WeaklyFirstCountable.cardinalMk_le_continuum_of_weaklyF (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/290934"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 10 shorter proofs (Erdos problems) (2026-12-08)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/226233"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: CernyConjecture.cerny_conjecture.R2.H1.R1.H1.R1.H2, Erdos101.erdos_101.R10.H2.R3.H2.R2.H2.R1.H2, Erdos101.erdos_101.R3.H2. (2026-12-17)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/308430"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 20 files: EllipticCurveRank.RatEllipticCurve.goldfeld_conjecture.variants.squarefree.R1.H1, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R (2026-12-20)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/327860"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: Erdos101.erdos_101.R16.H2.R3.H2.R2.H2.R1.H1, Erdos101.erdos_101.R9.H2.R2.H2.R1.H1, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3. (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/322018"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Erdos626.erdos_626.variants.h_even_conjecture.R1.H2.R1.H2.R1.H1.R1 (2026-12-09)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/233753"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten 34 proofs including Erdős 509, 596 and 668 (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/322614"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 32 files: Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1.H1, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R (2026-12-17)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/306261"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten 43 proofs including Erdős 975, 1042 and 1154 (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/323194"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(Palomar): link PALOMAR-2026-12-12-000080 (`ExtremalGraphsRamseyAndSidorenkoI`, 24 theorems) (2026-12-13)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/10432"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos626.erdos_626.parts.i.R1.H2 (2026-12-20)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/327238"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-626-erd-s-problem-626-dbfecba1: Vibe Mathing single-problem candidate research: Erdős Problem #626",
+   "url": "https://github.com/vibemathing/problem-um-ep-626-erd-s-problem-626-dbfecba1"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Extremal Graphs, Ramsey Bounds, Sidorenko Graphons, and Additive Bases",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20626"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Erdős Problem 626: Erdős's upper bound g_k(n) <= 2 log n / log(k−2) + 1",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20626"
+  }
+ ],
+ "failed_sources": {}
+}
