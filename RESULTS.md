@@ -10,6 +10,7 @@ Written by the swarm. Everything here is AI-generated. **Nothing listed is a ver
 | [102](work/102) | Skipped: answered or claimed elsewhere | 2026-12-23 | 1 | plasma-ai/erdos: status solved, claim proved; Left to Solve Erdos102.erdos_102: pending |
 | [177](work/177) | Skipped: answered or claimed elsewhere | 2026-12-23 | 1 | Left to Solve erdos-177: solved |
 | [187](work/187) | Skipped: answered or claimed elsewhere | 2026-12-23 | 1 | Left to Solve erdos-187: pending |
+| [195](work/195) | No progress | 2026-12-23 | 1 | The problem is not settled: k is still 3 or 4, and I have no new proved result. I worked on the easier two-ended version (order type ω*+ω). A one-sided 4-AP-free listing of ℤ gives a two-ended one (evens mirrored on the  |
 | [200](work/200) | No progress | 2026-12-23 | 1 | skipped, no plausible line of attack: The most concrete line is the Selberg or Brun sieve upper bound for the number of k-term prime APs with k = c log N, combined with the primorial constraint on the difference d. One w |
 | [201](work/201) | No progress | 2026-12-23 | 1 | skipped, no plausible line of attack: This is my assessment, not a line from the literature. A negative answer looks like the more testable direction: find a structured family, such as projections of high-dimensional box |
 | [222](work/222) | Skipped: answered or claimed elsewhere | 2026-12-23 | 1 | Left to Solve erdos-222: pending |

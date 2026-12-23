@@ -1,0 +1,225 @@
+{
+ "problem": 558,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:20:30Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, answered, partial): Alon, Rónyai and Szabó, R_k(K_{3,3}) = (1 + o(1))k^3 by Noga Alon, Lajos Rónyai, Tibor Szabó",
+   "url": "https://erdosledger.com/problems/558"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-07-27, Erdős Problem a Day (working report) (Historical three-colour interval for K₂,₃): The working report exhibits a three-colouring of K₁₉ avoiding monochromatic K₂,₃ and proves that every three-colouring of K₂₂ contains one. This gives 20≤R₃(K₂,₃)≤22; separately listed exact-value claims are not certified by this report.",
+   "url": "https://erdosproblemaday.com/report/558"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2025, Tian-yu Li and Qi-zhong Lin (Refereed upper bound for even colours in the four-cycle case): For every even k≥6, Rₖ(K₂,₂)=Rₖ(C₄)≤k²+k−1, improving the older k²+k+1 benchmark for those k. It counts vertices of an ordinary complete host graph, not a bipartite host.",
+   "url": "https://doi.org/10.1007/s10255-023-1074-3"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-15, Daniel Kirtchakov (Related code archive): “Certify v0.24.0: Part S, a 5-colouring of K_42 with no monochromatic K_{2,3}: R_5(K_{2,3}) >= 43; Part T, circuit-level distances of six bivariate-bicycle memory…”",
+   "url": "https://zenodo.org/records/25257174"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-09, Reid Ryo Kawane (Proposed result): Besides the recorded claim R₃(K₂,₃)=20, the unified release claims ex(20,K₂,₃)=63 and ex(21,K₂,₃)≤69.",
+   "url": "https://zenodo.org/records/24994441"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-09, Daniel Kirtchakov (Manuscript): “A 5-colouring of K_42 with no monochromatic K_{2,3}: R_5(K_{2,3}) ≥ 43”",
+   "url": "https://zenodo.org/records/25005673"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-09, Reid Kawane (Manuscript): “Exact Determination of the Three-Color Ramsey Number R3(K2,3) = 20 and Extremal Number ex(20, K2,3) = 63 for Erdos Problem 558”",
+   "url": "https://zenodo.org/records/24994441"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-07, Omar (@omar7550) (Bound report): For every k≥2 and t≥1, R_k(K_{2,t+1})≤tk²+k+1. In particular, R₅(K₂,₃)≤56. The equality case of the preceding degree count is excluded by an adjacency-matrix trace obstruction.",
+   "url": "https://github.com/omar7550/math-open-problems/blob/559b009bb186d86f8a04f4ffe57ea8092dd16716/multicolor-bipartite-hypergraph-ramsey/PAPER.pdf"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1999_07_01_alon_ronyai_szabo.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/ramsey_theory/E0558/claims/1999_07_01_alon_ronyai_szabo.md"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: erdos-558.R2.H2 (2026-12-05)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/197008"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 558 (2025-10-06)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/789"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 1 files: erdos-558.R4.H1 (2026-12-16)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/301727"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: erdos-558.R2.H3 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/214821"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: erdos-558.R2.H2 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/214812"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: erdos-558.R3.H1 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/215167"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: erdos-558 (2026-12-02)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/177514"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems): formalize problem 558 (2026-10-11)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/7122"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-558.R2.H1 (2026-12-02)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/177007"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000558: record formalization status (no complete proof known) (2026-09-23)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/4389"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000558: record formalization status (no complete proof known) (2026-09-23)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/4371"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-558.R1.H4 (2026-12-23)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/338311"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-558.R4.H4 (2026-12-23)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/338282"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-558.R4.H1 (2026-12-16)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/301756"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: erdos-558.R1.H1 (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/167334"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-558.R3.H1 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/214793"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-558.R3.H3 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/214799"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-558.R2.H3 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/212975"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-558.R2.H2 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/212965"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-558.R1.H3 (2026-12-02)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/178533"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-558-erd-s-problem-558-1ebe8b1e: Vibe Mathing single-problem candidate research: Erdős Problem #558",
+   "url": "https://github.com/vibemathing/problem-um-ep-558-erd-s-problem-558-1ebe8b1e"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo theslyprofessor/erdos558-k2t-lean4: Lean 4.36.0 + Mathlib proof of R_k(K_{2, t+1}) <= t*k^2 + k + 1 (Erdos Problem #558)",
+   "url": "https://github.com/theslyprofessor/erdos558-k2t-lean4"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-09: Exact Determination of the Three-Color Ramsey Number R3(K2,3) = 20 and Extremal Number ex(20, K2,3) = 63 for Erdos Problem 558",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24994441"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-05: Exact Determination of the Three-Color Ramsey Number R3(K2,3) = 20 and Extremal Number ex(20, K2,3) = 63 for Erdos Problem 558",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24856198"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-07: Exact Determination of the Three-Color Ramsey Number R3(K2,3) = 20 and Extremal Number ex(20, K2,3) = 63 for Erdos Problem 558",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24952477"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-05: Exact Determination of the Three-Color Ramsey Number R3(K2,3) = 20 and Extremal Number ex(20, K2,3) = 63 for Erdos Problem 558",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24864930"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-05: Exact Determination of the Three-Color Ramsey Number R3(K2,3) = 20 and Extremal Number ex(20, K2,3) = 63 for Erdos Problem 558",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24856199"
+  }
+ ],
+ "failed_sources": {}
+}
