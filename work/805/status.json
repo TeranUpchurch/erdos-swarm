@@ -1,0 +1,297 @@
+{
+ "problem": 805,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:35:55Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Alon, Bucić and Sudakov's locally Ramsey graphs by Noga Alon, Matija Bucić, Benny Sudakov",
+   "url": "https://erdosledger.com/problems/805"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, disproved, partial): Alon and Sudakov's nonexistence at c(log n)^3/log log n by Noga Alon, Benny Sudakov",
+   "url": "https://erdosledger.com/problems/805"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-21, Cinna Davis / Solved Conjectures (Lean submission) (Checked locally Ramsey upper threshold and homogeneous sizes): Let T=⌈log₂ n⌉. For every ε>0 and all sufficiently large n, some n-vertex graph has a clique and an independent set of size T in every m-vertex subset, for an m with log₂ m≤(65/24+ε)(log₂ T)². For each m between 2^((65/24+ε)(log₂ T)²) and n, the two global homogeneous sizes have sharp order T²/log₂ ",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/pull/2714"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-21, Balogh, Bucić, Luo and Methuku (lower bound); Abhishek Methuku (Lean formalization); Solved Conjectures (integration) (Checked lower obstruction and threshold comparison): With r=⌈log₂ n⌉, the combined package checks ln m(n)≥(ln r)^(3/2)/(32√ln ln r) for all sufficiently large n, as well as the separately recorded upper estimate. It includes obstructions for all fixed powers of log₂ n at the binary-log target and for the specific exponent 100 at the natural-log target",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/blob/b8bfd0312bc1afb611e688e9e8b317b3ac4eafc4/lean/Conjectures/LocRamLower.lean#L208-L211"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-18, Abhishek Methuku (Bound report): For m(n) the minimum size of tested subsets needed to guarantee both a clique and an independent set of size ceil(log₂ n), the registered v2 proves c(log log n)²/log log log n≤log m(n)≤C(log log n)² for all sufficiently large n and absolute c,C>0.",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-26-000030&version=2"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-14, József Balogh, Matija Bucić, Haoran Luo and Abhishek Methuku, with OpenAI Codex (Lean) (Cubic logarithm · disproved): For all sufficiently large n, no n-vertex graph meets the local clique and independent-set requirement at g(n) = (log n)³.",
+   "url": "https://github.com/methuku-git-hub/locally-ramsey-lean/blob/8b73c26e8647dc9347a6f5165e4deb59e7c8128d/Consequences.lean#L43-L54"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-14, znhjsnb (formalization) (Historical local Ramsey obstruction · independently checked): For some absolute c>0 and all sufficiently large n, no n-vertex graph has both a clique and an independent set of size at least ⌈ln n⌉ in every induced subgraph on exactly ⌊c(ln n)³/ln ln n⌋ vertices. This comparator uses natural logarithms. It checks the historical obstruction, not the stronger cub",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000054&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-13, Skyler Niedzielski (formalization) (Local Ramsey existence bound · independently checked): For every 0<ε<1/2 and all sufficiently large n, the comparator verifies an n-vertex graph in which every induced subgraph on exactly ⌈2^[2^((log₂ log₂ n)^(1/2+ε))]⌉ vertices contains a clique and an independent set each of size at least ⌈log₂ n⌉. This is an existence upper bound on the needed subset",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-13-000011&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-11, Cinna Davis, with OpenAI Codex (Proposed result): For local Ramsey graphs requiring cliques and independent sets of size ceil(log₂ n), reports that minimum tested subset size m(n) grows faster than every fixed power of log n, including the earlier cubic and power-100 questions.",
+   "url": "https://itsdavis.com/solved-conjectures/results/erdos-805-local-ramsey/"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-03, Yi Yu, AI-assisted pipeline (Special case or related result): For a vertex-transitive triangle-free H with p≥3 vertices, at least one edge and independence number s, claims the exact threshold in its r-fold lexicographic power is 1+Σ_{j=0}^{k−2}s^{r−w(j)}(p−s)^{w(j)} for 1≤k≤2ʳ, where w is binary popcount.",
+   "url": "https://doi.org/10.5281/zenodo.24766904"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-03, Yi Yu · AI-assisted pipeline (Preprint): “Exact Thresholds in Lexicographic Powers of Vertex-Transitive Triangle-Free Graphs”",
+   "url": "https://zenodo.org/records/24766904"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-02, Yi Yu, AI-assisted pipeline (Special case or related result): For fixed 0<δ<1 and large n, excludes a log-cubed witness with t² disjoint blocks of order at least n^δ and mean cross-block impurity at most k/(1000tm), for t=⌈400 log log n/δ⌉, k=⌈log n⌉ and m=⌊(log n)³⌋.",
+   "url": "https://doi.org/10.5281/zenodo.24738175"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-02, Yi Yu · AI-assisted pipeline (Part (ii) · preprint): “Erdős Problem 805(ii) Has No Large Examples With the Specified Near-Homogeneous Block System”",
+   "url": "https://zenodo.org/records/24738186"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-02, Yi Yu · AI-assisted pipeline (Preprint): “An Obstruction from Small Mean Block Impurity”",
+   "url": "https://zenodo.org/records/24738175"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-02, Yi Yu · AI-assisted pipeline (Preprint): “Exact Local Ramsey Thresholds for Lexicographic Powers of Odd Cycles”",
+   "url": "https://zenodo.org/records/24738116"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Part (ii) · preprint): “A Block Obstruction for Erdos Problem 805(ii)”",
+   "url": "https://zenodo.org/records/24701870"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2007_06_27_alon_sudakov.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/extremal_graph_theory/E0805/claims/2007_06_27_alon_sudakov.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2020_04_09_alon_bucic_sudakov.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/extremal_graph_theory/E0805/claims/2020_04_09_alon_bucic_sudakov.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2026_11_26_balogh_bucic_luo_methuku.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/extremal_graph_theory/E0805/claims/2026_11_26_balogh_bucic_luo_methuku.md"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos805.erdos_805.variants.alon_sudakov: solved",
+   "url": "https://lefttosolve.com/p/Erdos805.erdos_805.variants.alon_sudakov"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos805.erdos_805.variants.alon_bucic_sudakov: solved",
+   "url": "https://lefttosolve.com/p/Erdos805.erdos_805.variants.alon_bucic_sudakov"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_805.variants.alon_sudakov solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/805.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_805.variants.alon_bucic_sudakov solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/805.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos805.erdos_805.parts.ii (2026-12-20)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/326574"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 7 files: Erdos805.erdos_805.parts.i, Erdos837.erdos_837, mo-219695, mo-228261, mo-353374 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/261249"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: Erdos640.erdos_640, Erdos644.erdos_644.parts.ii, mo-464253, Erdos881.erdos_881 (+13 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/290922"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten 40 proofs including Erdős 805, Erdős 915 and Green 27 (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/323411"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Stop handing out 100 problems already solved elsewhere or already known (2026-12-22)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/336590"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos805.erdos_805.variants.alon_bucic_sudakov (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/313627"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(Palomar): link PALOMAR-2026-12-13-000011 (`InducedSubgraphsGeometryAndAnalysisI`, 22 theorems) (2026-12-13)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/10436"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos805.erdos_805.variants.alon_sudakov (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/175452"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos805.erdos_805.parts.ii.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/94862"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos805.erdos_805.parts.ii.R1.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/140267"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos805.erdos_805.variants.alon_sudakov (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/1608"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos805.erdos_805.parts.ii.R1.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/132896"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos805.erdos_805.variants.alon_bucic_sudakov (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/6952"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems/805): add Erdős Problem 805 (2026-10-25)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/7606"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000805: Lean formalization — coprime residue least prime (2026-09-25)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/4496"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 805 (2025-10-11)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/953"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000805: register Lean formalization (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3442"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős #805 and the Alon–Bucić–Sudakov fixed-power question for locally Ramsey graphs (2026-12-11)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/1370"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Prove the Alon–Bucić–Sudakov fixed-power conjecture for locally Ramsey graphs (#1370) (2026-12-11)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/pull/1445"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-805-erd-s-problem-805-b71d78a8: Vibe Mathing single-problem candidate research: Erdős Problem #805",
+   "url": "https://github.com/vibemathing/problem-um-ep-805-erd-s-problem-805-b71d78a8"
+  },
+  {
+   "source": "catalogues",
+   "level": "lead",
+   "text": "solved-conjectures catalogue: | [Alon–Bucić–Sudakov’s fixed-power conjecture for locally Ramsey graphs](results/erdos-805-local-ramsey/) | For $`r=\\lceil\\log_2 n\\rceil`$, the least threshold forcing both cliques and independent sets of order $r$ in every subset of that size in some graph g",
+   "url": "https://raw.githubusercontent.com/1337isnot1337/solved-conjectures/main/CONTENTS.md"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Eight Erdős results on extremal graphs, geometry and number theory",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20805"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Induced Subgraphs, Perfect Difference Sets, Non-Dividing Sets, and Analysis",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20805"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: A Block Obstruction for Erdos Problem 805(ii)",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701869"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: A Block Obstruction for Erdos Problem 805(ii)",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701870"
+  }
+ ],
+ "failed_sources": {}
+}
