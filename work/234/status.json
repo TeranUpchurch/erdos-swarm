@@ -1,0 +1,126 @@
+{
+ "problem": 234,
+ "verdict": "BLOCKED",
+ "checked_at": "2026-12-23T09:57:19Z",
+ "blocks": [
+  {
+   "source": "ledger",
+   "level": "claimed",
+   "text": "Ledger claim (accepted, proved, conditional): Gallagher: Poisson prime statistics under a uniform tuples hypothesis by P. X. Gallagher",
+   "url": "https://erdosledger.com/problems/234"
+  }
+ ],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-10-02, Roy Sayantan (Preprint): “Computational Resolution of Erdős Problem #234: Proof of Absolute Continuity and Non-Existence of Singular Discontinuity via Y (X) = cY X log X Framework Cmax =…”",
+   "url": "https://zenodo.org/records/23099168"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1976_06_01_gallagher.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/primes/E0234/claims/1976_06_01_gallagher.md"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos234.erdos_234.R1.H2.R1.H2 (2026-12-15)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/298363"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Proof: Erdos234.erdos_234.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/114747"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: arxiv-2004.06204, OpenQuantumProblem23.hasSICPOVM_58, arxiv-2205.09237, Erdos976.erdos_976.parts.i (+14 mo (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292361"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: Erdos234.erdos_234, Green14.W_3_25_eq, erdos-919, Erdos323.erdos_323.parts.i (+13 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/291389"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos234.erdos_234.R2.H2 (2026-12-20)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/326164"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos234.erdos_234.R2 (2026-12-15)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/298769"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos234.erdos_234.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/74711"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos234.erdos_234.R1.H2.R1 (2026-12-07)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/225407"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos234.erdos_234.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/94626"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos234.erdos_234.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/76543"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 149 files: Erdos137.erdos_137.variants.multiple_powerful_factors.R1.H2.R1, Erdos137.erdos_137.variants.multiple_powerful_factors.R1. (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277120"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000234: Lean formalization — covering with moduli p-1 (2026-09-21)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/2616"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: solve(ErdosProblems): formally solved `erdos_234.variants.known_result` in 234 (2026-03-03)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/2857"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000234: register Lean formalization (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3487"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 234 (2025-07-18)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/436"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-234-erd-s-problem-234-9aeaa4b3: Vibe Mathing single-problem candidate research: Erdős Problem #234",
+   "url": "https://github.com/vibemathing/problem-um-ep-234-erd-s-problem-234-9aeaa4b3"
+  }
+ ],
+ "failed_sources": {
+  "datacite": "RuntimeError: HTTP 000 curl: (28) Operation timed out after 30003 milliseconds with 0 bytes received"
+ }
+}
