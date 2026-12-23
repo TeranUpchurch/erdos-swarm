@@ -1,0 +1,173 @@
+{
+ "problem": 322,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:57:35Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Mahler's disproof of Hypothesis K for cubes by Kurt Mahler",
+   "url": "https://erdosledger.com/problems/322"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-15, Kevin Barreto and Liam Price (contributors). GPT-6.3 Astra (Record update): A parallel preprint derives Hypothesis K for k≥4 with k+1 prime conditional on the truncated Vojta inequality in OpenAI’s December 11 preprint. The contributors expressly credit GPT-6.3 Astra with all results. They report no formal verification.",
+   "url": "https://hexagonmath.org/2612.02325v1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-15, Sam (Fourth powers · counterexample): For k = 4 and every c > 0 only finitely many integers n have more than nᶜ ordered representations. This rules out the universal assertion. Lean proof approved by Conjectures.io.",
+   "url": "https://conjectures.io/results/fb5a0508-d2f1-4611-a899-306847407acd"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-15, Contributed by Nuutti Kuosa (no human authorship claimed) (Preprint on exponents with k + 1 prime): The December 15 v1 preprint claims a subpolynomial upper bound on the ordered representation count for each fixed k≥4 with k+1 prime. It does not claim this for all exponents or settle the general order of growth. The contributor says this paper is not formally verified in Lean. Sam’s separately app",
+   "url": "https://hexagonmath.org/abs/2612.02499v1"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1936_04_01_mahler.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/diophantine_problems/E0322/claims/1936_04_01_mahler.md"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos322.erdos_322.R2 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/154006"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 10 files: Erdos1074.erdos_1074.variants.EHSNumbers_one.R1.H2.R1, Erdos1074.erdos_1074.variants.EHSNumbers_one.R1.H2.R1.H1, Erdos242. (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/269823"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos322.erdos_322.R1.H2.R1 (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/166337"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: OeisA120424.conjecture1, arxiv-1804.10336, OeisA153330.conjecture2, arxiv-2504.17184 (+14 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292495"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 83 files: Erdos213.erdos_213.R1.H2.R1.H2.R1, Erdos213.erdos_213.R1.H2.R1.H2.R1.H1, Erdos322.erdos_322.R1.H2.R1.H2.R1, Erdos322.erdos (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/285190"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 150 files: Erdos236.erdos_236.R5.H2.R1, Erdos236.erdos_236.R5.H2.R1.H1, Erdos238.erdos_238.R1.H2.R2, Erdos238.erdos_238.R2.H2.R1, Er (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277125"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos322.erdos_322.R1.H2.R3 (2026-12-15)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/295976"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos322.erdos_322.R1.H2.R1.H1 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/213256"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos322.erdos_322.R2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/116224"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos322.erdos_322.R3 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/135920"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos322.erdos_322.R1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/25079"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos322.erdos_322.R2.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/118454"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos322.erdos_322.R2.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/160330"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos322.erdos_322.R1.H2.R1.H1 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/210889"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos322.erdos_322.R1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/17351"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos322.erdos_322.R2.H1 (shorter proof) (2026-12-09)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/238892"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos322.erdos_322.R3.H2 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/139843"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos322.erdos_322.R1.H2.R1.H1 (2026-12-05)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/197033"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos322.erdos_322.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/70298"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos322.erdos_322.R1.H2.R1.H1 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/212613"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-322-erd-s-problem-322-e2a10714: Vibe Mathing single-problem candidate research: Erdős Problem #322",
+   "url": "https://github.com/vibemathing/problem-um-ep-322-erd-s-problem-322-e2a10714"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo flost21/erdos-322-review: An AI-generated research draft on four fourth powers and truncated Vojta inequalities, with a Lean-verified local lemma. Open for mathematical review.",
+   "url": "https://github.com/flost21/erdos-322-review"
+  }
+ ],
+ "failed_sources": {
+  "datacite": "RuntimeError: HTTP 000 curl: (28) Operation timed out after 30007 milliseconds with 0 bytes received"
+ }
+}

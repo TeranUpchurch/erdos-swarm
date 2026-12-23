@@ -1,0 +1,208 @@
+{
+ "problem": 329,
+ "verdict": "BLOCKED",
+ "checked_at": "2026-12-23T09:57:50Z",
+ "blocks": [
+  {
+   "source": "lefttosolve",
+   "level": "active",
+   "text": "Left to Solve Erdos329.erdos_329: liveAgents",
+   "url": "https://lefttosolve.com/p/Erdos329.erdos_329"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "claimed",
+   "text": "Left to Solve Erdos329.exists_sidon_pos_density: solved",
+   "url": "https://lefttosolve.com/p/Erdos329.exists_sidon_pos_density"
+  }
+ ],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-29, aimer-qz (formalization) (Variants): Lean-checked scope · The registered proof bundle includes lower bound, turan 1941.",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000061&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-26, Cinna Davis (Special case or related result): Reports a logarithmic growth obstruction when successive prefixes of an infinite Sidon set embed into standard affine Singer, Bose–Chowla or Ruzsa sets up to a uniformly bounded number of omissions. Also gives an asymptotic 7/8 upper bound for normalized prefix sizes along sequences formed by one tr",
+   "url": "https://itsdavis.com/solved-conjectures/docs/erdos-kruckeberg-research/"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos329.erdos_329.variants.lower_bound: solved",
+   "url": "https://lefttosolve.com/p/Erdos329.erdos_329.variants.lower_bound"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos329.erdos_329.variants.turan_1941: solved",
+   "url": "https://lefttosolve.com/p/Erdos329.erdos_329.variants.turan_1941"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos329.erdos_329.variants.kruckeberg_1961: solved",
+   "url": "https://lefttosolve.com/p/Erdos329.erdos_329.variants.kruckeberg_1961"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_329.variants.lower_bound solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/329.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_329.variants.kruckeberg_1961 solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/329.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_329.variants.turan_1941 solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/329.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 4 files: Erdos165.erdos_165.variants.conjecture.R1.H1.R1.H2, Erdos329.erdos_329.variants.turan_1941, mo-307988, mo-408993 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/285753"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 4 files: Erdos329.erdos_329.variants.lower_bound, oeis-a023864, oeis-a202807, oeis-a289131 (2026-12-09)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/231234"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 8 files including A375889, Erdős 329 and graph theory (2026-12-22)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/333716"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Reduction: Erdos329.erdos_329.variants.converse_implication.R2 (2026-12-15)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/296643"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 7 files: Erdos329.erdos_329, Erdos959.erdos_959, mo-165477, mo-248266, mo-414581 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/261782"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems/329): add Lean 4 formal proof for `erdos_329.variants.kruckeberg_1961` (2026-12-07)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/9555"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 10 shorter proofs (Erdos problems) (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/214578"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős 329 `converse_implication` reversed into a vacuous statement in the conjectures.io pin (upstream main is correct) (2026-11-02)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/7721"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems/329): add formal_proof links for variants.lower_bound and exists_sidon_pos_density (2026-11-25)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/8299"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems/1191, 158, 1194, 329, 41): add formal_proof links for Sidon liminf results (2026-11-25)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/8280"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 149 files: Erdos323.erdos_323.parts.ii.R1.H2.R3, Erdos323.erdos_323.parts.ii.R1.H2.R3.H1, Erdos324.erdos_324.R1.H2.R1, Erdos324.erdo (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277134"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 2 files: Erdos889.erdos_889.variants.general.R1.H1.R1.H2, Erdos329.erdos_329.variants.converse_implication.R1.H2 (2026-12-05)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/195168"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos329.erdos_329.variants.turan_1941 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/118016"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos329.erdos_329.variants.kruckeberg_1961 (2026-12-02)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/181065"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Add Palomar-verified Lean 4 formal_proof links for Erdős #1, #30, #329, and #350 (2026-11-29)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/8675"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos329.erdos_329.variants.turan_1941 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/63054"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos329.erdos_329.variants.converse_implication.R1.H2 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/212417"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos329.erdos_329.variants.converse_implication.R1 (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/170760"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos329.erdos_329.variants.kruckeberg_1961 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/1398"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos329.erdos_329.variants.turan_1941 (2026-11-26)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/587"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-329-erd-s-problem-329-495e78d7: Vibe Mathing single-problem candidate research: Erdős Problem #329",
+   "url": "https://github.com/vibemathing/problem-um-ep-329-erd-s-problem-329-495e78d7"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo laughingbear/erdos-329-lean: Lean 4 proof: Erdős Problem 329, a Sidon set with upper density at least 1/2",
+   "url": "https://github.com/laughingbear/erdos-329-lean"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Erdos Combinatorial Number Theory Formalizations (#1, #30, #329, #350, #470)",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20329"
+  }
+ ],
+ "failed_sources": {}
+}
