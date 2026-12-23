@@ -1,0 +1,159 @@
+{
+ "problem": 1073,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:45:56Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-18, Ahraz Arifuddin (AI-assisted) (Bound report): Claims A(x)≤(log(8/5)+o(1))x/log x using the prime number theorem and supplies a Lean proof of A(x)≪x/log x. Independently reproduces Bhav Jain’s A(10¹²)=29,985.",
+   "url": "https://github.com/Foundation-0/math0/pull/183"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-13, Bhav Jain (Bound report): Reports A(x)≫log x/(log log x)² and A(x)≪x/(√((log x)(log log x))). The finite search counts 29,985 composite divisors u≤10¹².",
+   "url": "https://zenodo.org/records/25141004"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-13, Bhav Jain (Preprint): “Composite divisors of n!+1: elementary bounds, a complete list up to 10^12, and a heuristic for Erdős Problem #1073”",
+   "url": "https://zenodo.org/records/25141004"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős 1073: add solved variant with an X / log X upper bound (2026-12-19)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/10801"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 1 files: Erdos1073.erdos_1073.R2.H2.R1 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/276364"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 23 files: Erdos1052.erdos_1052.R48.H2.R1, Erdos1052.erdos_1052.R48.H2.R1.H1, Erdos1057.erdos_1057.variants.agp_lower_bound.R2.H2.R1, (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/270413"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: Erdos251.erdos_251, arxiv-2408.08178, Erdos911.erdos_911, wp-is-509-203-the-lowest-riesel-number (+13 more (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292191"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 149 files: Erdos1052.erdos_1052.R12.H2.R1, Erdos1052.erdos_1052.R12.H2.R1.H1, Erdos1052.erdos_1052.R12.H3.R2, Erdos1052.erdos_1052.R (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277107"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 149 files: Erdos1052.erdos_1052.R12.H2.R1, Erdos1052.erdos_1052.R12.H2.R1.H1, Erdos1052.erdos_1052.R12.H3.R2, Erdos1052.erdos_1052.R (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277096"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1073.erdos_1073.R1.H1 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/266291"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1073.erdos_1073.R1.H1.R1.H2.R1 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/286184"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1073.erdos_1073.R2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/115385"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1073.erdos_1073.R2.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/159430"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1073.erdos_1073.R1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/26907"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos1073.erdos_1073.R2.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/117324"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1073.erdos_1073.R1.H2.R1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/143481"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1073.erdos_1073.R1.H1.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/121737"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: solve(ErdosProblems): formally solved `erdos_1073.variants.nonempty` in 1073 (2026-03-03)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/3315"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: solve(ErdosProblems): formally solved erdos_1073.variants.nonempty in 1073 (2026-03-03)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/3007"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: solve(ErdosProblems): formally solved `erdos_1073.variants.nonempty` in 1073 (2026-03-03)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/2799"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 1073 (2025-10-14)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/1113"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Prime windows, periodic divisors and ternary orbits (2026-12-15)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/296129"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] Brocard small cofactor and four reductions (2026-12-09)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/234781"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-1073-erd-s-problem-1073-e946b0bb: Vibe Mathing single-problem candidate research: Erdős Problem #1073",
+   "url": "https://github.com/vibemathing/problem-um-ep-1073-erd-s-problem-1073-e946b0bb"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo jrusakie/erdos-1073: Erdős problem #1073: an x/log x upper bound for A(x), exact values up to 10^14, a tested heuristic and Lean 4 lemmas. AI-generated work (Claude Opus 5.5).",
+   "url": "https://github.com/jrusakie/erdos-1073"
+  }
+ ],
+ "failed_sources": {}
+}
