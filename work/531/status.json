@@ -1,0 +1,165 @@
+{
+ "problem": 531,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:16:48Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-03, liuhua (GitHub: liuhua3251) (formalization) (Variants): Lean-checked scope · Erdős Problem 531: Folkman's theorem and the Erdős–Spencer lower bound",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000031&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-28, Alex Chengyu Li (Bound report): Claims F(k,r)>floor(r^(2^k/(k+4)−4k²)) for k≥14 and r≥2. For two colours this improves the earlier lower bound 2^(2^(k−1)/k) for k≥16, asymptotically doubling the leading coefficient in the exponent.",
+   "url": "https://zenodo.org/records/24615408"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-28, Alex Chengyu Li (Preprint): “Dyadic Relation Rank and Lower Bounds for Finite-Sums Folkman Numbers”",
+   "url": "https://zenodo.org/records/24615408"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems/531): add the two-colour Folkman number problem (2026-11-30)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/8743"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős Problem 531 (2025-10-06)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/774"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: erdos-531 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/39770"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000531: register Lean formalization (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3520"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-531 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/34304"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-531 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/38965"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [Recipient] JSP-000427: Lean formalization, Erdős 531, the BENTW17 lower bound F(k) ≥ 2^(2^(k−1)/k) for Folkman numbers (with Folkman's theo (2026-09-17)",
+   "url": "https://github.com/TheJustinSunPrize/awards/issues/523"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000427: Lean formalization, Erdős 531, the BENTW17 lower bound F(k) ≥ 2^(2^(k−1)/k) for Folkman numbers (with Folkman's theorem) (2026-09-17)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/522"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 20 files: erdos-531, mo-187427, mo-247706, mo-290982, mo-311111, mo-327176, mo-330311, mo-331428, mo-371820, mo-377385, mo-394425, m (2026-12-11)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/251416"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: erdos-531 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/273111"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Problem 531: computational record — F(2)=9, F(3)=54, F(4)≥397, F(5)≥1514 (2026-12-01)",
+   "url": "https://github.com/teorth/erdosproblems/issues/628"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Problem 531: lower bounds F(4) >= 397 and F(5) >= 1514 (explicit checked witnesses) (2026-10-22)",
+   "url": "https://github.com/teorth/erdosproblems/pull/490"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo liuhua3251/erdos-531-folkman-lower-bound: Lean 4 / Mathlib formalization of Folkman's theorem and the Erdős–Spencer (1989) lower bound F(k) >= 2^(c k^2 / log k) (Erdős Problem 531)",
+   "url": "https://github.com/liuhua3251/erdos-531-folkman-lower-bound"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-531-erd-s-problem-531-29e3338a: Vibe Mathing single-problem candidate research: Erdős Problem #531",
+   "url": "https://github.com/vibemathing/problem-um-ep-531-erd-s-problem-531-29e3338a"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo xiao98/erdos531-folkman: Small Folkman numbers (Erdős problem 531): independent reproduction of F(3) = 54, colourings for F(4) >= 276",
+   "url": "https://github.com/xiao98/erdos531-folkman"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo tunaovul/erdos531-folkman-bounds: An explicit upper bound for Folkman numbers (Erdős #531), checked in Lean",
+   "url": "https://github.com/tunaovul/erdos531-folkman-bounds"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo tunaovul/erdos531-folkman-tower-palomar: Palomar entry: tower bound for Folkman numbers (Erdős #531), Lean 4 / Mathlib",
+   "url": "https://github.com/tunaovul/erdos531-folkman-tower-palomar"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Chr4st/Erdos-531-: ",
+   "url": "https://github.com/Chr4st/Erdos-531-"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo nakata-app/erdos-531-folkman: Erdős problem #531: verifiable witness for F(4) >= 306, with independent checkers",
+   "url": "https://github.com/nakata-app/erdos-531-folkman"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo tunaovul/erdos531-folkman-tower-lean: Lean 4 proof: a tower bound for Folkman numbers, F(k) ≤ tw_{2k−2}(2k+2) (Erdős #531)",
+   "url": "https://github.com/tunaovul/erdos531-folkman-tower-lean"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo tunaovul/erdos531-folkman-bounds-palomar: Palomar entry: Lean 4 proofs of two bounds for Folkman numbers (Erdős #531)",
+   "url": "https://github.com/tunaovul/erdos531-folkman-bounds-palomar"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo crabsatellite/erdos-531-folkman-lower-bound: Preprint by Alex Chengyu Li",
+   "url": "https://github.com/crabsatellite/erdos-531-folkman-lower-bound"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Erdős Problem 531: Folkman's theorem and the Erdős–Spencer lower bound",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20531"
+  }
+ ],
+ "failed_sources": {}
+}
