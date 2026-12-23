@@ -1,0 +1,231 @@
+{
+ "problem": 1192,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:47:53Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Ruzsa's just basis of order two by Imre Z. Ruzsa",
+   "url": "https://erdosledger.com/problems/1192"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-12, Cinna Davis and OpenAI Codex (project curators) (Quadratic energy): The report gives covering and energy estimates for translates of Bose–Chowla, Singer and high-characteristic moment curves.",
+   "url": "https://itsdavis.com/solved-conjectures/results/erdos-1192-quadratic-energy/signed/"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-06, Andrew MacKenzie (Related preprint): “Additive bases of order r whose representation function has second moment O(x log x)”",
+   "url": "https://zenodo.org/records/24896113"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-27, Charlie Cannold (formalization) (Variant): Lean-checked scope · Ruzsa's just-basis theorem (Erdős Problem #1192, case r = 2)",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000076&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-07-28, Erdős Problem a Day research run (Patrick White project, with Claude) (Special case or related result): Reports exact minimum ordered-representation energy of a cyclic three-basis for every modulus 2≤m≤41, with minimum 3181 for m=41, and identifies mixed-correlation estimates needed for an integer block-gluing construction.",
+   "url": "https://www.erdosproblemaday.com/report/1192"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1990_06_01_ruzsa.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/additive_bases/E1192/claims/1990_06_01_ruzsa.md"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos1192.erdos_1192.variants.ruzsa: solved",
+   "url": "https://lefttosolve.com/p/Erdos1192.erdos_1192.variants.ruzsa"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos1192.erdos_1192.variants.renyi: solved",
+   "url": "https://lefttosolve.com/p/Erdos1192.erdos_1192.variants.renyi"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_1192.variants.renyi solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1192.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_1192.variants.ruzsa solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1192.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos1192.erdos_1192.R1.H2.R1.H1 (2026-12-02)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/178651"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos1192.erdos_1192.R1.H2.R1.H1 (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/167669"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Five reductions for Erdős 159 and 1192, A006093, MO 131973 and 286052 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/276367"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 17 files: Constant14.c14_lower_bound_improved.R2.H1.R1.H2, Constant14.c14_lower_bound_improved.R2.H1.R1.H4, Erdos1160.erdos_1160.R1. (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/207780"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 150 files: Erdos1095.erdos_1095.variants.log_equivalent.R1.H2.R1, Erdos1095.erdos_1095.variants.log_equivalent.R1.H2.R1.H1, Erdos109 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277112"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten 33 proofs including Sidon bounds, Erdős 168 and Latin rectangles (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/322781"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 122 files: Erdos11.erdos_11.variants.not_four_dvd.R1.H2.R1.H2.R2, Erdos11.erdos_11.variants.not_four_dvd.R1.H2.R1.H2.R2.H1, Erdos110 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/287157"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1192.erdos_1192.R2.H1 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/211453"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos1192.erdos_1192.R2.H1 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/215447"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1192.erdos_1192.R2 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/139461"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1192.erdos_1192.variants.ruzsa (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/192898"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1192.erdos_1192.variants.renyi (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/155661"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1192.erdos_1192.R1.H2.R1.H2 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/261305"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1192.erdos_1192.R1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/17520"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Formal proof of `erdos_1192.variants.ruzsa` (Ruzsa's just basis) (2026-11-27)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/8476"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos1192.erdos_1192.R2.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/140968"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1192.erdos_1192.R1.H1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/28606"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1192.erdos_1192.R1.H2.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/119672"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1192.erdos_1192.variants.ruzsa (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/3851"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1192.erdos_1192.variants.renyi (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/3628"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo jaredwilder/erdos1192-representation-energy: Erdos 1192: corrected additive-basis energy inequalities, density constraints and campaign history; general target unresolved",
+   "url": "https://github.com/jaredwilder/erdos1192-representation-energy"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo xyzzyy/erdos-1192: Additive bases of order r whose representation function has second moment O(x log x) — paper, Lean 4 formalization, and verification code",
+   "url": "https://github.com/xyzzyy/erdos-1192"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo charliehcannold-ui/ruzsa-just-basis-lean: Lean 4 proof of Ruzsa's just-basis theorem (Erdős #1192, r = 2)",
+   "url": "https://github.com/charliehcannold-ui/ruzsa-just-basis-lean"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo osvo/erdos-1192-multiscale-packings: Partial result on Erdős problem 1192. A multiscale packing inequality, sharp lower bounds for a class of additive bases, and reproducible checks.",
+   "url": "https://github.com/osvo/erdos-1192-multiscale-packings"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo llopez-s/erdos-1192-weighted-moment-curves: Common gaps in weighted sums of the cubic moment curve. Partial result on Erdős problem 1192, with a proof and reproducible finite checks.",
+   "url": "https://github.com/llopez-s/erdos-1192-weighted-moment-curves"
+  },
+  {
+   "source": "catalogues",
+   "level": "lead",
+   "text": "solved-conjectures catalogue: - **Erdős’s square-mean basis problem.** The [signed covering bound](results/erdos-1192-quadratic-energy/SIGNED.md) determines the price of covering a group with translates and reflections in classical finite-field constructions. The [graph theorem](results/er",
+   "url": "https://raw.githubusercontent.com/1337isnot1337/solved-conjectures/main/CONTENTS.md"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Ruzsa's just-basis theorem (Erdős Problem #1192, case r = 2)",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%201192"
+  }
+ ],
+ "failed_sources": {}
+}

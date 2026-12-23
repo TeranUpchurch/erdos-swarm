@@ -1,0 +1,75 @@
+{
+ "problem": 1181,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:47:48Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-11, Yi Yu (Bound report): For Q(n)=q(n,⌊log n⌋), claims Q(n)∼log n in normal order and only (log N)^O(1) failures for which the hit span is within D√(L log L) of capacity, in addition to the already-indexed N^o(1) bound for all failures.",
+   "url": "https://doi.org/10.5281/zenodo.25108304"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-11, Yi Yu (Preprint): “failures Q(n) ≥ a(log n)² number N^{o(1)}, compressed failures only (log N)^{O(1)}, and gaps between failures”",
+   "url": "https://zenodo.org/records/25108304"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-27, BERKE CAN KIRAL (Bound report): Claims O_(c,η)(X^(c/2+η)) exceptions up to X to q(n,⌊log n⌋)<(1−c)(log n)² for 0<c<1 and η>0.",
+   "url": "https://doi.org/10.5281/zenodo.24596564"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-27, BERKE CAN KIRAL (Preprint): “An Exceptional-Set Bound for Erdős Problem 1181”",
+   "url": "https://zenodo.org/records/24596565"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems): formalise Erdős Problem 1181 (2026-12-05)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/9322"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős Problem 457: add the upper bound q(n, log n) ≤ (1 + o(1)) (log n)² (2026-12-01)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/8901"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: feat(ErdosProblems): formalise Erdős Problem 1181 (2026-09-13)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/5944"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: erdos-1181 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/14899"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000986 / Erdős #1181: the primorial below q(n,k) divides ∏(n+i) (Lean 4 + Mathlib) (2026-09-17)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/653"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-1181 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/1843"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 14 verified Lean 4 files: OeisA1157.conjecture, Green14.W_3_28_eq, Erdos849.erdos_849, arxiv-1802.04935 (+10 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292480"
+  }
+ ],
+ "failed_sources": {}
+}
