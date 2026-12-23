@@ -1,0 +1,183 @@
+{
+ "problem": 325,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T20:01:18Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Browning and Heath-Brown's density of sums of three large powers by T.D. Browning, D.R. Heath-Brown",
+   "url": "https://erdosledger.com/problems/325"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-07-28, Erdős Problem a Day (project authorship), applying Per Salberger (Bound report): Cauchy–Schwarz with Salberger’s Corollary 4.6 yields lower exponents (6−ρₖ)/k−ε for k=23,24,25 with ρₖ=12/5+27/(10√k)+9/(5k)−9/(20k√k). The exponents before ε are 0.128818688796562, 0.124070505649870, and 0.119664 respectively.",
+   "url": "https://erdosproblemaday.com/report/325"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2019, Per Salberger (Research lead): Announces the diagonal asymptotic for equal sums of three positive dth powers for d≥11, which would give f₍d,3₎(x)∼Γ(1+1/d)³x^(3/d)/(6Γ(1+3/d)) throughout this wider range.",
+   "url": "https://oa.tib.eu/renate/bitstreams/65a24e26-7be5-4061-909e-e96ae1f9113a/download#page=48"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2015-02-06, Trevor D. Wooley (Bound report): Theorem 1.1 gives f₃,₃(x)≫x^0.91709477, already using positive cubes.",
+   "url": "https://arxiv.org/abs/1502.01944"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2005, Per Salberger (Record update): For each fixed k≥26, fₖ,₃(x)∼Γ(1+1/k)³ x^(3/k)/(6Γ(1+3/k)). Salberger’s Corollary 4.6 and Remark 4.7 give o(B³) non-permutation collisions of positive triples; the volume count supplies the constant and zero-coordinate triples contribute lower order.",
+   "url": "https://www.numdam.org/item/ASENS_2005_4_38_1_93_0.pdf#page=17"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2004_03_17_browning_heath_brown.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/diophantine_problems/E0325/claims/2004_03_17_browning_heath_brown.md"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_325.variants.wooley solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/325.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 29 files: Erdos100.erdos_100.R1.H2.R1, Erdos100.erdos_100.R1.H2.R1.H1, Erdos11.erdos_11.variants.all_odd.R1.H2.R1, Erdos11.erdos_11. (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/270045"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos325.erdos_325.variants.wooley (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/20265"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 1 files: Erdos325.erdos_325.R1.H1.R1 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/268627"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: arxiv-2402.05108, arxiv-2610.12169, Erdos101.erdos_101.R1.H1.R8.H2.R3.H2.R1.H2, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1. (2026-12-17)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/308116"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos325.erdos_325.R1.H2.R1.H1 (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/170325"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos325.erdos_325.R1.H2.R1.H1 (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/167024"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 20 files: Erdos1053.erdos_1053.R1.H2.R1, Erdos1053.erdos_1053.R1.H2.R1.H1, Erdos1056.erdos_1056.variants.noll_simmons.R1.H2.R1, Erdo (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/270223"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 149 files: Erdos323.erdos_323.parts.ii.R1.H2.R3, Erdos323.erdos_323.parts.ii.R1.H2.R3.H1, Erdos324.erdos_324.R1.H2.R1, Erdos324.erdo (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277134"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten four intermediate estimates for Erdos 12, 1029, 325 and 1093 (2026-12-22)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/334183"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: Erdos971.erdos_971, arxiv-1804.02776, arxiv-1807.02955, Erdos478.erdos_478 (+14 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292316"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 120 files: Erdos238.erdos_238.R1.H1.R1.H2.R1, Erdos238.erdos_238.R1.H1.R1.H2.R1.H2, Erdos238.erdos_238.R1.H2.R1.H2.R1, Erdos238.erdo (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/286367"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos325.erdos_325.R2.H1 (2026-12-16)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/302823"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos325.erdos_325.R2.H1 (2026-12-16)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/302821"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [Erdos325.erdos_325.variants.wooley.R3.H3] (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/316058"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos325.erdos_325.variants.weaker.R3.H1.R1 (2026-12-23)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/343220"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos325.erdos_325.R2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/110299"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Reduction: Erdos325.erdos_325.variants.wooley.R3 (2026-12-16)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/302407"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Proof: Erdos325.erdos_325.variants.wooley.R3.H1 (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/316068"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos325.erdos_325.R3 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/114989"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos325.erdos_325.R3.H1 (2026-12-02)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/177513"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-325-erd-s-problem-325-ed0662cc: Vibe Mathing single-problem candidate research: Erdős Problem #325",
+   "url": "https://github.com/vibemathing/problem-um-ep-325-erd-s-problem-325-ed0662cc"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo skyvegetable666/waring-paucity-lean: Fujita Invariant Gaps on Smooth Hypersurfaces, the Waring Paucity Conjecture, and Erdős Problems #325 (k>=4 strong, k>=3 weak) & #323 — Paper + Lean 4 (OAI.NumberTheory.Vojta)",
+   "url": "https://github.com/skyvegetable666/waring-paucity-lean"
+  }
+ ],
+ "failed_sources": {}
+}
