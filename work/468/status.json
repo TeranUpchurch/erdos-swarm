@@ -1,0 +1,120 @@
+{
+ "problem": 468,
+ "verdict": "BLOCKED",
+ "checked_at": "2026-12-23T13:54:45Z",
+ "blocks": [
+  {
+   "source": "lefttosolve",
+   "level": "claimed",
+   "text": "Left to Solve erdos-468: solved",
+   "url": "https://lefttosolve.com/p/erdos-468"
+  }
+ ],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-14, Wen Zhang (formalization) (Unboundedness): Lean-checked scope · Arbitrarily many distinct divisor prefix sums can make their first appearance at the same integer.",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000067&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-13, Contributed by Wen Zhang (no human authorship claimed) (Many new divisor sums): Reports examples in every sufficiently large dyadic interval [t/2,t] with ≫ (log t log log t)^(1/6) new prefix sums.",
+   "url": "https://hexagonmath.org/abs/2612.01571v1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-22, Submitted by @jackanderson123456 (Submission): Open PR · Submitted as “divisor-prefix debuts, their mean order, and least representing rows (Erdős 468)”.",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/5627"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Add Erdős problem 468 (2026-05-27)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/4076"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 468 (2025-10-05)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/745"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: JSP-000380: divisor-prefix debuts, their mean order, and least representing rows (Erdős 468) (2026-11-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/5627"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Review: erdos-468 — f(N) = o(N) was already disproved by Tao (recorded on erdosproblems #1054 / #468) (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/issues/105275"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems): add problem 468 with partial least preimages (2026-10-09)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/7029"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-468 (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/313140"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-468 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/62997"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-468 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/4233"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-468-erd-s-problem-468-d3175151: Vibe Mathing single-problem candidate research: Erdős Problem #468",
+   "url": "https://github.com/vibemathing/problem-um-ep-468-erd-s-problem-468-d3175151"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo PalomarArchive/0x8A63F77D--erdos-468-palomar--298abae3cb86: Palomar archive copy of 0x8A63F77D/erdos-468-palomar (preserved commits only)",
+   "url": "https://github.com/PalomarArchive/0x8A63F77D--erdos-468-palomar--298abae3cb86"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo 0x8A63F77D/erdos-468-palomar: ",
+   "url": "https://github.com/0x8A63F77D/erdos-468-palomar"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo jackanderson123456/jsp000380-lean: Lean proofs and mathematical manuscript for divisor-prefix debuts (JSP-000380, Erdős 468)",
+   "url": "https://github.com/jackanderson123456/jsp000380-lean"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Javilop/erdos-468-divisor-prefixes: Erdős #468(i) · New divisor prefixes by adaptive denominator ranges. Paper, finite examples and Lean arithmetic.",
+   "url": "https://github.com/Javilop/erdos-468-divisor-prefixes"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Unboundedly Many New Divisor Prefix Sums",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20468"
+  }
+ ],
+ "failed_sources": {
+  "datacite": "RuntimeError: HTTP 503 "
+ }
+}
