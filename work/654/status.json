@@ -1,0 +1,304 @@
+{
+ "problem": 654,
+ "verdict": "BLOCKED",
+ "checked_at": "2026-12-23T23:55:04Z",
+ "blocks": [
+  {
+   "source": "plasma",
+   "level": "claimed",
+   "text": "plasma-ai/erdos: status solved, claim answered",
+   "url": "https://erdosproblems.ai/problems/654"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "settled",
+   "text": "formal-conjectures marks erdos_654.parts.i solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/654.lean"
+  }
+ ],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (claimed, disproved, partial): Feng and coauthors' two-axis set with few distances from every point by Tony Feng, Trieu Trinh, Garrett Bingham, Jiwon Kang, Shengtong Zhang, Sang-hyun Kim, Kevin Barreto, Carl Schildkraut, Junehyuk Jung, Jaehyeon Seo, Carlo Pagano, Yuri Chervonyi, Dawsen Hwang, Kaiying Hou, Sergei Gukov, Cheng-Chiang Tsai, Hyunwoo Choi, Youngbeom Jin, Wei-Yuan Li, Hao-An Wu, Ruey-An Shiu, Yu-Sheng Shih, Quoc V. Le, Thang Luong",
+   "url": "https://erdosledger.com/problems/654"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-22, Xiru An (combined submission); earlier Aletheia counterexample and Solved Conjectures gap theorem (ii and iii · Both questions registered): For planar sets with no four concyclic points, the (1−o(1))n guarantee fails, and a (1/3+c)n guarantee holds for some c>0 and all large n. The exact growth of f(n) is not determined.",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-22-000013&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-21, Xiru An (combined submission) · Aletheia (earlier counterexample) · Solved Conjectures (earlier positive gap) (External mechanical check of both explicit thresholds): Palomar’s verification job passed the pinned combined declaration for finite planar sets with no four concyclic points, allowing collinearities. It checks both the failure of a guaranteed fraction tending to one and an eventual uniform positive gap above n/3. The prize pull request remains open; no ",
+   "url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50742415627/job/156580574576"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-20, Xiru An (combined Lean formalization); Feng et al./Aletheia and Solved Conjectures (underlying results) (Combined threshold formalization and reproducible package): For large finite planar sets with no four concyclic, the submission combines the negation of the near-one guarantee with a strict positive gap above one third. Pins lie in the set, exclude themselves, and collinear points are allowed. The December 20 reproduction edition bundles dependencies and add",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/5877"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-14, Raditya Muhyidin Wijaya (Lean deposit): “Distinct Distances in General Position Without Four Concyclic Points (Erdős Problem #654): A Formally Verified Proof in Lean 4”",
+   "url": "https://zenodo.org/records/25177758"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-02, OpenAI Codex in the WadeDavis research session, building on the Solved Conjectures research team (Above one third · proved): For some absolute c>0 and all sufficiently large n, every n-point planar set with no four concyclic has a point determining strictly more than (1/3+c)n distinct distances. Collinearities are unrestricted. The project’s December 2 complete source rebuild covered 150 modules, used stock Lean and stand",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/blob/66011b0f/results/erdos-general-position-pinned-distances/FORMALIZATION.md"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-02, Solved Conjectures research team (no-three-collinear case). Codex in the WadeDavis research session (arbitrary collinearities) (Special case or related result): For every sufficiently large planar set with no four cocircular, the mean and hence maximum pinned-distance count exceeds (1/3+η)n for one absolute η>0, allowing any number of collinear sites. The same conclusion holds assuming no three collinear instead. The project Lean record covers both conclusi",
+   "url": "https://itsdavis.com/solved-conjectures/results/erdos-general-position-pinned-distances/"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-02, Seiichi Iwama (Proposed finite bounds and separate computation at seven points): For planar sets with no four concyclic points, version 1.1 reports f(4m)≤3m−2 for m≥3 and f(n)≤3⌈n/4⌉−2 for n≥9. It separately reports f(12)≤7, f(15)≤9 and f(16)≤10. The authors supply Lean for Theorem 1 and its corollary and for the distance and nonconcyclicity checks behind the small upper bounds.",
+   "url": "https://zenodo.org/records/24755003"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-03, ukniusanqian-alt (formalization) (Part i): Lean-checked scope · Erdős Problem 654: the Aletheia counterexample",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-03-000009&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-02, Daniel Veljjanoski (formalization) (Part i): Lean-checked scope · Erdős Problem 654: distinct distances from a point when no four points are concyclic",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-02-000006&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-10-31, Submitted by @ukniusanqian-alt (Lean formalization · prize submission closed): The older submission for the counterexample to the near-one pinned-distance guarantee closed unmerged on December 21, with repository ownership and attribution cited. This was a procedural decision, not a mathematical rejection. The separate combined-threshold submission, PR #5877, and its Palomar v",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/5516"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-07-28, Patrick White with Claude (Erdős Problem a Day) (Special case or related result): For sets with no four concyclic, the exact minimum of the greatest pinned-distance count at n=2–6 is 1,1,2,3,3. At n=8 the report proves 4≤f(8)≤5 via the Nozaki–Shinohara uniqueness theorem and an explicit eight-point configuration.",
+   "url": "https://www.erdosproblemaday.com/report/654"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2026_01_29_feng.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/distance_problems/E0654/claims/2026_01_29_feng.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2026_11_27_codex.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/distance_problems/E0654/claims/2026_11_27_codex.md"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos654.erdos_654.variants.general_position: pending",
+   "url": "https://lefttosolve.com/p/Erdos654.erdos_654.variants.general_position"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_654.variants.feng solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/654.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems/654): mark the one-third bound in part (ii) as solved (2026-12-22)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/11155"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos654.erdos_654.variants.general_position.R2.H2.R1.H2 (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/324477"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 1 files: Erdos654.erdos_654.variants.general_position.R2.H1 (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/191860"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos654.erdos_654.variants.general_position.R3.H2 (2026-12-20)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/327974"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős 654(ii) — a pinned distance bound above one third (Palomar review pending) (2026-12-21)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/11040"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 19 files: Erdos454.erdos_454.R1.H2.R1, Erdos454.erdos_454.R1.H2.R1.H1, Erdos462.erdos_462.R2.H2.R1, Erdos462.erdos_462.R2.H2.R1.H1,  (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/278115"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 1 files: Erdos654.erdos_654.variants.erdos_pach.R1.H1.R1 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/264954"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Review: Erdos654.erdos_654.variants.general_position — December 2 proof gives the one-third gap under either geometric restriction (2026-12-16)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/issues/300932"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: JSP-000530 (Erdős #654): part (i) answered negatively (Aletheia, arXiv:2601.22401) with Lean proof; part (ii) open (2026-10-31)",
+   "url": "https://github.com/TheJustinSunPrize/awards/issues/5515"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 25 files: Erdos101.erdos_101.R1.H2.R2.H2.R3.H1.R1.H3.R3.H1, Erdos230.erdos_230.variants.ultraflat.R1.H2, Erdos654.erdos_654.variants (2026-12-15)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/297930"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 1 verified step proofs (reduction tree closures) (2026-12-16)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/302186"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 1 verified step proofs (reduction tree closures) (2026-12-16)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/302178"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 12 verified Lean 4 files: Transcendental.exp_mul_pi_transcendental, Irrational.irrational_pi_to_pi, Irrational.irrational_pi_to_e, A (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/287942"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 12 verified Lean 4 files: SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture, Bloch.blochConstant_exact_value, wp-lander (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/287694"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: Erdos101.erdos_101.R10.H1, Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R2.H2.R1.H2.R1.H1, Erdos101.erdos_101.R1.H1.R8.H2.R1.H2.R2 (2026-12-07)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/224505"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Erdos654.erdos_654.variants.general_position_one_sub_eps.R1.H2.R1 — rare high codegrees in the bisector graph (2026-12-16)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/300946"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 83 files: Erdos213.erdos_213.R1.H2.R1.H2.R1, Erdos213.erdos_213.R1.H2.R1.H2.R1.H1, Erdos322.erdos_322.R1.H2.R1.H2.R1, Erdos322.erdos (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/285190"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 82 files: Erdos1053.erdos_1053.variants.guy.R1.H3.R1.H2.R1, Erdos1053.erdos_1053.variants.guy.R1.H3.R1.H2.R1.H2, Erdos1065.erdos_106 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/282386"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos654.erdos_654.variants.general_position.R2.H2 (2026-12-17)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/308606"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Prove a uniform pinned-distance bound in general position (Erdos654.erdos_654.variants.general_position.R2.H2) (2026-12-15)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/299737"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-654-erd-s-problem-654-efbede18: Vibe Mathing single-problem candidate research: Erdős Problem #654",
+   "url": "https://github.com/vibemathing/problem-um-ep-654-erd-s-problem-654-efbede18"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo ukniusanqian-alt/erdos654-lean: Lean 4 proof of the Aletheia counterexample to Erdős Problem 654 (JSP-000530)",
+   "url": "https://github.com/ukniusanqian-alt/erdos654-lean"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo veljjanoski/erdos654-palomar: Lean 4 proof of Erdős Problem 654 (no four points on a circle, few distinct distances) for the Palomar registry",
+   "url": "https://github.com/veljjanoski/erdos654-palomar"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo ukniusanqian-alt/erdos654-notes: Erdős Problem 654: small cases re-verified (f(7)=4) and pinned distances for points on few lines — note, data, checkers",
+   "url": "https://github.com/ukniusanqian-alt/erdos654-notes"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo ai-math-notes/erdos-654: Erdős Problem #654: pinned-distance bounds and f(7) = 4 (human–AI collaboration, not peer reviewed)",
+   "url": "https://github.com/ai-math-notes/erdos-654"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo AItoBit/erdos-654-lean: ",
+   "url": "https://github.com/AItoBit/erdos-654-lean"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo deetilya/erdos-654-distinct-distances: Formally verified Lean 4 proof and AMS paper for Erdos Problem #654 in General Position (Distinct Distances Without Four Concyclic Points)",
+   "url": "https://github.com/deetilya/erdos-654-distinct-distances"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo dawncx0825/JSP000530-pinned-distances: Erdős 654 in Lean 4. An all-size parity construction and both pinned-distance statements using the Solved Conjectures mean theorem.",
+   "url": "https://github.com/dawncx0825/JSP000530-pinned-distances"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Erdős 654. Both pinned-distance questions in the Euclidean plane",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20654"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Erdős Problem 654: the Aletheia counterexample",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20654"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Erdős Problem 654: distinct distances from a point when no four points are concyclic",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20654"
+  }
+ ],
+ "failed_sources": {}
+}
