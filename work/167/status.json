@@ -1,0 +1,213 @@
+{
+ "problem": 167,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:54:09Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Chahua and Gutiérrez's dense split, tripartite and 4-partite classes by Luis Chahua, Juan Gutiérrez",
+   "url": "https://erdosledger.com/problems/167"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-20, Nicolas Fernando Martini (computation and reductions); Erdős Problem a Day (CI-log audit) (Public replay audited for split graphs with clique part 11–15): GitHub Actions replayed the computations supporting Tuza’s inequality for split graphs whose clique part K has 11 ≤ |K| ≤ 15. At the pinned commit, three DBTL(11) checkers agreed on 509,498,932 dense graphs with no violations, and all 144 residual runs passed. The December 20 review audited the logs",
+   "url": "https://www.erdosproblemaday.com/submission/puyj9v"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-14, veljjanoski (formalization) (Two textbook triangle-packing variants built): Formal Conjectures merged and built the standard triangle-cover bound τ≤3ν and the K₄ example with triangle packing number 1 but triangle-cover number 2. The proposed τ≤2ν inequality is not proved by this work.",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/10444"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-17, Carlos Ibáñez Sánchez (Special case or related result): For a split graph with clique order n, τ≤2ν if the off-clique vertices of degree above four have summed ⌊d(x)/2⌋≤⌊n/2⌋, or if all their neighbor pairs together number at most 3⌊n/2⌋+1. A separate sufficient condition is 8(|I|+1)≤n with arbitrary off-clique degrees, where I is the independent side.",
+   "url": "https://airr.science/papers/ARR-2026-12SDP1G9MA95ATS5/versions/v1/"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-17, Vamshi Jandhyala (contributor) (Special case or related result): Claims Tuza’s τ(G)≤2ν(G) when G has an independent triangle transversal S and every x outside S either has at most four neighbours in S or has at most three neighbours y outside S with |N(x)∩N(y)∩S|≥2. This covers all such transversals of size ≤4. A separate theorem covers the case when the overlap ",
+   "url": "https://hexagonmath.org/pdf/2612.03499v1#page=2"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-17, Tyler Hicks (named in the PDF, catalog declares no human authorship) (Special case or related result): Theorem 1 claims Tuza’s inequality τ(G) ≤ 2ν(G) for every finite simple split graph, with no bound on independent-side degrees or clique size.",
+   "url": "https://hexagonmath.org/pdf/2612.03200v1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-17, Carlos Ibáñez Sánchez (Special case or related result): Reports Lean proofs of Tuza’s triangle covering inequality for split graphs whose independent-side vertices have degree at most four, with a further result allowing one exception under additional sufficient conditions.",
+   "url": "https://zenodo.org/records/25323031"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-16, Casibus Perplexis (Special case or related result): Reports Tuza’s τ≤2ν for split graphs in which each independent-side vertex has at most four neighbors in the clique. A supplement also permits one exceptional independent-side vertex of arbitrary degree.",
+   "url": "https://github.com/Ovidio1988/Erdos-167-Tuza"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-09, Xidan Song (Bound report): Claims 27τ+cΔ≤72ν universally, where cΔ counts components of the graph on triangles joined when they share an edge. In the paired-link-free P₂ packing regime claims τ/ν≤514/193, improving to 157/59 at zero packing deficit, with 149/56 in the stated link-free pure-source regime.",
+   "url": "https://hexagonmath.org/pdf/2612.00916v1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-08, Nguyen Minh Vuong (Bound report): Every finite simple graph has triangle-edge transversal number τ≤8ν/3, with ν the maximum number of edge-disjoint triangles.",
+   "url": "https://arxiv.org/abs/2612.12882"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-07, Tyler B. Hughes (Bound report): Reports a Lean proof of the intermediate universal bound 29τ+q≤81ν, with q the number of graph components containing a triangle.",
+   "url": "https://hexagonmath.org/pdf/2612.00862v1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-08-12, Patrick White with Claude (Anthropic), Erdős Problem a Day (Special case or related result): An exhaustive constructive census reports τ≤2ν for every simple graph through order 10, by producing a packing P and a cover C with |C|≤2|P| over 11,989,764 connected isomorphism classes in total.",
+   "url": "https://erdosproblemaday.com/report/167"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-08-06, Anish Gupta (Special case or related result): Proves Tuza’s τ≤2ν for every finite simple graph of maximum degree at most seven. The factor two is already sharp at maximum degree three.",
+   "url": "https://arxiv.org/abs/2608.06538"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2024_05_18_chahua_gutierrez.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/extremal_graph_theory/E0167/claims/2024_05_18_chahua_gutierrez.md"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems/167): prove the 3k bound and the K4 example (2026-12-13)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/10444"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems/167): add Erdős Problem 167 (2026-09-29)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/6678"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000167: Lean formalization — sparse ruler (2026-09-21)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/2719"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 167 (2025-07-16)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/399"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: erdos-167 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/1780"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: research line: Erdős 167 (Tuza's conjecture) — the live frontier is maximum degree 8 (2026-09-23)",
+   "url": "https://github.com/the-omega-institute/trureturing/issues/9524"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000167: register Lean formalization (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3276"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [batch] 2 files: erdos-167.R2, oeis-a074399.R2 (2026-12-02)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/182501"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000164: Lean formalization of the trivial bound τ(G) ≤ 3ν(G) for triangle packings and covers (Erdős #167, Tuza's conjecture, scoped com (2026-09-17)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/535"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-167.R1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/20236"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-167 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/8514"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-167.R1.H1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/26608"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 13 verified Lean 4 files: Erdos364.erdos_364, erdos-167, Erdos203.erdos_203, opg-star-chromatic-index-of-cubic-graphs (+9 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/289695"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 4 checked proofs (2026-12-10)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/244113"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: erdos-167.R1.H1 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/274407"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-167.R2.H1 (2026-12-09)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/231241"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Prove Erdős’s pinned-distance conjecture in general position (2026-11-26)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/pull/912"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Ovidio1988/Erdos-167-Tuza: Erdős problem 167 · Tuza’s inequality for split graphs of outside degree at most four, verified in Lean 4.37.0. AI-assisted work by Casibus Perplexis. Independent review welcome. The general conjectur",
+   "url": "https://github.com/Ovidio1988/Erdos-167-Tuza"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo rolottr/erdos-167-split-tuza: Erdős #167 for split graphs: Lean proves Tuza's inequality for clique part at most 10. Order 11 rests on three exhaustive programs using nauty geng and the Lean reduction. Not a proof of Tuza's conjec",
+   "url": "https://github.com/rolottr/erdos-167-split-tuza"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Ovidio1988/Casibus-Erdos-Audit-v2: Reproducibility audit for three partial results on Erdős 167 and 644. Separate from the original submissions. Casibus Perplexis.",
+   "url": "https://github.com/Ovidio1988/Casibus-Erdos-Audit-v2"
+  }
+ ],
+ "failed_sources": {}
+}
