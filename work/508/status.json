@@ -1,0 +1,166 @@
+{
+ "problem": 508,
+ "verdict": "BLOCKED",
+ "checked_at": "2026-12-23T13:55:57Z",
+ "blocks": [
+  {
+   "source": "lefttosolve",
+   "level": "claimed",
+   "text": "Left to Solve Erdos508.HadwigerNelsonProblem: claimed",
+   "url": "https://lefttosolve.com/p/Erdos508.HadwigerNelsonProblem"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "claimed",
+   "text": "Left to Solve Erdos508.HadwigerNelsonAtLeastFive: solved",
+   "url": "https://lefttosolve.com/p/Erdos508.HadwigerNelsonAtLeastFive"
+  }
+ ],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): OpenAI's exclusion of five colors for the plane by OpenAI",
+   "url": "https://erdosledger.com/problems/508"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (rejected, answered, full): Reed's announcement that the plane needs seven colors by Jonathan Reed",
+   "url": "https://erdosledger.com/problems/508"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): De Grey's exclusion of four colors for the plane by Aubrey D. N. J. de Grey",
+   "url": "https://erdosledger.com/problems/508"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-13, Numaro AI Autoresearch Team (Smaller five-chromatic witnesses inside fixed disks): Reports unit-distance graphs of chromatic number exactly five on 14,463 points strictly inside a radius-1.10 disk and on 6,399 points inside a radius-1.12 disk. The smaller-radius graph improves the authors’ published comparison of 31,171 points at that radius; their pinned DRAT log verifies the fou",
+   "url": "https://numaro.tech/research/chromatic-plane-radius-110-2026/"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-08, Elliot Glazer (Proposed finite six-chromatic witness size): The paper proposes a finite algebraic six-chromatic unit-distance graph with fewer than TREE(3) vertices and coordinate degree and height below TREE(3). The companion Lean result assumes a proof of the specified TargetCalculus statement within an explicit length bound. It neither checks an unconditi",
+   "url": "https://github.com/elliotglazer/hadwiger-nelson-tree3/blob/main/manuscript/main.pdf"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-27, Erik deNeve (Special case or related result): Publicly released a 440-vertex 5-chromatic unit-distance graph with 2,099 edges and a sevenfold-symmetric 442-vertex relative; includes an explicit five-colouring and an UNSAT certificate for four colours.",
+   "url": "https://github.com/numbersandcode/440-Vertex-Hadwiger-Nelson-5-Chromatic-Graph"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-10-14, OpenAI (mathematics and Lean) · Erdős Problem a Day (independent replay) (Independent replay excludes all five-colourings of the plane): The verifier rebuilt and replayed the exact theorem: every five-colouring of the Euclidean plane, including nonmeasurable colour classes, has a monochromatic unit-distance pair. The replay used standard axioms and does not decide whether six or seven colours are required or verify the paper’s finite",
+   "url": "https://github.com/openai/math/tree/main/lean/OAI/Geometry/PlaneColoring"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2018_04_08_de_grey.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/discrete_geometry/E0508/claims/2018_04_08_de_grey.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2026_05_13_reed.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/discrete_geometry/E0508/claims/2026_05_13_reed.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2026_10_06_openai.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/discrete_geometry/E0508/claims/2026_10_06_openai.md"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks HadwigerNelsonAtLeastFive solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/508.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks HadwigerNelsonAtLeastSix solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/508.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks HadwigerNelsonAtLeast4 solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/508.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorter proofs for Erdős 508, MO 506695, MO 499752 and OEIS A399456 (2026-12-23)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/337593"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000508: register Lean formalization (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3157"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000407: Lean proof of χ(ℝ²) ≥ 4 via the Moser spindle (Erdős #508, Hadwiger–Nelson classical bound) (2026-09-16)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/270"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 508: Hadwiger-Nelson problem (2025-10-06)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/761"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat: add Erdős Problem 508 (2025-11-19)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/1231"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Hadwiger–Nelson: add the chromatic number of 3-space (2026-10-11)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/7158"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Four-dimensional Hadwiger–Nelson problem and the lower bound of thirteen (2026-12-12)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/1701"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Three-dimensional Hadwiger–Nelson problem and the ten-colour lower bound (2026-12-12)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/1688"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat: link formal proofs for Erdős 508, Erdős 184 and Agoh–Giuga (2026-10-03)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/6819"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: fix(ErdosProblems): update 508 HadwigerNelsonAtLeast4 to formally solved (2026-03-02)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/2437"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-508-erd-s-problem-508-efe1e3a0: Vibe Mathing single-problem candidate research: Erdős Problem #508",
+   "url": "https://github.com/vibemathing/problem-um-ep-508-erd-s-problem-508-efe1e3a0"
+  }
+ ],
+ "failed_sources": {}
+}
