@@ -1,0 +1,328 @@
+{
+ "problem": 507,
+ "verdict": "BLOCKED",
+ "checked_at": "2026-12-23T09:16:37Z",
+ "blocks": [
+  {
+   "source": "ledger",
+   "level": "claimed",
+   "text": "Ledger claim (claimed, proved, conditional): Ellmann's heuristic lower bound of order n^(-3/2) for the disk by Gabor Ellmann",
+   "url": "https://erdosledger.com/problems/507"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "claimed",
+   "text": "Left to Solve Erdos507.erdos_507.lower: solved",
+   "url": "https://lefttosolve.com/p/Erdos507.erdos_507.lower"
+  }
+ ],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (claimed, proved, partial): OpenAI's power improvement in Heilbronn's lower bound by OpenAI",
+   "url": "https://erdosledger.com/problems/507"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): The Cohen-Pohoata-Zakharov upper bound n^(-7/6+o(1)) by Alex Cohen, Cosmin Pohoata, Dmitrii Zakharov",
+   "url": "https://erdosledger.com/problems/507"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (rejected, answered, full): Agama's estimate alpha(n) = n^(-3/2+o(1)) for the disk by Theophilus Agama",
+   "url": "https://erdosledger.com/problems/507"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): The Komlós-Pintz-Szemerédi lower bound of order (log n)/n^2 by János Komlós, János Pintz, Endre Szemerédi",
+   "url": "https://erdosledger.com/problems/507"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): The Komlós-Pintz-Szemerédi upper bound with exponent 8/7 by János Komlós, János Pintz, Endre Szemerédi",
+   "url": "https://erdosledger.com/problems/507"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-18, Alswek123 with OpenAI Codex (Proposed stronger lower exponent): Claims a lower bound of order n^(−2+17/1494)/(log n)^(19/1494). The claim would make η=1/88 admissible and put the supremum at least at 17/1494. It does not show that the endpoint is itself admissible. The author posted Lean source; an independent exact-target replay was not located.",
+   "url": "https://github.com/teorth/optimizationproblems/pull/1178"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-17, Devin Wright (Bound report): Claims a Heilbronn saving of 4γ/(2603+2γ) for fixed rational 0<γ<1, so η=2/1303 is admissible in α(n) ≫ n^(−2+η) and the supremum of admissible savings is ≥4/2605. A scaled unit square fits into the unit disk and changes the area only by a constant factor.",
+   "url": "https://github.com/d3lefts/d3lefts/tree/80b7e53512d28f46d536c2565ca1b516752b4fa1/research/optimization-constants/2026-12-17/103a"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-16, Max Guillabert, CRX (AI-assisted formalization) (Lower-power variant): The formalization transfers OpenAI’s Heilbronn triangle lower bound α(n) ≫ n^(−2+η) for some η > 0.",
+   "url": "https://github.com/max-otc/crx-erdos-507/tree/895c7122a3669e793419f8e214a7f8b222dd28e7"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-16, Alex Lipkinz with Codex (Independently Lean-verified lower exponent): For every sufficiently large n the checked theorem gives n points in a unit square with each triangle area at least c n^(−2+η) for a fixed c>0 and η=4000000000000/2615000000000001, strictly below 4/2615. Centering the square inside the unit disk preserves the bound. This does not determine the optim",
+   "url": "https://github.com/pumpkinhe4d/heilbronn-lean/blob/c8efbafe67a9ff426328bac7ea72112a1f3505c4/Submission.lean"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-04, Skyler Niedzielski (formalization) (Variants): Lean-checked scope · The registered proof bundle includes upper trivial, lower erdos.",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-04-000088&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12, Ethan Hendren, with Junsik Back refining the n=97 entry (Special case or related result): Explicit unit-radius-disk configurations give α(73)>0.0038359088678279884, α(97)>0.0021810018444259526, and α(98)>0.0021461003307127638.",
+   "url": "https://math.tejstead.com/heilbronn/circle/97/points.txt"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-10-30, Nathan Sudermann-Merx (Boundary structure for the unit-right-triangle problem): For n≥5 points placed in the unit right triangle, if an optimum does not contain all three domain vertices, Proposition 1 gives an area-preserving affine image that is also optimal with at least four boundary points, two on one side and at least one on each other side. For n≤8 the author reports com",
+   "url": "https://arxiv.org/abs/2607.15021v3"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-08-01, T. Alexander Lystad (Data deposit): “Heilbronn triangle problem (Erdős #507): exact-certified unit-disk configurations for n = 5..48 (DISK_TABLE v1.2)”",
+   "url": "https://zenodo.org/records/21751173"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2001-06-28, Gill Barequet (Sharp minimum-triangle scale for monotone convex chains): In the unit square, restrict the n points to opposite x- and y-coordinate orders and a single convex or concave chain. The largest possible area of the smallest triangle is then Θ(n⁻³). This sharp order is only for the specified decreasing chain configurations, not arbitrary convex polygons or the u",
+   "url": "https://www.mathpuzzle.com/MAA/56-The%20Heilbronn%20Problem/heilbduality.pdf#page=5"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1981_12_01_komlos_pintz_szemeredi.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/discrete_geometry/E0507/claims/1981_12_01_komlos_pintz_szemeredi.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1982_02_01_komlos_pintz_szemeredi.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/discrete_geometry/E0507/claims/1982_02_01_komlos_pintz_szemeredi.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2017_03_08_ellmann.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/discrete_geometry/E0507/claims/2017_03_08_ellmann.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2020_06_05_agama.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/discrete_geometry/E0507/claims/2020_06_05_agama.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2024_09_11_cohen_pohoata_zakharov.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/discrete_geometry/E0507/claims/2024_09_11_cohen_pohoata_zakharov.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2026_10_06_openai.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/discrete_geometry/E0507/claims/2026_10_06_openai.md"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos507.erdos_507.variants.lower_kps82: solved",
+   "url": "https://lefttosolve.com/p/Erdos507.erdos_507.variants.lower_kps82"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos507.erdos_507.variants.lower_erdos: solved",
+   "url": "https://lefttosolve.com/p/Erdos507.erdos_507.variants.lower_erdos"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos507.erdos_507.variants.upper_trivial: solved",
+   "url": "https://lefttosolve.com/p/Erdos507.erdos_507.variants.upper_trivial"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos507.erdos_507.variants.upper_cpz24: solved",
+   "url": "https://lefttosolve.com/p/Erdos507.erdos_507.variants.upper_cpz24"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_507.variants.upper_trivial solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/507.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_507.variants.lower_erdos solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/507.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_507.variants.lower_kps82 solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/507.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_507.variants.upper_cpz24 solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/507.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems/507): close open erdos_507.lower (power bound) and link lower_kps82 (2026-12-07)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/9421"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: proof: Erdos507.erdos_507.variants.upper_cpz24 (2026-12-21)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/333449"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos507.erdos_507.variants.lower_erdos (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/158329"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 6 files: Erdos507.erdos_507.equivalent, Erdos934.erdos_934, mo-175747, mo-486429 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/261561"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Reduction: Erdos507.erdos_507.variants.upper_cpz24.R2 (2026-12-16)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/302371"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 10 files: Erdos318.erdos_318.parts.i, Erdos507.erdos_507.variants.upper_trivial, Erdos650.erdos_650.variants.erdos_suranyi, Erdos673 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/268796"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos507.erdos_507.variants.lower_kps82.R1.H2 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/157811"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos507.erdos_507.variants.upper_cpz24.R1.H2.R1.H1.R1.H2 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/35811"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos507.erdos_507.lower (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/311956"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos507.erdos_507.variants.upper_cpz24.R1.H1 (2026-12-20)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/327213"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: fix(GreensOpenProblems/77): Heilbronn's triangle problem has no n^(-2+o(1)) bound (2026-12-06)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/9396"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos507.erdos_507.variants.upper_cpz24.R1.H2.R1.H2 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/30638"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos507.erdos_507.lower (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/12417"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos507.erdos_507.variants.upper_trivial (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/158444"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems/507): link Lean proofs of `upper_trivial` and `lower_erdos` (2026-11-30)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/8797"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos507.erdos_507.variants.lower_erdos (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/147557"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos507.erdos_507.variants.upper_trivial (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/94215"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos507.erdos_507.variants.upper_trivial (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/11518"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos507.erdos_507.variants.upper_trivial (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/65077"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos507.erdos_507.variants.lower_kps82 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/4440"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-507-erd-s-problem-507-3b7f97c2: Vibe Mathing single-problem candidate research: Erdős Problem #507",
+   "url": "https://github.com/vibemathing/problem-um-ep-507-erd-s-problem-507-3b7f97c2"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo max-otc/crx-erdos-507: Erdős Problem #507 (variants): Lean 4 proof of the Heilbronn lower bound from openai/math",
+   "url": "https://github.com/max-otc/crx-erdos-507"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Discrete and Combinatorial Geometry: Convex Polygons, Monochromatic Squares, Heilbronn Triangles, and Erdős–Szekeres (Erdős #97, #189, #507, #651)",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20507"
+  }
+ ],
+ "failed_sources": {}
+}
