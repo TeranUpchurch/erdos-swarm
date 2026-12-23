@@ -1,0 +1,192 @@
+{
+ "problem": 600,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T14:06:20Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-18, ahrazzle / Math0 (Mistral Vibe assistance) (Conditional subsequence gap, not a limit): Math0 approved the final head and merged the PR on December 19. Its project checks included Lean builds, a fresh kernel check and axiom auditing. The Lean results give an unbounded additive gap along a subsequence for each fixed r ≥ 2 under named external estimates; the stronger r = 2 subsequence is",
+   "url": "https://github.com/Foundation-0/math0/pull/186"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-03, Max Guillabert (formalization) (Checked fixed-r subquadratic upper bound): For each fixed r, Palomar checks e(n,r)=o(n²). Here e(n,r) is the edge threshold forcing one edge in at least r triangles in graphs in which every edge belongs to a triangle. The result gives no uniform assertion for growing r and does not check either the consecutive threshold gap or the ratio limi",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000122&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-02, Alp Albayrak (Special case or related result): Claims e(19,10)=129 from an explicit 128-edge witness and a SAT upper-bound certificate.",
+   "url": "https://doi.org/10.5281/zenodo.24753307"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-02, Alp Albayrak (Preprint): “The value e(19,10) = 129 in Erdős Problem #600”",
+   "url": "https://zenodo.org/records/24753308"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos600.erdos_600.variants.ruzsa_szemeredi_upper_bound: solved",
+   "url": "https://lefttosolve.com/p/Erdos600.erdos_600.variants.ruzsa_szemeredi_upper_bound"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_600.variants.ruzsa_szemeredi_upper_bound solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/600.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos600.erdos_600.parts.i.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/105833"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Erdos600.erdos_600.parts.ii.R2.H1.R1 (2026-12-11)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/255425"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 82 files: Erdos1053.erdos_1053.variants.guy.R1.H3.R1.H2.R1, Erdos1053.erdos_1053.variants.guy.R1.H3.R1.H2.R1.H2, Erdos1065.erdos_106 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/282386"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 17 verified Lean 4 files: arxiv-2502.13411, CarmichaelTotient.charmichaelTotient, OeisA105020.conjecture, Erdos680.erdos_680.parts.i (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292450"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 16 verified Lean 4 files: Bugeaud61.problem_10_61, Erdos562.erdos_562, Erdos1106.erdos_1106.parts.ii, ErdosMoser.erdos_moser_conject (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/290593"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten 48 proofs including the two Erdős 357 bounds and Erdős 627 (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/323560"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos600.erdos_600.parts.ii.R1.H1 (2026-12-20)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/327229"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems/600): add formal proof link for erdos_600.variants.ruzsa_szemeredi_upper_bound (2026-12-03)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/9224"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos600.erdos_600.parts.ii.R2 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/157171"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos600.erdos_600.parts.i.R2 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/156817"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos600.erdos_600.parts.ii.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/89113"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos600.erdos_600.parts.i.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/82447"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos600.erdos_600.parts.i.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/107066"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos600.erdos_600.parts.ii.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/116364"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos600.erdos_600.parts.i.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/109243"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos600.erdos_600.parts.ii.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/111230"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos600.erdos_600.variants.ruzsa_szemeredi_upper_bound (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/143130"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos600.erdos_600.variants.ruzsa_szemeredi_upper_bound (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/63877"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos600.erdos_600.variants.ruzsa_szemeredi_upper_bound (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/1459"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000487: Lean formalization, Erdős 600, the Ruzsa–Szemerédi bound e(n,r) = o(n²) (2026-09-17)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/338"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-600-erd-s-problem-600-a28ade20: Vibe Mathing single-problem candidate research: Erdős Problem #600",
+   "url": "https://github.com/vibemathing/problem-um-ep-600-erd-s-problem-600-a28ade20"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo max-otc/crx-erdos-600: Lean 4 proof of the Ruzsa–Szemerédi upper bound in Erdős Problem 600 (Formal Conjectures variant)",
+   "url": "https://github.com/max-otc/crx-erdos-600"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo juanfran/erdos-600-triangle-thresholds: Partial results on Erdős problem 600. Large gaps on intervals of orders, a uniform ratio estimate and limits of subgraph extraction.",
+   "url": "https://github.com/juanfran/erdos-600-triangle-thresholds"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: The Ruzsa–Szemerédi upper bound in Erdős Problem 600",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20600"
+  }
+ ],
+ "failed_sources": {
+  "datacite": "RuntimeError: HTTP 000 curl: (28) Operation timed out after 30010 milliseconds with 0 bytes received",
+  "arxiv": "RuntimeError: HTTP 000 curl: (28) Operation timed out after 15008 milliseconds with 0 bytes received"
+ }
+}
