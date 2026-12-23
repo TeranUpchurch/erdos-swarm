@@ -14,4 +14,9 @@ Rules:
 - If you cannot tell whether a source settles the exact statement, answer `unsure`. Use `open` only when you looked and found nothing that does.
 - Say what you could not check. Never invent a reference.
 
-`tractability` is 1 to 5: 1 = famous barrier with no new idea in sight, 3 = a specific untried line exists, 5 = looks neglected and approachable. Be honest; most are 1 or 2. In `attack`, give the most promising concrete line and the obstacle it has to beat.
+`tractability` is 1 to 5. It decides whether a strong solver with hours of computing gets a try, so do not rule a problem out just because it is old, hard, or lacks an obvious method. Before scoring, think creatively for a while: could the statement be false, with a counterexample findable by search, SAT or an algebraic construction? Is there an ambiguous, extreme or neglected case that decides it? Is there a tool from another area, or a recent theorem, that nobody has applied to it? Does a known partial result stop at a step that looks improvable?
+- 1: a famous barrier (Littlewood, twin primes, Ramsey growth rates and the like), or an answer would settle one.
+- 2: hard, but at least one concrete line is worth a serious try. This is the normal score.
+- 3 or more: a specific untried line looks likely to make real progress.
+
+In `attack`, give the two or three most promising and genuinely different lines, each with the obstacle it has to beat. Include one unconventional idea.
