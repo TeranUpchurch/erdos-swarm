@@ -1,0 +1,244 @@
+{
+ "problem": 102,
+ "verdict": "BLOCKED",
+ "checked_at": "2026-12-23T08:58:34Z",
+ "blocks": [
+  {
+   "source": "plasma",
+   "level": "claimed",
+   "text": "plasma-ai/erdos: status solved, claim proved",
+   "url": "https://erdosproblems.ai/problems/102"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "claimed",
+   "text": "Left to Solve Erdos102.erdos_102: pending",
+   "url": "https://lefttosolve.com/p/Erdos102.erdos_102"
+  }
+ ],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-15, JenW1N (Second question · divergence): For fixed c > 0, h_c(n) tends to infinity. The proof bounds four-rich lines by o(n²) if line sizes stay bounded. Lean proof approved by Conjectures.io.",
+   "url": "https://conjectures.io/results/4b80edb7-0894-4f76-9ee6-c534577ddd9b"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-13, @ThVerg with Codex GPT-6.3 Astra (Proof update): For every fixed K and d > 0, sufficiently large n-point planar sets with at most K collinear points have fewer than d n² lines containing at least four points. This is equivalent to the formalized #102 divergence statement. The exact #102 PR opened December 12 at 20:43:18 UTC and merged December 14 ",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/275919"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-12, Jonathan Agustin (Integer lifts): Reports that graphs lifted from fixed-degree polynomials over prime fields cannot give quadratic density of four-point lines.",
+   "url": "https://zenodo.org/records/25123475"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “A Sharper Near-Quadratic Bound with Prescribed Integer Translates”",
+   "url": "https://zenodo.org/records/24714391"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “an improved four-point-line bound for four translates”",
+   "url": "https://zenodo.org/records/24704109"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-30, Yi Yu · AI-assisted pipeline (Preprint): “Near-Quadratically Many Four-Point Lines with No Five Collinear”",
+   "url": "https://zenodo.org/records/24701164"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2026_12_12_jenw1n.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/discrete_geometry/E0102/claims/2026_12_12_jenw1n.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2026_12_12_planar_incidence_project.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/discrete_geometry/E0102/claims/2026_12_12_planar_incidence_project.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2026_12_13_thrubwell.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/discrete_geometry/E0102/claims/2026_12_13_thrubwell.md"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos102.erdos_102.variants.five: pending",
+   "url": "https://lefttosolve.com/p/Erdos102.erdos_102.variants.five"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_102.variants.upper_sqrt solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/102.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_102.variants.hunter solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/102.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Review: Erdos102.erdos_102.variants.five — M = 5 specialization of earlier-merged Erdos102.erdos_102 (#275919) and Erdos588.erdos_588 (#2759 (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/issues/314820"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 2 files: Erdos102.erdos_102.R2.H2.R1, Erdos102.erdos_102.R2.H2.R1.H1 (2026-12-07)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/219892"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 26 files: Erdos102.erdos_102.R2.H2.R1, Erdos102.erdos_102.R2.H2.R1.H1, Erdos102.erdos_102.variants.five.R2.H2.R1, Erdos102.erdos_102 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/270341"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos102.erdos_102.R2.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/160570"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos102.erdos_102.variants.five.R2.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/160561"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Review: Erdos102.erdos_102 — the earlier accepted 588 proof already contains the uniform four-rich-line theorem (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/issues/293600"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 1 files: Erdos102.erdos_102.variants.five.R3 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/217920"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Review: Erdos102.erdos_102.R1.H1 — the step is false (drops c > 0) (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/issues/146012"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Erdos102.erdos_102.R2.H2.R2 via exact four-point incidences (2026-12-11)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/260563"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: GapConjecture.gap_conjecture, Erdos445.erdos_445, Erdos950.erdos_950.parts.i, LennonPittel.lennon_pittel_c (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/291245"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 117 files: Erdos101.erdos_101.R16.H2.R3.H2.R3, Erdos101.erdos_101.R16.H2.R3.H2.R3.H1, Erdos101.erdos_101.R21.H2.R3.H1.R2, Erdos101.e (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/287924"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 4 files: Erdos102.erdos_102.R3, Erdos102.erdos_102.R3.H1, Erdos102.erdos_102.R3.H2, Erdos102.erdos_102.R3.H3 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/283887"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos102.erdos_102 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/275919"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos102.erdos_102.variants.five (2026-12-16)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/300482"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [Erdos102.erdos_102.variants.five.R3.H1] (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/315837"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos102.erdos_102.variants.five.R3.H2 (2026-12-21)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/330919"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos102.erdos_102.variants.five.R3.H1 (2026-12-20)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/325331"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos102.erdos_102.variants.five.R3.H1 (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/315956"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Prove Erdos102.erdos_102.R2.H2 (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/293985"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Reduction: Erdos102.erdos_102.variants.five.R3 (2026-12-16)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/302031"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-102-erd-s-problem-102-ccf98051: Vibe Mathing single-problem candidate research: Erdős Problem #102",
+   "url": "https://github.com/vibemathing/problem-um-ep-102-erd-s-problem-102-ccf98051"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 102: an improved four-point-line bound for four translates",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24704109"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 102: an improved four-point-line bound for four translates",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24704108"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-11-30: Erdos Problem 102: Near-Quadratically Many Four-Point Lines with No Five Collinear",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701164"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-11-30: Erdos Problem 102: Near-Quadratically Many Four-Point Lines with No Five Collinear",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701163"
+  }
+ ],
+ "failed_sources": {}
+}
