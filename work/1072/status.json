@@ -1,0 +1,195 @@
+{
+ "problem": 1072,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T14:47:20Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-12, convariance (contributor, no human authorship claimed) (Research lead): Theorem 1.1 with polynomial 1 would imply at least (1−o(1)) log Y / log log Y primes p ≤ Y with f(p) < p/12.",
+   "url": "https://hexagonmath.org/pdf/2612.01395v1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-10, Yi Yu (Preprint): “limsup P(n!+1)/n ≥ 1+16 log 2, ≫ log Y/(log log Y)² primes with f(p) < p/12, and factorial reflection modulo primes”",
+   "url": "https://zenodo.org/records/25065547"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-09, Yi Yu (Special case or related result): Yu reports f(p) through p ≤ 10⁷, with about 35.4% of tested primes satisfying f(p) = p−1.",
+   "url": "https://zenodo.org/records/25015701"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Separation of Reflected Factorial Indices and a Prime-Count Bound for Erdős Problem #1072”",
+   "url": "https://zenodo.org/records/24714742"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Erdos Problem 1072 on factorials modulo primes: a linear-gap mass bound and a prime count”",
+   "url": "https://zenodo.org/records/24704222"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-30, Yi Yu · AI-assisted pipeline (Preprint): “Uniformly Separated Factorial Indices and a Count of Primes with Early Occurrences of -1{-1”",
+   "url": "https://zenodo.org/records/24701204"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 2 files: Erdos1072.erdos_1072.parts.ii.R2.H2.R1.H2.R1, oeis-a391205.R1.H2.R3 (2026-12-16)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/301240"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 1 files: Erdos1072.erdos_1072.parts.i.R2.H2.R1 (2026-12-09)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/241208"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 2 files: shorter proofs (Erdos101.erdos_101.R1.H2.R2.H2.R2.H2.R2.H3.R2.H2, Erdos1072.erdos_1072.parts.i.R2.H1) (2026-12-15)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/296126"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos1072.erdos_1072.parts.ii.R2.H1 (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/164283"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Erdos1072.erdos_1072.parts.ii.R1.H1 (2026-12-09)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/235599"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 20 files: Erdos1053.erdos_1053.R1.H2.R1, Erdos1053.erdos_1053.R1.H2.R1.H1, Erdos1056.erdos_1056.variants.noll_simmons.R1.H2.R1, Erdo (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/270223"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 26 files: Erdos1059.erdos_1059.R1.H2.R1, Erdos1062.erdos_1062.parts.ii.R1.H2.R1, Erdos1062.erdos_1062.parts.ii.R1.H2.R1.H1, Erdos107 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/270517"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 149 files: Erdos1052.erdos_1052.R12.H2.R1, Erdos1052.erdos_1052.R12.H2.R1.H1, Erdos1052.erdos_1052.R12.H3.R2, Erdos1052.erdos_1052.R (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277107"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 149 files: Erdos1052.erdos_1052.R12.H2.R1, Erdos1052.erdos_1052.R12.H2.R1.H1, Erdos1052.erdos_1052.R12.H3.R2, Erdos1052.erdos_1052.R (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277096"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: arxiv-2409.15480, Erdos1060.erdos_1060.parts.i, arxiv-1905.07494, Erdos1057.erdos_1057 (+14 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292161"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: Erdos101.erdos_101.R16.H2.R3.H2.R2.H2.R1.H1, Erdos101.erdos_101.R9.H2.R2.H2.R1.H1, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3. (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/322018"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H1.R1.H3.R1.H3.R2.H2, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R (2026-12-17)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/307334"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.i.R1.H1.R1.H1, arxiv-2610.41977.R1.H3, Erdos101.erdos_101.R57.H1 (2026-12-16)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/304018"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 84 files: Erdos1003.erdos_1003.R1.H2.R2.H2.R1, Erdos1003.erdos_1003.R1.H2.R2.H2.R1.H1, Erdos1013.erdos_1013.parts.ii.R2.H2.R1.H1.R1, (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/283577"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 84 files: Erdos10.erdos_10.R1.H2.R1.H2.R1, Erdos10.erdos_10.R1.H2.R1.H2.R1.H1, Erdos10.erdos_10.R1.H2.R2.H2.R1, Erdos10.erdos_10.R1. (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/283081"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1072.erdos_1072.variants.littleo.R1.H2.R1.H2.R2 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/286143"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 50 files: arxiv-2112.11170, Erdos101.erdos_101.R1.H1.R1.H1.R1.H2.R3.H3.R3.H3, Erdos101.erdos_101.R1.H1.R1.H2.R1.H1.R1.H2.R3.H1, Erdo (2026-12-10)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/247731"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [batch] 1 files: Erdos1072.erdos_1072.parts.i.R1.H2.R1.H2 (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/192759"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [Erdos1072.erdos_1072.parts.i.R2.H1] (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/204829"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1072.erdos_1072.variants.littleo.R2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/115257"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-1072-erd-s-problem-1072-aaf0c27e: Vibe Mathing single-problem candidate research: Erdős Problem #1072",
+   "url": "https://github.com/vibemathing/problem-um-ep-1072-erd-s-problem-1072-aaf0c27e"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 1072 on factorials modulo primes: a linear-gap mass bound and a prime count",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24704221"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 1072 on factorials modulo primes: a linear-gap mass bound and a prime count",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24704222"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-11-30: Erdos Problem 1072: Uniformly Separated Factorial Indices and a Count of Primes with Early Occurrences of -1{-1",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701203"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-11-30: Erdos Problem 1072: Uniformly Separated Factorial Indices and a Count of Primes with Early Occurrences of -1{-1",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701204"
+  }
+ ],
+ "failed_sources": {}
+}
