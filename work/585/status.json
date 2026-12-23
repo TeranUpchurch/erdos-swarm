@@ -1,0 +1,159 @@
+{
+ "problem": 585,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:24:49Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-21, Xiaolin Wang and Guangmiao Yu (Proposed sharp order for cycles on the same vertex set): Wang and Yu claim an upper forcing threshold C k² n log log n, with C absolute and n sufficiently large in terms of k, for k pairwise edge-disjoint cycles on exactly the same vertex set. The matching lower order, including k², follows from Proposition 1.6 of Chakraborti, Janzer, Methuku and Montgome",
+   "url": "https://hexagonmath.org/pdf/2612.05410v1#page=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-03, Wesley Wan with Codex and ChatGPT; Erdős Problem a Day (certificate recomputation and threshold refinement) (Special case or related result): Constructs 4-edge-connected covers of Q₄ of arbitrarily large girth without twin cycles. In a d-cube cover with d≥4 whose color involutions generate a nilpotence-class-at-most-two group, the paper forces a twin-cycle pair on at most 1,024 vertices. A separate computational report recomputed all 2,82",
+   "url": "https://zenodo.org/records/24798054"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-03, Wesley Wan (Related preprint): “Twin Cycles in Hypercube Covers and Class-Two Matching Systems”",
+   "url": "https://zenodo.org/records/24798054"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-02, Alp Albayrak (Bound report): Reports a(11)=31, a(12)=36, a(13)=39, a(14)=44, and 48≤a(15)≤49. Version 1.1 claims a(n)≥4.5n−11.5 for n≡3 mod 10, n≥73, and a(n)≥4.5n−19 for every n≥73.",
+   "url": "https://zenodo.org/records/24736092"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-02, Alp Albayrak (Preprint): “Small values and explicit constructions for Erdős Problem #585: graphs without two edge-disjoint cycles on the same vertex set”",
+   "url": "https://zenodo.org/records/24736092"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2025-04-01, Debsoumya Chakraborti, Oliver Janzer, Abhishek Methuku and Richard Montgomery (Published upper bound for edge-disjoint cycles on the same vertices): For one absolute exponent t and each fixed integer s≥2 there is a constant c_s such that any n-vertex graph with at least c_s n(log₂ n)^t edges has s pairwise edge-disjoint cycles on exactly the same set of vertices, not necessarily all vertices of the graph. For s=2 this gives the original extremal",
+   "url": "https://doi.org/10.1016/j.aim.2025.110228"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_585.variants.lower_bound solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/585.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_585.variants.upper_bound solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/585.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems/585): add Erdős Problem 585 (2026-10-01)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/6774"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Review: erdos-585 — Formalizes already-proved bounds [PRS95] and [CJMM24] instead of open Erdos #585 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/issues/267155"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Problem 585: small values of the extremal function (a(1..14)), not yet in the OEIS (2026-11-28)",
+   "url": "https://github.com/teorth/erdosproblems/issues/563"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 585 (2025-10-06)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/810"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: erdos-585.R2.H1 (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/175428"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000585: register Lean formalization (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/2832"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-585.R2.H2 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/214770"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-585.R2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/121958"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős’s same-vertex-set cycles problem (2026-11-28)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/1110"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-585 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/58745"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-585.R2.H1 (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/175391"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 13 verified Lean 4 files: erdos-585, wp-find-the-value-of-the-de-bruijn-newman-constant, opg-sum-of-prime-and-semiprime-conjecture,  (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/287984"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Hamburger–Szegedy chord-density conjecture (2026-11-28)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/1121"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: ErdosProblems/589: `erdos_589.lower_bound` and `erdos_589.upper_bound` admit trivial answers (2026-12-13)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/10477"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-585-erd-s-problem-585-17524d7b: Vibe Mathing single-problem candidate research: Erdős Problem #585",
+   "url": "https://github.com/vibemathing/problem-um-ep-585-erd-s-problem-585-17524d7b"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo PanoramicaSystems/erdos585-order17: Two edge-disjoint cycles on a common vertex set in graphs of order 17. Preprint, enumeration code and reproducible verification for the finite case of Erdős problem 585.",
+   "url": "https://github.com/PanoramicaSystems/erdos585-order17"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo aiyoto-myth/erdos-small-results: AI-produced small computational results on Erdős problems #585, #319, #430",
+   "url": "https://github.com/aiyoto-myth/erdos-small-results"
+  }
+ ],
+ "failed_sources": {}
+}
