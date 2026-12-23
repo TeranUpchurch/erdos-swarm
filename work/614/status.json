@@ -1,0 +1,149 @@
+{
+ "problem": 614,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T14:08:42Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (claimed, answered, partial): Ma and Tang's Turán reduction of f(n,k) by Quanyu Tang",
+   "url": "https://erdosledger.com/problems/614"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-18, tunaovul (AI-assisted proofs and checks) (Special case or related result): Claims f(2k+1,k)=(3k²−k)/2−1 for every k≥2, and f(n,k)=(n−k−1)(n+k−2)/2 for k+2≤n≤2k.",
+   "url": "https://github.com/tunaovul/erdos614-certified-values/commit/61d4850eb9f6761c8f6410f155f9b5cb0e2d63e7"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-12, Bennet Luis Koch (Special case or related result): Writing m=k+2, Theorem 14 claims an exact deterministic algorithm for f(n,k) when m≥65,536 and m≤n≤m²/256, using 2^O(t log²(2t)) (log n)^O(1) bit operations for t=⌈n/m⌉. For n≥m²+C′m log m and m≥C log n it also gives f(n,k)=binom(n,2)−⌊(3n−3−1_{m odd})/2⌋ for sufficiently large n and absolute C,C′.",
+   "url": "https://zenodo.org/records/25134963"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-12, Bennet Luis Koch (Preprint): “Subgraphs of minimum degree two and Erdős problem 614”",
+   "url": "https://zenodo.org/records/25134963"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-10, Yitzchak Shmalo (Preprint): “Erdős Problem 614 for fixed k: orders of growth, the case k=5, and small values”",
+   "url": "https://zenodo.org/records/25072443"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “The ERSS Join Bound for Large k and Its First Exception”",
+   "url": "https://zenodo.org/records/24732919"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12, Omar (@omar7550) (Bound report): For fixed k=5, bounds the number of edges missing from a minimum graph between (1/(2√2)−o(1))n^(3/2) and (1/2+o(1))n^(3/2). For every ℓ≥3 with ℓ≢2 mod 3, f(n,2ℓ−1) is below both adjacent even-index f values by Ω_ℓ(n^(1+1/(ℓ−1))). A universal bipartite girth bound gives further fixed-k estimates.",
+   "url": "https://github.com/omar7550/math-open-problems/blob/559b009bb186d86f8a04f4ffe57ea8092dd16716/erdos-614-induced-degree-turan/PAPER.pdf"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-30, Bennet Luis Koch (Preprint): “Exact values near the diagonal in Erdős Problem 614”",
+   "url": "https://zenodo.org/records/24694560"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-01-13, T (PeerReview): “Posable erdosproblems #614 Solution”",
+   "url": "https://zenodo.org/records/18226865"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-01-07, Ma and Quanyu Tang (note attribution) (Exact forbidden family at k=3 in the Turán reduction): For k≥2, the note subtracts from binom(n,2) the ordinary Turán number of the family of edge-minimal graphs on k+2 vertices with minimum degree at least two. At k=3 and n≥5 the family is exactly C₅, K₂,₃, and K₁ joined to two disjoint edges. An independent enumeration of the 1,024 labeled graphs on f",
+   "url": "https://github.com/QuanyuTang/erdos-614-turan-reduction/blob/0172ee80066af1a822f4f1cb59324348fce63bd3/erdos614_note.pdf#page=2"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2026_01_07_ma_tang.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/extremal_graph_theory/E0614/claims/2026_01_07_ma_tang.md"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos614.erdos_614 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/285936"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [infra] Recognize answer placeholders before top-level open commands (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/273871"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000614: Lean formalization — Hamilton cycle threshold (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3821"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Link Erdős problem 614 to OEIS A400809 and A400627 (2026-12-07)",
+   "url": "https://github.com/teorth/erdosproblems/pull/722"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 614 (2025-10-07)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/830"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems): add Erdős 614 (2026-10-11)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/7143"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo yspennstate/erdos614: Erdős Problem 614 for fixed k: orders of growth, the case k=5, and small values",
+   "url": "https://github.com/yspennstate/erdos614"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-614-erd-s-problem-614-89d09b49: Vibe Mathing single-problem candidate research: Erdős Problem #614",
+   "url": "https://github.com/vibemathing/problem-um-ep-614-erd-s-problem-614-89d09b49"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo tunaovul/erdos614-certified-values: Computer-certified exact values for Erdős Problem #614, including f(2k+1,k) = (3k^2-k)/2 - 1 for k <= 13",
+   "url": "https://github.com/tunaovul/erdos614-certified-values"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo bennetkoch/erdos-614: Exact values near the diagonal in Erdős Problem 614 — preprint and verification supplement",
+   "url": "https://github.com/bennetkoch/erdos-614"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo QuanyuTang/erdos-614-turan-reduction: Notes and code for a Turán-type reformulation of Erdős Problem #614",
+   "url": "https://github.com/QuanyuTang/erdos-614-turan-reduction"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Ivaj1/erdos-614-lean: Erdős Problem 614: exact value for n <= 2k+1, proof without computation, verified in Lean 4",
+   "url": "https://github.com/Ivaj1/erdos-614-lean"
+  }
+ ],
+ "failed_sources": {
+  "arxiv": "RuntimeError: HTTP 000 curl: (28) Operation timed out after 15013 milliseconds with 0 bytes received"
+ }
+}
