@@ -1,0 +1,159 @@
+{
+ "problem": 454,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T13:51:36Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-04, Skyler Niedzielski (formalization) (Variant): Lean-checked scope · The registered proof bundle includes two le limsup.",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-04-000087&version=1"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos454.erdos_454.variants.two_le_limsup: solved",
+   "url": "https://lefttosolve.com/p/Erdos454.erdos_454.variants.two_le_limsup"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_454.variants.two_le_limsup solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/454.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos454.erdos_454.R2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/113568"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos454.erdos_454.R2.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/113604"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 19 files: Erdos454.erdos_454.R1.H2.R1, Erdos454.erdos_454.R1.H2.R1.H1, Erdos462.erdos_462.R2.H2.R1, Erdos462.erdos_462.R2.H2.R1.H1,  (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/278115"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorter proofs for Erdős 454 and 1088 (2026-12-21)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/331504"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 15 verified Lean 4 files: mo-11212, mo-141953, arxiv-2604.28116, arxiv-2208.07418 (+11 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292549"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos454.erdos_454.variants.two_le_limsup (2026-12-16)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/302534"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems/454): link Lean proof of `two_le_limsup` (2026-11-30)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/8844"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos454.erdos_454.R1.H1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/12333"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: proof: Erdos454.erdos_454.R1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/6020"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos454.erdos_454.variants.two_le_limsup (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/143043"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos454.erdos_454.variants.two_le_limsup (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/54059"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos454.erdos_454.variants.two_le_limsup (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/19985"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos454.erdos_454.variants.two_le_limsup (2026-11-26)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/63"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos437.erdos_437.variants.tao.R1.H3.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/126018"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000368: Lean formalization, Erdős 454, Pomerance's bound limsup (f(n) − 2pₙ) ≥ 2 (2026-09-17)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/315"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [Recipient] JSP-000368: Lean formalization, Erdős 454, Pomerance's bound limsup (f(n) − 2pₙ) ≥ 2 (2026-09-17)",
+   "url": "https://github.com/TheJustinSunPrize/awards/issues/316"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: solve(ErdosProblems): formally solved erdos_454 two_le_limsup in 454 (2026-03-03)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/3189"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: solve(ErdosProblems): formally solved erdos_454 two_le_limsup in 454 (2026-03-03)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/2667"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Fix erdos_454 misformalization (2026-01-26)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/1898"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Properly rename Erdos Problem theorems (2026-02-26)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/2414"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-454-erd-s-problem-454-8d7261ea: Vibe Mathing single-problem candidate research: Erdős Problem #454",
+   "url": "https://github.com/vibemathing/problem-um-ep-454-erd-s-problem-454-8d7261ea"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Prime Factors, Binomial Coefficients, Prime Sums, and Divisibility Matchings (Erdős #205, #368, #384, #454, #650, #683)",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20454"
+  }
+ ],
+ "failed_sources": {}
+}
