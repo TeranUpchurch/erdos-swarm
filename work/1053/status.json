@@ -1,0 +1,177 @@
+{
+ "problem": 1053,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:44:15Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Bound report): For integer B ≥ 1 and D ≥ 0, sum H = ∑1/p over p∣n with vₚ(n) > Bp^D or with no prime ≤ B+1 dividing vₚ(n)+1. Claims k ≪ (1+H)e^H for B = 1 and k ≪ exp(mH) otherwise, m+1 the largest prime ≤ B+1.",
+   "url": "https://zenodo.org/records/24729999"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Bound report): Put H_B = ∑_{p^(B+1)∣n} 1/p. The claimed bounds for k = σ(n)/n are O((1+H₁)e^H₁) and, for B ≥ 2, O_B(exp(mH_B)), where m+1 is the largest prime ≤ B+1.",
+   "url": "https://zenodo.org/records/24730006"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Erdős Problem #1053 Holds When H_B(n) Is Bounded for Some Fixed B”",
+   "url": "https://zenodo.org/records/24730006"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Multiperfect Ratios in Erdős Problem 1053 Obey Exponential Prime-Sum Bounds”",
+   "url": "https://zenodo.org/records/24729999"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Erdős Problem #1053 Holds When H_B Is Bounded for Some Fixed B ≥ 1”",
+   "url": "https://zenodo.org/records/24714397"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Proof: Erdos1053.erdos_1053.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/114661"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 6 files: Erdos1053.erdos_1053.R1.H2.R1, oeis-a273796, oeis-a273798, oeis-a346211.R1.H2.R1, opg-partition-of-a-cubic-3-connected-grap (2026-12-08)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/227929"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 20 files: Erdos1053.erdos_1053.R1.H2.R1, Erdos1053.erdos_1053.R1.H2.R1.H1, Erdos1056.erdos_1056.variants.noll_simmons.R1.H2.R1, Erdo (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/270223"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos1053.erdos_1053.variants.guy.R1.H2.R2 (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/190119"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: proof: Erdos1053.erdos_1053.variants.guy.R1.H2.R1.H2 (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/190235"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: proof: Erdos1053.erdos_1053.variants.guy.R1.H2.R1.H2 (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/190238"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 84 files: Erdos10.erdos_10.R1.H2.R1.H2.R1, Erdos10.erdos_10.R1.H2.R1.H2.R1.H1, Erdos10.erdos_10.R1.H2.R2.H2.R1, Erdos10.erdos_10.R1. (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/283081"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: Erdos839.erdos_839.parts.ii, EulerSumOfPowers.eulers_sum_of_powers_conjecture, wp-are-all-mersenne-numbers (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/290904"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: arxiv-2208.11795, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R3.H2, Erdos1052. (2026-12-16)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/303885"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 82 files: Erdos1053.erdos_1053.variants.guy.R1.H3.R1.H2.R1, Erdos1053.erdos_1053.variants.guy.R1.H3.R1.H2.R1.H2, Erdos1065.erdos_106 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/282386"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 149 files: Erdos1052.erdos_1052.R12.H2.R1, Erdos1052.erdos_1052.R12.H2.R1.H1, Erdos1052.erdos_1052.R12.H3.R2, Erdos1052.erdos_1052.R (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277107"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 149 files: Erdos1052.erdos_1052.R12.H2.R1, Erdos1052.erdos_1052.R12.H2.R1.H1, Erdos1052.erdos_1052.R12.H3.R2, Erdos1052.erdos_1052.R (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277096"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1053.erdos_1053.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/73313"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1053.erdos_1053.variants.guy.R1.H3 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/262504"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos1053.erdos_1053.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/91485"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1053.erdos_1053.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/74314"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1053.erdos_1053.variants.guy.R1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/5364"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1053.erdos_1053.variants.guy.R1.H3.R1.H1 (2026-12-08)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/226976"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1053.erdos_1053.variants.guy.R1.H3.R1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/146772"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1053.erdos_1053.variants.guy.R1.H1.R1.H3 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/212454"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-1053-erd-s-problem-1053-a3f7e2e7: Vibe Mathing single-problem candidate research: Erdős Problem #1053",
+   "url": "https://github.com/vibemathing/problem-um-ep-1053-erd-s-problem-1053-a3f7e2e7"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo jbasdekis7/erdos-1053-multiperfect-lean: Kernel-checked Lean 4 proofs on flat multiperfect numbers and restricted cases of Erdős problem 1053.",
+   "url": "https://github.com/jbasdekis7/erdos-1053-multiperfect-lean"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo lluiseriksson/erdos-1053-multiperfect-smoothness-barriers: Constructive Init-only Lean 4.36.0 multiperfect smoothness barriers, 16 exact-Q SHA-256 certificates, and 4-page monograph targeting Erdos1053.erdos_1053",
+   "url": "https://github.com/lluiseriksson/erdos-1053-multiperfect-smoothness-barriers"
+  }
+ ],
+ "failed_sources": {}
+}
