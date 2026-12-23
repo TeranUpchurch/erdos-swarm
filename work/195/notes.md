@@ -1,0 +1,7 @@
+# Notes (attempt 1)
+Side target: DOUBLY INFINITE (bijection Z->Z, order type w*+w) 4-AP-free listing of Z (one-sided = the real #195 reading).
+Reduction found: blocks B_j on alternating sides, each sorted outward by one bit-tree order < (3-AP-free, and x1<x2 iff x3<x4 in any AP).
+All 4-APs die except: z tiny (earlier block), z-d in one of the last two blocks, z+d,z+2d in the other with z+d < z+2d.
+So suffices LEMMA: for all Z,R there is c:Z->{0,1}, c=0 on [-R,R], c=1 off a finite set, s.t. for |z|<=Z, d!=0,
+ z+d<z+2d  =>  not c(z+d)=c(z+2d)!=c(z-d).   (testing by SAT: sat1.py)
+Single-threshold-per-class-and-sign colourings fail (hand argument).

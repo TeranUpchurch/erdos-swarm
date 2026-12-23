@@ -1,0 +1,161 @@
+{
+ "problem": 200,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:04:34Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-13, Jonathan Agustin (Preprint): “Distribution and Divisibility Thresholds for a Truncated Selberg Sieve Sum”",
+   "url": "https://zenodo.org/records/25133131"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-12, Jonathan Agustin (Manuscript): “Long Arithmetic Progressions Avoiding Small Proper Prime Divisors”",
+   "url": "https://zenodo.org/records/25132885"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos200.erdos_200.variants.upper: solved",
+   "url": "https://lefttosolve.com/p/Erdos200.erdos_200.variants.upper"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_200.variants.upper solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/200.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems/200): link verified Lean 4 proof for erdos_200.variants.upper (2026-12-07)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/9588"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten prime progression and factorial spread implications (2026-12-23)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/337514"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 20 files: Erdos200.erdos_200.R2.H1, Erdos382.erdos_382.parts.i.R2.H1, Erdos661.erdos_661.variants.little_o_distinct_distances.R2.H1, (2026-12-20)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/327988"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: arxiv-2402.05108, arxiv-2610.12169, Erdos101.erdos_101.R1.H1.R8.H2.R3.H2.R1.H2, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1. (2026-12-17)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/308116"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: erdos-1200, erdos-84, Erdos770.erdos_770.parts.ii, WeaklyFirstCountable.cardinalMk_le_continuum_of_weaklyF (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/290934"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 10 shorter proofs (Erdos problems) (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/206735"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 20 files: BurningNumberConjecture.burning_number_conjecture.R2.H1, Erdos1052.erdos_1052.R2.H1.R2.H2.R1.H2.R1.H2.R3.H1, Erdos1052.erd (2026-12-08)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/229052"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 84 files: Erdos1003.erdos_1003.R1.H2.R2.H2.R1, Erdos1003.erdos_1003.R1.H2.R2.H2.R1.H1, Erdos1013.erdos_1013.parts.ii.R2.H2.R1.H1.R1, (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/283577"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 149 files: Erdos137.erdos_137.variants.multiple_powerful_factors.R1.H2.R1, Erdos137.erdos_137.variants.multiple_powerful_factors.R1. (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277120"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos200.erdos_200.R2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/114699"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos200.erdos_200.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/74602"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos200.erdos_200.R2.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/118589"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos200.erdos_200.R2.H1 (2026-12-02)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/181211"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos200.erdos_200.R2.H1 (shorter proof) (2026-12-10)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/242732"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos200.erdos_200.R1.H2.R1.H1 (2026-12-07)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/224646"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 1 files: Erdos200.erdos_200.R1.H2.R1.H1 (2026-12-05)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/199218"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos200.erdos_200.variants.upper (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/127350"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos200.erdos_200.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/94546"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos200.erdos_200.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/93654"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos200.erdos_200.R1.H2.R1.H1 (2026-12-07)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/224700"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-200-erd-s-problem-200-9e47d9eb: Vibe Mathing single-problem candidate research: Erdős Problem #200",
+   "url": "https://github.com/vibemathing/problem-um-ep-200-erd-s-problem-200-9e47d9eb"
+  }
+ ],
+ "failed_sources": {
+  "datacite": "RuntimeError: HTTP 000 curl: (28) Operation timed out after 30007 milliseconds with 0 bytes received"
+ }
+}
