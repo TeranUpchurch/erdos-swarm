@@ -1,0 +1,183 @@
+{
+ "problem": 155,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:52:58Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-18, Ahraz Arifuddin (AI-assisted) (Special case or related result): Reports a Lean proof for k≤2 and sharper endpoint-window bounds. Any modular Sidon set with t≥10⁹ marks has a largest two-step gap exceeding floor(5t/2)+floor(t/10⁸)+1.",
+   "url": "https://github.com/Foundation-0/math0/pull/184"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu (explicit source for the elementary endpoint argument) (Proof update): For all N≥1 the inequality holds when k=1 or 2. In a Sidon set with at least three marks the two adjacent end gaps are distinct positive integers. Removing the endpoint next to the larger gap reduces the diameter by at least two, and sets of at most two marks satisfy the asserted inequality immediat",
+   "url": "https://zenodo.org/api/records/24704619/files/ext_erdosproblems_155_erdos_155_sc.tex/content"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu with AI-assisted pipeline (Proposed result): For k=3 or 4 and n≥64, claims failure runs have length at most k−2. At a failing n, F(n+k−7)=F(n) and F(n+7)=F(n+k)=F(n)+2. For t failures from distinct runs, span is at least 8t²−O(t^(3/2)) when F(n₁)≥2t−1.",
+   "url": "https://zenodo.org/records/24718802"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Erdős Problem 155 Failure Runs Have Length ≤k−2 for k=3,4 and n≥64”",
+   "url": "https://zenodo.org/records/24718802"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Erdos Problem 155: Isolation of Failures for \\(k=3\\)”",
+   "url": "https://zenodo.org/records/24704619"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 26 files: Erdos102.erdos_102.R2.H2.R1, Erdos102.erdos_102.R2.H2.R1.H1, Erdos102.erdos_102.variants.five.R2.H2.R1, Erdos102.erdos_102 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/270341"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: opg-the-crossing-number-of-the-complete-bipartite-graph, Erdos155.erdos_155, Green17.green_17.parts.ii, Er (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/289396"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: opg-the-crossing-number-of-the-complete-bipartite-graph, Erdos155.erdos_155, Green17.green_17.parts.ii, Er (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/289313"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: arxiv-1903.03998, arxiv-2203.14627, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R3.H2.R2.H2, Erdos1052.erdos_1052.R1.H2.R1.H2.R (2026-12-17)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/308016"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 149 files: Erdos137.erdos_137.variants.multiple_powerful_factors.R1.H2.R1, Erdos137.erdos_137.variants.multiple_powerful_factors.R1. (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277120"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos155.erdos_155.R2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/86488"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos155.erdos_155.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/83826"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos155.erdos_155.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/71103"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos155.erdos_155.R2.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/110072"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos155.erdos_155.R2.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/115454"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos155.erdos_155.R2.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/153736"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos155.erdos_155.R2.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/110246"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos155.erdos_155.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/95501"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos155.erdos_155.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/71107"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: solve(ErdosProblems): formally solved `erdos_155.variants.known_result` in 155 (2026-03-03)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/3357"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: solve(ErdosProblems): formally solved `erdos_155.variants.known_result` in 155 (2026-03-03)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/2839"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős’s Sidon-set spacing conjecture (2026-11-30)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/1186"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 155 (2025-07-16)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/391"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdős Problem 155 (2025-08-23)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/610"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems/155): state the square-root increment question for Sidon sets (2026-12-21)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/11023"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-155-erd-s-problem-155-9ded06ed: Vibe Mathing single-problem candidate research: Erdős Problem #155",
+   "url": "https://github.com/vibemathing/problem-um-ep-155-erd-s-problem-155-9ded06ed"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo itsfinidi/erdos-155-sidon-increments: Unconditional difference-disjoint Sidon pair ceiling, OGR increment equivalence, density-1 theorem, and 28-core exact certification for Erdős Problem #155",
+   "url": "https://github.com/itsfinidi/erdos-155-sidon-increments"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 155: Isolation of Failures for \\(k=3\\)",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24704619"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 155: Isolation of Failures for \\(k=3\\)",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24704618"
+  }
+ ],
+ "failed_sources": {}
+}
