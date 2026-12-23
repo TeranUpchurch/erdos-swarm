@@ -1,0 +1,286 @@
+{
+ "problem": 791,
+ "verdict": "BLOCKED",
+ "checked_at": "2026-12-23T23:55:18Z",
+ "blocks": [
+  {
+   "source": "plasma",
+   "level": "claimed",
+   "text": "plasma-ai/erdos: status solved, claim disproved",
+   "url": "https://erdosproblems.ai/problems/791"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "claimed",
+   "text": "Left to Solve erdos-791: solved",
+   "url": "https://lefttosolve.com/p/erdos-791"
+  }
+ ],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Kohonen's generalized Mrose bases and the upper bound 294/85 by J. Kohonen",
+   "url": "https://erdosledger.com/problems/791"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Yu's upper bound 0.4585 for the range of finite 2-bases by G. Yu",
+   "url": "https://erdosledger.com/problems/791"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, disproved, partial): Mrose's bases refuting the asymptotic two root n by A. Mrose",
+   "url": "https://erdosledger.com/problems/791"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, disproved, partial): Hämmerer and Hofmeister's bases refuting Rohrbach's conjecture by N. Hämmerer, G. Hofmeister",
+   "url": "https://erdosledger.com/problems/791"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Rohrbach's original bounds for the minimal 2-basis by H. Rohrbach",
+   "url": "https://erdosledger.com/problems/791"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-18, 1337isnot1337 (Proof update): Formalizes both two-stamp limits with zero counted. The limiting maximum consecutive range divided by the square of the number of labels is attained by a variational formulation over probability measures and is at least 35999939169432/89293673918089>π/8.",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/1625#issuecomment-7840161456"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-16, Marlon Moenius (Bound report): Reports liminf g(n)²/n > 2.4099289 by bounding the associated convolution-square constant β above by 0.8299, with exact replayable certificates.",
+   "url": "https://github.com/doubleMcyber/erdos-791"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-15, Marlon Moenius (Bound report): An explicit atom-plus-histogram witness gives β ≥ 12603053209069070390607872/15574501030110725645399925 > 0.809210721082052. Together with Davis's proposed equality this would give lim g(N)²/N < 2.471544120580.",
+   "url": "https://github.com/doubleMcyber/erdos-791/blob/main/LOWER.md"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-15, Marlon Moenius (Related preprint): “Digit changes and ones in expansions of algebraic irrationals”",
+   "url": "https://zenodo.org/records/25216055"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-14, Micael Zaretsky (Code archive): “A Machine-Checked Lower Bound g(n)^2 / n >= 50000 / 21617 > 2.31299 for Finite Additive 2-Bases (Erdős Problem #791)”",
+   "url": "https://zenodo.org/records/25183646"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-12, C. Davis (Proposed result): Claims the unrestricted ratio g(N)²/N converges to 2/β < 5/2, where β is the maximal density dominated by a probability convolution square on [0,1]. An explicit witness gives β/2 > 0.40316 and would disprove Kevin Ford's proposed range ratio π/8.",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/tree/830dca49cbc4ed0c1908702b8ac194e28962661e/results/rohrbach-finite-bases"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1937_12_01_rohrbach.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/additive_combinatorics/E0791/claims/1937_12_01_rohrbach.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1976_11_01_hammerer_hofmeister.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/additive_combinatorics/E0791/claims/1976_11_01_hammerer_hofmeister.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1979_04_01_mrose.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/additive_combinatorics/E0791/claims/1979_04_01_mrose.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2015_11_01_yu.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/additive_combinatorics/E0791/claims/2015_11_01_yu.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2016_06_15_kohonen.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/additive_combinatorics/E0791/claims/2016_06_15_kohonen.md"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems): add Erdős Problem 791 (2026-11-09)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/7862"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000650: Lean formalization, Erdős 791, Mrose's construction disproving g(n) ~ 2√n (2026-09-17)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/351"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [Recipient] JSP-000650: Lean formalization, Erdős 791, Mrose's construction disproving g(n) ~ 2√n (2026-09-17)",
+   "url": "https://github.com/TheJustinSunPrize/awards/issues/352"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős Problem 791 (2025-10-11)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/948"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems): formalize the negative asymptotic answer to problem 791 (2026-10-25)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/7599"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Rohrbach’s finite additive two-basis problem (Erdős 791) — the limiting range constant (2026-12-11)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/1625"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000791: register Lean formalization (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3432"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: erdos-791 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/38244"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-791 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/2048"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-791 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/35010"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Faust–Tait Conjecture 1.5 — convergence of the postage stamp constant for every fixed order (2026-12-12)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/1642"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 20 files: erdos-791, mo-142570, mo-219699, mo-279941, mo-285971, mo-311217, mo-327079, mo-368264, mo-397273, mo-434028, mo-485533, m (2026-12-11)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/252342"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Determine the limiting range of two-stamp bases (Erdős 791) (2026-12-12)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/pull/1640"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Verify seven results at rank 10 in Lean (2026-12-21)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/pull/2710"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Verify 46 published results in Lean, including the six remaining at ranks 1 and 5, and extend 20 partial checks (2026-12-18)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/pull/2580"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Determine the Erdős–Freud sumset limits and their applications to additive bases (2026-12-11)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/pull/1436"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Kohonen Question 3 — must some extremal two-stamp basis be symmetric? (2026-12-12)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/1667"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-791-erd-s-problem-791-576c2c63: Vibe Mathing single-problem candidate research: Erdős Problem #791",
+   "url": "https://github.com/vibemathing/problem-um-ep-791-erd-s-problem-791-576c2c63"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo doubleMcyber/erdos-791: Exact replayable certificates for bounds on Erdős Problem #791 (minimal additive bases, convolution-square constant)",
+   "url": "https://github.com/doubleMcyber/erdos-791"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo lluiseriksson/erdos791-fourier-bochner-hbases: Breaking the 0.45 barrier on Erdos Problem #791 (0.4484) and restricted 2-bases (0.4109) via Joint-Jensen Fourier-Bochner duality: 59-thm choice-free Lean 4.36.0 + mpmath.iv + zero-float verifiers",
+   "url": "https://github.com/lluiseriksson/erdos791-fourier-bochner-hbases"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo MicaelZaretsky/erdos791-lean4-2313: ",
+   "url": "https://github.com/MicaelZaretsky/erdos791-lean4-2313"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo flowtestpro-svg/erdos-791-lean4: Machine-Verified Explicit and Asymptotic Bounds for Finite Additive 2-Bases Supported on [0, n] (Erdős Problem #791)",
+   "url": "https://github.com/flowtestpro-svg/erdos-791-lean4"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo lluiseriksson/erdos-791-additive-2-bases: Exact-Q and Lean 4.36.0 certified world-record upper bound alpha <= 227/500 = 0.4540 for Erdos Problem #791 (finite additive 2-bases)",
+   "url": "https://github.com/lluiseriksson/erdos-791-additive-2-bases"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Baigker/erdos-791-additive-2-bases: ",
+   "url": "https://github.com/Baigker/erdos-791-additive-2-bases"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo lluiseriksson/additive-bases-laplace-fourier: Zero-float exact-Z certificates and Init-only Lean 4.36.0 formalization breaking the Gang Yu barrier on Erdos Problem #791 (N/k^2 < 179/400 = 0.4475) and unified finite additive h-basis duality",
+   "url": "https://github.com/lluiseriksson/additive-bases-laplace-fourier"
+  },
+  {
+   "source": "catalogues",
+   "level": "lead",
+   "text": "solved-conjectures catalogue: | [Rohrbach’s two-stamp problem (Erdős 791)](results/rohrbach-finite-bases/) | Determines the limiting quadratic range constant by continuous convolution domination. A ratio above 0.40316 refutes the proposed value attributed to Kevin Ford. | Complete | [Lean ",
+   "url": "https://raw.githubusercontent.com/1337isnot1337/solved-conjectures/main/CONTENTS.md"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-14: A Machine-Checked Lower Bound g(n)^2 / n >= 50000 / 21617 > 2.31299 for Finite Additive 2-Bases (Erdős Problem #791)",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.25183645"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-14: A Machine-Checked Lower Bound g(n)^2 / n >= 50000 / 21617 > 2.31299 for Finite Additive 2-Bases (Erdős Problem #791)",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.25183646"
+  }
+ ],
+ "failed_sources": {}
+}
