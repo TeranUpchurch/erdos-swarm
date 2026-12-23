@@ -1,0 +1,121 @@
+"""python tests/test_all.py   (offline, no AI usage)"""
+import json, os, shutil, sys, tempfile, time, unittest
+from pathlib import Path
+SRC = Path(__file__).resolve().parent.parent
+HOME = Path(tempfile.mkdtemp(prefix="erdos-test-"))
+os.environ["ERDOS_HOME"] = str(HOME)
+sys.path.insert(0, str(SRC))
+shutil.copytree(SRC / "prompts", HOME / "prompts")
+cfg = json.loads((SRC / "config.json").read_text())
+cfg["claude_cmd"] = [sys.executable, str(SRC / "tests" / "fake_claude.py")]
+(HOME / "config.json").write_text(json.dumps(cfg))
+import check, swarm
+swarm.STATE.mkdir()
+
+PA = dict(verdict="open", evidence=[], not_checked=[], known_results=[], failed_approaches=[], tractability=3, attack="x")
+FULL = dict(result="full", direction="proved", summary="s", weakest_step="w")
+OK = dict(verdict="correct", issues=[], summary="fine")
+CLEAR = {"verdict": "CLEAR", "leads": [], "blocks": [], "failed_sources": {}}
+
+
+class Pipeline(unittest.TestCase):
+    n = 100
+    def go(self, status=CLEAR, **plan):
+        Pipeline.n += 1
+        swarm.USAGE.unlink(missing_ok=True)
+        (HOME / "plan.json").write_text(json.dumps({"prior_art": PA, "solver": FULL, "verifier": OK, **plan}))
+        check.check = lambda n: status
+        check.ledger_index = lambda: {self.n: {"statement": "Is it?"}}
+        return swarm.attempt(self.n)
+
+    def test_candidate(self):
+        self.assertEqual(self.go(), "candidate")
+        d = HOME / swarm.history()[self.n][-1]["folder"]
+        self.assertTrue((d / "proof.md").exists() and "not proof" in (d / "READ-ME-FIRST.md").read_text(encoding="utf-8"))
+        self.assertFalse(swarm.due(self.n, swarm.history()))
+    def test_referee_rejects(self):
+        self.assertEqual(self.go(verifier=dict(verdict="gap", issues=["step 2"], summary="bad")), "rejected")
+        self.assertIn("step 2", (swarm.WORK / str(self.n) / "notes.md").read_text(encoding="utf-8"))
+    def test_blocked(self):
+        self.assertEqual(self.go(status={**CLEAR, "verdict": "BLOCKED", "blocks": [{"text": "solved"}]}, prior_art="crash"), "blocked")
+    def test_source_down_is_not_clear(self):
+        self.assertEqual(self.go(status={**CLEAR, "verdict": "UNKNOWN", "failed_sources": {"ledger": "x"}}, prior_art="crash"), "unknown")
+    def test_answered_and_unsure_stop(self):
+        for v in ("answered_or_claimed", "unsure"):
+            self.assertEqual(self.go(prior_art={**PA, "verdict": v}, solver="crash"), "prior_art")
+    def test_hopeless_skipped(self):
+        self.assertEqual(self.go(prior_art={**PA, "tractability": 1}, solver="crash"), "no_progress")
+    def test_none(self):
+        self.assertEqual(self.go(solver={**FULL, "result": "none"}), "no_progress")
+        self.assertFalse(swarm.due(self.n, swarm.history()))
+    def test_limit_is_not_an_attempt(self):
+        with self.assertRaises(swarm.LimitReached):
+            self.go(solver="limit")
+        self.assertNotIn(self.n, swarm.history())
+        self.assertGreater(swarm.paused_until(), time.time())
+    def test_crash(self):
+        with self.assertRaises(RuntimeError):
+            self.go(solver="crash")
+    def test_publish(self):
+        import subprocess
+        bare = HOME / "remote.git"
+        subprocess.run(["git", "init", "-q", "--bare", str(bare)], check=True)
+        for c in (["init", "-q", "-b", "main"], ["config", "user.name", "t"], ["config", "user.email", "t@example.invalid"], ["remote", "add", "origin", str(bare)]):
+            swarm.git(*c)
+        try:
+            d = swarm.WORK / "999"
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "notes.md").write_text("fine")
+            (d / "leak.md").write_text("token gh" + "p_" + "a" * 36)
+            (d / "path.md").write_text("see " + str(Path.home() / "x"))
+            (d / "solver.log.jsonl").write_text("{}")
+            swarm.record(999, "partial", r"a | b C:\Users\Someone\x")
+            self.assertNotIn("Someone", swarm.LOG.read_text(encoding="utf-8"))
+            names = subprocess.run(["git", "--git-dir", str(bare), "ls-tree", "-r", "--name-only", "main"], capture_output=True, text=True).stdout.split()
+            self.assertIn("work/999/notes.md", names)
+            self.assertIn("RESULTS.md", names)
+            for bad in ("leak.md", "path.md", "solver.log.jsonl"):
+                self.assertNotIn("work/999/" + bad, names)
+        finally:
+            (HOME / ".git").rename(HOME / "old.git")
+    def test_early_reset_is_noticed(self):
+        (HOME / "plan.json").write_text(json.dumps({"used": 0.01}))
+        swarm.save_usage({"unifiedWindows": {"five_hour": {"utilization": 0.96, "resetsAt": time.time() + 99999}}})
+        os.utime(swarm.USAGE, (0, 0))
+        real, swarm.stopping.wait = swarm.stopping.wait, lambda s: None
+        try:
+            self.assertTrue(swarm.wait_for_budget())
+        finally:
+            swarm.stopping.wait = real
+        self.assertFalse(swarm.paused_until())
+    def test_usage_threshold(self):
+        for used, paused in ((0.79, False), (0.96, True)):
+            swarm.save_usage({"unifiedWindows": {"seven_day": {"utilization": used, "resetsAt": time.time() + 99}}})
+            self.assertEqual(bool(swarm.paused_until()), paused)
+        swarm.save_usage({"unifiedWindows": {"seven_day": {"utilization": 0.96, "resetsAt": time.time() - 1}}})
+        self.assertFalse(swarm.paused_until())
+
+
+class Checker(unittest.TestCase):
+    real = staticmethod(check.check)
+    def verdict(self, req, opt=lambda n: []):
+        check.REQUIRED, check.OPTIONAL = {"a": req}, {"b": opt}
+        return Checker.real(1)["verdict"]
+    def boom(self, n):
+        raise RuntimeError
+    def test_verdicts(self):
+        self.assertEqual(self.verdict(lambda n: []), "CLEAR")
+        self.assertEqual(self.verdict(lambda n: [("lead", "", "")]), "CLEAR")
+        self.assertEqual(self.verdict(lambda n: [], self.boom), "CLEAR")
+        self.assertEqual(self.verdict(self.boom), "UNKNOWN")
+        self.assertEqual(self.verdict(self.boom, lambda n: [("claimed", "", "")]), "BLOCKED")
+    def test_mentions(self):
+        for t, y in (("Erdős Problem #97", 1), ("erdos-97-x", 1), ("Erdos97.erdos_97", 1), ("Erdos problem 970", 0), ("Erdos 1097", 0)):
+            self.assertEqual(bool(check.mentions(t, 97)), bool(y), t)
+
+
+if __name__ == "__main__":
+    try:
+        unittest.main(exit=False)
+    finally:
+        shutil.rmtree(HOME, ignore_errors=True)

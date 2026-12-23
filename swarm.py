@@ -1,0 +1,452 @@
+"""Erdos swarm: pick an unanswered problem, re-check it, try it, referee it, repeat.
+
+  python swarm.py run               keep going until you stop it (Ctrl+C, or create a file named STOP)
+  python swarm.py run --problem 9   one pass on one problem
+  python swarm.py status            what has happened so far
+
+Notes, attempts and candidates are pushed to the public GitHub repo after each problem, marked unverified.
+Nothing is submitted to any other site. Proofs that survive the referees land in candidates/ for you to read.
+"""
+import json, os, re, shutil, subprocess, sys, threading, time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import check
+
+ROOT = Path(os.environ.get("ERDOS_HOME") or Path(__file__).resolve().parent)
+CFG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+STATE, WORK, CAND, STOP = ROOT / "state", ROOT / "work", ROOT / "candidates", ROOT / "STOP"
+LOG, USAGE = STATE / "attempts.jsonl", STATE / "usage.json"
+PYLIBS = [p for p in (r"F:\lefttosolve\pylib", r"F:\lefttosolve\pylib2") if os.path.isdir(p)]
+RECHECK = 600  # seconds between usage checks while paused
+probe_lock = threading.Lock()
+lock, stopping, busy, children = threading.RLock(), threading.Event(), set(), set()
+
+S, ARR = {"type": "string"}, {"type": "array", "items": {"type": "string"}}
+def schema(**props):
+    return {"type": "object", "properties": props, "required": list(props), "additionalProperties": False}
+SCHEMAS = {
+    "prior_art": schema(verdict={"enum": ["open", "answered_or_claimed", "unsure"]}, evidence=ARR, not_checked=ARR,
+                        known_results=ARR, failed_approaches=ARR, tractability={"type": "integer", "minimum": 1, "maximum": 5}, attack=S),
+    "solver": schema(result={"enum": ["full", "partial", "none"]}, direction={"enum": ["proved", "disproved", "neither"]}, summary=S, weakest_step=S),
+    "verifier": schema(verdict={"enum": ["correct", "gap", "wrong"]}, issues=ARR, summary=S),
+}
+# The agent that reads the web cannot run code; the agents that run code have no web tools.
+TOOLS = {
+    "prior_art": ("Read,Glob,Grep,WebSearch,WebFetch", ["Read", "Glob", "Grep", "WebSearch", "WebFetch"]),
+    "solver": ("Read,Write,Edit,Glob,Grep,Bash", ["Bash(python *)"]),
+    "verifier": ("Read,Write,Edit,Glob,Grep,Bash", ["Bash(python *)"]),
+}
+
+
+class LimitReached(Exception):
+    pass
+
+
+def say(msg):
+    line = time.strftime("%m-%d %H:%M ") + msg
+    with lock:
+        print(line, flush=True)
+        with open(STATE / "swarm.log", "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+
+
+def write(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def history():
+    out = {}
+    if LOG.exists():
+        for line in LOG.read_text(encoding="utf-8").splitlines():
+            r = json.loads(line)
+            out.setdefault(r["problem"], []).append(r)
+    return out
+
+
+def record(n, outcome, note="", **extra):
+    note = SECRET.sub("[removed]", re.sub(r"(?i)[a-z]:[\\/]+users[\\/]+[^\\/\s]+", "~", note))
+    with lock, open(LOG, "a", encoding="utf-8") as f:
+        f.write(json.dumps({"problem": n, "outcome": outcome, "at": time.time(), "note": note[:600], **extra}, ensure_ascii=False) + "\n")
+    say("#%d %s %s" % (n, outcome, note[:160].replace("\n", " ")))
+    try:
+        publish("#%d: %s" % (n, outcome))
+    except Exception as e:  # the work is still on disk; the next save picks it up
+        say("could not save to GitHub: " + str(e)[:200])
+    return outcome
+
+
+# ---------- saving to the public GitHub repo ----------
+SECRET = re.compile(r"gh[opsu]_\w{20}|github_pat_|sk-ant-|-----BEGIN [A-Z ]*PRIVATE KEY")
+LABELS = {"candidate": "Candidate, NOT verified", "rejected": "Claimed proof, rejected by an AI referee", "partial": "Partial result, not refereed",
+          "no_progress": "No progress", "blocked": "Skipped: answered or claimed elsewhere", "prior_art": "Skipped: answered, claimed or unclear",
+          "unknown": "Skipped: a source was down", "error": "Error"}
+
+
+def git(*args):
+    r = subprocess.run(["git", "-c", "credential.helper=", "-c", "credential.helper=!gh auth git-credential", *args], cwd=ROOT, capture_output=True,
+                       text=True, encoding="utf-8", errors="replace", timeout=120, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+    if r.returncode:
+        raise RuntimeError("git %s: %s" % (args[0], (r.stderr or r.stdout).strip()))
+    return r.stdout
+
+
+def results_page():
+    rows = ["# Results log", "", "Written by the swarm. Everything here is AI-generated. **Nothing listed is a verified solution.**", "",
+            "| Problem | Latest outcome | Date (UTC) | Runs | Summary |", "|---|---|---|---|---|"]
+    for n, runs in sorted(history().items()):
+        x = runs[-1]
+        note = re.sub(r"\s+", " ", x["note"])[:220].replace("|", "\\|")
+        rows.append("| [%d](work/%d) | %s | %s | %d | %s |" % (n, n, LABELS[x["outcome"]], time.strftime("%Y-%m-%d", time.gmtime(x["at"])), len(runs), note))
+    return "\n".join(rows) + "\n"
+
+
+def publishable():
+    """Notes, proofs and small scripts. Raw agent logs and big data stay on this PC."""
+    home = re.compile("[\\\\/]+".join(re.escape(p) for p in Path.home().parts[1:]), re.I)
+    for top in (WORK, CAND):
+        for f in top.rglob("*") if top.exists() else []:
+            if not f.is_file() or f.is_symlink() or f.suffix not in (".md", ".json", ".py", ".txt", ".csv", ".lean", ".tex") or f.stat().st_size > 1_000_000:
+                continue
+            text = f.read_text(encoding="utf-8", errors="replace")
+            if SECRET.search(text) or home.search(text):
+                say("not publishing %s: it mentions a key or your user folder" % f.relative_to(ROOT))
+                continue
+            yield f.relative_to(ROOT).as_posix()
+
+
+def publish(message):
+    if not (ROOT / ".git").exists():
+        return
+    with lock:
+        write(ROOT / "RESULTS.md", results_page())
+        files = ["RESULTS.md", "state/attempts.jsonl", *publishable()]
+        for i in range(0, len(files), 100):
+            git("add", "--", *files[i:i + 100])
+        if git("diff", "--cached", "--name-only").strip():
+            git("commit", "-q", "-m", message, "-m", "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>")
+        git("push", "-q", "origin", "HEAD:main")
+
+
+# ---------- plan usage ----------
+def save_usage(info):
+    windows = {k: {"used": w["utilization"], "resets": w["resetsAt"]}
+               for k, w in (info.get("unifiedWindows") or {}).items() if "utilization" in w and "resetsAt" in w}
+    if info.get("rateLimitType") and info.get("status") == "rejected":
+        windows[info["rateLimitType"]] = {"used": 1.0, "resets": info.get("resetsAt") or time.time() + 3600}
+    if windows:
+        with lock:
+            write(USAGE, json.dumps({"at": time.time(), "windows": windows}))
+
+
+def paused_until():
+    """Time to wait for, or 0. Unknown usage counts as fine; the first call reports the real numbers."""
+    if not USAGE.exists():
+        return 0
+    limits = {"five_hour": CFG["five_hour_stop"], "seven_day": CFG["weekly_stop"]}
+    w = json.loads(USAGE.read_text(encoding="utf-8"))["windows"]
+    return max([x["resets"] for k, x in w.items() if x["resets"] > time.time() and x["used"] >= limits.get(k, CFG["weekly_stop"])] or [0])
+
+
+def wait_for_budget():
+    told = 0
+    while not halted():
+        until = paused_until()
+        if not until:
+            return True
+        if until != told:
+            say("plan usage is at your limit; pausing until " + time.strftime("%a %b %d %H:%M", time.localtime(until + 60)))
+            told = until
+        stopping.wait(min(60, max(1, until + 60 - time.time())))
+        with probe_lock:  # the plan may have been reset early, so look again now and then
+            if not halted() and paused_until() and time.time() - USAGE.stat().st_mtime > RECHECK:
+                os.utime(USAGE)
+                try:
+                    probe(required=False)
+                except Exception as e:
+                    say("could not re-check plan usage: " + str(e)[:150])
+    return False
+
+
+def probe(required=True):
+    """One tiny Haiku call, because every call reports how much of the plan is used."""
+    env = {k: v for k, v in os.environ.items() if not k.startswith("CLAUDE") and k != "ANTHROPIC_API_KEY"}
+    cmd = CFG["claude_cmd"] + ["-p", "Reply with only: ok", "--model", "haiku", "--output-format", "stream-json", "--verbose",
+                               "--tools", "", "--strict-mcp-config", "--setting-sources", "project", "--no-session-persistence"]
+    cmd[0] = shutil.which(cmd[0]) or cmd[0]
+    r = subprocess.run(cmd, cwd=STATE, env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8", timeout=180)
+    seen = False
+    for line in r.stdout.splitlines():
+        if '"rate_limit_event"' in line:
+            save_usage(json.loads(line)["rate_limit_info"])
+            seen = True
+    if not seen and required:
+        sys.exit("Could not read your plan usage from Claude, so not starting. Output: " + (r.stdout + r.stderr)[-400:])
+
+
+def halted():
+    if STOP.exists():
+        stopping.set()
+    return stopping.is_set()
+
+
+# ---------- running an agent ----------
+def kill(p):
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/PID", str(p.pid), "/T", "/F"], capture_output=True)
+    else:
+        p.kill()
+
+
+def agent(role, folder, task):
+    cfg, (tools, allowed) = CFG["roles"][role], TOOLS[role]
+    env = {k: v for k, v in os.environ.items() if not k.startswith("CLAUDE") and k not in ("ANTHROPIC_API_KEY", "GH_TOKEN", "GITHUB_TOKEN")}
+    env.update(PYTHONUTF8="1", PYTHONPATH=os.pathsep.join(PYLIBS))
+    cmd = CFG["claude_cmd"] + [
+        "-p", "--model", cfg["model"], "--output-format", "stream-json", "--verbose",
+        "--append-system-prompt-file", str(ROOT / "prompts" / (role + ".md")),
+        "--json-schema", json.dumps(SCHEMAS[role]), "--max-budget-usd", str(cfg["max_usd"]),
+        "--tools", tools, "--allowedTools", *allowed,
+        "--disallowedTools", "WebFetch(domain:erdosproblems.com)", "WebFetch(domain:www.erdosproblems.com)",
+        "--permission-mode", "acceptEdits", "--strict-mcp-config", "--setting-sources", "project", "--no-session-persistence"]
+    cmd[0] = shutil.which(cmd[0]) or cmd[0]
+    p = subprocess.Popen(cmd, cwd=folder, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
+    children.add(p)
+    timer = threading.Timer(cfg["timeout_min"] * 60, kill, [p])
+    timer.start()
+    result, rejected, tail = None, False, ""
+    try:
+        p.stdin.write(task)
+        p.stdin.close()
+        with open(folder / (role + ".log.jsonl"), "a", encoding="utf-8") as log:
+            for line in p.stdout:
+                log.write(line)
+                tail = line[:300]
+                try:
+                    j = json.loads(line)
+                except ValueError:
+                    continue
+                if j.get("type") == "rate_limit_event":
+                    info = j.get("rate_limit_info") or {}
+                    save_usage(info)
+                    rejected = rejected or info.get("status") == "rejected"
+                elif j.get("type") == "result":
+                    result = j
+        p.wait()
+    finally:
+        timer.cancel()
+        children.discard(p)
+    out = (result or {}).get("structured_output")
+    if isinstance(out, dict) and not result.get("is_error"):
+        return out
+    if halted():
+        raise KeyboardInterrupt
+    if rejected or paused_until():
+        raise LimitReached
+    raise RuntimeError("%s gave no result: %s" % (role, (result or {}).get("subtype") or (result or {}).get("result") or tail))
+
+
+# ---------- one problem ----------
+def status_check(n, folder):
+    r = check.check(n)
+    write(folder / "status.json", json.dumps(r, indent=1, ensure_ascii=False))
+    return r
+
+
+def attempt(n):
+    folder = WORK / str(n)
+    folder.mkdir(parents=True, exist_ok=True)
+    r = status_check(n, folder)
+    if r["verdict"] == "BLOCKED":
+        return record(n, "blocked", "; ".join(b["text"] for b in r["blocks"]))
+    if r["verdict"] == "UNKNOWN":
+        return record(n, "unknown", "could not read " + ", ".join(r["failed_sources"]))
+    write(folder / "statement.md", "# Erdős Problem %d\n\n%s\n\nStatement: T. F. Bloom, https://www.erdosproblems.com/%d, via Erdős Ledger.\n"
+          % (n, check.ledger_index()[n]["statement"], n))
+
+    say("#%d clear on every tracker, %d leads to read" % (n, len(r["leads"])))
+    pa = agent("prior_art", folder, "Review the prior art for Erdős Problem %d. Start with statement.md and status.json." % n)
+    write(folder / "prior_art.md", "# Prior art for Erdős Problem %d\n\n%s" % (n, "\n".join(
+        "## %s\n%s\n" % (k.replace("_", " "), "\n".join("- " + x for x in v) if isinstance(v, list) else v) for k, v in pa.items())))
+    if pa["verdict"] != "open":
+        return record(n, "prior_art", pa["verdict"] + ": " + "; ".join(pa["evidence"][:3]))
+    if pa["tractability"] < 2:
+        return record(n, "no_progress", "skipped, no plausible line of attack: " + pa["attack"])
+
+    if not wait_for_budget():
+        raise KeyboardInterrupt
+    old = folder / "proof.md"
+    if old.exists():
+        old.replace(folder / ("proof.%d.md" % time.time()))
+    say("#%d attempting: %s" % (n, pa["attack"][:140]))
+    s = agent("solver", folder, "Work on Erdős Problem %d. Start with statement.md, prior_art.md and notes.md if it exists." % n)
+    if s["result"] == "none":
+        return record(n, "no_progress", s["summary"])
+    if s["result"] == "partial":
+        return record(n, "partial", s["summary"])
+    if not old.exists():
+        return record(n, "error", "solver said full but wrote no proof.md")
+    return referee(n, folder, s)
+
+
+def referee(n, folder, s):
+    say("#%d claims a full answer (%s); sending it to the referees" % (n, s["direction"]))
+    reports = []
+    for i in range(CFG["verifiers"]):
+        room = folder / ("referee-%d-%d" % (time.time(), i + 1))
+        room.mkdir()
+        for f in folder.iterdir():  # the referee sees the statement, proof and scripts, never the notes
+            if f.is_file() and (f.name in ("statement.md", "proof.md") or f.suffix in (".py", ".csv", ".txt", ".cnf")):
+                shutil.copy(f, room)
+        if not wait_for_budget():
+            raise KeyboardInterrupt
+        v = agent("verifier", room, "Referee proof.md against statement.md.")
+        write(room / "report.json", json.dumps(v, indent=1, ensure_ascii=False))
+        reports.append(v)
+        if v["verdict"] != "correct":
+            with open(folder / "notes.md", "a", encoding="utf-8") as f:
+                f.write("\n\n## Referee rejected a claimed full answer (%s)\n%s\n%s\n" % (v["verdict"], v["summary"], "\n".join("- " + x for x in v["issues"])))
+            return record(n, "rejected", v["summary"])
+    r = status_check(n, folder)  # someone may have posted an answer meanwhile
+    late = "" if r["verdict"] == "CLEAR" else "\n**Status changed while working: %s.** See status.json.\n" % r["verdict"]
+    dest = CAND / ("%d-%d" % (n, time.time()))
+    dest.mkdir(parents=True)
+    for f in folder.iterdir():
+        if f.is_file() and not f.name.endswith(".log.jsonl"):
+            shutil.copy(f, dest)
+    write(dest / "READ-ME-FIRST.md", """# UNVERIFIED candidate answer to Erdős Problem %d (%s)
+%s
+Two AI referees found no error. **That is not proof.** It needs a human expert or a Lean proof before anyone calls this solved.
+
+Before sharing it:
+1. Read the forum thread by hand: https://www.erdosproblems.com/%d (the swarm may not open that site).
+2. Run `python check.py %d` again.
+3. Look hardest at the step the author trusted least: %s
+
+Author's summary: %s
+""" % (n, s["direction"], late, n, n, s["weakest_step"], s["summary"]))
+    return record(n, "candidate", s["summary"], folder=dest.relative_to(ROOT).as_posix())
+
+
+# ---------- choosing problems ----------
+def due(n, hist):
+    runs = hist.get(n)
+    if not runs:
+        return True
+    if any(r["outcome"] == "candidate" for r in runs):
+        return False
+    if sum(r["outcome"] in ("no_progress", "partial", "rejected") for r in runs) >= CFG["max_attempts_per_problem"]:
+        return False
+    return time.time() - runs[-1]["at"] > CFG["cooldown_days"][runs[-1]["outcome"]] * 86400
+
+
+def take():
+    q = check.queue(CFG["exclude"])
+    with lock:
+        hist = history()
+        ready = [n for n in q if n not in busy and due(n, hist)]
+        ready.sort(key=lambda n: n in hist)  # untried first; the sort keeps the queue order otherwise
+        if ready:
+            busy.add(ready[0])
+            return ready[0]
+
+
+def worker(_):
+    fails = 0
+    while wait_for_budget():
+        n = None
+        try:
+            n = take()
+            if n is None:
+                say("nothing is due; looking again in an hour")
+                stopping.wait(3600)
+                continue
+            outcome = attempt(n)
+            fails = fails + 1 if outcome == "unknown" else 0
+        except LimitReached:
+            say("#%s stopped by the plan limit; it will be picked up again" % n)
+        except KeyboardInterrupt:
+            return
+        except Exception as e:
+            fails += 1
+            msg = "%s: %s" % (type(e).__name__, str(e)[:300])
+            record(n, "error", msg) if n else say(msg)
+        finally:
+            with lock:
+                busy.discard(n)
+        if fails:
+            stopping.wait(min(3600, 60 * 2 ** fails))  # back off when a site or the CLI is down
+
+
+def single_instance():
+    f = open(STATE / "run.lock", "a+")
+    try:
+        if os.name == "nt":
+            import msvcrt
+            f.seek(0)
+            msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        sys.exit("The swarm is already running.")
+    return f
+
+
+def run(problem=None):
+    held = single_instance()
+    if STOP.exists():
+        sys.exit("A file named STOP is here. Delete it to start.")
+    probe()
+    if problem:
+        if not wait_for_budget():
+            return
+        return attempt(problem)
+    say("starting %d workers; Ctrl+C to stop" % CFG["workers"])
+    with ThreadPoolExecutor(CFG["workers"]) as ex:
+        jobs = [ex.submit(worker, i) for i in range(CFG["workers"])]
+        try:
+            while not all(j.done() for j in jobs):
+                time.sleep(1)
+                if halted():
+                    for p in list(children):
+                        kill(p)
+        except KeyboardInterrupt:
+            stopping.set()
+            for p in list(children):
+                kill(p)
+    say("stopped")
+    held.close()
+
+
+def status():
+    hist = history()
+    last = {n: r[-1] for n, r in hist.items()}
+    counts = {}
+    for r in last.values():
+        counts[r["outcome"]] = counts.get(r["outcome"], 0) + 1
+    print("Problems looked at: %d   %s" % (len(hist), "  ".join("%s %d" % x for x in sorted(counts.items()))))
+    if USAGE.exists():
+        for k, w in json.loads(USAGE.read_text(encoding="utf-8"))["windows"].items():
+            print("Usage %s: %.0f%%, resets %s" % (k, 100 * w["used"], time.strftime("%a %b %d %H:%M", time.localtime(w["resets"]))))
+    for n, r in sorted(last.items(), key=lambda x: x[1]["at"])[-15:]:
+        print("  #%-5d %-12s %s" % (n, r["outcome"], r["note"][:110].replace("\n", " ")))
+    for d in sorted(CAND.glob("*")) if CAND.exists() else []:
+        print("CANDIDATE to read:", d)
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    STATE.mkdir(parents=True, exist_ok=True)
+    a = sys.argv[1:]
+    if a == ["status"]:
+        status()
+    elif a == ["run"]:
+        run()
+    elif len(a) == 3 and a[:2] == ["run", "--problem"]:
+        run(int(a[2]))
+    else:
+        print(__doc__)

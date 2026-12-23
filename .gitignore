@@ -1,0 +1,7 @@
+.cache/
+__pycache__/
+*.log.jsonl
+*.tmp
+STOP
+state/*
+!state/attempts.jsonl
