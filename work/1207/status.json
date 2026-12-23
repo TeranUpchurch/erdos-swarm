@@ -1,0 +1,232 @@
+{
+ "problem": 1207,
+ "verdict": "BLOCKED",
+ "checked_at": "2026-12-23T19:07:55Z",
+ "blocks": [
+  {
+   "source": "plasma",
+   "level": "claimed",
+   "text": "plasma-ai/erdos: status solved, claim proved",
+   "url": "https://erdosproblems.ai/problems/1207"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "claimed",
+   "text": "Left to Solve Erdos1207.erdos_1207: solved",
+   "url": "https://lefttosolve.com/p/Erdos1207.erdos_1207"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "settled",
+   "text": "formal-conjectures marks erdos_1207 solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1207.lean"
+  }
+ ],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (claimed, proved, partial): Lee, Pohoata and Zhu's Minkowski grid construction by Sungchul Lee, Cosmin Pohoata, Daniel G. Zhu",
+   "url": "https://erdosledger.com/problems/1207"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-13, Samuel Korsky. GPT Astra (Research lead): A final remark reports a stronger unpublished bound O_ε(n^(16/9+ε)) for subsets of an n×n integer grid avoiding positive-area isosceles triangles. On an N-point host chosen inside the ceiling(√N) grid, this would imply P₂(N)=O_ε(N^(8/9+ε)).",
+   "url": "https://hexagonmath.org/pdf/2612.01615v1#page=6"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-13, Samuel Korsky (Bound report): Reports that an n×n ordinary integer grid has no subset larger than O(n^1.99) avoiding positive-area isosceles triangles. Taking N points of the ceiling(√N) square grid gives P₂(N)=O(N^(199/200)).",
+   "url": "https://hexagonmath.org/abs/2612.01615v1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-13, Submitted by Qin Zhao (@Drag0ndddd1118) (Solution and Lean): Qin Zhao’s pinned Lean 4.36 source formalizes the Lee–Pohoata–Zhu qualitative polynomial saving: there is an absolute c>0 such that P₂(n)<n^(1−c) for all sufficiently large n, including the original convention counting equally spaced collinear triples as degenerate isosceles triangles. The December ",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/5810"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-23, Samuel Korsky, with OpenAI ChatGPT (Special case or related result): Constructs Ω(n) points without any isosceles triangle, even degenerate ones, in the n×n integer grid. Also constructs Ω_ε(n^(2 log_5 3−ε)) points avoiding all orientations of isosceles right triangles.",
+   "url": "https://hexagonmath.org/abs/2611.00922v1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-07-06, Sungchul Lee, Cosmin Pohoata, Daniel G. Zhu, and Qin Zhao (Planar saving · proved): For some absolute c > 0 and all sufficiently large n, P₂(n) < n^(1−c).",
+   "url": "https://arxiv.org/abs/2607.05374"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2026_07_06_lee_pohoata_zhu.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/distance_problems/E1207/claims/2026_07_06_lee_pohoata_zhu.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page evidence",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/distance_problems/E1207/claims/evidence"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page evidence/assets",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/distance_problems/E1207/claims/evidence/assets"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page evidence/assets/whole_claim",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/distance_problems/E1207/claims/evidence/assets/whole_claim"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page evidence/assets/whole_claim/subject.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/distance_problems/E1207/claims/evidence/assets/whole_claim/subject.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page evidence/verify",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/distance_problems/E1207/claims/evidence/verify"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page evidence/verify/whole_claim",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/distance_problems/E1207/claims/evidence/verify/whole_claim"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page evidence/verify/whole_claim/grade.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/distance_problems/E1207/claims/evidence/verify/whole_claim/grade.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page evidence/verify/whole_claim/report.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/distance_problems/E1207/claims/evidence/verify/whole_claim/report.md"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Prove Erdős 1207 (erdos_1207) — port of tadamcz/erdos1207 (2026-12-09)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/9968"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: JSP-001012: add Lean 4 formalization for Erdős #1207 (clean resubmission of #5810) (2026-12-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/5906"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: The alias check closes 1 of 29 circular reductions; three shapes remain (with reproductions) (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/issues/173589"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1207.erdos_1207 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/5443"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1207.erdos_1207.R1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/4940"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-001012: add Lean 4 formalization and solution reference for Erdős #1207 (2026-12-13)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/5810"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1207.erdos_1207.R1.H2 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/5201"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1207.erdos_1207.R1.H1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/5174"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: mo-77930 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/142146"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: ErdosProblems/1207: `erdos_1207` is true (2026-09-30)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/6726"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: lint: reject a reduction whose hypothesis restates the target (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/149902"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: fix(ErdosProblems/1207): record the planar isosceles-free bound (2026-10-04)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/6852"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-001012: Erdős #1207 — distinct distances ⇒ isosceles-free, f_d(n) ≤ P_d(n) (scoped component) (2026-09-17)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/675"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős Problem 1207: status mismatch (repo=solved, erdosproblems.com=open) (2026-10-07)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/6920"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-001012: complete original planar conjecture formalization (scope review) (2026-10-27)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/5139"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Open statements with known solutions 3 (2026-09-25)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/6591"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo tadamcz/erdos1207: Erdős problem #1207: machine-checked Lean proof found by GPT-6 Astra in the FrontierMath Erdős benchmark harness",
+   "url": "https://github.com/tadamcz/erdos1207"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Drag0ndddd1118/erdos-1207-mathdb-verification: Lean 4 (v4.33.1) MathDB FtpEvalBench.E1207_prove verification for Erdős Problem #1207 (JSP-001012, arXiv:2607.05374)",
+   "url": "https://github.com/Drag0ndddd1118/erdos-1207-mathdb-verification"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Drag0ndddd1118/jsp-001012-formalization: Lean 4 formalization of Erdős Problem #1207 (JSP-001012): polynomial saving P_d(n) <= P_2(n) < n^(1-c) for isosceles-free subsets",
+   "url": "https://github.com/Drag0ndddd1118/jsp-001012-formalization"
+  }
+ ],
+ "failed_sources": {}
+}
