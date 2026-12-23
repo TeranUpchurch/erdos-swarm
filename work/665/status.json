@@ -1,0 +1,106 @@
+{
+ "problem": 665,
+ "verdict": "BLOCKED",
+ "checked_at": "2026-12-23T14:21:26Z",
+ "blocks": [
+  {
+   "source": "ledger",
+   "level": "claimed",
+   "text": "Ledger claim (accepted, disproved, conditional): Shrikhande and Singhi's embedding theorem, a conditional no by S. S. Shrikhande, N. M. Singhi",
+   "url": "https://erdosledger.com/problems/665"
+  }
+ ],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-07-28, Patrick White with Claude (Erdős Problem a Day) (Special case or related result): For each prime power q≥3 and q²≤n≤q²+q+1, deleting a subset of a conic from PG(2,q) gives a pairwise balanced design with minimum block size at least q−1>sqrt(n)−2. The exact maxima of the minimum block size for n=3 through 21 are 2,2,2,2,3,2,3,3,3,3,4,3,3,4,4,3,3,4,5.",
+   "url": "https://www.erdosproblemaday.com/report/665"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1985_12_01_shrikhande_singhi.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/set_systems/E0665/claims/1985_12_01_shrikhande_singhi.md"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos665.erdos_665.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/103411"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 20 files: Erdos420.erdos_420.parts.ii.R2.H2.R1, Erdos420.erdos_420.parts.ii.R2.H2.R1.H1, Erdos535.erdos_535.variants.first_open_case (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/278927"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 16 verified Lean 4 files: Bugeaud61.problem_10_61, Erdos562.erdos_562, Erdos1106.erdos_1106.parts.ii, ErdosMoser.erdos_moser_conject (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/290593"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 83 files: Erdos213.erdos_213.R1.H2.R1.H2.R1, Erdos213.erdos_213.R1.H2.R1.H2.R1.H1, Erdos322.erdos_322.R1.H2.R1.H2.R1, Erdos322.erdos (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/285190"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos665.erdos_665.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/81344"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos665.erdos_665.R2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/96805"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos665.erdos_665.R2.H2 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/145571"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos665.erdos_665.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/106645"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős–Larson conjecture (2026-12-01)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/1205"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 665 (2025-10-07)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/864"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000665: register Lean formalization (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/2870"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-665-erd-s-problem-665-56ab0cdf: Vibe Mathing single-problem candidate research: Erdős Problem #665",
+   "url": "https://github.com/vibemathing/problem-um-ep-665-erd-s-problem-665-56ab0cdf"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo backlands420/erdos-665-exact-intervals: ",
+   "url": "https://github.com/backlands420/erdos-665-exact-intervals"
+  }
+ ],
+ "failed_sources": {}
+}
