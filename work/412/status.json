@@ -1,0 +1,141 @@
+{
+ "problem": 412,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T20:10:00Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu (Special case or related result): Claims that for a density-one subset of primes p, each interval [p−p/H,p) and (p,p+p/H] contains at least ⌈H⌉ primes q whose first common orbit value is σ²(p)=σ²(q), where H=exp((L²/4)(log L−log(2e)−L^(−1/5))) and L=log log p.",
+   "url": "https://zenodo.org/records/24721351"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Short-Interval Step-2 Collisions for a Density-One Set of Primes”",
+   "url": "https://zenodo.org/records/24721355"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Two-sided local collisions at the second iterate for a density-one set of primes”",
+   "url": "https://zenodo.org/records/24721351"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Short-Interval Collisions at the Second Sum-of-Divisors Iterate for Almost All Primes”",
+   "url": "https://zenodo.org/records/24705873"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-20, Madjid Mirzavaziri, Daniel Yaqubi (Code archive): “erdos412-sigma: computations for Erdős Problem #412 on the iterated sum of divisors”",
+   "url": "https://zenodo.org/records/24389489"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Proof: Erdos412.erdos_412.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/114840"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: Erdos971.erdos_971, arxiv-1804.02776, arxiv-1807.02955, Erdos478.erdos_478 (+14 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292316"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 16 verified Lean 4 files: opg-approximation-ratio-for-maximum-edge-disjoint-paths-problem, Erdos942.erdos_942, Erdos714.erdos_714, B (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/291159"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 82 files: Erdos101.erdos_101.R1.H1.R9.H2.R1, Erdos101.erdos_101.R1.H1.R9.H2.R1.H1, Erdos101.erdos_101.R14.H2.R2.H2.R1, Erdos101.erdo (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/284130"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos412.erdos_412.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/76696"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos412.erdos_412.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/109310"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos412.erdos_412.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/77022"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: solve(ErdosProblems): formally solved `erdos_412.variants.known_result` in 412 (2026-03-03)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/2912"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Van Wijngaarden’s conjecture (2026-12-01)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/1197"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000339: literal solution and Lean proof for omitted lower bound (2026-09-23)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/4413"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000412: register Lean formalization (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3350"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 412 (2026-02-02)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/2080"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Reformulate Erdos 412 (2025-05-27)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/31"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-412-erd-s-problem-412-98ca7b9f: Vibe Mathing single-problem candidate research: Erdős Problem #412",
+   "url": "https://github.com/vibemathing/problem-um-ep-412-erd-s-problem-412-98ca7b9f"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo mirzavaziri/erdos412-sigma: Computations and experiments for Erdős Problem #412 on the iterated sum-of-divisors function: classes of σ, relabelling models, the Mersenne funnel, and funnels of multiplicative functions.",
+   "url": "https://github.com/mirzavaziri/erdos412-sigma"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 412: Short-Interval Collisions at the Second Sum-of-Divisors Iterate for Almost All Primes",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24705872"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 412: Short-Interval Collisions at the Second Sum-of-Divisors Iterate for Almost All Primes",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24705873"
+  }
+ ],
+ "failed_sources": {}
+}
