@@ -1,0 +1,172 @@
+{
+ "problem": 919,
+ "verdict": "BLOCKED",
+ "checked_at": "2026-12-23T09:43:22Z",
+ "blocks": [
+  {
+   "source": "formal_conjectures",
+   "level": "settled",
+   "text": "formal-conjectures marks erdos_919 solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/919.lean"
+  }
+ ],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, not_provable, partial): Foreman and Laver's model with no such graph on omega two squared by Matthew Foreman, Richard Laver",
+   "url": "https://erdosledger.com/problems/919"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-01, Manan Gupta (formalization) (Variants): Lean-checked scope · Reductions for Erdős Problem 919",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-01-000003&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 1984-03, James E. Baumgartner · Saharon Shelah (alternative positive model) · Matthew Foreman and Richard Laver (negative model) · Manan Gupta (formal equivalence) (Special case or related result): Baumgartner established consistency with ZFC and GCH of a graph of size and chromatic number ℵ₂ whose subgraphs of size at most ℵ₁ are countably colorable. Gupta’s formal equivalence transfers this to the ω₂² order-type formulation of the ℵ₂ question. Together with the Foreman–Laver negative model t",
+   "url": "https://doi.org/10.2307/2274106"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1988_02_01_foreman_laver.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/graph_coloring/E0919/claims/1988_02_01_foreman_laver.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2026_10_13_gupta.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/graph_coloring/E0919/claims/2026_10_13_gupta.md"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_919.variants.iff_erdos_918_i solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/919.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_919.variants.aleph_1_iff solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/919.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_919.variants.aleph_2_imp_aleph_1 solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/919.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_919.variants.aleph_1_of_CH solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/919.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős Problem 919: status mismatch (repo=formally solved, erdosproblems.com=open) (2026-12-09)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/9841"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős–Hajnal’s countable chromatic incompactness problem (2026-11-27)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/975"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems/919): add Erdős Problem 919 (2026-10-13)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/7250"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 919 (2025-10-12)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/1020"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdős–Hajnal’s ordinal-square chromatic problem (2026-11-27)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/pull/973"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Classify mixed vertex orders for the Erdős–Hajnal chromatic problem (2026-11-27)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/pull/983"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős–Hajnal’s ordinal-square chromatic problem (2026-11-27)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/971"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: feat(ErdosProblems): formalise Erdős Problem 919 (2026-09-12)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/5889"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000919: register Lean formalization (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3219"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: Erdos234.erdos_234, Green14.W_3_25_eq, erdos-919, Erdos323.erdos_323.parts.i (+13 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/291389"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-919 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/4099"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Unrank seven results with confirmed earlier public resolutions (2026-11-28)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/pull/1107"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo mnn31/erdos-919-palomar: Lean proofs of reductions for Erdős Problem 919",
+   "url": "https://github.com/mnn31/erdos-919-palomar"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-919-erd-s-problem-919-c69bf3cb: Vibe Mathing single-problem candidate research: Erdős Problem #919",
+   "url": "https://github.com/vibemathing/problem-um-ep-919-erd-s-problem-919-c69bf3cb"
+  },
+  {
+   "source": "catalogues",
+   "level": "lead",
+   "text": "solved-conjectures catalogue: | [Erdős–Hajnal’s ordinal-square chromatic problem](results/erdos-hajnal-ordinal-square-chromatic/) | Later derivation of a reduction first published, with a Lean proof, in [mnn31/erdos-lean](https://github.com/mnn31/erdos-lean/commit/e7de340be9c1828da18538feb",
+   "url": "https://raw.githubusercontent.com/1337isnot1337/solved-conjectures/main/CONTENTS.md"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Countable colourings below the ordinal square ω₂ · ω₂ for Erdős 919",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20919"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Reductions for Erdős Problem 919",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20919"
+  }
+ ],
+ "failed_sources": {}
+}
