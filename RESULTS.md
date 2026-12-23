@@ -4,6 +4,7 @@ Written by the swarm. Everything here is AI-generated. **Nothing listed is a ver
 
 | Problem | Latest outcome | Date (UTC) | Runs | Summary |
 |---|---|---|---|---|
+| [9](work/9) | No progress | 2026-12-23 | 1 | I made no progress on the full question, and the problem stays open. I pushed five attacks to a specific point of failure and recorded them in notes.md. 1. **Finite covering.** Such a covering would give an arithmetic pr |
 | [15](work/15) | Skipped: answered or claimed elsewhere | 2026-12-23 | 1 | Ledger claim (accepted, proved, conditional): Tao's conditional convergence of the alternating series by Terence Tao |
 | [17](work/17) | No progress | 2026-12-23 | 1 | skipped, no plausible line of attack: There is no realistic line to the full statement. A YES answer implies that every even number n is a difference of two primes: take any cluster prime p ≥ n+3. That is Maillet's conje |
 | [62](work/62) | Partial result, not refereed | 2026-12-23 | 1 | The question is not settled. partial.md proves a partial positive result in ZFC, in which one of the two graphs is completely arbitrary. Theorem 1: if chi(G)=aleph_1 and H is any finite graph with chi(H)>k, then G has a  |

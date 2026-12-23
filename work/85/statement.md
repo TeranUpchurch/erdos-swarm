@@ -1,0 +1,5 @@
+# Erdős Problem 85
+
+Let $n\geq 4$ and $f(n)$ be minimal such that every graph on $n$ vertices with minimal degree $\geq f(n)$ contains a $C_4$. Is it true that, for all large $n$, $f(n+1)\geq f(n)$?
+
+Statement: T. F. Bloom, https://www.erdosproblems.com/85, via Erdős Ledger.

@@ -1,0 +1,231 @@
+{
+ "problem": 85,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T19:08:21Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-22, Raul Gonzalez-Nicolas Notario (Exact value f(60) = 8): The same computation gives f(60) = 8, where f(n) is the least minimum degree forcing a four-cycle on n vertices. It says nothing about eventual monotonicity.",
+   "url": "https://zenodo.org/records/25541246"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-13, Bhav Jain (Restricted cases): Reports a Ramsey number calculation for #85 and the vertex version of #580 for up to 25 vertices.",
+   "url": "https://zenodo.org/records/25144269"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-12, Cinna Davis with OpenAI Codex (Special case or related result): For powers of two q≥16, put c=1/8,000,000. A C₄-free graph of minimum degree q or more on q²−1+t vertices, 0≤t≤cq, that omits at most cq²/2 old edges of the standard determinant-one construction under some embedding must have even t and arise by the prescribed direction-pairing construction. At t=1 ",
+   "url": "https://itsdavis.com/solved-conjectures/results/erdos-85-four-cycle-threshold/"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-07, Bhav Jain (Related preprint): “The Ramsey numbers R(C4,K1,39)=46 and R(C4,K1,42)=49”",
+   "url": "https://zenodo.org/records/24956156"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-02, Yi Yu · AI-assisted pipeline (Preprint): “Two Exact Values from Deleting Two Subplanes”",
+   "url": "https://zenodo.org/records/24738808"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “A Sharp Right Endpoint for Powers-of-Two Plateaus”",
+   "url": "https://zenodo.org/records/24702057"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-30, Yi Yu · AI-assisted pipeline (Preprint): “Constant Intervals for the Minimum-Degree Threshold in Erdos Problem 85”",
+   "url": "https://zenodo.org/records/24699877"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-05, Contributed by David Niedbala Giraudin (no human authorship claimed) (Finite exception): Independently checks f(49) = 7 between values of 8, following Walters, Claude Fable, GPT Sol, Astra and Claude Opus. Eventual monotonicity is separate.",
+   "url": "https://hexagonmath.org/abs/2611.00091v2"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-10-20, Claude Fable, GPT Sol, Astra, Claude Opus, Robb Walters (Preprint): “A Drop at Forty-Nine in Erdős Problem 85”",
+   "url": "https://zenodo.org/records/23519149"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-10-18, Robb Walters (submission); Erdős Problem a Day (independent reproduction) (Independent reproduction of the drop at 49 vertices): The October 29 review independently reproduced f(49)=7 and R(C₄,K₁,₄₂)=49 using a separate case split and encodings, with checked DRAT certificates for all upper-bound strata and a separate check of the lower-side witness. That is an exact finite drop from f(48)=8, followed by f(50)=8. The replay di",
+   "url": "https://www.erdosproblemaday.com/submission/jhpvtq"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026, GitHub contributor zach7036 (Proposed result): Claims there is no C₄-free 59-vertex graph of minimum degree at least 8, so the #85 threshold satisfies f(59)≤8. Also claims there is no C₄-free 93-vertex graph of minimum degree at least 10, so f(93)≤10.",
+   "url": "https://github.com/zach7036/c4-star-ramsey/blob/main/R_C4_K1_51.md"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 1 files: Erdos85.erdos_85.R1.H2.R1.H1.R1 (2026-12-10)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/246090"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: Erdos640.erdos_640, Erdos644.erdos_644.parts.ii, mo-464253, Erdos881.erdos_881 (+13 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/290922"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Erdos85.erdos_85.R1.H2.R1.H1.R2 — terminal unit dips and degree excess (2026-12-15)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/299661"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos85.erdos_85.R1.H2.R2 (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/316823"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos85.erdos_85.R1.H2.R2.H2 (2026-12-21)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/332536"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos85.erdos_85.R1.H2.R2.H1 (2026-12-21)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/332535"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 4 files: Erdos85.erdos_85.R1.H2.R1.H2, oeis-a129912.R1.H1.R1.H2, oeis-a302092.R1.H2, oeis-a354255.R1.H1 (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/194267"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos85.erdos_85.R1 (2026-11-26)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/97"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos85.erdos_85.R1.H2.R1.H2 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/206773"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos85.erdos_85.R1.H2.R1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/156360"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 9 files: Erdos1003.erdos_1003.R2.H3, Erdos1055.erdos_1055.R1.H3, Erdos734.erdos_734.R2.H1, Erdos85.erdos_85.R1.H2.R1.H2, Erdos972.er (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/203444"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos85.erdos_85.R1.H1.R1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/8486"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 62 files: ABC.abc.R1.H2.R2.H2, ABC.abc.variants.lt_constant_mul.R1.H2.R1.H1, ABC.abc.variants.lt_constant_mul.R1.H2.R1.H2, Erdos382. (2026-12-05)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/194679"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: The Erdős–Kalmár Romanoff problem (2026-12-01)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/1221"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000101: Lean formalization of f(4) = 2 for the C₄ minimum-degree threshold (Erdős #85, scoped component) (2026-09-17)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/590"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős’s four-cycle threshold conjecture (2026-11-26)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/835"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: claim(JSP-000085): Formal Verification and Claim for Erdos Discrepancy Problem (2026-09-26)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/4557"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 85 (2026-02-02)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/2028"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 85 (2025-07-05)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/319"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdős Problem 85 (2025-11-19)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/1228"
+  },
+  {
+   "source": "catalogues",
+   "level": "lead",
+   "text": "solved-conjectures catalogue: - **Erdős’s four-cycle threshold conjecture.** A [rigidity theorem](results/erdos-85-four-cycle-threshold/RIGIDITY.md) classifies [small extensions](results/erdos-85-four-cycle-threshold/EXTENSIONS.md) of the binary construction and gives quadratic deletion bo",
+   "url": "https://raw.githubusercontent.com/1337isnot1337/solved-conjectures/main/CONTENTS.md"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Sidon Sets, Locally Ramsey Graphs, Sunflowers, and Harmonic LCM Bounds",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%2085"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 85: A Sharp Right Endpoint for Powers-of-Two Plateaus",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24702057"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 85: A Sharp Right Endpoint for Powers-of-Two Plateaus",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24702056"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-11-30: Constant Intervals for the Minimum-Degree Threshold in Erdos Problem 85",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24699876"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-11-30: Constant Intervals for the Minimum-Degree Threshold in Erdos Problem 85",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24699877"
+  }
+ ],
+ "failed_sources": {}
+}
