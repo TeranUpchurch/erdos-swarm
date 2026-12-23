@@ -1,0 +1,87 @@
+{
+ "problem": 849,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:42:43Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-05, Ben Whitmore (Special case or related result): The preprint bounds the total number of binomial representations of an integer a≥2 by O((log a)^(1/2+o(1))) unconditionally. Thus any integer realizing exactly t of the half-Pascal representations in this question must satisfy log a ≥ t^(2−o(1)) as t grows.",
+   "url": "https://hexagonmath.org/pdf/2611.00106v1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-07, Erdős Problem a Day (Patrick White with Claude) (Special case or related result): Reports that for 4≤n≤10³² every triangular value binom(n,2) has half-triangle multiplicity at most four, and only n=78 attains four. The sieve checked about 4.319 billion candidates and uses prior fixed-pair theorems.",
+   "url": "https://erdosproblemaday.com/report/849"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos849.erdos_849.R1.H2.R1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/160309"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 14 verified Lean 4 files: OeisA1157.conjecture, Green14.W_3_28_eq, Erdos849.erdos_849, arxiv-1802.04935 (+10 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292480"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: arxiv-2604.05938, PartitionParity.parkin_shanks, Erdos849.erdos_849, Erdos420.erdos_420.parts.iii (+14 mor (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292332"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos849.erdos_849.R1.H2.R2 (2026-12-16)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/303670"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos849.erdos_849.R1.H2.R2.H1.R1 (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/318377"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos849.erdos_849.R1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/12651"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: solve(ErdosProblems): formally solved `erdos_849.variants.known_result` in 849 (2026-03-03)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/2963"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems): 849 (2025-12-12)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/1383"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 849 (2025-10-11)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/975"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-849-erd-s-problem-849-c3c545be: Vibe Mathing single-problem candidate research: Erdős Problem #849",
+   "url": "https://github.com/vibemathing/problem-um-ep-849-erd-s-problem-849-c3c545be"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo rolottr/erdos-849-binomial-multiplicity: Lean 4 partial formalization (1 <= t <= 4, minimality of 3003, Singmaster bounds, infinite families) and bounded searches for Erdos Problem #849",
+   "url": "https://github.com/rolottr/erdos-849-binomial-multiplicity"
+  }
+ ],
+ "failed_sources": {}
+}
