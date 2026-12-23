@@ -1,0 +1,165 @@
+{
+ "problem": 1184,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T19:03:58Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2024-09-09, Khalid Younis (Special case or related result): Theorems 1.1 and 1.3 imply f(n,k)/k → 1−ρ(α) whenever n=k raised to α+o(1), for each fixed 1<α<30/17 unconditionally and each fixed 1<α<2 under RH. Set the smoothness and interval parameters both to k, use the Dickman asymptotic for Ψ(n,k)/n, and complement.",
+   "url": "https://arxiv.org/abs/2409.05761"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos1184.erdos_1184.variants.upper: solved",
+   "url": "https://lefttosolve.com/p/Erdos1184.erdos_1184.variants.upper"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos1184.erdos_1184.variants.lower: solved",
+   "url": "https://lefttosolve.com/p/Erdos1184.erdos_1184.variants.lower"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_1184.variants.lower solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1184.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_1184.variants.upper solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1184.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos1184.erdos_1184.variants.upper (2026-12-16)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/302093"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: ErdosProblems/1184: Add the solved range 1 < α < 2 as a variant (2026-11-29)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/8677"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 1 files: Erdos1184.erdos_1184.R1.H2.R1.H2.R1 (2026-12-10)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/244027"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems/1184): link verified Lean 4 proof for erdos_1184.variants.upper (2026-12-07)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/9601"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 16 verified Lean 4 files: opg-approximation-ratio-for-maximum-edge-disjoint-paths-problem, Erdos942.erdos_942, Erdos714.erdos_714, B (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/291159"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 10 shorter proofs (Erdos problems) (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/208832"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten 48 proofs including the two Erdős 357 bounds and Erdős 627 (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/323560"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1184.erdos_1184.R1.H2.R1.H2.R2 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/286193"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 150 files: Erdos1095.erdos_1095.variants.log_equivalent.R1.H2.R1, Erdos1095.erdos_1095.variants.log_equivalent.R1.H2.R1.H1, Erdos109 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277112"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1184.erdos_1184.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/76425"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1184.erdos_1184.variants.upper (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/106943"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos1184.erdos_1184.R1.H2.R1.H1 (2026-12-02)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/179638"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos1184.erdos_1184.R1.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/155830"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos1184.erdos_1184.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/97223"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1184.erdos_1184.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/76746"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos1184.erdos_1184.variants.upper (2026-11-26)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/607"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1184.erdos_1184.R1.H2.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/119790"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos1184.erdos_1184.R1.H2.R1.H1 (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/166277"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1184.erdos_1184.variants.lower (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/1312"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1184.erdos_1184.variants.upper (2026-11-26)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/573"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo victormunoz/erdos-1184: ",
+   "url": "https://github.com/victormunoz/erdos-1184"
+  }
+ ],
+ "failed_sources": {}
+}
