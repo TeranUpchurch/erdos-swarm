@@ -1,0 +1,183 @@
+{
+ "problem": 766,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:35:30Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-03, Yi Yu with AI assistance (Special case or related result): For the existential forcing threshold in the near-bipartite endpoint, let M=floor(n²/4), r=n−2s and L=1+log binom(n,2s). Claims d−1_{n odd}≤(s²/M)(M−F(n,2s,s²−d))≤d+L+√(L²+2dL) for n≥2s≥4 and 0≤d<s², and asymptotic equivalence to d if r=o(s) and r=o(d) as s,d→∞.",
+   "url": "https://zenodo.org/records/24766777"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-03, Yi Yu with AI assistance (Special case or related result): For the existential forcing threshold F, with n=2b, s=b−t, 1≤t<b/2, 0≤d<s², h=ceil((d+1)/(b−2t))≤b and c=h(b−2t)−d, claims b²−F(2b,2s,s²−d)≤d+2th, with equality if 2(c+(t−1)h)<b−t+1−h.",
+   "url": "https://zenodo.org/records/24803122"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-03, Yi Yu · AI-assisted pipeline (Preprint): “An Exact Deficit Window and a Uniform Upper Error Bound”",
+   "url": "https://zenodo.org/records/24803122"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-03, Yi Yu · AI-assisted pipeline (Preprint): “Deficit Bounds for Forcing Dense Subgraphs of Even Order”",
+   "url": "https://zenodo.org/records/24766777"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Erdős Problem 766 Has Two-Sided Deficit Bounds in a Growing-Parameter Range”",
+   "url": "https://zenodo.org/records/24733837"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-19, Wentao Li (formalization) (Independently checked Dirac–Erdős forcing threshold): For 3≤k≤n, every n-vertex graph with at least ⌊n²/4⌋+1 edges has some k-vertex subgraph with at least ⌊k²/4⌋+1 edges. The subgraph can depend on the host. This target lies one edge above the original range and does not determine the minimum over fixed forbidden graphs or settle strict monotonicity. ",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-19-000006&version=1"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_766.variants.dirac_erdos solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/766.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 16 files: Erdos554.erdos_554.R2.H2.R1, Erdos554.erdos_554.R2.H2.R1.H1, Erdos554.erdos_554.R2.H2.R1.H2, Erdos604.erdos_604.variants.a (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/280528"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems/766): link a formal proof of erdos_766.parts.ii (2026-11-27)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/8484"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 3 files: Erdos766.erdos_766.variants.minExtremalNumber_estimate, mo-258067 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/264558"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 6 files: Erdos766.erdos_766.parts.i, MoserWorm.mosers_worm_problem, mo-168079, mo-428503 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/263900"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 14 files: Erdos1048.erdos_1048.variants.pommerenke_ncard_components, Erdos1182.erdos_1182.variants.brandt, Erdos264.erdos_264.parts. (2026-12-07)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/224595"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős 766: parts.ii (f₁ strict monotonicity) has a short proof as formalized (2026-11-23)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/8201"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten 22 proofs including Ramsey bounds and the tree case of Meyniel’s conjecture (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/322218"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos766.erdos_766.parts.ii (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/167053"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos766.erdos_766.parts.ii (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/63080"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos766.erdos_766.parts.ii (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/21232"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos766.erdos_766.parts.ii (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/9389"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos766.erdos_766.variants.minExtremalNumber_strictMonoOn.R1.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/156127"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos766.erdos_766.variants.minExtremalNumber_strictMonoOn.R2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/116052"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos766.erdos_766.variants.minExtremalNumber_strictMonoOn.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/98025"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos766.erdos_766.variants.minExtremalNumber_strictMonoOn.R1.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/156501"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos766.erdos_766.variants.minExtremalNumber_strictMonoOn.R1.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/156326"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos766.erdos_766.variants.minExtremalNumber_strictMonoOn.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/106650"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems/766): link a formal proof of the Dirac–Erdős bound (2026-11-19)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/8091"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems/766): add Erdős Problem 766 (2026-10-08)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/6964"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 766 (2025-10-09)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/930"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-766-erd-s-problem-766-149f99d5: Vibe Mathing single-problem candidate research: Erdős Problem #766",
+   "url": "https://github.com/vibemathing/problem-um-ep-766-erd-s-problem-766-149f99d5"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Erdős Problem 766: the Dirac–Erdős bound",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20766"
+  }
+ ],
+ "failed_sources": {}
+}
