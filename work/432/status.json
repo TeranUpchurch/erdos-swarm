@@ -1,0 +1,166 @@
+{
+ "problem": 432,
+ "verdict": "BLOCKED",
+ "checked_at": "2026-12-23T13:50:35Z",
+ "blocks": [
+  {
+   "source": "lefttosolve",
+   "level": "claimed",
+   "text": "Left to Solve erdos-432: pending",
+   "url": "https://lefttosolve.com/p/erdos-432"
+  }
+ ],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-12, jacksundaynature (Lean submission, Claude Opus 5.5); amtamaddon (reduction R1) (Three coprime sumset bounds · Lean check): For every admissible pair the checked formal target gives S(x)≤π(x). One pair gives eventual growth at least a constant times (log x/log log x)². For each subpolynomial F≥1, some pair depending on F reaches F(x) infinitely often. Left to Solve accepted the Lean check; statement correspondence and no",
+   "url": "https://lefttosolve.com/p/erdos-432"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-28, Asaka-Astronage with OpenAI Codex (Special case or related result): For every ω(x)→∞, claims an unconditional infinite coprime grid A+B with at least x/(log x)^ω(x) sums up to x along an unbounded subsequence. One may take B among the odd squares.",
+   "url": "https://github.com/Asaka-Astronage/erdos-432"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-06-23, S. Lee (manuscript), @SpicyTrading (Lean statement), @jacksundaynature (Lean proof, with Claude Code and co-authored commit credit to Claude Fable 5.2) (Bound report): For coprime sumsets of infinite positive-integer sets, S(x)≤π(x), and one pair attains S(x)≫(log x/log log x)^2 for all large x. For each subpolynomial F≥1, another pair attains S(x)≥F(x) at arbitrarily large x.",
+   "url": "https://github.com/lsngchl/Erdos432"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report , Cinna Davis, with OpenAI Codex (Bound report): For every prescribed subpolynomial F(x)≥1 there is one pair of infinite sets forming a coprime grid and satisfying |(A+B)∩[1,x]|≥F(x) at every sufficiently large x.",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/blob/66011b0f/docs/research-results/straus-coprime-sumset/README.md"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős 432: add solved variants for finite coprime sumsets (2026-12-19)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/10802"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Review: erdos-432 — Substitutes three unrefereed comment bounds for open-ended Erdos #432 density ask (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/issues/267160"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 432 (2025-10-05)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/729"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems): formalize problem 432 (2026-10-08)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/6959"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-432 (2026-12-09)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/240830"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Proof: erdos-432.R1.H2.R1.H1 (2026-12-20)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/328498"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Proof: erdos-432.R1.H2.R1.H2 (2026-12-20)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/328500"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-432 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/262202"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000432: register Lean formalization (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3387"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-432.R1.H1 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/265679"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 22 files: Bugeaud08.problem_10_8.variants.exceptional_set_dimH_zero.R1.H1.R3.H1, Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R2 (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/312862"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-432.R1.H2 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/265892"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-432.R1 (2026-12-11)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/260070"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: External results for the catalogue: Solved Conjectures proofs, counterexamples, and partial results (2026-12-08)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/issues/225838"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: erdos-432 (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/169911"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Straus’s coprime sumset problem (2026-11-26)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/841"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo lsngchl/Erdos432: Erdos #432",
+   "url": "https://github.com/lsngchl/Erdos432"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-432-erd-s-problem-432-d04d3540: Vibe Mathing single-problem candidate research: Erdős Problem #432",
+   "url": "https://github.com/vibemathing/problem-um-ep-432-erd-s-problem-432-d04d3540"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo unmovablard51862/erdos-432: Lean 4 formalization of partial results on Erdős problem 432",
+   "url": "https://github.com/unmovablard51862/erdos-432"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Asaka-Astronage/erdos-432: A working preprint and finite checks for pairwise coprime sumsets in Erdős Problem 432.",
+   "url": "https://github.com/Asaka-Astronage/erdos-432"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo f3rnandomoreno/erdos-432-two-row-coprime-grids: Erdős Problem 432: exact two-row coprime-grid thresholds L_n for n <= 156 (partial result, AI-produced)",
+   "url": "https://github.com/f3rnandomoreno/erdos-432-two-row-coprime-grids"
+  }
+ ],
+ "failed_sources": {}
+}
