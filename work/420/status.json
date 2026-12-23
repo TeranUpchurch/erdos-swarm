@@ -1,0 +1,201 @@
+{
+ "problem": 420,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T13:50:38Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Density of factorial-divisor ratios for monotone logarithmic shifts by Plasma AI",
+   "url": "https://erdosledger.com/problems/420"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-12, Skyler Niedzielski (formalization) (Variants): Lean-checked scope · The registered proof bundle includes log frequently lt two, rankin frequently lt two.",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-12-000038&version=1"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2026_10_23_plasma_ai.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/arithmetic_functions/E0420/claims/2026_10_23_plasma_ai.md"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos420.erdos_420.variants.pow_four_ninths: solved",
+   "url": "https://lefttosolve.com/p/Erdos420.erdos_420.variants.pow_four_ninths"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos420.erdos_420.variants.log_frequently_lt_two: solved",
+   "url": "https://lefttosolve.com/p/Erdos420.erdos_420.variants.log_frequently_lt_two"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos420.erdos_420.variants.rankin_frequently_lt_two: solved",
+   "url": "https://lefttosolve.com/p/Erdos420.erdos_420.variants.rankin_frequently_lt_two"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_420.variants.log_frequently_lt_two solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/420.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_420.variants.rankin_frequently_lt_two solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/420.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_420.variants.pow_four_ninths solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/420.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 1 files: Erdos420.erdos_420.variants.pow_four_ninths.R1.H2.R2.H1.R1.H2 (2026-12-02)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/179739"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 16 files: Erdos420.erdos_420.parts.iii.R2.H2.R1, Erdos420.erdos_420.parts.iii.R2.H2.R1.H1, Erdos5.erdos_5.variants.hildebrand_maier_ (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/280409"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 19 files: Erdos420.erdos_420.parts.i.R2.H2.R1, Erdos420.erdos_420.parts.i.R2.H2.R1.H1, Erdos456.erdos_456.parts.i.R2.H2.R1, Erdos456 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277413"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 20 files: Erdos420.erdos_420.parts.ii.R2.H2.R1, Erdos420.erdos_420.parts.ii.R2.H2.R1.H1, Erdos535.erdos_535.variants.first_open_case (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/278927"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 22 files: Erdos420.erdos_420.parts.ii.R1.H1.R1, Erdos420.erdos_420.parts.ii.R1.H1.R1.H1, Erdos542.erdos_542.variants.one_add_little_ (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/280624"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos420.erdos_420.parts.ii.R2.H1 (2026-12-02)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/176888"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos420.erdos_420.parts.iii.R2.H1 (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/174908"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos420.erdos_420.parts.i.R2.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/159433"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos420.erdos_420.parts.iii.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/103580"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: Erdos420.erdos_420.parts.ii.R1.H2.R1, Erdos420.erdos_420.parts.ii.R1.H2.R1.H2, Erdos423.erdos_423.R3.H2.R1, Erdos423.erdos (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/281157"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos420.erdos_420.parts.i.R1.H1.R1.H1 (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/164968"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos420.erdos_420.parts.i.R1.H1.R1.H1 (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/164967"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos420.erdos_420.parts.i.R1.H1.R1.H1 (2026-12-02)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/178602"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: Erdos420.erdos_420.parts.i, arxiv-2607.05997, arxiv-2309.16252, FeitThompsonPrimeConjecture.feit_thompson_ (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292436"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: arxiv-2604.05938, PartitionParity.parkin_shanks, Erdos849.erdos_849, Erdos420.erdos_420.parts.iii (+14 mor (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292332"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 16 verified Lean 4 files: opg-approximation-ratio-for-maximum-edge-disjoint-paths-problem, Erdos942.erdos_942, Erdos714.erdos_714, B (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/291159"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: Erdos101.erdos_101.R3.H2.R3.H2.R1.H2.R4.H2, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1. (2026-12-07)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/223124"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1, Erdos1052.erdos_1052.R1.H2.R (2026-12-07)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/223403"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 82 files: Erdos1053.erdos_1053.variants.guy.R1.H3.R1.H2.R1, Erdos1053.erdos_1053.variants.guy.R1.H3.R1.H2.R1.H2, Erdos1065.erdos_106 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/282386"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(Palomar): link PALOMAR-2026-12-12-000038 (`DensityRamseyQuantumAndCyclesI`, 29 theorems) (2026-12-13)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/10431"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo plasma-ai/erdos-420: Progress on Erdős Problem #420.",
+   "url": "https://github.com/plasma-ai/erdos-420"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-420-erd-s-problem-420-b4851f51: Vibe Mathing single-problem candidate research: Erdős Problem #420",
+   "url": "https://github.com/vibemathing/problem-um-ep-420-erd-s-problem-420-b4851f51"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Asymptotic Density, Ramsey Theory, Bondy Longest Cycles, and Catalytic Majorization",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20420"
+  }
+ ],
+ "failed_sources": {}
+}
