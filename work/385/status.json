@@ -1,0 +1,280 @@
+{
+ "problem": 385,
+ "verdict": "BLOCKED",
+ "checked_at": "2026-12-23T20:04:04Z",
+ "blocks": [
+  {
+   "source": "ledger",
+   "level": "claimed",
+   "text": "Ledger claim (claimed, proved, conditional): Tao's conditional answer through gaps between semiprimes by Terence Tao",
+   "url": "https://erdosledger.com/problems/385"
+  }
+ ],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-02, Contributed by Aafi Khan Malek (no human authorship claimed) (Almost-all version): Reports F(n) − n ∼ √n outside a density-zero set, including a Lean argument. The pointwise questions are separate.",
+   "url": "https://hexagonmath.org/abs/2612.00213v1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-02, Aafi Khan Malek (Preprint): “Erdős Problems #385 and #430: the size of F(n) − n for almost all n”",
+   "url": "https://zenodo.org/records/24746267"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Contributed by Meng Tong (no human authorship claimed) (Quantitative almost-all estimate): Reports F(n) − n > (1 − (log n)^(−κ))√n outside O(N/(log N)^A) exceptions for fixed κ,A > 0. Credits Malek’s earlier density-one result.",
+   "url": "https://hexagonmath.org/abs/2611.01517v2"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Stretched-Exponential Concentration on Primorial Progressions”",
+   "url": "https://zenodo.org/records/24721152"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Related preprint): “Stretched-Exponential Concentration of Witness Counts on Primorial Multiples”",
+   "url": "https://zenodo.org/records/24705771"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “A Sharp Interval Threshold for the Poisson Law of Least-Prime-Factor Witnesses”",
+   "url": "https://zenodo.org/records/24701666"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “A Sharp Interval-Length Threshold for the Poisson Law of Composite Witnesses”",
+   "url": "https://zenodo.org/records/24701652"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Related preprint): “A Uniform Lower Bound for Most Primorial Multiples”",
+   "url": "https://zenodo.org/records/24701550"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-30, Yi Yu · AI-assisted pipeline (Related preprint): “a Poisson law for composite witnesses with least prime factor in (y,2y], and an almost-all lower bound for F(n)”",
+   "url": "https://zenodo.org/records/24698533"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2024_08_19_tao.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/arithmetic_functions/E0385/claims/2024_08_19_tao.md"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 149 files: Erdos323.erdos_323.parts.ii.R1.H2.R3, Erdos323.erdos_323.parts.ii.R1.H2.R3.H1, Erdos324.erdos_324.R1.H2.R1, Erdos324.erdo (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277134"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 23 files: Erdos1052.erdos_1052.R48.H2.R1, Erdos1052.erdos_1052.R48.H2.R1.H1, Erdos1057.erdos_1057.variants.agp_lower_bound.R2.H2.R1, (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/270413"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Erdos1052.erdos_1052.R2.H2.R1.H2.R2.H2.R1.H2.R1.H2.R2.H4.R1.H1 Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2. (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/263683"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten composite witness and inverse totient chain proofs (2026-12-23)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/337550"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: Erdos971.erdos_971, arxiv-1804.02776, arxiv-1807.02955, Erdos478.erdos_478 (+14 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292316"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 16 verified Lean 4 files: Erdos1109.erdos_1109, riemannZeta.distinct_prop_lt, Erdos1085.erdos_1085.variants.upper_d3, Constant6a.c6a (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/290533"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős 385: record the fixed-threshold density-zero variant (2026-11-30)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/8763"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 1 files: Erdos385.erdos_385.parts.ii.R2.H1 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/203649"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos385.erdos_385.parts.ii.R2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/116094"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos385.erdos_385.variants.lb.R2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/115787"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos385.erdos_385.parts.ii.R2.H1 (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/170383"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos385.erdos_385.variants.lb.R2.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/117687"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos385.erdos_385.parts.ii.R2.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/117591"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos385.erdos_385.parts.ii.R2.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/159975"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos385.erdos_385.variants.lb.R2.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/159786"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos385.erdos_385.variants.lb.R1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/5551"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos385.erdos_385.parts.ii.R1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/5004"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos385.erdos_385.parts.i.R1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/4823"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [batch] 4 files: Erdos101.erdos_101.R1.H1.R1.H1.R1.H2.R3.H3.R3.H2, Erdos101.erdos_101.R7.H2.R2.H2.R2.H2.R1.H2, Erdos1204.erdos_1204.parts.i. (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/171916"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000385: Lean formalization — prime sum permutation (2026-09-21)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/2552"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-385-erd-s-problem-385-96d9ae45: Vibe Mathing single-problem candidate research: Erdős Problem #385",
+   "url": "https://github.com/vibemathing/problem-um-ep-385-erd-s-problem-385-96d9ae45"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Aafimalek/erdos-385-almost-all: Lean 4 proofs that the questions of Erdős Problem 385 hold for almost all n",
+   "url": "https://github.com/Aafimalek/erdos-385-almost-all"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo backlands420/erdos-385-430-sqrt-margin: ",
+   "url": "https://github.com/backlands420/erdos-385-430-sqrt-margin"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo rolottr/erdos-430-385-dirichlet-families: Erdős Problems #385 and #430, both open: a Dirichlet family of primes p with F(p + 1) ≥ p + 1 + H, the exact value F(q² + 1) = q² + q, limsup (F(n) − n)/√n = 1 and the #430–#385(i) bridge, Lean 4 kern",
+   "url": "https://github.com/rolottr/erdos-430-385-dirichlet-families"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem \\#385: Stretched-Exponential Concentration of Witness Counts on Primorial Multiples",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24705770"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem \\#385: Stretched-Exponential Concentration of Witness Counts on Primorial Multiples",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24705771"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 385: A Sharp Interval Threshold for the Poisson Law of Least-Prime-Factor Witnesses",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701665"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 385: A Sharp Interval Threshold for the Poisson Law of Least-Prime-Factor Witnesses",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701666"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 385: A Sharp Interval-Length Threshold for the Poisson Law of Composite Witnesses",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701651"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 385: A Sharp Interval-Length Threshold for the Poisson Law of Composite Witnesses",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701652"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem \\#385(ii): A Uniform Lower Bound for Most Primorial Multiples",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701549"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem \\#385(ii): A Uniform Lower Bound for Most Primorial Multiples",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701550"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-11-30: Erdos Problem \\#385: a Poisson law for composite witnesses  with least prime factor in (y,2y], and an almost-all lower bound for F(n)",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24698533"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-11-30: Erdos Problem \\#385: a Poisson law for composite witnesses  with least prime factor in (y,2y], and an almost-all lower bound for F(n)",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24698532"
+  }
+ ],
+ "failed_sources": {}
+}

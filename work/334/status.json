@@ -1,0 +1,159 @@
+{
+ "problem": 334,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T20:04:01Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Balog's bound with exponent 4 over 9 root e for two smooth summands by A. Balog",
+   "url": "https://erdosledger.com/problems/334"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-04, Yi Yu · AI-assisted pipeline (Preprint): “Erdős Problem 334 Holds in Certain Intervals Around Odd Powers”",
+   "url": "https://zenodo.org/records/24805184"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-03, Yi Yu · AI-assisted pipeline (Preprint): “Erdős's Smooth-Sum Conjecture Holds in Specified Intervals Around Large Perfect Powers”",
+   "url": "https://zenodo.org/records/24803223"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-21, Contributed by Will Howe, Grant Huffman, Jensen Kohlmeyer, Liam Kruer (no human authorship claimed) (Smooth summands): Reports two positive N^ε-smooth summands for all sufficiently large N, for each ε > 0. Accompanies JSP-000277.",
+   "url": "https://hexagonmath.org/abs/2611.00787v1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-14, Will Howe, Grant Huffman, Jensen Kohlmeyer and Liam Kruer · submitted by @Ghuffy1 (Solution and Lean): Open PR. The authors ask for review of the fixed-exponent formulation.",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/5586"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-09-18, Submitted by @firesh (Mathematical result): Open PR · Submitted as “record the source, the published bounds and an independent audit”.",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/1036"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1989_09_01_balog.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/arithmetic_functions/E0334/claims/1989_09_01_balog.md"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős Problem 334 (2025-07-29)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/494"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems): add 334 with smooth-sum bounds (2026-10-05)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/6865"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: JSP-000277 (Erdős #334): record the source, the published bounds and an independent audit (2026-09-18)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/1036"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: JSP-000277: fixed-exponent theorem, proof references and scope review (2026-11-14)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/5586"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 5 files: erdos-334.R1.H2.R1, oeis-a247278.R1.H2.R1, oeis-a248626.R1.H2.R1, oeis-a283450.R1.H2.R1, oeis-a290012.R1.H1.R1 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/286536"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős–Graham prime progression conjecture (2026-12-02)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/1232"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000334: register Lean formalization (2026-09-21)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/2731"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-334.R1.H1 (2026-12-07)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/222658"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-334.R1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/133518"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: Erdos971.erdos_971, arxiv-1804.02776, arxiv-1807.02955, Erdos478.erdos_478 (+14 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292316"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-334 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/1186"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [infra] Mark Green59.green_59 and erdos-334 as solved (settled elsewhere) (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/317289"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Solved elsewhere report for Green #59 (Green59.green_59) (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/issues/55377"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 32 files: Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3, Erdos1152.erdos_1152.R2.H1, Erdos388.erdos_388.R1.H1.R2.H1,  (2026-12-07)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/219975"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(GreensOpenProblems/59): add Green's Open Problem 59 (2026-11-09)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/7868"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-334-erd-s-problem-334-98985f75: Vibe Mathing single-problem candidate research: Erdős Problem #334",
+   "url": "https://github.com/vibemathing/problem-um-ep-334-erd-s-problem-334-98985f75"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Ghuffy1/erdos-334: Fixed-exponent smooth-summand theorem for Erdos 334, mathematical paper and checked formal proof.",
+   "url": "https://github.com/Ghuffy1/erdos-334"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo firesh/erdos334-smooth-summands-audit: Independent audit of Erdos problem #334 (= JSP-000277): proofs, programs and certificates for the sum-of-two-smooth-numbers problem",
+   "url": "https://github.com/firesh/erdos334-smooth-summands-audit"
+  }
+ ],
+ "failed_sources": {}
+}
