@@ -1,0 +1,201 @@
+{
+ "problem": 414,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T20:12:36Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (claimed, proved, partial): Mian and Siddique's certificate that all pairs below 10^8 coalesce by Ibrahim Mian, Shayaan Siddique",
+   "url": "https://erdosledger.com/problems/414"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-09-14, Elie Szczupak (Special case or related result): Shows that an orbit in the residue class 2 mod 4 stays there until it reaches a value 2u² with u odd. Until then the halved orbit follows m↦m+τ(m) on odd m; the orbit of 1 reportedly spends 97.8% of its first 560,000 steps in this class.",
+   "url": "https://zenodo.org/records/22757690"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-09-14, Elie Szczupak (Special case or related result): Claims all starts below 10^16 lie in one component via merging of 38 frontier trajectories; an independent forward pass checks all starts through 10^9.",
+   "url": "https://doi.org/10.5281/zenodo.22757689"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-09-14, Elie Szczupak (Preprint): “Erdős Problem #414 (n + τ(n)): structural lemmas, a bound on the number of trajectories, and computations to 10^16”",
+   "url": "https://zenodo.org/records/22757690"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-06-16, Eric Li (Bound report): Bounds the number R(X) of global connected components meeting [1,X] by log X+2γ+O(X^(−1/4)). For square-crossing overshoot sets Eₖ, gives (9/4)K+O(1)≤∑_{k≤K}|Eₖ|≪K(log K)³ and higher fixed moment bounds. The first-moment improvement to K(log K)² needs the extra HQE hypothesis.",
+   "url": "https://arxiv.org/abs/2606.17926v1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-04-16, Nobuki Fujimoto (Related manuscript): “Box-Counting Dimension of Iterative Integer Orbits: A D-FUMT8 Fractal Classification”",
+   "url": "https://zenodo.org/records/19600264"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2026_09_14_mian_siddique.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/arithmetic_functions/E0414/claims/2026_09_14_mian_siddique.md"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 2 files: Erdos414.erdos_414.R2.H2.R1, oeis-a249964.R1.H2.R1 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/271477"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 2 files: Erdos414.erdos_414.R1.H2.R1.H2.R1.H1.R1, oeis-a350400.R1.H1.R1.H4.R1.H1.R1 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/278023"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 20 files: Erdos414.erdos_414.R1.H2.R1.H2.R1.H2.R1.H1, Erdos414.erdos_414.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1, OeisA234809.conjecture.R1.H2 (2026-12-21)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/332523"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 4 files: Erdos414.erdos_414.R1.H2.R1.H1.R1, OeisA2326.conjecture1.R1.H2.R1, oeis-a006370.R2.H1.R1, oeis-a069360.R1.H1.R1 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/275915"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 20 files: CollatzConjecture.collatz_conjecture.R1.H1.R1.H1.R2.H1, Erdos1135.erdos_1135.R1.H1.R3.H1, Erdos1135.erdos_1135.R1.H2.R2.H4 (2026-12-21)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/332273"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 3 files: Erdos1052.erdos_1052.R2.H2.R1.H3.R1.H2.R2.H1.R1.H2.R1, Erdos1160.erdos_1160.variants.sum.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R1,  (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/276441"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 3 files: Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H2.R1, Erdos396.erdos_396.R2.H2.R2.H2.R1.H2.R1.H2.R1.H2. (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/276357"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Four blue endpoint cases of Green14.W_3_15 and an Erdős 414 reduction (2026-12-17)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/308300"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 16 verified Lean 4 files: Erdos1109.erdos_1109, riemannZeta.distinct_prop_lt, Erdos1085.erdos_1085.variants.upper_d3, Constant6a.c6a (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/290533"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 20 files: CollatzConjecture.collatz_conjecture.R3.H1.R1.H2.R1.H2.R1.H1, CollatzConjecture.collatz_conjecture.R3.H1.R4.H2.R1.H2.R1.H1 (2026-12-21)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/330021"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 37 files: Erdos414.erdos_414.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1, OeisA229969.conjecture_1.R1.H1, mo-300832.R1.H1, mse-1464339.R1.H1, mse- (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/323657"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 34 files: arxiv-1805.12297, arxiv-1809.05975.R1.H1, arxiv-2103.02115, arxiv-2205.03760, Erdos101.erdos_101.R1.H2.R1.H2.R3.H2.R3.H3.R (2026-12-17)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/308301"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1, Erdos1052.erdos_1052.R1.H2.R (2026-12-20)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/326039"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos414.erdos_414.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/285911"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 3 shorter proofs: Erdos414 range steps (generic checker) (2026-12-05)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/195444"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos414.erdos_414.R2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/88291"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos414.erdos_414.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/83854"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos414.erdos_414.R3 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/116318"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos414.erdos_414.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/71853"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos414.erdos_414.R2.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/115976"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-414-erd-s-problem-414-f71a9d58: Vibe Mathing single-problem candidate research: Erdős Problem #414",
+   "url": "https://github.com/vibemathing/problem-um-ep-414-erd-s-problem-414-f71a9d58"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo PatrickGartside/erdos-414: ",
+   "url": "https://github.com/PatrickGartside/erdos-414"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo ibrahimmian36/hastatus: Kernel-checked frontier certificates for Erdős Problem 414 (orbits of n + τ(n))",
+   "url": "https://github.com/ibrahimmian36/hastatus"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Hyp6666/erdos-414-spiro: Analytic bounds, Lean proofs, and finite certificates for Erdős problem 414 and the divisor-successor graph.",
+   "url": "https://github.com/Hyp6666/erdos-414-spiro"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo MARKUS-LEARNING/erdos-414-squares: ",
+   "url": "https://github.com/MARKUS-LEARNING/erdos-414-squares"
+  }
+ ],
+ "failed_sources": {}
+}
