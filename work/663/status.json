@@ -1,0 +1,177 @@
+{
+ "problem": 663,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T14:20:29Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-19, Nicolas Fernando Martini (Growing block length): The registered counterexample rules out the upper estimate (1+o(1)) log n for all functions k(n) ≥ 2 with k(n) = o(log n). The original question fixes k in advance.",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000156&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-17, Nicolas Fernando Martini (Special case or related result): Disproves the stronger variant that q(n,k(n)) ≤ (1+o(1)) log n for every eventually ≥2 function k(n)=o(log n). The fixed-k question stays open.",
+   "url": "https://github.com/rolottr/erdos-663-growing-k"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-07-28, Patrick White with Claude (Erdős Problem a Day) (Special case or related result): For k=2 the first n with q(n,2)>199 is 68979941211663467981891685180356798343731381481900118460455756739438, at which q(n,2)=211. The report enumerates 2^46 prime allocations by a meet-in-the-middle CRT algorithm.",
+   "url": "https://www.erdosproblemaday.com/report/663"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_663.variants.growing_k solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/663.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: proof(Erdos663.erdos_663.R1.H1): prove Erdos663.erdos_663.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/112671"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 14 verified Lean 4 files: wp-are-the-nim-sequences-of-all-finite-octal-games-eventually-periodic, Erdos789.erdos_789.variants.sq_isB (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/290457"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős Problem 457: add the upper bound q(n, log n) ≤ (1 + o(1)) (log n)² (2026-12-01)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/8901"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 22 files: Erdos501.erdos_501.R1.H2.R1, Erdos501.erdos_501.R1.H2.R1.H1, Erdos517.erdos_517.R1.H2.R1, Erdos517.erdos_517.R1.H2.R1.H1,  (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/280180"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 40 proofs (2026-12-03)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/186660"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems/663): mark the growing-k variant as disproved (2026-12-19)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/10878"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [batch] 1 files: Erdos663.erdos_663.R1.H2.R1.H1 (2026-12-03)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/186408"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos663.erdos_663.R1.H2.R1.H2.R1.H1 (2026-12-23)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/339934"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos663.erdos_663.R2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/117849"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos663.erdos_663.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/73225"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos663.erdos_663.R2.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/129666"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos663.erdos_663.R2.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/164027"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos663.erdos_663.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/91715"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős 663: mark the growing-k variant as disproved (2026-12-19)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/10877"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos663.erdos_663.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/90875"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos663.erdos_663.R1.H2.R1.H1 (2026-12-05)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/197310"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos663.erdos_663.R1.H2.R1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/140659"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 10 files: Erdos390.erdos_390.R1.H2.R1.H1, Erdos560.erdos_560.variants.conlon_fox_wigderson.R1.H2.R1.H1, Erdos572.erdos_572.R1.H3.R1. (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/192480"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 13 files: Erdos396.erdos_396.R1.H2.R3.H2.R2.H2.R1.H3.R2.H2.R1.H2.R1.H1, Erdos396.erdos_396.R2.H2.R1.H2.R3.H3.R3.H1, Erdos396.erdos_3 (2026-12-02)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/179408"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [batch] 124 files: Erdos210.erdos_210.variants.green_tao_odd.R2.H2.R1.H1.R1, Erdos210.erdos_210.variants.green_tao_odd.R2.H2.R1.H1.R1.H3, Er (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/285793"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-663-erd-s-problem-663-7032b3d5: Vibe Mathing single-problem candidate research: Erdős Problem #663",
+   "url": "https://github.com/vibemathing/problem-um-ep-663-erd-s-problem-663-7032b3d5"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo PalomarArchive/rolottr--erdos-663-growing-k--96e450db2b31: Palomar archive copy of rolottr/erdos-663-growing-k (preserved commits only)",
+   "url": "https://github.com/PalomarArchive/rolottr--erdos-663-growing-k--96e450db2b31"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo rolottr/erdos-663-growing-k: Lean 4 formalization disproving the growing_k variant of Erdős Problem #663",
+   "url": "https://github.com/rolottr/erdos-663-growing-k"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Disproof of the growing-k variant of Erdős Problem #663",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20663"
+  }
+ ],
+ "failed_sources": {}
+}
