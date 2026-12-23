@@ -1,0 +1,273 @@
+{
+ "problem": 70,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T08:54:59Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Erdős and Rado's triple relation for the real line by P. Erdös, R. Rado",
+   "url": "https://erdosledger.com/problems/70"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-11, nyapicom (formalization) (Related theorem): Lean-checked scope · The Erdős–Rado partition relation 𝔠 → (ω + n, 4)³₂ (Erdős Problem 70)",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-11-000051&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-03, Yi Yu · AI-assisted pipeline (Preprint): “Erdős Problem #70 Holds Under a Finite-Tree Hypothesis”",
+   "url": "https://zenodo.org/records/24803113"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-03, Yi Yu · AI-assisted pipeline (Preprint): “A Triple-Colouring Dichotomy Without Infinite Bad Cliques A Restricted Variant of Erdős Problem #70”",
+   "url": "https://zenodo.org/records/24766501"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-03, Yi Yu · AI-assisted pipeline (Preprint): “Erdős Problem 70 Holds Under a Local Fubini-Smallness Hypothesis”",
+   "url": "https://zenodo.org/records/24766454"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu, directing an AI-assisted proof (Proposed result): For a σ-ideal on the reals containing the countable sets, assumes that for each fixed pair at least one of its two color sections above the pair belongs to the ideal. Reports that every ideal-positive set then contains either a red set of any prescribed countable order type β or a blue set of any fi",
+   "url": "https://zenodo.org/records/24701878"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Erdős Problem #70 Holds When Split Pairs Omit a Countable Clique Type”",
+   "url": "https://zenodo.org/records/24733383"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Erdős Problem 70 Holds Under a Local Finite-Partition Condition Modulo a σ-Ideal”",
+   "url": "https://zenodo.org/records/24733355"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Erdos Problem 70: The \\((2,4)\\){(omega times 2, 4)”",
+   "url": "https://zenodo.org/records/24701878"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-27, Ming-Chih Kao (formalization) (Related theorem): Lean-checked scope · Erdős–Rado partition relation 𝔠 → (ω + n, 4)³ for the real line (Erdős Problem 70, variant)",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000043&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-09-22, Public solver 5GbAbH…dns1nj (Ordinal partition · (ω·2, 4)): Lean passed. Bounty declined. The review identifies the relation as a consequence of a 1991 theorem of Milner and Prikry.",
+   "url": "https://conjectures.io/results/81f38614-217d-4eef-aadf-d3fd9d62a8d0"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1956_09_01_erdos_rado.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/set_theory/E0070/claims/1956_09_01_erdos_rado.md"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos70.erdos_70.variants.erdos_rado: solved",
+   "url": "https://lefttosolve.com/p/Erdos70.erdos_70.variants.erdos_rado"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos70.erdos_70.variants.omega_times_two_four: solved",
+   "url": "https://lefttosolve.com/p/Erdos70.erdos_70.variants.omega_times_two_four"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos70.erdos_70.variants.omega_one: solved",
+   "url": "https://lefttosolve.com/p/Erdos70.erdos_70.variants.omega_one"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_rado solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/70.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks omega_three solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/70.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos70.erdos_70.R3.H1 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/269622"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 3 files: Erdos466.erdos_466.variants.sarkozy, Erdos660.erdos_660.variants.altman_planar, Erdos70.erdos_70.variants.erdos_rado (2026-12-09)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/241026"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 19 files: Erdos420.erdos_420.parts.i.R2.H2.R1, Erdos420.erdos_420.parts.i.R2.H2.R1.H1, Erdos456.erdos_456.parts.i.R2.H2.R1, Erdos456 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277413"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 files: shorter proofs for DeterminantalConjecture, Erdos500, Erdos70, OeisA160324, arxiv-2402 and 12 more (2026-12-10)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/242136"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 10 files (2026-12-20)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/325221"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 16 verified Lean 4 files: Bugeaud61.problem_10_61, Erdos562.erdos_562, Erdos1106.erdos_1106.parts.ii, ErdosMoser.erdos_moser_conject (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/290593"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems/70): mark omega_one solved and link the formal proof (2026-10-14)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/7296"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Link Palomar proofs for Erdős 1166, 70, 1130 and 1129 variants (2026-11-28)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/8513"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten 22 proofs including Ramsey bounds and the tree case of Meyniel’s conjecture (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/322218"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: ErdosProblems/70: Unsourced `erdos_70.variants.omega_one` is tagged `research open` but is refutable in ZFC (2026-09-24)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/6550"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos70.erdos_70.R2.H1 (2026-12-23)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/338262"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos70.erdos_70.R2.H1 (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/323592"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos70.erdos_70.R2 (2026-12-09)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/241644"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos70.erdos_70.R3 (2026-12-09)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/230963"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos70.erdos_70.R3 (2026-12-08)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/228105"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos70.erdos_70.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/95601"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos70.erdos_70.R1.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/144428"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos70.erdos_70.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/95629"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [Erdos70.erdos_70.variants.omega_times_two_four.R2.H2] (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/204954"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos70.erdos_70.variants.omega_one (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/129103"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo nyapicom/erdos70-erdos-rado: Lean 4 proof of the Erdős–Rado partition relation 𝔠 → (ω + n, 4)³₂ (Erdős Problem 70)",
+   "url": "https://github.com/nyapicom/erdos70-erdos-rado"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-70-erd-s-problem-70-06cde43b: Vibe Mathing single-problem candidate research: Erdős Problem #70",
+   "url": "https://github.com/vibemathing/problem-um-ep-70-erd-s-problem-70-06cde43b"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo jrusakie/erdos70-real-orders: Erdős Problem #70: (ω·2+1, n)³ for every real order and every uncountable set of reals; every β for definable colourings (partial results, with proofs and referee reports)",
+   "url": "https://github.com/jrusakie/erdos70-real-orders"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: The Erdős–Rado partition relation 𝔠 → (ω + n, 4)³₂ (Erdős Problem 70)",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%2070"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Erdős–Rado partition relation 𝔠 → (ω + n, 4)³ for the real line (Erdős Problem 70, variant)",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%2070"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 70: The \\((2,4)\\){(omega times 2, 4)",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701877"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 70: The \\((2,4)\\){(omega times 2, 4)",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701878"
+  }
+ ],
+ "failed_sources": {}
+}

@@ -1,0 +1,111 @@
+{
+ "problem": 62,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T08:54:57Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-17, Scott Brown (Presencis Ltd) (Special case or related result): Reports a Lean counterexample to the large-girth variant: one ℵ₁-chromatic host omits an explicit finite 4-chromatic graph of arbitrarily prescribed girth.",
+   "url": "https://github.com/Presencis-com/erdos-62-large-girth-disproof"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-07-27, Erdős Problem a Day, unsigned working report (Special case or related result): Gives a finite common 4-chromatic subgraph for every pair of canonical finite-order shift graphs on infinite ordered bases. Gives the first finite base sizes supporting a 4-chromatic shift graph for shift orders 1 through 5 as 4, 9, 21, 85, 8574.",
+   "url": "https://www.erdosproblemaday.com/report/62"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: chore(ErdosProblems/62): link the Palomar entry for `erdos_62.variants.large_girth` (2026-12-22)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/11352"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Add Erdős Problem 62 (2026-09-25)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/6597"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000062: Lean formalization — Sidon set in finite interval ($1000) (2026-09-25)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/4459"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős Problem 62: uncountably infinite chromatic number yet no common infinite subgraphs? (2025-06-30)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/275"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: erdos-62 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/35670"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000062: Complete Paper and Kernel-Verified Lean 4 Formalization of Erdos Sidon Sets (2026-09-25)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/4540"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000062: register Lean formalization (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3036"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 62 (2026-07-19)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/4468"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-62 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/3624"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 15 verified Lean 4 files: wp-erdos-conjecture-on-arithmetic-progressions, MagicSquares.exists_magic_square_squares, Erdos75.erdos_75 (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/290386"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Irrationality of the dyadic prime series (2026-12-01)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/1229"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-62-erd-s-problem-62-2bab8763: Vibe Mathing single-problem candidate research: Erdős Problem #62",
+   "url": "https://github.com/vibemathing/problem-um-ep-62-erd-s-problem-62-2bab8763"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo jrusakie/erdos62-partial-results: Partial results on Erdős Problem #62 (common 4-chromatic subgraphs of aleph_1-chromatic graphs): proofs, verification code, independent reviews. Does not settle the problem.",
+   "url": "https://github.com/jrusakie/erdos62-partial-results"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo PalomarArchive/Presencis-com--erdos-62-large-girth-disproof--603dfa4e54cb: Palomar archive copy of Presencis-com/erdos-62-large-girth-disproof (preserved commits only)",
+   "url": "https://github.com/PalomarArchive/Presencis-com--erdos-62-large-girth-disproof--603dfa4e54cb"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Disproof of Erdős Problem 62 (Large-Girth Variant, Erdős 1987): Aleph-1 chromatic graphs omitting large-girth 4-chromatic subgraphs",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%2062"
+  }
+ ],
+ "failed_sources": {}
+}
