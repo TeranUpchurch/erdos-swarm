@@ -1,0 +1,135 @@
+{
+ "problem": 568,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:21:53Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-11, Daniil Demin (Proposed result): If R(G,Kₙ)≤An², claims R(G,H)≤8·10⁵ A^(3/2)m√v ln(6e√A m) for an m-edge H on v≥2 vertices without isolates. For d-degenerate H also claims ≤1.6·10⁶ A d v ln²(2e√A d) when d≥1. If deleting s vertices from G leaves a Ramsey size-linear graph, claims O_G(m^(2−(2/3)^s)) under the same clique hypothesis.",
+   "url": "https://zenodo.org/records/25081176"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-11, Daniil Demin (Preprint): “Subquadratic Bounds for Erdős Problem #568, Improved Bounds for Erdős Problem #567, and Logarithmic Savings in Clique-Graph Ramsey Numbers”",
+   "url": "https://zenodo.org/records/25081176"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 1993-12, Paul Erdős, Ralph J. Faudree, Cecil C. Rousseau and Richard H. Schelp (Published size-linear Ramsey bound for sparse connected targets): If a fixed connected graph G has p vertices and at most p+1 edges, there is a constant C depending on G such that the ordinary two-color off-diagonal vertex Ramsey number R(G,H) is at most Cm for every H with m edges and no isolated vertices. This gives the desired conclusion for a restricted family",
+   "url": "https://doi.org/10.1017/S096354830000078X"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 1977-03, Václav Chvátal (The tree hypothesis follows from the tree–clique formula): For any tree Tₙ on n vertices and clique K_g, Chvátal gives R(K_g,Tₙ)=1+(g−1)(n−1). Since any fixed g-vertex graph G is a subgraph of K_g, this implies R(G,Tₙ)≤1+(g−1)(n−1), uniformly over the tree. Thus the tree hypothesis in #568 is automatic for fixed G. This does not show that the quadratic cliq",
+   "url": "https://onlinelibrary.wiley.com/doi/10.1002/jgt.3190010118"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos568.erdos_568.R1.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/157698"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos568.erdos_568.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/112986"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos568.erdos_568.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/110984"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 14 files: CarmichaelTotient.carchimaelTotient_bound.R1.H1.R1.H1, Erdos560.erdos_560.variants.conlon_fox_wigderson.R1.H2.R1.H2.R1.H1, (2026-12-23)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/339263"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 16 verified Lean 4 files: Erdos1109.erdos_1109, riemannZeta.distinct_prop_lt, Erdos1085.erdos_1085.variants.upper_d3, Constant6a.c6a (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/290533"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 82 files: Erdos1053.erdos_1053.variants.guy.R1.H3.R1.H2.R1, Erdos1053.erdos_1053.variants.guy.R1.H3.R1.H2.R1.H2, Erdos1065.erdos_106 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/282386"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos568.erdos_568.R2.H1 (2026-12-22)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/336907"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos568.erdos_568.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/86692"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos568.erdos_568.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/116320"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos568.erdos_568.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/110892"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: feat(ErdosProblems): 568 (2026-01-10)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/1607"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 568 (2025-10-06)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/797"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős–Faudree–Rousseau–Schelp’s Ramsey size-linearity problem (2026-11-28)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/1148"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-568-erd-s-problem-568-e19522e7: Vibe Mathing single-problem candidate research: Erdős Problem #568",
+   "url": "https://github.com/vibemathing/problem-um-ep-568-erd-s-problem-568-e19522e7"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Javilop/erdos-568-clique-test: A four-thirds clique test for Ramsey size linearity. A partial result on Erdős #568 with Lean 4 proofs of the ordering lemma and exponent schedules.",
+   "url": "https://github.com/Javilop/erdos-568-clique-test"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-11: Subquadratic Bounds for Erdős Problem #568, Improved Bounds for Erdős Problem #567, and Logarithmic Savings in Clique-Graph Ramsey Numbers",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.25081176"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-11: Subquadratic Bounds for Erdős Problem #568, Improved Bounds for Erdős Problem #567, and Logarithmic Savings in Clique-Graph Ramsey Numbers",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.25081175"
+  }
+ ],
+ "failed_sources": {}
+}

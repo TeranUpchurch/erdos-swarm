@@ -1,0 +1,219 @@
+{
+ "problem": 560,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:22:02Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-04, Skyler Niedzielski (formalization) (Strict size-Ramsey bounds checked): The verified historical bounds for the monochromatic size Ramsey number of Kₙ,ₙ are strictly above n²2ⁿ/60 for n≥6 (Erdős–Rousseau) and strictly below (3/2)n³2ⁿ for n≥1 (Erdős–Faudree–Rousseau–Schelp and Nešetřil–Rödl). The bounds differ by a factor of order n; neither determines the exact value.",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-04-000084&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Erdős Problem #560 Has an Exact Answer Under Two Vertex-Deletion Degree Conditions”",
+   "url": "https://zenodo.org/records/24722927"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Related preprint): “An Exact Size-Ramsey Number for Hosts with a Matching Outside \\(2n\\) Vertices”",
+   "url": "https://zenodo.org/records/24706222"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “The Exact Size-Ramsey Number of \\(K_{n,n\\) for Hosts with Vertex Cover at Most \\(2n\\)”",
+   "url": "https://zenodo.org/records/24701791"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-17, Conlon, Fox and Wigderson (published lemma); Grand Challenge Labs (reconstruction and auxiliary checks) (Off-diagonal lower-bound reconstruction, not the diagonal case): The report reconstructs an off-diagonal size-Ramsey lower bound strictly above st·2^s/100 for K_(s,t), for integers s≥2 and t≥s+2. Its revised count for a host with q edges bounds non-induced copies by (4e²q/st)^t rather than the published 8e² factor. The report records 36,168 finite tests and twelv",
+   "url": "https://grandchallenge.ai/MATH-PROGRAMME/erdos/proof-verification-0560/"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos560.erdos_560.variants.lower_bound: solved",
+   "url": "https://lefttosolve.com/p/Erdos560.erdos_560.variants.lower_bound"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos560.erdos_560.variants.upper_bound: solved",
+   "url": "https://lefttosolve.com/p/Erdos560.erdos_560.variants.upper_bound"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_560.variants.lower_bound solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/560.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_560.variants.upper_bound solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/560.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 2 files: Erdos560.erdos_560, Green92.green_92 (2026-12-11)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/260815"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 7 files: Erdos1000.erdos_1000.variants.limsup_eq_one, Erdos500.erdos_500, Erdos552.erdos_552.parts.i, Erdos560.erdos_560.variants.lo (2026-12-07)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/223921"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos560.erdos_560.variants.conlon_fox_wigderson.R1.H1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/8105"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 14 files: CarmichaelTotient.carchimaelTotient_bound.R1.H1.R1.H1, Erdos560.erdos_560.variants.conlon_fox_wigderson.R1.H2.R1.H2.R1.H1, (2026-12-23)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/339263"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 10 shorter proofs (Erdos problems) (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/214268"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems/560): link Lean proofs of `lower_bound` and `upper_bound` (2026-12-01)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/8982"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 1 files: Erdos560.erdos_560.variants.conlon_fox_wigderson.R1.H2.R1.H1 (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/190705"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos560.erdos_560.variants.upper_bound (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/162120"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos560.erdos_560.variants.lower_bound (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/137250"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos560.erdos_560.variants.upper_bound (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/45243"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos560.erdos_560.variants.upper_bound (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/1379"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos560.erdos_560.variants.conlon_fox_wigderson.R1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/6691"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos560.erdos_560.variants.upper_bound (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/1487"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos560.erdos_560.variants.lower_bound (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/1016"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 10 files: Erdos390.erdos_390.R1.H2.R1.H1, Erdos560.erdos_560.variants.conlon_fox_wigderson.R1.H2.R1.H1, Erdos572.erdos_572.R1.H3.R1. (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/192480"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 2 step proofs from jhkchan (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/190634"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 7 proofs (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/190602"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos560.erdos_560.variants.conlon_fox_wigderson.R1.H2.R1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/145856"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos560.erdos_560.variants.upper_bound (shorter proof) (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/14211"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos560.erdos_560.variants.conlon_fox_wigderson.R1.H2.R1.H1 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/204836"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-560-erd-s-problem-560-81cdb9b8: Vibe Mathing single-problem candidate research: Erdős Problem #560",
+   "url": "https://github.com/vibemathing/problem-um-ep-560-erd-s-problem-560-81cdb9b8"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Extremal Graph Theory, Diameter-Critical Graphs, and Size Ramsey Numbers (Erdős #560, #742, #1010, #1079)",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20560"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem \\#560: An Exact Size-Ramsey Number for Hosts with a Matching Outside \\(2n\\) Vertices",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24706221"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem \\#560: An Exact Size-Ramsey Number for Hosts with a Matching Outside \\(2n\\) Vertices",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24706222"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 560: The Exact Size-Ramsey Number of \\(K_{n,n\\) for Hosts with Vertex Cover at Most \\(2n\\)",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701790"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 560: The Exact Size-Ramsey Number of \\(K_{n,n\\) for Hosts with Vertex Cover at Most \\(2n\\)",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701791"
+  }
+ ],
+ "failed_sources": {}
+}
