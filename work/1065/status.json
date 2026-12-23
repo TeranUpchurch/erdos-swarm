@@ -1,0 +1,141 @@
+{
+ "problem": 1065,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T14:46:31Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-02, Adam Henriksson (Research lead): Under infinitely many Erdős–Lacampagne–Selfridge exceptions, finitely many second-kind prime starts and eventual log g(k) ≫ k/log k, each sufficiently large exceptional index reportedly yields ≫ k Sophie Germain primes q, hence primes 2q+1.",
+   "url": "https://zenodo.org/records/24762701"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 4 files: Erdos1065.erdos_1065.parts.i.R2.H1, oeis-a059958.R1.H2.R1.H1.R1.H2, oeis-a084743.R1.H1, oeis-a084746.R1.H1 (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/312579"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 149 files: Erdos1052.erdos_1052.R12.H2.R1, Erdos1052.erdos_1052.R12.H2.R1.H1, Erdos1052.erdos_1052.R12.H3.R2, Erdos1052.erdos_1052.R (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277107"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 149 files: Erdos1052.erdos_1052.R12.H2.R1, Erdos1052.erdos_1052.R12.H2.R1.H1, Erdos1052.erdos_1052.R12.H3.R2, Erdos1052.erdos_1052.R (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277096"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 3 files: oeis-a279144.R1.H2.R3.H2.R1.H2.R2, Erdos1065.erdos_1065.parts.i.R2.H2.R1, oeis-a350755.R1.H2.R1.H1.R1 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/272968"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 9 files: Arxiv.2406.10319.pittel_hyperbola_threshold.R1.H1.R1.H2, Erdos1065.erdos_1065.parts.i.R2.H3, Erdos307.erdos_307.R3.H2, Erdo (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/203681"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: Erdos420.erdos_420.parts.i, arxiv-2607.05997, arxiv-2309.16252, FeitThompsonPrimeConjecture.feit_thompson_ (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292436"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: arxiv-2604.05938, PartitionParity.parkin_shanks, Erdos849.erdos_849, Erdos420.erdos_420.parts.iii (+14 mor (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292332"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 82 files: Erdos1053.erdos_1053.variants.guy.R1.H3.R1.H2.R1, Erdos1053.erdos_1053.variants.guy.R1.H3.R1.H2.R1.H2, Erdos1065.erdos_106 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/282386"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1065.erdos_1065.parts.i.R2.H3 (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/314292"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [batch] 2 files: Erdos1065 seed and iteration steps (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/193658"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 9 step proofs from jhkchan (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/193676"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [batch] 40 files: Erdos1003.erdos_1003.R2.H1, Erdos1003.erdos_1003.R2.H3, Erdos1055.erdos_1055.R1.H3, Erdos1065.erdos_1065.parts.i.R2.H1, Er (2026-12-05)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/195330"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1065.erdos_1065.parts.i.R2.H3 (2026-12-07)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/220523"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1065.erdos_1065.parts.i.R2.H1 (2026-12-07)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/220466"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos1065.erdos_1065.parts.ii.R2.H1 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/206766"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 5 files: Erdos1065.erdos_1065.parts.ii.R2.H1, oeis-a086920.R1.H1, Erdos349.erdos_349.variants.floor_3_halves_even.R2.H1, Erdos1072.e (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/193662"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 6 files: Erdos1065.erdos_1065.parts.ii.R2.H1, Erdos349.erdos_349.variants.floor_3_halves_even.R2.H1, Gilbreath.gilbreath_conjecture. (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/204028"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1065.erdos_1065.parts.i.R2 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/160725"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1065.erdos_1065.parts.ii.R2 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/160789"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1065.erdos_1065.parts.ii.R2.H3 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/202628"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-1065-erd-s-problem-1065-b9aaffa5: Vibe Mathing single-problem candidate research: Erdős Problem #1065",
+   "url": "https://github.com/vibemathing/problem-um-ep-1065-erd-s-problem-1065-b9aaffa5"
+  }
+ ],
+ "failed_sources": {}
+}
