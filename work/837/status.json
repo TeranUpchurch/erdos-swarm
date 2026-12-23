@@ -1,0 +1,105 @@
+{
+ "problem": 837,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:40:59Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-18, Abraham Ledesma Márquez (Bound report): Reports a non-jump for simple 3-uniform hypergraphs strictly between 0.24041767916534952185943923 and 0.24041767916534952185943924, a second near 0.24258045, infinitely many near 0.2425857, and disjoint open intervals of non-jumps accumulating from the right near 0.24310448.",
+   "url": "https://zenodo.org/records/25370845"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-11, Cinna Davis, with OpenAI Codex (Special case or related result): Reports a 3-uniform non-jump between 0.33025 and 0.331, a nondegenerate interval of non-jumps inside (0.400,0.405), and a left-hand neighbourhood of 4/9, via finite chains of 3-graphs.",
+   "url": "https://itsdavis.com/solved-conjectures/results/liu-mubayi-nonjump/"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-03, József Balogh, Bernard Lidický, Florian Pfender, Jan Volec (Special case or related result): The broken tetrahedron Turán density theorem gives 2/7∈A₃ and (2/7,8/27)∩A₃=∅ by the standard blow-up argument.",
+   "url": "https://hexagonmath.org/pdf/2612.00285v2"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-09, Benedict Randall Shaw (Special case or related result): Theorem 1.3 proves that 6(5√5−2)/121≈0.4552 is a non-jump for ordinary 3-uniform hypergraphs, so this density is outside A₃.",
+   "url": "https://doi.org/10.1016/j.ejc.2026.104400"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-07-27, Erdős Problem a Day (Patrick White with Claude); Paul Erdős (embedding theorem) (Low-density membership below the 2/9 boundary): For hypergraph sequences whose orders tend to infinity, the report shows A₃∩[0,2/9)={0}. Erdős’s complete-partite embedding theorem supplies increasingly large balanced complete tripartite 3-graphs in any sequence of positive lower density. Their densities tend to 2/9, and every subgraph whose order",
+   "url": "https://erdosproblemaday.com/report/837#:~:text=positive%20density%20forces"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-07, Patrick White and Claude (Erdős Problem a Day working report) · original theorem by Rahil Baber and John Talbot (Record update): The proof of Baber–Talbot Theorem 1.1 gives the upper jump interval endpoint α*=(189+15√5)/961≈0.23157234096, excluded, in place of the rounded upper endpoint 0.2316. Their Frankl–Rödl criterion has a strict inequality.",
+   "url": "https://www.erdosproblemaday.com/report/837"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-05-25, Xizhi Liu, Oleg Pikhurko (Special case or related result): Theorem 1.1 puts a terminal interval [1−δ₃,1] inside the ordinary Turán density spectrum of possibly infinite forbidden 3-graph families. Consequently [1−δ₃,1) is disjoint from A₃.",
+   "url": "https://arxiv.org/html/2605.25914v1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-05-13, Xizhi Liu, Dhruv Mubayi (Special case or related result): Proves that 4/9 is a non-jump for 3-uniform hypergraphs, which excludes 4/9 from A₃.",
+   "url": "https://arxiv.org/abs/2605.13567"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 7 files: Erdos805.erdos_805.parts.i, Erdos837.erdos_837, mo-219695, mo-228261, mo-353374 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/261249"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős 837: `erdos_837.answer` must contain 1 (2026-12-09)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/9956"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: docs(ErdosProblems/837): note that α = 1 is a degenerate weak jump (2026-12-09)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/9955"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 837 (2025-10-11)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/969"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős endpoint jump conjecture for 4-graphs and 3-graphs (1075 and 837) (2026-12-11)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/1383"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Mubayi’s non-jump interval question in small uniformities 5–9 (2026-12-11)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/1413"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-837-erd-s-problem-837-4ec9ae7a: Vibe Mathing single-problem candidate research: Erdős Problem #837",
+   "url": "https://github.com/vibemathing/problem-um-ep-837-erd-s-problem-837-4ec9ae7a"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo AbrahamCete/erdos-837-lean: Kernel-verified Lean 4 formalization of 3-uniform hypergraph non-jumps below 2/7 and open intervals of non-jumps (Erdős #837)",
+   "url": "https://github.com/AbrahamCete/erdos-837-lean"
+  }
+ ],
+ "failed_sources": {}
+}
