@@ -1,0 +1,183 @@
+{
+ "problem": 201,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:05:42Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-19, Yasser · building on Riddell (Three exact finite values): The checked equality G₃(14) = G₃(15) = G₃(16) = 7 combines a guarantee for every 14-element set of integers with a 16-element witness. This treats three finite cases of the growth question.",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000281&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-15, Orton Thorpe (repository contributor) (Proposed result): Reports R₃(N) ≤ N exp(−c(log N/(log log N)²)^(1/4)) for some absolute c>0 and all large N. The upper bound also holds for G₃(N) by G₃(N)≤R₃(N).",
+   "url": "https://hexagonmath.org/abs/2612.02381v1"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_201.variants.G_le_R solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/201.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_201.variants.comparison solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/201.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_201.variants.G_three_five solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/201.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_201.variants.R_three_five solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/201.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_201.variants.strict_inequality solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/201.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_201.variants.R_three_fourteen solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/201.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_201.variants.G_three_fourteen solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/201.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems/201): link a proof of the Komlós–Sulyok–Szemerédi comparison (2026-12-20)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/10989"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems): add Erdős Problem 201 (2026-10-01)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/6767"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000201: Lean formalization — gaps between sums of two squares (2026-09-21)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/2596"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 201 (2025-07-16)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/420"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-201.R1 (2026-12-20)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/327255"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000201: register Lean formalization (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3346"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000188: Lean formalization of the trivial inequality G_k(N) <= R_k(N) for AP-free subsets, with R_3(5) = 4 and G_3(5) <= 3 (Erdős #201,  (2026-09-17)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/499"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: catalog: record Lean formalization for JSP-000201 (2026-09-20)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/2154"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-201 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/2972"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 16 verified Lean 4 files: Bugeaud61.problem_10_61, Erdos562.erdos_562, Erdos1106.erdos_1106.parts.ii, ErdosMoser.erdos_moser_conject (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/290593"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-201-erd-s-problem-201-11fd1f88: Vibe Mathing single-problem candidate research: Erdős Problem #201",
+   "url": "https://github.com/vibemathing/problem-um-ep-201-erd-s-problem-201-11fd1f88"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo PalomarArchive/yaser92--erdos-201--2cc3439cba02: Palomar archive copy of yaser92/erdos-201 (preserved commits only)",
+   "url": "https://github.com/PalomarArchive/yaser92--erdos-201--2cc3439cba02"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo yaser92/erdos-201: Lean 4 formalization of Erdős Problem 201: G₃(14) = G₃(15) = G₃(16) = 7",
+   "url": "https://github.com/yaser92/erdos-201"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo PalomarArchive/rolottr--erdos-201-three-ap-ratio--2ef2e541aa03: Palomar archive copy of rolottr/erdos-201-three-ap-ratio (preserved commits only)",
+   "url": "https://github.com/PalomarArchive/rolottr--erdos-201-three-ap-ratio--2ef2e541aa03"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo backlands420/erdos-201-separations: Erdos 201: 25 more values of N with G_3(N) < R_3(N) (partial result)",
+   "url": "https://github.com/backlands420/erdos-201-separations"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo backlands420/erdos-201-four-term: Erdos 201: explicit N with G_4(N) < R_4(N), four-term progressions (partial result)",
+   "url": "https://github.com/backlands420/erdos-201-four-term"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo rolottr/erdos-201-three-ap-ratio: Lean 4 kernel-verified uniform k=3 lower bounds (1242209/5120000 and 31/128) for Erdős Problem #201",
+   "url": "https://github.com/rolottr/erdos-201-three-ap-ratio"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Erdős Problem #201: uniform k = 3 lower bounds 1242209/5120000 and 31/128 for G 3 N / R 3 N",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20201"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Progression-free subsets of arbitrary sets of integers (Komlós, Sulyok and Szemerédi; Erdős Problem 201)",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20201"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Erdős Problem 201: G₃(14) = G₃(15) = G₃(16) = 7",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20201"
+  }
+ ],
+ "failed_sources": {}
+}

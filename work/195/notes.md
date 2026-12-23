@@ -5,3 +5,5 @@ All 4-APs die except: z tiny (earlier block), z-d in one of the last two blocks,
 So suffices LEMMA: for all Z,R there is c:Z->{0,1}, c=0 on [-R,R], c=1 off a finite set, s.t. for |z|<=Z, d!=0,
  z+d<z+2d  =>  not c(z+d)=c(z+2d)!=c(z-d).   (testing by SAT: sat1.py)
 Single-threshold-per-class-and-sign colourings fail (hand argument).
+RESULT: that LEMMA is FALSE: UNSAT for Z=4,R=20 (E=400) already even with free node orientations (sat2.py). Next: allow extra finite layers (sat3.py),
+order: [L2] p [L1] S [R1] q, each layer with own orientation of the bit tree; q must be outermost on its side.
