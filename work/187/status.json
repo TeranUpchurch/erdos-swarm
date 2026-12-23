@@ -1,0 +1,196 @@
+{
+ "problem": 187,
+ "verdict": "BLOCKED",
+ "checked_at": "2026-12-23T08:58:59Z",
+ "blocks": [
+  {
+   "source": "lefttosolve",
+   "level": "claimed",
+   "text": "Left to Solve erdos-187: pending",
+   "url": "https://lefttosolve.com/p/erdos-187"
+  }
+ ],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Beck's upper bound of (1 + o(1)) log_2 d on Cohen's function by József Beck",
+   "url": "https://erdosledger.com/problems/187"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (claimed, proved, partial): Erdős's linear upper bound f(d) < cd on Cohen's function by P. Erdős",
+   "url": "https://erdosledger.com/problems/187"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-11, Cinna Davis and OpenAI Codex (project curators) (Cohen’s logarithmic question): A proposed two-colouring keeps every monochromatic progression of large step d to length O(log d / log log d).",
+   "url": "https://itsdavis.com/solved-conjectures/results/erdos-187-cohen/"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-10, Adam Henriksson (mathematical manuscript with AI assistance), OpenAI Codex (Lean formalization) (Special case or related result): Claims an exact compactness-based finite-word criterion for admissible length functions and shows that even nondecreasing, unbounded, slowly varying admissible profiles have no eventual-big-O maximal member within that class.",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/5738"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-10, Submitted by @adkn-ox (Solution and Lean): Open PR · Submitted as “Admissible progression lengths for Erdős #187”.",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/5738"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-07-27, Patrick White with Claude (Anthropic), Erdős Problem a Day (Special case or related result): Reports exact scale-local constants Δ₂,…,Δ₆=2,4,11,44,226, where Δₖ is the least D forcing some difference at most D for a monochromatic k-term progression in every two-coloring of ℤ. Restriction to multiples of any m makes the same constants sharp for the multiplier of m.",
+   "url": "https://erdosproblemaday.com/report/187"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1973_01_01_erdos.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/ramsey_theory/E0187/claims/1973_01_01_erdos.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1980_11_01_beck.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/ramsey_theory/E0187/claims/1980_11_01_beck.md"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks monochromaticAP_above solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/187.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks constant_isAdmissible solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/187.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks exists_uniform_difference_bound solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/187.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks exists_admissible_tendsto solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/187.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems): add Erdős Problem 187 (2026-10-01)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/6766"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000187: Lean formalization — arithmetic progressions of primes (2026-09-23)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/4428"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Review: erdos-187 — main only conjoins already-known Beck (1980) and van der Waerden bounds, omitting the open growth-rate problem (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/issues/315130"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Review: erdos-187 — main only states already-known Beck (1980) and van der Waerden bounds, not the open problem (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/issues/213346"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 187 (2025-07-16)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/411"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Prove the coloring for Cohen's logarithmic question in Lean (2026-12-22)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/pull/2732"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000180 · Admissible progression lengths for Erdős #187 (2026-12-10)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/5738"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000187: record formalization status (no complete proof known) (2026-09-23)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/4322"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 1 files: erdos-187 (2026-12-02)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/182098"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-187 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/210507"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-187 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/129468"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 13 files: erdos-187, mo-143589, mo-181460, mo-256508, mo-263382, mo-317678, mo-324627, mo-381292, mo-394010, mo-415193, mo-448357, m (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/207450"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Give a sublogarithmic coloring for Cohen’s question in Erdős 187 (2026-12-11)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/pull/1453"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Cohen’s logarithmic question in Erdős #187 — one coloring for all large differences (2026-12-11)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/1404"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Publish 49 reviewed results in one batch (2026-12-13)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/pull/2069"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [batch] 200 proofs of statements and steps on main (2026-12-03)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/187111"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-187-erd-s-problem-187-1cf07caf: Vibe Mathing single-problem candidate research: Erdős Problem #187",
+   "url": "https://github.com/vibemathing/problem-um-ep-187-erd-s-problem-187-1cf07caf"
+  },
+  {
+   "source": "catalogues",
+   "level": "lead",
+   "text": "solved-conjectures catalogue: - **Cohen’s logarithmic question on monochromatic progressions.** For Erdős 187, one two-coloring achieves $`O(\\log d/\\log\\log d)`$ simultaneously for all sufficiently large common differences. No fixed positive multiple of $`\\log d`$ is guaranteed infinitely ",
+   "url": "https://raw.githubusercontent.com/1337isnot1337/solved-conjectures/main/CONTENTS.md"
+  }
+ ],
+ "failed_sources": {}
+}
