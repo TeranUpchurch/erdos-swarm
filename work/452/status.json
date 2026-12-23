@@ -1,0 +1,99 @@
+{
+ "problem": 452,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T20:18:39Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (claimed, proved, partial): A weighted-sieve upper bound for the longest run by Patrick White, Claude (Anthropic)",
+   "url": "https://erdosledger.com/problems/452"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Growing Runs of Integers with Few Prime Factors in Every Short Interval”",
+   "url": "https://zenodo.org/records/24705979"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “every interval of length x^{(1+o(1))/ x in [x,2x] contains integers with (n) n”",
+   "url": "https://zenodo.org/records/24703514"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2026_07_26_white.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/arithmetic_functions/E0452/claims/2026_07_26_white.md"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 6 files: Erdos452.erdos_452, Green97.green_97, mo-301748, mo-478543 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/261982"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Link problem 452 to OEIS A400378 (2026-10-30)",
+   "url": "https://github.com/teorth/erdosproblems/pull/516"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Add Erdős problem 452 (2026-05-27)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/4073"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000452: register Lean formalization (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3105"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Probelm 452 (2025-10-05)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/736"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-452-erd-s-problem-452-02e0333f: Vibe Mathing single-problem candidate research: Erdős Problem #452",
+   "url": "https://github.com/vibemathing/problem-um-ep-452-erd-s-problem-452-02e0333f"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo lean4human/L4H-20261217-010347-B526-Erdos452PrimeFactorRunsReachEveryLogPower: Lean4Human publication 5bgKOLiq6pHUqyLJTuvWtw",
+   "url": "https://github.com/lean4human/L4H-20261217-010347-B526-Erdos452PrimeFactorRunsReachEveryLogPower"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 452: Growing Runs of Integers with Few Prime Factors in Every Short Interval",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24705978"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 452: Growing Runs of Integers with Few Prime Factors in Every Short Interval",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24705979"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 452: every interval of length x^{(1+o(1))/ x in [x,2x] contains integers with (n) n",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24703513"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 452: every interval of length x^{(1+o(1))/ x in [x,2x] contains integers with (n) n",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24703514"
+  }
+ ],
+ "failed_sources": {}
+}
