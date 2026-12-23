@@ -1,0 +1,219 @@
+{
+ "problem": 244,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T19:55:07Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (claimed, proved, partial): Ding: positive lower density for almost every base and the golden ratio by Yuchen Ding",
+   "url": "https://erdosledger.com/problems/244"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Romanoff: positive lower density for every integer base by N. P. Romanoff",
+   "url": "https://erdosledger.com/problems/244"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-17, Rustam Salavatov, applying phase corrections of N. Tiruviluamala and D. Wright (Bound report): Reports C₄₅<0.4892527 for the prime-plus-power-of-two density constant, improving the preceding phase-corrected bound 0.489253455114. For all integers representable as p+b^k with k≥0, reports upper densities below 0.33318800, 0.37249070, 0.26222067, 0.28460728 and 0.25680440 at b=3,5,6,7,10 respecti",
+   "url": "https://zenodo.org/records/25341235"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-16, Rustam Salavatov. replay by Lluís Eriksson (Special case or related result): For C=2, claims lower density ≥0.11140885 of the prime-plus-power-of-two integers, with density normalized over all integers. A replay by the author of the earlier method reproduced the outward-rounded calculation.",
+   "url": "https://github.com/fortunto2/romanoff-c45/tree/ba21f643d211e0b240bec2d7deedebf6451361fc/certs/c45-lower"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-15, Skyler Niedzielski (formalization) (Variant): Lean-checked scope · The registered proof bundle includes Romanoff.",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000013&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-05, Yenni Guirous (Bound report): Claims lower density at least 1/(log C + 4) for almost every C>1 and at least 1/(log C + 1) under a prime-pair Hardy–Littlewood hypothesis uniform for shifts 0<h≤x. The exact density 1−exp(−1/log C) is conjectured.",
+   "url": "https://zenodo.org/records/24861786"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-05, Yenni Guirous (Related preprint): “Primes plus floor(y^k) for generic y: an exact pair-correlation law and the conjectural density 1 - e^{-1/log y}”",
+   "url": "https://zenodo.org/records/24861786"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yuchen Ding (Almost every base): Bounds lower density from below by 1/(log a + 9C₀/π²) for almost every real a > 1. The exceptional bases remain outside that estimate.",
+   "url": "https://arxiv.org/abs/2503.22700v6"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-07-26, Erdős Problem a Day (unsigned working report); Christian Ballot and Florian Luca (recurrence theorem) (Special case or related result): Positive lower density for every Pisot or Salem base C. The algebraic trace recurrence differs from floor(C^k) by bounded integer shifts; a finite union of translates transfers the positive lower density from the Ballot–Luca theorem.",
+   "url": "https://erdosproblemaday.com/report/244"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1934_12_01_romanoff.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/primes/E0244/claims/1934_12_01_romanoff.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2025_03_17_ding.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/primes/E0244/claims/2025_03_17_ding.md"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos244.erdos_244.variants.Romanoff: solved",
+   "url": "https://lefttosolve.com/p/Erdos244.erdos_244.variants.Romanoff"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_244.variants.Romanoff solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/244.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos244.erdos_244.R1.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/127015"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 21 files: Erdos1052.erdos_1052.R39.H2.R1, Erdos1052.erdos_1052.R39.H2.R1.H1, Erdos1209.erdos_1209.parts.iii.d.R1.H2.R1, Erdos1209.er (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/270631"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems/244): add Lean 4 formal proof for `erdos_244.variants.Romanoff` (2026-12-07)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/9542"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: erdos-1200, erdos-84, Erdos770.erdos_770.parts.ii, WeaklyFirstCountable.cardinalMk_le_continuum_of_weaklyF (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/290934"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos244.erdos_244.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/75789"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [batch] 1 files: Erdos244.erdos_244.variants.Romanoff (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/172591"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos244.erdos_244.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/96274"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos244.erdos_244.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/116067"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos244.erdos_244.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/76144"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos244.erdos_244.variants.Romanoff.R1.H2 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/148948"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos244.erdos_244.variants.Romanoff (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/3322"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos244.erdos_244.variants.Romanoff.R1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/2078"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos244.erdos_244.variants.Romanoff.R1.H2 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/150574"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos244.erdos_244.variants.Romanoff.R1.H2 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/29171"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos244.erdos_244.variants.Romanoff.R1.H2 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/3148"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos244.erdos_244.variants.Romanoff.R1.H1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/2488"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos244.erdos_244.variants.Romanoff.R1.H1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/2733"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos244.erdos_244.variants.Romanoff.R1.H1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/2455"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos244.erdos_244.variants.Romanoff.R1.H1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/2924"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos244.erdos_244.variants.Romanoff.R1.H1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/2587"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-244-erd-s-problem-244-982869c7: Vibe Mathing single-problem candidate research: Erdős Problem #244",
+   "url": "https://github.com/vibemathing/problem-um-ep-244-erd-s-problem-244-982869c7"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Analytic Number Theory, Domination, Equidistribution, and Lp Rogers-Shephard",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20244"
+  }
+ ],
+ "failed_sources": {}
+}
