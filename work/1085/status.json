@@ -1,0 +1,411 @@
+{
+ "problem": 1085,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T14:48:09Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): OpenAI's power saving for planar unit distances by OpenAI",
+   "url": "https://erdosledger.com/problems/1085"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, answered, partial): Swanepoel's exact unit-distance count in even dimensions six and above by Konrad J Swanepoel",
+   "url": "https://erdosledger.com/problems/1085"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (claimed, answered, partial): Brass's exact unit-distance count in dimension four by P. Brass",
+   "url": "https://erdosledger.com/problems/1085"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, answered, partial): Erdős and Pach's unit-distance count in odd dimensions five and above by P. Erdős, J. Pach",
+   "url": "https://erdosledger.com/problems/1085"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, answered, partial): Erdős's unit-distance count in even dimensions up to a constant by P. Erdös",
+   "url": "https://erdosledger.com/problems/1085"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, answered, partial): Erdős's asymptotic unit-distance count in dimension four and above by P. Erdős",
+   "url": "https://erdosledger.com/problems/1085"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-22, 1337isnot1337 with OpenAI Codex (Planar moment formulas): Expresses the planar maximum F(n) through rational moments, and through one Gaussian integral exponent g(n) with 3/2 ≤ n+g(n)−F(n) ≤ O(A/D), where A=n(n−1)/F(n) and D≥1. This gives no new growth bound, and the authors say the growth remains open.",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/pull/2769"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-17, Mark Vladimir Prizmic, with OpenAI Codex (Special case or related result): Reports exactly 72 unit distances at the planar 25-point maximum, assuming that the Artificial Wasteland intermediate enumeration is complete, with 159, 892 and 31 graph classes at orders 21, 22 and 23.",
+   "url": "https://zenodo.org/records/25303514"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-16, Brian Yu (spiderduckpig) (Bound report): The formal theorem gives an unbounded sequence of planar point-set sizes N with u(N)/N^1.048048→∞, improving the previous 1.04482417 exponent.",
+   "url": "https://github.com/spiderduckpig/planar-unit-distances-1048048/blob/8c5d817589d5ce0c64b8577347da6f4b0590650c/Solution.lean"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-16, Szemerédi and Trotter · Lean by Ryan Bethencourt (Classical planar upper bound checked with constant five): Every finite planar set S has at most 5|S|^(4/3) unit-distance pairs. This is a checked classical-scale bound and does not supersede the stronger exponent savings or resolve the exact planar order.",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000013&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-11, Paul Erdős and the Lenz construction · Lean by Drew Garman (Two classical unit-distance lower bounds checked): In the plane f₂(n)>n^(1+c/log log n) for some c>0 and all sufficiently large n. For d≥4, with p=⌊d/2⌋, the verified Lenz bound is f_d(n)≥((p−1)/(2p))n²−p/8. These are different dimensions and do not imply a fixed power saving in the planar lower exponent.",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-11-000002&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-09, Chucheng Xiang (Lean deposit): “Erdos Lean 4 Proofs: Machine-Checked Formalizations of Five Erdos Problem Variants (#162, #831, #891, #1085, #1087)”",
+   "url": "https://zenodo.org/records/25005460"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-05, Franciscus G. A. van den Berg (Related preprint): “The maximum number of unit distances among at most eleven points in space”",
+   "url": "https://zenodo.org/records/24850612"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-04, Kenneth Moore (Bound report): Explicit planar constructions give u₂(99)≥435, u₂(100)≥441, and u₂(1000)≥7751. Three-dimensional examples give u₃(51)≥273, u₃(52)≥282 and u₃(100)≥728.",
+   "url": "https://users.renyi.hu/~kjmoore/papers/unit_distance_paper.pdf"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-04, Kenneth Moore and Franciscus G. A. van den Berg (independent computations) (Bound report): For unrestricted point sets in R³, exact maxima at n=8,9,10,11,12 are respectively 18,22,27,31,35. Van den Berg checked Moore’s value for n=12 with 11,753 exact certificates and Moore’s analytic lemma for the one remaining candidate.",
+   "url": "https://users.renyi.hu/~kjmoore/papers/unit_distance_paper.pdf"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-28, Paul Erdős · Lean by Chucheng Xiang (High-dimensional leading coefficient checked): For each fixed d≥4, with p=⌊d/2⌋, the checked upper bound is f_d(n)≤((p−1)/(2p)+o(1))n². The Lenz lower bound matches the coefficient asymptotically. This says nothing new about the exact number at finite n, the plane, or dimension three.",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-28-000059&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-15, Yuda Chen, Yifei Wang (Bound report): The preprint gives a planar unit-distance lower bound Ω(n^1.041169920) for all sufficiently large n and a sequence with u(n)/n^1.0431722305539701→∞. It also gives the explicit upper bound O(n^(4/3−δ)) where δ=2^(−2^664)/514560000000.",
+   "url": "https://hexagonmath.org/2611.00452v1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2008-05-08, Konrad J. Swanepoel (Exact unit-distance maximum in fixed even dimensions d≥6): For fixed even d≥6 and all sufficiently large n depending on d, let p=d/2, r be the remainder of n on division by 4p, and T be the edge count of the balanced complete p-partite graph on n vertices. The exact maximum number of unordered unit-distance pairs is T+n−r for 0≤r<p, T+n−p for p≤r<3p, and T+",
+   "url": "https://arxiv.org/html/0707.0213"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 1999, Peter Brass and Paul van Wamelen (Exact four-dimensional maximum for every n≥5): For every n≥5, the maximum number of unordered unit-distance pairs among n points in ℝ⁴ is ⌊n²/4⌋+n if 8 divides n or 10 divides n, and ⌊n²/4⌋+n−1 otherwise. Van Wamelen’s formula completes Brass’s determination. The n≥10 restriction in the introduction refers to the extremal structure, not this num",
+   "url": "https://emis.de/ft/10958#page=3"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1960_01_01_erdos.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/distance_problems/E1085/claims/1960_01_01_erdos.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1967_01_01_erdos.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/distance_problems/E1085/claims/1967_01_01_erdos.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1990_09_01_erdos_pach.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/distance_problems/E1085/claims/1990_09_01_erdos_pach.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1997_01_01_brass.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/distance_problems/E1085/claims/1997_01_01_brass.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2007_07_02_swanepoel.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/distance_problems/E1085/claims/2007_07_02_swanepoel.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2026_10_06_openai.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/distance_problems/E1085/claims/2026_10_06_openai.md"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos1085.erdos_1085.variants.lower_d3: solved",
+   "url": "https://lefttosolve.com/p/Erdos1085.erdos_1085.variants.lower_d3"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos1085.erdos_1085.variants.upper_d2: solved",
+   "url": "https://lefttosolve.com/p/Erdos1085.erdos_1085.variants.upper_d2"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos1085.erdos_1085.variants.lower_d2: solved",
+   "url": "https://lefttosolve.com/p/Erdos1085.erdos_1085.variants.lower_d2"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos1085.erdos_1085.variants.upper_d4_erdos: solved",
+   "url": "https://lefttosolve.com/p/Erdos1085.erdos_1085.variants.upper_d4_erdos"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos1085.erdos_1085.variants.lower_d4_lenz: solved",
+   "url": "https://lefttosolve.com/p/Erdos1085.erdos_1085.variants.lower_d4_lenz"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos1085.erdos_1085.variants.upper_lower_d5_odd: solved",
+   "url": "https://lefttosolve.com/p/Erdos1085.erdos_1085.variants.upper_lower_d5_odd"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_1085.variants.lower_d2 solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1085.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_1085.variants.upper_d2 solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1085.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_1085.variants.lower_d3 solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1085.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_1085.variants.lower_d4_lenz solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1085.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_1085.variants.upper_d4_erdos solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1085.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_1085.variants.upper_lower_d5_odd solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1085.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 3 files: Erdos1178.erdos_1178.R3, Erdos1085.erdos_1085.variants.upper_d3.R2, Erdos151.erdos_151.R3.H2.R1 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/274774"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: chore(ErdosProblems): note page drift on erdos_1085.variants.lower_d2 (2026-11-21)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/8123"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems/1085): prove lower_d4_lenz (2026-11-26)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/8347"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 16 verified Lean 4 files: Erdos1109.erdos_1109, riemannZeta.distinct_prop_lt, Erdos1085.erdos_1085.variants.upper_d3, Constant6a.c6a (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/290533"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems/1085): link verified Lean 4 proof for erdos_1085.variants.upper_d2 (2026-12-07)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/9417"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten 24 proofs including two parts of Erdős 205 and packing bounds (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/322375"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten 40 proofs including Erdős 805, Erdős 915 and Green 27 (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/323411"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten 32 proofs including Erdős 88, Erdős 91 and both Erdős 875 bounds (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/323637"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten 48 proofs including the two Erdős 357 bounds and Erdős 627 (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/323560"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: chore(ErdosProblems/1085): link the Palomar entry for `erdos_1085.variants.lower_d2`, `erdos_1085.variants.lower_d4_lenz` (2026-12-11)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/10243"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems/1085): link Palomar formal proof PALOMAR-2026-12-16-000013 (upper_d2) (2026-12-16)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/10664"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [batch] 10 shorter proofs (Erdos problems) (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/204382"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1085.erdos_1085.variants.lower_d3 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/140613"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1085.erdos_1085.variants.lower_d2 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/139471"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1085.erdos_1085.variants.upper_d4_erdos (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/174601"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1085.erdos_1085.variants.lower_d4_lenz (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/14940"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos1085.erdos_1085.variants.lower_d3 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/3256"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1085.erdos_1085.variants.upper_d3.R1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/143814"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1085.erdos_1085.variants.lower_d4_lenz (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/142550"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1085.erdos_1085.variants.lower_d3 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/3190"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-1085-erd-s-problem-1085-df12cad9: Vibe Mathing single-problem candidate research: Erdős Problem #1085",
+   "url": "https://github.com/vibemathing/problem-um-ep-1085-erd-s-problem-1085-df12cad9"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo PalomarArchive/BeaconLight-Research--palomar-erdos-1085--51606e405f42: Palomar archive copy of BeaconLight-Research/palomar-erdos-1085 (preserved commits only)",
+   "url": "https://github.com/PalomarArchive/BeaconLight-Research--palomar-erdos-1085--51606e405f42"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo BeaconLight-Research/palomar-erdos-1085: Lean 4 / Mathlib formalization of Erdos Problem 1085 lower bounds (lower_d2 and lower_d4_lenz) for the Palomar Registry",
+   "url": "https://github.com/BeaconLight-Research/palomar-erdos-1085"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo PalomarArchive/rbethencourt--erdos-1085-unit-distances-proof--bc57661c0589: Palomar archive copy of rbethencourt/erdos-1085-unit-distances-proof (preserved commits only)",
+   "url": "https://github.com/PalomarArchive/rbethencourt--erdos-1085-unit-distances-proof--bc57661c0589"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo rolottr/erdos-1085-unit-distances: Preprint and exact rational checker for Erdős Problem #1085: u_3(n) <<_eps n^{103/69+eps} via two-scale polynomial partitioning",
+   "url": "https://github.com/rolottr/erdos-1085-unit-distances"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo rbethencourt/erdos-1085-unit-distances-proof: ",
+   "url": "https://github.com/rbethencourt/erdos-1085-unit-distances-proof"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo f3rnandomoreno/erdos-1085-unit-distances-2d-plus-1: Erdős Problem 1085: unit distances among 2d+1 points in R^d, f_d(2d+1) = 2d^2 - 4 for d >= 4 (partial result, AI-produced)",
+   "url": "https://github.com/f3rnandomoreno/erdos-1085-unit-distances-2d-plus-1"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Formalization of Erdős Problem #1085 Planar Unit-Distance Upper Bound (Spencer–Szemerédi–Trotter O(n^{4/3})) in Lean 4",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%201085"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Erdős Problem 1085: Planar and High-Dimensional Unit-Distance Lower Bounds",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%201085"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Erdős Problem 1085: High-Dimensional Unit-Distance Upper Bound (d ≥ 4)",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%201085"
+  }
+ ],
+ "failed_sources": {}
+}
