@@ -68,7 +68,15 @@ class Pipeline(unittest.TestCase):
         swarm.stage()
         self.assertEqual(swarm.active, {})
         swarm.ACTIVE.write_text(json.dumps({**beat, "at": 0}))
-        self.assertIn("NOT RUNNING", "\n".join(swarm.view()))
+        log = swarm.WORK / "63" / "solver.log.jsonl"
+        log.parent.mkdir(parents=True, exist_ok=True)
+        log.write_text(json.dumps({"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Read", "input": {"file_path": "notes.md"}}]}}))
+        self.assertIn("Read: notes.md", "\n".join(swarm.view()))
+        real, swarm.from_logs = swarm.from_logs, lambda: []
+        try:
+            self.assertIn("NOT RUNNING", "\n".join(swarm.view()))
+        finally:
+            swarm.from_logs = real
     def test_publish(self):
         import subprocess
         bare = HOME / "remote.git"
