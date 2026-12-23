@@ -1,0 +1,117 @@
+{
+ "problem": 1157,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:46:38Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (claimed, answered, partial): Chao, Huang and Liu's leading constants at the integer exponents by Ting-Wei Chao, Xinqi Huang, Hong Liu",
+   "url": "https://erdosledger.com/problems/1157"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-19, ahrazzle (Math0 submission) (Claimed exact three- and four-edge packing thresholds): For nonnegative integer t, the submitted three-edge family with w=10+15t and u=1+t has packing number 6 on 20+35t≤v≤22+35t and 7 on 23+35t≤v≤23+38t. The four-edge family with w=6+20t and u=1+t reports packing number 6 at v=9+35t and first reaches at least 7 at v=10+35t. The translation to the hyperg",
+   "url": "https://github.com/Foundation-0/math0/pull/205"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-17, Peiwei Wu and Qian Peng (Bound report): Version 1.2 reports a Lean proof of the finite upper bound (3/8)C(n,2) for 3-graphs forbidding both 8 triples on at most 10 vertices and ℓ triples on at most ℓ+1 vertices for 2≤ℓ≤7. It also formalizes the asymptotic reduction back to ordinary (10,8)-freeness, giving limsup f^(3)(n;10,8)/n²≤3/16.",
+   "url": "https://zenodo.org/records/25315799"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-13, Qiankun Liu, Chunxiang Wang (Special case or related result): Reports f₃(n;10,8)=(3/16+o(1))n², settling the Pikhurko–Sun conjecture for eight triples spanning at most ten vertices. The upper bound matches Pikhurko and Sun’s construction.",
+   "url": "https://arxiv.org/abs/2612.20709v1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu (Proposed result): For k=n−2, r≥3, n≥8r and ⌊3n/r⌋−5≤d=binom(n−2,r)−s+1≤⌊4n/r⌋−8, claims the exact Turán number binom(n,r)−(d+7) if r(d+7)≤3n+C(r), and binom(n,r)−(d+8) otherwise, with C(4b+j)=13b+(0,1,5,9)ⱼ.",
+   "url": "https://zenodo.org/records/24731049"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Erdős Problem 1157 Has an Exact Formula in a Restricted k=n−2 Regime”",
+   "url": "https://zenodo.org/records/24731076"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Erdős Problem 1157 Has an Exact Formula on a Restricted v=n−2 Deficit Interval”",
+   "url": "https://zenodo.org/records/24731049"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-08, Xiangliang Kong, Chong Shangguan, Xin Wang (Bound report): A linear tripartite construction proves f₃(n,9,6) ≥ n² exp(−C(log n)^(2/3)) for all sufficiently large n and some absolute C, ruling out six edges on nine or fewer vertices. The same estimate holds for f₃(n,e+3,e) for e=9,10,11. For every fixed r≥4 they prove fᵣ(n,6r−9,6) ≥ n² exp(−Cᵣ(log n)^(2^(r−1",
+   "url": "https://arxiv.org/html/2611.05261v2"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2026_09_29_chao_huang_liu.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/extremal_graph_theory/E1157/claims/2026_09_29_chao_huang_liu.md"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_1157.lower_bound solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1157.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Review: Erdos1157.erdos_1157: answer is a restatement of the question (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/issues/265589"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten 40 proofs including Erdős 805, Erdős 915 and Green 27 (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/323411"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: style: use answer definitions directly instead of binding them with `… (2026-10-15)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/7349"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [batch] 168 files: 75 statements and 93 proofs (solves 01) (2026-12-02)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/185601"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 1157: Turán Numbers for Hypergraph Families (2026-02-01)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/1989"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems/1157): state the Brown–Erdős–Sós conjecture and lower bound (2026-12-21)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/11033"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo anemonautas/erdos-1157: Problema de Erdos #1157",
+   "url": "https://github.com/anemonautas/erdos-1157"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo backlands420/erdos-1157-small-values: Erdos Problem 1157: exact small values for the (k+2,k) family of Brown, Erdos and Sos",
+   "url": "https://github.com/backlands420/erdos-1157-small-values"
+  }
+ ],
+ "failed_sources": {}
+}

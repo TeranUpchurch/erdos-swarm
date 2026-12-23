@@ -46,4 +46,5 @@ Written by the swarm. Everything here is AI-generated. **Nothing listed is a ver
 | [1053](work/1053) | No progress | 2026-12-23 | 1 | No progress on #1053; it remains open. Robin/Gronwall already give k = O(log log n), and size alone gives no contradiction for k ≥ ε log log n. The primes needed are only those up to (log n)^c, whose product is far small |
 | [1055](work/1055) | Skipped: answered or claimed elsewhere | 2026-12-23 | 1 | Left to Solve Erdos1055.exists_p: solved |
 | [1073](work/1073) | No progress | 2026-12-23 | 1 | skipped, no plausible line of attack: Use the structure of u = p·m. If u divides n!+1 and u is composite, every prime factor of u exceeds n. So u is a product of primes q > n with n! ≡ -1 mod q, and u ≥ (n+1)^2. Counting |
+| [1086](work/1086) | No progress | 2026-12-23 | 1 | skipped, no plausible line of attack: The most concrete line is to sharpen the Raz–Sharir bound on the quadruple set Q by using the special algebraic form of its surfaces in R^4 instead of a general incidence theorem. Fr |
 | [1088](work/1088) | Skipped: answered or claimed elsewhere | 2026-12-23 | 1 | Left to Solve Erdos1088.erdos_1088: solved |
