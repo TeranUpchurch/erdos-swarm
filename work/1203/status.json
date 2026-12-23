@@ -1,0 +1,171 @@
+{
+ "problem": 1203,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:49:47Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Erdős Problem 1203 Holds in Density With Uniform Quantitative Exception Bounds”",
+   "url": "https://zenodo.org/records/24717465"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “A Stronger Uniform Bound for Exceptional Integers”",
+   "url": "https://zenodo.org/records/24704420"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-30, Yi Yu · AI-assisted pipeline (Preprint): “A Uniform Bound on the Number of Exceptions in an Interval”",
+   "url": "https://zenodo.org/records/24699824"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos1203.erdos_1203.variants.lower_bound: solved",
+   "url": "https://lefttosolve.com/p/Erdos1203.erdos_1203.variants.lower_bound"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_1203.variants.lower_bound solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1203.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 26 files: Erdos102.erdos_102.R2.H2.R1, Erdos102.erdos_102.R2.H2.R1.H1, Erdos102.erdos_102.variants.five.R2.H2.R1, Erdos102.erdos_102 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/270341"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: Erdos234.erdos_234, Green14.W_3_25_eq, erdos-919, Erdos323.erdos_323.parts.i (+13 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/291389"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten 22 proofs on graph bounds, unit distances and related questions (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/322270"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1203.erdos_1203.R1.H1 (2026-12-20)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/326926"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1203.erdos_1203.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/90524"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1203.erdos_1203.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/115205"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos1203.erdos_1203.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/106846"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1203.erdos_1203.variants.lower_bound (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/132880"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1203.erdos_1203.variants.lower_bound (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/58647"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1203.erdos_1203.variants.lower_bound (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/42836"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1203.erdos_1203.variants.lower_bound (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/34050"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1203.erdos_1203.variants.lower_bound (2026-11-26)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/744"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1203.erdos_1203.variants.lower_bound (shorter proof) (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/129626"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Restore Erdős’s interval maximum in Problem 1203 (2026-11-28)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/8571"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Seven Unprovable or Vacuous Lean 4 Statements in Erdős #142, #160, #312, #319, #321, #695, #1180/#1203: Answer-Arity Omissions, Quantifier-S (2026-11-22)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/8176"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems): 1203 (2026-04-21)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/3810"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo evillalobosrequena/erdos-1203: ",
+   "url": "https://github.com/evillalobosrequena/erdos-1203"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo CharlesY47/erdos-1203-307: ",
+   "url": "https://github.com/CharlesY47/erdos-1203-307"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 1203: A Stronger Uniform Bound for Exceptional Integers",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24704419"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 1203: A Stronger Uniform Bound for Exceptional Integers",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24704420"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-11-30: Erdos Problem 1203: A Uniform Bound on the Number of Exceptions in an Interval",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24699823"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-11-30: Erdos Problem 1203: A Uniform Bound on the Number of Exceptions in an Interval",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24699824"
+  }
+ ],
+ "failed_sources": {}
+}
