@@ -1,0 +1,5 @@
+# Erdős Problem 472
+
+Given some initial finite sequence of primes $q_1<\cdots<q_m$ extend it so that $q_{n+1}$ is the smallest prime of the form $q_n+q_i-1$ for $n\geq m$. Is there an initial starting sequence so that the resulting sequence is infinite?
+
+Statement: T. F. Bloom, https://www.erdosproblems.com/472, via Erdős Ledger.

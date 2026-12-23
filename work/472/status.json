@@ -1,0 +1,107 @@
+{
+ "problem": 472,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T13:54:57Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Conditional · preprint): “A Conditional Bounded-Gap Result for Prime-Factor Counts”",
+   "url": "https://zenodo.org/records/24722329"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Erdos Problem 472 and OEIS A389713: Simultaneous Prime Divisibility for Recurrent Bounded Lags”",
+   "url": "https://zenodo.org/records/24706032"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Ulam's Prime Extension Problem (Erdos Problem 472, OEIS A389713): Bounded Uniformly Recurrent Summand Lags Are Impossible”",
+   "url": "https://zenodo.org/records/24703496"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-07, Patrick White and Claude (Erdős Problem a Day) (Special case or related result): The reproducible computation from seed (3,5) reaches q_(10,000,000)=437,662,243. The maximum gap over the computed range is 3,270.",
+   "url": "https://www.erdosproblemaday.com/report/472"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 30 files: Erdos408.erdos_408.parts.ii.R2.H2.R1, Erdos408.erdos_408.parts.ii.R2.H2.R1.H1, Erdos425.erdos_425.parts.ii.R3.H2.R1, Erdos (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/280964"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos472.erdos_472.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/78055"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos472.erdos_472.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/100989"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos472.erdos_472.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/103214"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos472.erdos_472.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/100177"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Add Erdős problem 472 (2026-05-27)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/4077"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 472 (2025-10-05)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/747"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000472: register Lean formalization (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3493"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000384 / Erdős #472 (Ulam): the example 3, 5 → 7, 11, 13, 17 (Lean 4 + Mathlib) (2026-09-17)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/643"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Proof: Erdos1132.erdos_1132.variants.erdos_max (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/4028"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-472-erd-s-problem-472-bb771a44: Vibe Mathing single-problem candidate research: Erdős Problem #472",
+   "url": "https://github.com/vibemathing/problem-um-ep-472-erd-s-problem-472-bb771a44"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo mocca95/erdos-472-prime-sequences: Partial results on Ulam's greedy prime sequence (Erdős 472). A lifetime law, growth bounds and two independent checks to one billion terms.",
+   "url": "https://github.com/mocca95/erdos-472-prime-sequences"
+  }
+ ],
+ "failed_sources": {
+  "datacite": "RuntimeError: HTTP 503 "
+ }
+}
