@@ -1,0 +1,219 @@
+{
+ "problem": 667,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T14:21:39Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-07, Skyler Niedzielski (formalization) (Variant): The registered q=1 variant checks 1/(p−1)≤c(p,1)≤2/(p+1) for p≥3. This is the two-sided single-q estimate, not a strict increase between adjacent q values.",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-07-000055&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-03, Yi Yu with AI assistance (Bound report): For S(p) counting strict adjacent increases below binom(p−1,2), liminf S(p)/(sqrt(p) log p) ≥ (1/sqrt(2)) Σ_(d≥1) 1/((d+1)sqrt(d)).",
+   "url": "https://zenodo.org/records/24766120"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-03, Yi Yu · AI-assisted pipeline (Preprint): “Erdős Problem 667 Has Ω(p^(2/3)) Strict Adjacent Increases for Every p ≥ 17”",
+   "url": "https://zenodo.org/records/24766131"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-03, Yi Yu · AI-assisted pipeline (Preprint): “Erdős Problem 667 Has Ω(√p log p) Strict Adjacent Increases”",
+   "url": "https://zenodo.org/records/24766120"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Two-step windows and a square-root count of strict increases in Erdős Problem 667”",
+   "url": "https://zenodo.org/records/24733040"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-10-05, bocowgill (public review, pointing to earlier discussion); J. A. Bondy and Miklós Simonovits (cycle bound) (Historical upper bound fails in the (6,10) case): The printed 1997 account states a universal 1/2 upper bound at q=binom(p−1,2). When p=6 and q=10, the complement has at most five edges on any six vertices, so it is C₆-free. The Bondy–Simonovits edge bound and the independence bound α≥N²/(N+2e) give c(6,10)≥2/3 under the modern liminf definition. T",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/4370"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-07-27, Patrick White with Claude (Erdős Problem a Day) (Bound report): For p≥3 and the entire live q range, c(p,q)≤(p−2)/(binom(p,2)−q). For q≤binom(p−2,2)+1, the neighborhood recurrence gives c(p,q)≥c(p−1,q)/(1+c(p−1,q)). In particular c(p,binom(p−2,2))<c(p,binom(p−2,2)+1) for every p≥4, and c(4,1)=1/3 and c(4,2)=1/2.",
+   "url": "https://www.erdosproblemaday.com/report/667"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report , Linmiao Xu (Linked Lean monotonicity and endpoint): The pinned Lean source states that c(p,q) is nondecreasing, not strictly increasing, throughout 1≤q≤binom(p−1,2)+1 for p≥2. It gives c(p,binom(p−1,2)+1)=1 and c(p,q)≥1/(p−1) for p≥2 and q≥1. The source date is not stated; no new replay is established here.",
+   "url": "https://github.com/linrock/math-proofs/blob/d16a9d73d85f1377e83798f5d9585ee4c4140979/erdos-667/Solution.lean"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos667.erdos_667.variants.ramsey_bounds: solved",
+   "url": "https://lefttosolve.com/p/Erdos667.erdos_667.variants.ramsey_bounds"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_667.variants.endpoint solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/667.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_667.variants.ramsey_bounds solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/667.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos667.erdos_667.R1.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/144937"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems/667): link verified Lean 4 proof for erdos_667.variants.ramsey_bounds (2026-12-07)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/9609"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: arxiv-2609.34958, OeisA108866.conjecture, Erdos667.erdos_667, arxiv-2601.00291 (+14 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292456"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 10 shorter proofs (Erdos problems) (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/205151"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 82 files: Erdos1053.erdos_1053.variants.guy.R1.H3.R1.H2.R1, Erdos1053.erdos_1053.variants.guy.R1.H3.R1.H2.R1.H2, Erdos1065.erdos_106 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/282386"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten 32 proofs including Erdős 88, Erdős 91 and both Erdős 875 bounds (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/323637"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos667.erdos_667.variants.ramsey_bounds.R1.H1 (2026-12-23)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/341847"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos667.erdos_667.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/96448"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos667.erdos_667.R1.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/156276"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos667.erdos_667.R1.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/144888"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems/667): link Palomar-verified Lean proof of `ramsey_bounds` (2026-12-07)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/9664"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos667.erdos_667.variants.ramsey_bounds.R1.H2 (2026-12-05)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/199660"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos667.erdos_667.variants.ramsey_bounds (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/3740"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos667.erdos_667.variants.ramsey_bounds.R1.H2 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/138937"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos667.erdos_667.variants.ramsey_bounds.R1 (2026-11-26)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/240"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos667.erdos_667.variants.ramsey_bounds.R1.H2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/69812"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos667.erdos_667.variants.ramsey_bounds.R1.H2.R1.H2 (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/165757"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos667.erdos_667.variants.ramsey_bounds.R1.H1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/1310"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos667.erdos_667.variants.ramsey_bounds.R1.H2.R1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/1740"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos667.erdos_667.variants.ramsey_bounds.R1.H2.R1.H1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/1933"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-667-erd-s-problem-667-e6108bb9: Vibe Mathing single-problem candidate research: Erdős Problem #667",
+   "url": "https://github.com/vibemathing/problem-um-ep-667-erd-s-problem-667-e6108bb9"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Ivaj1/erdos-667-implies-159: Lean 4: a positive answer to Erdős Problem 667 for one p in 4..14 implies Erdős Problem 159; new strict steps from divisors of p-1",
+   "url": "https://github.com/Ivaj1/erdos-667-implies-159"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Ivaj1/erdos-667-strict-steps: Partial results on Erdős Problem 667 (AI-assisted, not yet checked by a human mathematician)",
+   "url": "https://github.com/Ivaj1/erdos-667-strict-steps"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Extremal Graph Theory and Ramsey Bounds II (Erdős Problems #127, #191, #667, #1008, #1037)",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20667"
+  }
+ ],
+ "failed_sources": {}
+}
