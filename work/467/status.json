@@ -1,0 +1,135 @@
+{
+ "problem": 467,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T13:51:54Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-12, Cinna Davis, with OpenAI Codex (Bound report): Two independently colored prime residue covers exist over a common interval of length ≫ x log log log x / log log x, using primes at most x.",
+   "url": "https://itsdavis.com/solved-conjectures/results/erdos-467-two-prime-covers/"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-02, Yi Yu · AI-assisted pipeline (Preprint): “Erdős Problem 467 Admits Fixed-Partition Covers of Length Asymptotic to (√π/2)x/√(log x)”",
+   "url": "https://zenodo.org/records/24763556"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-02, Yi Yu · AI-assisted pipeline (Preprint): “Erdős Problem #467 Has a Sharp π/4 Threshold in the Restricted Model”",
+   "url": "https://zenodo.org/records/24763518"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “The Fixed-Partition Model of Erdős Problem 467 Has Sharp Threshold √π/2”",
+   "url": "https://zenodo.org/records/24721866"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-07-28, Patrick White and Claude (Erdős Problem a Day) (Special case or related result): Exact fractional-knapsack obstructions to all partitions rule out a two-colour prime cover of all integers 1≤n<x for every integer 2≤x≤7012. At 7013 the relaxation is inconclusive.",
+   "url": "https://www.erdosproblemaday.com/report/467"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026, Cinna Davis, with OpenAI Codex (Bound report): Write U(X)=log log X/log log log X. With classes of each colour sharing one centre on the middle prime band X^δ<p≤X/exp(exp(cU(X))) for suitable fixed δ,c>0, the needed cutoff has sharp order XU(X). For suitably balanced colourings, even with arbitrary residues, covers using cutoff X for arbitrarily",
+   "url": "https://itsdavis.com/solved-conjectures/results/erdos-467-two-prime-covers/"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 30 files: Erdos408.erdos_408.parts.ii.R2.H2.R1, Erdos408.erdos_408.parts.ii.R2.H2.R1.H1, Erdos425.erdos_425.parts.ii.R3.H2.R1, Erdos (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/280964"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: Erdos420.erdos_420.parts.i, arxiv-2607.05997, arxiv-2309.16252, FeitThompsonPrimeConjecture.feit_thompson_ (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292436"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos467.erdos_467.R1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/2024"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos467.erdos_467.R1.H1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/8484"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos467.erdos_467.R1.H1 (shorter proof) (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/11385"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000467: Lean formalization — spanning 4-cycles (2026-09-23)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3884"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős–Graham’s two-colour prime covering problem (2026-11-28)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/1119"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 467 (2025-10-05)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/744"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Add Erdős problem 467 (2026-05-27)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/4075"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: feat(ErdosProblems): state interpretations of problem 467 (2026-10-09)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/7013"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Two-colour prime covers and a link to admissible tuple diameters (Erdős 467, partial) (2026-12-12)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/pull/1802"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Publish 27 proposed resolutions and reconcile the December 12 partial results (2026-12-12)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/pull/1892"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-467-erd-s-problem-467-13eab2bd: Vibe Mathing single-problem candidate research: Erdős Problem #467",
+   "url": "https://github.com/vibemathing/problem-um-ep-467-erd-s-problem-467-13eab2bd"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Javilop/erdos-467-prime-covers: Two prime covers require a cutoff above one hundred million. A computer-assisted partial result on Erdős #467.",
+   "url": "https://github.com/Javilop/erdos-467-prime-covers"
+  },
+  {
+   "source": "catalogues",
+   "level": "lead",
+   "text": "solved-conjectures catalogue: - **Erdős–Graham’s two-colour prime covering problem (partial).** With $`U=\\log\\log X/\\log\\log\\log X`$, a prime cutoff of order $`XU`$ suffices to cover $`[1,X]`$ in both colours. This order is sharp when each colour uses one bounded-slope primitive affine for",
+   "url": "https://raw.githubusercontent.com/1337isnot1337/solved-conjectures/main/CONTENTS.md"
+  }
+ ],
+ "failed_sources": {}
+}
