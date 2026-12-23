@@ -1,0 +1,255 @@
+{
+ "problem": 813,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:38:43Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Bucić and Sudakov's lower bound with exponent 5/12 by Matija Bucić, Benny Sudakov",
+   "url": "https://erdosledger.com/problems/813"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-19, Abhigita Kalaiyarasan (upper bound, with GPT-6.3 Astra and GPT-6.2); Matija Bucić and Benny Sudakov (published lower bound) (Both power savings established; upper bound replayed in Lean): For all sufficiently large n, some n-vertex graph in which every seven vertices span a triangle has clique number at most n^(1/2−10⁻¹⁴). The independent Lean rebuild and bridge verify the exact Formal Conjectures upper clause. Bucić and Sudakov’s refereed theorem gives h(n)≥n^(5/12−o(1)) by taking c",
+   "url": "https://erdosproblemaday.com/day/813-seven-vertices-triangle-clique-number-polynomial-saving-lean-rebuilt"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-12, Cinna Davis, with OpenAI Codex (Bound report): Reports that a graph in which every seven vertices contain a triangle has a clique of size at least c n^(8/19).",
+   "url": "https://itsdavis.com/solved-conjectures/results/erdos-813-local-triangle/"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-12, Cinna Davis (Reported degree bound excluding a four-clique and the spindle): The author reports average degree O(α(G)^(18/13)) for a nonempty finite simple graph containing neither K₄ nor the seven-vertex Moser spindle as an ordinary subgraph. For #813 the note derives h(n)≥c n^(13/31). This improves the exponent in Demin’s earlier 23/55 result, but is weaker than Davis’s se",
+   "url": "https://itsdavis.com/solved-conjectures/results/erdos-813-local-triangle/two-thresholds/"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-11, Daniil Demin (Preprint): “An Improved Lower Bound for Erdős Problem #813 via Sparse-Grid Random Sampling and Directed 3-Book Feedback”",
+   "url": "https://zenodo.org/records/25079451"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-04, Yi Yu · AI-assisted pipeline (Preprint): “Erdős Problem 813 Has a Matching-Dependent Lower Bound on the Independence Number”",
+   "url": "https://zenodo.org/records/24804855"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-03, Yi Yu, AI-assisted pipeline (Special case or related result): For a graph F in which every seven vertices contain an independent triple, claims α(F)=Ω(√(n log n)) when the averaged top-α(F) common-neighborhood matching statistic R is bounded. More generally the log-dependent term is Ω(√(n log(2+n))·(log(2+R)/R)^(1/4)).",
+   "url": "https://doi.org/10.5281/zenodo.24766991"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-03, Yi Yu · AI-assisted pipeline (Preprint): “An averaged matching bound with logarithmic gains for the seven-vertex condition (Erdős Problem 813)”",
+   "url": "https://zenodo.org/records/24766991"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-02, Yi Yu · AI-assisted pipeline (Preprint): “Erdős Problem 813 Has a Clique Lower Bound via Complement Common-Neighborhood Matchings”",
+   "url": "https://zenodo.org/records/24738234"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-07-20, Kianming Wang (Preprint): “Local Triangles and Global Cliques: A Graph-Scheme Certificate Framework for Erdős Problem 813”",
+   "url": "https://zenodo.org/records/21459925"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2020_07_07_bucic_sudakov.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/extremal_graph_theory/E0813/claims/2020_07_07_bucic_sudakov.md"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos813.erdos_813.variants.lower: solved",
+   "url": "https://lefttosolve.com/p/Erdos813.erdos_813.variants.lower"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos813.erdos_813.variants.bucic_sudakov: solved",
+   "url": "https://lefttosolve.com/p/Erdos813.erdos_813.variants.bucic_sudakov"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_813.variants.erdos_hajnal solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/813.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_813.variants.bucic_sudakov solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/813.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_813.variants.lower solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/813.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos813.erdos_813.R4.H3 (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/318287"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 8 files: Erdos241.erdos_241.variants.generalization.R2.H1.R1.H1, Erdos241.erdos_241.variants.generalization.R2.H1.R1.H2, Erdos307.er (2026-12-21)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/330127"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 8 files: Erdos105.erdos_105.variants.hickerson, Erdos813.erdos_813.variants.erdos_hajnal.R1.H2, oeis-a001108, oeis-a026050, oeis-a10 (2026-12-21)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/332212"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 5 files: Erdos813.erdos_813.variants.upper.R3, OeisA245211.conjecture.R2.H4.R2.H1, oeis-a000959.R1.H1.R1, opg-turans-problem-for-hyp (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/275416"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 22 files: Erdos501.erdos_501.R1.H2.R1, Erdos501.erdos_501.R1.H2.R1.H1, Erdos517.erdos_517.R1.H2.R1, Erdos517.erdos_517.R1.H2.R1.H1,  (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/280180"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 21 files: Erdos408.erdos_408.parts.i.R1.H1.R1, Erdos408.erdos_408.parts.i.R1.H1.R1.H1, Erdos436.erdos_436.parts.ii.R2.H2.R1, Erdos43 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277305"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos813.erdos_813.variants.erdos_hajnal.R1.H2 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/127324"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 82 files: Erdos1053.erdos_1053.variants.guy.R1.H3.R1.H2.R1, Erdos1053.erdos_1053.variants.guy.R1.H3.R1.H2.R1.H2, Erdos1065.erdos_106 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/282386"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: arxiv-2602.20390, arxiv-2603.00344, arxiv-2603.08510, Superperfect.twoFivePerfect (+13 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292467"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Review: Erdos813.erdos_813.variants.erdos_hajnal — log-free upper bound O(sqrt n) has no proof I can find (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/issues/164815"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: arxiv-2203.12077, arxiv-2306.01537, arxiv-2410.20498, arxiv-2609.06821, arxiv-2609.15157, CollatzConjecture.collatz_conjec (2026-12-17)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/308202"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 20 files: EllipticCurveRank.RatEllipticCurve.goldfeld_conjecture.variants.squarefree.R1.H1, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R (2026-12-20)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/327860"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 2 files: Erdos813.erdos_813.variants.erdos_hajnal.R2.H1.R1.H2, mo-395085 (2026-12-21)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/330928"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: ErdosProblems/813: `variants.erdos_hajnal` upper bound `h(n) = O(n^{1/2})` has no accessible proof; the provable bound is `O(sqrt(n log n))` (2026-11-27)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/8461"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 120 files: Erdos238.erdos_238.R1.H1.R1.H2.R1, Erdos238.erdos_238.R1.H1.R1.H2.R1.H2, Erdos238.erdos_238.R1.H2.R1.H2.R1, Erdos238.erdo (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/286367"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos813.erdos_813.R4 (2026-12-16)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/303810"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [Erdos813.erdos_813.R4.H1] (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/318347"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [Erdos813.erdos_813.variants.erdos_hajnal.R3.H1] (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/319254"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos813.erdos_813.R2.H1 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/275822"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos813.erdos_813.R2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/114629"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-813-erd-s-problem-813-ba9bb080: Vibe Mathing single-problem candidate research: Erdős Problem #813",
+   "url": "https://github.com/vibemathing/problem-um-ep-813-erd-s-problem-813-ba9bb080"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo backlands420/erdos-813-h12-h13: Erdős problem 813: exact values h(12)=3 and h(13)=4 by SAT (computer-assisted, partial result)",
+   "url": "https://github.com/backlands420/erdos-813-h12-h13"
+  },
+  {
+   "source": "catalogues",
+   "level": "lead",
+   "text": "solved-conjectures catalogue: - **Erdős–Hajnal local triangles and global cliques (partial).** A graph with independence number $`A`$ containing neither a four-clique nor a Moser spindle has average degree $`O(A^{11/8})`$. Consequently every $`n`$-vertex graph in which each seven vertices ",
+   "url": "https://raw.githubusercontent.com/1337isnot1337/solved-conjectures/main/CONTENTS.md"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-11: An Improved Lower Bound for Erdős Problem #813 via Sparse-Grid Random Sampling and Directed 3-Book Feedback",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.25079450"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-11: An Improved Lower Bound for Erdős Problem #813 via Sparse-Grid Random Sampling and Directed 3-Book Feedback",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.25079451"
+  }
+ ],
+ "failed_sources": {}
+}
