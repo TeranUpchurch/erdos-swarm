@@ -1,0 +1,279 @@
+{
+ "problem": 567,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T13:57:22Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-11, Daniil Demin (Proposed result): For all m-edge H without isolates, claims ordinary Ramsey bounds O((m/ln m)^(5/4)) for Q₃, O((m/ln m)^(3/2)) for K₃,₃ and O(m^(3/2)/(ln m)^(3/4)) for H₅. With R(G,Kₙ)=O(n²) for the corresponding fixed G, claims O(m^(10/9)), O(m^(6/5)), and O(m^(4/3)), respectively.",
+   "url": "https://zenodo.org/records/25081176"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-11, Daniil Demin (Preprint): “Subquadratic Bounds for Erdős Problem #568, Improved Bounds for Erdős Problem #567, and Logarithmic Savings in Clique-Graph Ramsey Numbers”",
+   "url": "https://zenodo.org/records/25081176"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “A Linear Bound for \\(R(K_{3,3,H)\\) under a Mixed Ordering Condition”",
+   "url": "https://zenodo.org/records/24701922"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “A Linear Ramsey Bound for \\(K_{3,3\\) with Logarithmically Enhanced Target Degeneracy”",
+   "url": "https://zenodo.org/records/24701886"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “a linear Ramsey bound for the cube with a logarithmic gain in degeneracy”",
+   "url": "https://zenodo.org/records/24701842"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “A Linear Cube Ramsey Bound for Degeneracy \\(O(m^{2/5 m)\\)”",
+   "url": "https://zenodo.org/records/24701824"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-30, Yi Yu · AI-assisted pipeline (Preprint): “a degeneracy-and-list criterion for R(K_{3,3,H)=O(e(H))”",
+   "url": "https://zenodo.org/records/24698805"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-30, Yi Yu · AI-assisted pipeline (Preprint): “Erdos Problem 567 for the cube: R(Q_3,H)=O(m) when the cross-degrees carry an extra logarithmic factor”",
+   "url": "https://zenodo.org/records/24698563"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-08-07, Public solver 5H3ZSq…NHznXs (Part (i) · formalization defect): The task used a size Ramsey number where the question requires an ordinary Ramsey number. The award did not resolve the question.",
+   "url": "https://conjectures.io/results/145e01a5-a004-4b17-a9fa-7503a28ff052"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2022-02-21, Domagoj Bradač, Lior Gishboliner and Benny Sudakov (Linear Ramsey bound for H₅ against bipartite targets): Theorem 3 proves R(H₅,H)=O(e(H)) for every bipartite H with no isolated vertices. The H₅ in #567 is exactly K₄ with one edge subdivided once. Theorem 4 separately gives size-linearity against all targets without isolates for every subdivision of K₄ on at least six vertices, which excludes H₅. Thus t",
+   "url": "https://arxiv.org/pdf/2202.10388v1#page=2"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2002, Paul N. Balister, R. H. Schelp and Miklós Simonovits (Historical path-extension criteria for Ramsey size-linearity): If G is Ramsey size-linear and x,y lie in the same component, adding a path with new internal vertices and at least dist_G(x,y)+3 edges preserves Ramsey size-linearity. The paper also proves the property for graphs in which every cycle contains four consecutive vertices of degree two in the host. Th",
+   "url": "https://www.renyi.hu/~miki/SimBalis.pdf#page=4"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos567.erdos_567.parts.iii.R1.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/127613"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos567.erdos_567.parts.i.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/111066"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 122 files: Erdos11.erdos_11.variants.not_four_dvd.R1.H2.R1.H2.R2, Erdos11.erdos_11.variants.not_four_dvd.R1.H2.R1.H2.R2.H1, Erdos110 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/287157"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 30 files: Erdos408.erdos_408.parts.ii.R2.H2.R1, Erdos408.erdos_408.parts.ii.R2.H2.R1.H1, Erdos425.erdos_425.parts.ii.R3.H2.R1, Erdos (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/280964"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 82 files: Erdos1053.erdos_1053.variants.guy.R1.H3.R1.H2.R1, Erdos1053.erdos_1053.variants.guy.R1.H3.R1.H2.R1.H2, Erdos1065.erdos_106 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/282386"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: arxiv-2606.12271.R2.H1, Erdos101.erdos_101.R1.H1.R5.H2.R3.H1.R2.H2.R1.H1, Erdos101.erdos_101.R1.H2.R3.H2.R3.H4.R1.H2.R1.H1 (2026-12-17)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/308776"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: arxiv-2303.12172, CramerConjecture.cramer_conjecture.variants.baker_harman_pintz.R1.H2, Erdos101.erdos_101.R3.H2.R10.H2.R1 (2026-12-17)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/308350"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 1 files: Erdos567.erdos_567.parts.i.R2 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/205462"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos567.erdos_567.parts.ii.R2 (2026-12-09)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/237801"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos567.erdos_567.parts.i.R2 (2026-12-08)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/228098"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos567.erdos_567.parts.ii.R1.H1 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/211098"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos567.erdos_567.parts.ii.R1.H2.R4.H1 (2026-12-17)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/305262"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos567.erdos_567.parts.i.R1.H2.R3 (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/294230"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos567.erdos_567.parts.ii.R1.H2.R3 (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/294192"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos567.erdos_567.parts.ii.R1.H2.R4 (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/294223"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos567.erdos_567.parts.i.R1.H2.R2 (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/294137"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos567.erdos_567.parts.ii.R1.H2.R3.H1 (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/318439"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos567.erdos_567.parts.i.R1.H2.R3.H1 (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/317720"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos567.erdos_567.parts.i.R2.H1 (2026-12-10)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/249013"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos567.erdos_567.parts.ii.R1.H2.R3.H1 (2026-12-17)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/305800"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-567-erd-s-problem-567-be12585f: Vibe Mathing single-problem candidate research: Erdős Problem #567",
+   "url": "https://github.com/vibemathing/problem-um-ep-567-erd-s-problem-567-be12585f"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Javilop/erdos-567-subdivision: Partial results for Erdős #567(iii). Ramsey bounds for a single subdivision of K4, with local moves in Lean 4.",
+   "url": "https://github.com/Javilop/erdos-567-subdivision"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-11: Subquadratic Bounds for Erdős Problem #568, Improved Bounds for Erdős Problem #567, and Logarithmic Savings in Clique-Graph Ramsey Numbers",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.25081176"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-11: Subquadratic Bounds for Erdős Problem #568, Improved Bounds for Erdős Problem #567, and Logarithmic Savings in Clique-Graph Ramsey Numbers",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.25081175"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 567: A Linear Bound for \\(R(K_{3,3,H)\\) under a Mixed Ordering Condition",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701921"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 567: A Linear Bound for \\(R(K_{3,3,H)\\) under a Mixed Ordering Condition",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701922"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 567: A Linear Ramsey Bound for \\(K_{3,3\\) with Logarithmically Enhanced Target Degeneracy",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701885"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 567: A Linear Ramsey Bound for \\(K_{3,3\\) with Logarithmically Enhanced Target Degeneracy",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701886"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 567: a linear Ramsey bound for the cube with a logarithmic gain in degeneracy",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701841"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 567: a linear Ramsey bound for the cube with a logarithmic gain in degeneracy",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701842"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 567: A Linear Cube Ramsey Bound for Degeneracy \\(O(m^{2/5 m)\\)",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701824"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 567: A Linear Cube Ramsey Bound for Degeneracy \\(O(m^{2/5 m)\\)",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701823"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-11-30: Erdos Problem 567 for K_{3,3: a degeneracy-and-list criterion  for R(K_{3,3,H)=O(e(H))",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24698804"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-11-30: Erdos Problem 567 for K_{3,3: a degeneracy-and-list criterion  for R(K_{3,3,H)=O(e(H))",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24698805"
+  }
+ ],
+ "failed_sources": {}
+}
