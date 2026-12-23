@@ -1,0 +1,111 @@
+{
+ "problem": 430,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:12:07Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-02, Aafi Khan Malek (Bound report): Proves that the maximum excess F(n)−n is (1−o(1))√n for almost all n, the strongest possible density-one scale since F(n)<n+√n. Reports exact values for every n<5·10¹¹ and a Lean formalization of the density-zero exceptional-set conclusion.",
+   "url": "https://hexagonmath.org/pdf/2612.00213v1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-02, Contributed by Aafi Khan Malek (no human authorship claimed) (Almost-all version): Via the equivalence to F(n) > n, reports a density-one conclusion. This leaves possible exceptional inputs.",
+   "url": "https://hexagonmath.org/abs/2612.00213v1"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 4 files: Erdos249.erdos_249.R1.H2.R1.H2.R1.H1, Erdos28.erdos_28.R1.H1.R1.H2.R1.H1, Erdos39.erdos_39.R3.H2.R1.H2.R1.H1, Erdos430.erdo (2026-12-22)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/333626"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos430.erdos_430.R1.H1.R1.H2 (2026-12-05)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/198534"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: GapConjecture.gap_conjecture, Erdos445.erdos_445, Erdos950.erdos_950.parts.i, LennonPittel.lennon_pittel_c (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/291245"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos430.erdos_430.R1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/17888"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos430.erdos_430.R1.H2 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/18738"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos430.erdos_430.R1.H1.R1.H2 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/212072"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Proof: Erdos430.erdos_430.R1.H2 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/24977"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos430.erdos_430.R1.H2 (shorter proof) (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/36343"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [batch] 124 files: Erdos210.erdos_210.variants.green_tao_odd.R2.H2.R1.H1.R1, Erdos210.erdos_210.variants.green_tao_odd.R2.H2.R1.H1.R1.H3, Er (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/285793"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős 385: record the fixed-threshold density-zero variant (2026-11-30)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/8763"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems): add Erdős Problem 430 (2026-09-03)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/5261"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 430 (2025-10-05)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/727"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000430: register Lean formalization (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3415"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Link #430 and #385 to A322293 (n whose Erdős–Selfridge chain is all prime) (2026-09-20)",
+   "url": "https://github.com/teorth/erdosproblems/pull/440"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-430-erd-s-problem-430-1cb2c7cb: Vibe Mathing single-problem candidate research: Erdős Problem #430",
+   "url": "https://github.com/vibemathing/problem-um-ep-430-erd-s-problem-430-1cb2c7cb"
+  }
+ ],
+ "failed_sources": {}
+}
