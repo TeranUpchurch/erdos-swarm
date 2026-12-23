@@ -13,6 +13,7 @@ Problem statements are by T. F. Bloom, [erdosproblems.com](https://www.erdosprob
 ```
 python swarm.py run               start; Ctrl+C stops it
 python swarm.py run --problem 62  one pass on one problem
+python swarm.py watch             live view of the running agents, no AI usage
 python swarm.py status            results so far and plan usage
 python check.py 62                status check only, no AI usage
 python check.py --list            the queue

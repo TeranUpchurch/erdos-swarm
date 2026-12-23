@@ -2,6 +2,7 @@
 
   python swarm.py run               keep going until you stop it (Ctrl+C, or create a file named STOP)
   python swarm.py run --problem 9   one pass on one problem
+  python swarm.py watch             live view of the running agents (uses no AI)
   python swarm.py status            what has happened so far
 
 Notes, attempts and candidates are pushed to the public GitHub repo after each problem, marked unverified.
@@ -49,6 +50,108 @@ def say(msg):
         print(line, flush=True)
         with open(STATE / "swarm.log", "a", encoding="utf-8") as f:
             f.write(line + "\n")
+
+
+# ---------- live view ----------
+ACTIVE, active, here = STATE / "active.json", {}, threading.local()
+
+
+def stage(name=None, doing=""):
+    """Note what this worker is on. A new stage restarts its clock; no name clears it."""
+    n = getattr(here, "n", None)
+    with lock:
+        if name is None:
+            active.pop(n, None)
+        elif n is not None:
+            active[n] = {"problem": n, "stage": name, "since": time.time(), "doing": doing}
+
+
+def describe(event):
+    """An agent's latest tool call in a few words, or None."""
+    text = None
+    for b in (event.get("message") or {}).get("content") or [] if event.get("type") == "assistant" else []:
+        if isinstance(b, dict) and b.get("type") == "tool_use":
+            i = b.get("input") or {}
+            what = i.get("description") or i.get("query") or i.get("url") or i.get("file_path") or i.get("command") or i.get("pattern") or ""
+            text = re.sub(r"\s+", " ", "%s: %s" % (b.get("name"), what))[:200]
+    return text
+
+
+def doing(event):
+    text = describe(event)
+    with lock:
+        if text and getattr(here, "n", None) in active:
+            active[here.n]["doing"] = text
+
+
+def from_logs():
+    """Agents seen in the log files, for a swarm started before the live view existed."""
+    hist, found = history(), {}
+    for f in WORK.rglob("*.log.jsonl"):
+        n, at = int(f.relative_to(WORK).parts[0]), f.stat().st_mtime
+        if time.time() - at > 1800 or (n in hist and hist[n][-1]["at"] > at) or at < found.get(n, {"at": 0})["at"]:
+            continue
+        text = ""
+        for line in f.read_text(encoding="utf-8", errors="replace").splitlines()[-60:]:
+            try:
+                text = describe(json.loads(line)) or text
+            except ValueError:
+                pass
+        found[n] = {"problem": n, "stage": f.name.split(".")[0].replace("_", "-") + " agent", "since": f.stat().st_ctime, "doing": text, "at": at}
+    return list(found.values())
+
+
+def heartbeat():
+    while True:
+        with lock:
+            text = json.dumps({"at": time.time(), "workers": CFG["workers"], "paused_until": paused_until(), "active": list(active.values())})
+        try:
+            write(ACTIVE, text)
+        except OSError:
+            pass  # the viewer had the file open; the next beat gets it
+        time.sleep(2)
+
+
+def view():
+    try:
+        a = json.loads(ACTIVE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        a = {"at": 0, "active": [], "workers": CFG["workers"], "paused_until": 0}
+    clock = lambda t: time.strftime("%a %b %d %H:%M", time.localtime(t))
+    alive = time.time() - a["at"] < 15
+    if not alive:
+        a["active"] = from_logs()
+    out = ["ERDOS SWARM   " + time.strftime("%H:%M:%S"), ""]
+    if a["active"] and not alive:
+        out.append("RUNNING (read from the agents' logs)   %d active in the last 30 min" % len(a["active"]))
+    elif not alive:
+        out.append("NOT RUNNING. Start it with: python swarm.py run")
+    elif a["paused_until"]:
+        out.append("PAUSED at your plan limit until %s. Agents already running will finish." % clock(a["paused_until"] + 60))
+    else:
+        out.append("RUNNING   %d of %d workers busy" % (len(a["active"]), a["workers"]))
+    if USAGE.exists():
+        w = json.loads(USAGE.read_text(encoding="utf-8"))["windows"]
+        out.append("Plan usage: " + "   ".join("%s %.0f%%" % ({"five_hour": "5-hour", "seven_day": "weekly"}.get(k, k), 100 * x["used"]) for k, x in w.items()))
+    out.append("")
+    for x in a["active"]:
+        out += ["#%d  %s  (%d min)" % (x["problem"], x["stage"], (time.time() - x["since"]) / 60), "     " + (x["doing"] or "thinking"), ""]
+    runs = sorted((r for rs in history().values() for r in rs), key=lambda r: r["at"])[-10:]
+    out.append("LATEST RESULTS" if runs else "No results yet.")
+    out += ["  %s  #%-5d %-12s %s" % (time.strftime("%m-%d %H:%M", time.localtime(r["at"])), r["problem"], r["outcome"], re.sub(r"\s+", " ", r["note"])) for r in reversed(runs)]
+    out += ["  CANDIDATE to read: " + d.name for d in sorted(CAND.glob("*"))]
+    return out
+
+
+def watch():
+    os.system("")  # turns on colour codes in older Windows consoles
+    try:
+        while True:
+            width = shutil.get_terminal_size().columns - 1
+            print("\x1b[2J\x1b[H" + "\n".join(x[:width] for x in view()), flush=True)
+            time.sleep(3)
+    except KeyboardInterrupt:
+        pass
 
 
 def write(path, text):
@@ -233,6 +336,8 @@ def agent(role, folder, task):
                     info = j.get("rate_limit_info") or {}
                     save_usage(info)
                     rejected = rejected or info.get("status") == "rejected"
+                elif j.get("type") == "assistant":
+                    doing(j)
                 elif j.get("type") == "result":
                     result = j
         p.wait()
@@ -257,6 +362,15 @@ def status_check(n, folder):
 
 
 def attempt(n):
+    here.n = n
+    stage("1/5 status check", "searching the trackers")
+    try:
+        return pipeline(n)
+    finally:
+        stage()
+
+
+def pipeline(n):
     folder = WORK / str(n)
     folder.mkdir(parents=True, exist_ok=True)
     r = status_check(n, folder)
@@ -268,6 +382,7 @@ def attempt(n):
           % (n, check.ledger_index()[n]["statement"], n))
 
     say("#%d clear on every tracker, %d leads to read" % (n, len(r["leads"])))
+    stage("2/5 prior-art agent")
     pa = agent("prior_art", folder, "Review the prior art for Erdős Problem %d. Start with statement.md and status.json." % n)
     write(folder / "prior_art.md", "# Prior art for Erdős Problem %d\n\n%s" % (n, "\n".join(
         "## %s\n%s\n" % (k.replace("_", " "), "\n".join("- " + x for x in v) if isinstance(v, list) else v) for k, v in pa.items())))
@@ -282,6 +397,7 @@ def attempt(n):
     if old.exists():
         old.replace(folder / ("proof.%d.md" % time.time()))
     say("#%d attempting: %s" % (n, pa["attack"][:140]))
+    stage("3/5 solver")
     s = agent("solver", folder, "Work on Erdős Problem %d. Start with statement.md, prior_art.md and notes.md if it exists." % n)
     if s["result"] == "none":
         return record(n, "no_progress", s["summary"])
@@ -303,6 +419,7 @@ def referee(n, folder, s):
                 shutil.copy(f, room)
         if not wait_for_budget():
             raise KeyboardInterrupt
+        stage("4/5 referee %d of %d" % (i + 1, CFG["verifiers"]))
         v = agent("verifier", room, "Referee proof.md against statement.md.")
         write(room / "report.json", json.dumps(v, indent=1, ensure_ascii=False))
         reports.append(v)
@@ -310,6 +427,7 @@ def referee(n, folder, s):
             with open(folder / "notes.md", "a", encoding="utf-8") as f:
                 f.write("\n\n## Referee rejected a claimed full answer (%s)\n%s\n%s\n" % (v["verdict"], v["summary"], "\n".join("- " + x for x in v["issues"])))
             return record(n, "rejected", v["summary"])
+    stage("5/5 final status check", "searching the trackers again")
     r = status_check(n, folder)  # someone may have posted an answer meanwhile
     late = "" if r["verdict"] == "CLEAR" else "\n**Status changed while working: %s.** See status.json.\n" % r["verdict"]
     dest = CAND / ("%d-%d" % (n, time.time()))
@@ -401,6 +519,7 @@ def run(problem=None):
     if STOP.exists():
         sys.exit("A file named STOP is here. Delete it to start.")
     probe()
+    threading.Thread(target=heartbeat, daemon=True).start()
     if problem:
         if not wait_for_budget():
             return
@@ -444,6 +563,8 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a == ["status"]:
         status()
+    elif a == ["watch"]:
+        watch()
     elif a == ["run"]:
         run()
     elif len(a) == 3 and a[:2] == ["run", "--problem"]:

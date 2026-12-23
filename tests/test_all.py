@@ -56,6 +56,19 @@ class Pipeline(unittest.TestCase):
     def test_crash(self):
         with self.assertRaises(RuntimeError):
             self.go(solver="crash")
+    def test_live_view(self):
+        swarm.here.n = 62
+        swarm.stage("3/5 solver")
+        swarm.doing({"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Bash", "input": {"command": "python x.py"}}]}})
+        beat = {"at": time.time(), "workers": 2, "paused_until": 0, "active": list(swarm.active.values())}
+        swarm.ACTIVE.write_text(json.dumps(beat))
+        text = "\n".join(swarm.view())
+        for want in ("RUNNING   1 of 2", "#62  3/5 solver", "Bash: python x.py"):
+            self.assertIn(want, text)
+        swarm.stage()
+        self.assertEqual(swarm.active, {})
+        swarm.ACTIVE.write_text(json.dumps({**beat, "at": 0}))
+        self.assertIn("NOT RUNNING", "\n".join(swarm.view()))
     def test_publish(self):
         import subprocess
         bare = HOME / "remote.git"
