@@ -1,0 +1,339 @@
+{
+ "problem": 103,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T19:33:31Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-13, Mingyu Jeong (formalization) (Exact diameters and uniqueness at 10, 12, and 13): Palomar checks h(10)=h(12)=h(13)=1 up to Euclidean isometries including reflection. It checks D(12)=√(5+2√3), and gives squared diameters as the unique real roots of specified degree-22 and degree-18 integer polynomials in [7.71, 7.72] and [9.93, 9.94] respectively. Symmetries, chirality, triangle c",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-13-000036&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-13, Mingyu Jeong (Lean deposit): “Exact minimum diameters and congruence uniqueness for Erdős Problem #103 at n = 10, 12, 13 (Lean 4 Formalization, PALOMAR-2026-12-13-000036)”",
+   "url": "https://zenodo.org/records/25155444"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-11, Vasily Psykovsky (Preprint): “Contact Deficits, Rigidity and Configuration-Space Dimension in Planar Minimum-Diameter Packings”",
+   "url": "https://zenodo.org/records/25087848"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-10, Contributors: Mingyu Jeong (Small minimizers): Reports h(10) = h(12) = h(13) = 1, up to full Euclidean isometry. The limiting question lies beyond these finite cases.",
+   "url": "https://hexagonmath.org/abs/2612.01031v3"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-10, Mingyu Jeong (Preprint): “Exact Minimum Diameters of Ten, Twelve, and Thirteen Unit-Separated Planar Points: Algebraic Realizations and Congruence Uniqueness”",
+   "url": "https://zenodo.org/records/25035738"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-09, Mingyu Jeong (formalization) (Exact diameter and infinite multiplicity at 11): Palomar checks infinitely many incongruent global minimizers at n=11. The squared minimum diameter is the unique root z≥8 of 9z⁴−90z³+132z²−6z+19, in [8.2222953116864506, 8.2222953116864507]. This receipt does not check a common core for all minimizers, continuum cardinality, or behavior as n grows.",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-09-000040&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-07, Mingyu Jeong (Preprint): “Minimum Diameter of Eleven Unit-Separated Planar Points: The Common Rigid Ten-Point Core and Continuum-Many Noncongruent Minimizers”",
+   "url": "https://zenodo.org/records/24939551"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-04, Contributed by hanchu on Hexagon (Proposed result): Reports h(9)=1 up to Euclidean isometry and minimum diameter D(9)=2.5692369799514058346…, with D(9)^2 specified as the unique root of a degree-13 polynomial in a rational isolating interval.",
+   "url": "https://hexagonmath.org/abs/2612.00404v1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-04, Mingyu Jeong (rathmango) (formalization) (Related theorems): Lean-checked scope · Second-order packing bounds, bulk hexagonal crystallinity, harmonic circularity, and tensegrity-symmetry obstructions for Erdős Problem #103",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-04-000005&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-03, Mingyu Jeong (rathmango) (formalization) (Checked onset of both nonuniqueness and infinitude at eight points): For planar minimum-diameter configurations with all pairwise distances at least 1, there is exactly one minimizer up to Euclidean isometry for each order from one through seven, while order eight has infinitely many pairwise incongruent minimizers. The December 3 registry check includes the declarat",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-30-000030&version=2"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-03, Contributed by Mingyu Jeong (no human authorship claimed) (Diameter defect and limits of curved hexagons): The preprint reports 1/250 ≤ liminf cₙ ≤ limsup cₙ ≤ √3/2 for the diameter defect. It also reports D(1+3k(k+1)) < 1/sin(π/(6k)) for every integer k≥6, excluding the Lubachevsky–Graham curved hexagons as diameter minimizers on that subsequence. Palomar independently checked the k≥8 theorem; the prepr",
+   "url": "https://hexagonmath.org/abs/2612.00324v1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Linear multiplicity bounds and continuum families on plateaus in Erdos Problem 103”",
+   "url": "https://zenodo.org/records/24701225"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-30, Yi Yu · AI-assisted pipeline (Preprint): “A Sup-Norm Analogue of Erdos Problem 103: One-Vacancy Rigidity and Sharp Stability”",
+   "url": "https://zenodo.org/records/24701198"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-30, Yi Yu · AI-assisted pipeline (Preprint): “A linear bound on one-step plateaus in Erdos Problem 103”",
+   "url": "https://zenodo.org/records/24699821"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-30, Yi Yu · AI-assisted pipeline (Related preprint): “A sup-norm variant of Erdos Problem #103: minimum-diameter separated sets in (^2,^) are unique for square n and come in infinitely many classes otherwise”",
+   "url": "https://zenodo.org/records/24699056"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-30, Yi Yu · AI-assisted pipeline (Preprint): “Deletion Bounds for Unit-Separated Planar Sets and Many Minimum-Diameter Configurations at Diameter Plateaus”",
+   "url": "https://zenodo.org/records/24698469"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2005, E. Daróczy-Kiss (Historical nine-center diameter upper bound): A computer-aided construction gives nine planar points at pairwise distances at least one, with seven hull vertices and two interior points, and center diameter at most 2.5693. This improves Vincze’s historical construction of diameter approximately 2.58. The diameter of the union of radius-one-half",
+   "url": "https://ac.inf.elte.hu/Vol_025_2005/doi/025_25.pdf#page=1"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos103.erdos_103.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/74165"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 1 checked Lean proofs (2026-12-10)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/244084"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 2 files: Erdos103.erdos_103.variants.two_le.R1.H2.R2, oeis-a354087.R1.H1.R2 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/273241"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 19 files: Erdos103.erdos_103.R2.H1, Erdos103.erdos_103.R2.H2, Erdos479.erdos_479.R1.H2.R2.H1, Green75.green_75.R1.H2.R1.H1, KotzigCo (2026-12-03)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/185782"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Reduction: Erdos103.erdos_103.variants.two_le.R2 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/285566"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos103.erdos_103.variants.two_le.R1.H1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/6075"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos103.erdos_103.variants.two_le.R1.H2.R1.H1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/10229"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 12 verified Lean 4 files: Green9.green_9_ii, Erdos5.erdos_5, ChebyshevBias.rubinstein_sarnak_unconditional_chebyshev_bias, Quasiperf (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/289093"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 150 files: Erdos1.erdos_1.variants.least_N_9.R1.H2.R2, Erdos1.erdos_1.variants.least_N_9.R1.H2.R2.H1, Erdos1.erdos_1.variants.least_ (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277088"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 84 files: Erdos1003.erdos_1003.R1.H2.R2.H2.R1, Erdos1003.erdos_1003.R1.H2.R2.H2.R1.H1, Erdos1013.erdos_1013.parts.ii.R2.H2.R1.H1.R1, (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/283577"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 117 files: Erdos101.erdos_101.R16.H2.R3.H2.R3, Erdos101.erdos_101.R16.H2.R3.H2.R3.H1, Erdos101.erdos_101.R21.H2.R3.H1.R2, Erdos101.e (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/287924"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos103.erdos_103.variants.two_le.R1.H2.R2.H1 (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/324717"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos103.erdos_103.R2.H2 (2026-12-10)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/244281"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos103.erdos_103.R2.H1 (2026-12-09)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/232761"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos103.erdos_103.R2.H2 (2026-12-08)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/227734"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos103.erdos_103.R2.H1 (2026-12-08)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/229606"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos103.erdos_103.R2.H1 (2026-12-08)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/227688"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos103.erdos_103.R2 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/137713"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos103.erdos_103.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/73294"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos103.erdos_103.R2.H3.R1.H1 (2026-12-10)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/248461"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-103-erd-s-problem-103-4c2f3a07: Vibe Mathing single-problem candidate research: Erdős Problem #103",
+   "url": "https://github.com/vibemathing/problem-um-ep-103-erd-s-problem-103-4c2f3a07"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo rathmango/erdos-103: Independent research on Erdős Problem #103 (number of incongruent diameter-minimizing unit-separated point sets in R^2) — Lean 4 & computational search",
+   "url": "https://github.com/rathmango/erdos-103"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Exact minimum diameters and congruence uniqueness for Erdős Problem #103 at n = 10, 12, 13",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20103"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Exact minimum diameter and infinite multiplicity for Erdős Problem #103 at n = 11",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20103"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Second-order packing bounds, bulk hexagonal crystallinity, harmonic circularity, and tensegrity-symmetry obstructions for Erdős Problem #103",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20103"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Sharp onset (n <= 7 vs n = 8), planar lattice obstructions, and constructive families for Erdős Problem #103",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20103"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-11-30: Exact minimum diameters and congruence uniqueness for Erdős Problem #103 at n = 10, 12, 13 (Lean 4 Formalization, PALOMAR-2026-12-13-000036)",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24666419"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-13: Exact minimum diameters and congruence uniqueness for Erdős Problem #103 at n = 10, 12, 13 (Lean 4 Formalization, PALOMAR-2026-12-13-000036)",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.25155444"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-09: Exact minimum diameter and infinite multiplicity for Erdős Problem #103 at n = 11 (Lean 4 Formalization, PALOMAR-2026-12-09-000040)",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.25014683"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Linear multiplicity bounds and continuum families on plateaus in Erdos Problem 103",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701224"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Linear multiplicity bounds and continuum families on plateaus in Erdos Problem 103",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701225"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-11-30: A Sup-Norm Analogue of Erdos Problem 103: One-Vacancy Rigidity and Sharp Stability",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701197"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-11-30: A Sup-Norm Analogue of Erdos Problem 103: One-Vacancy Rigidity and Sharp Stability",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701198"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-11-30: A linear bound on one-step plateaus in Erdos Problem 103",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24699820"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-11-30: A linear bound on one-step plateaus in Erdos Problem 103",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24699821"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-11-30: A sup-norm variant of Erdos Problem \\#103:  minimum-diameter separated sets in (^2,^) are unique for square n and come in infinitely many classes otherwise",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24699055"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-11-30: A sup-norm variant of Erdos Problem \\#103:  minimum-diameter separated sets in (^2,^) are unique for square n and come in infinitely many classes otherwise",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24699056"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-11-30: Erdos Problem 103: Deletion Bounds for Unit-Separated Planar Sets  and Many Minimum-Diameter Configurations at Diameter Plateaus",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24698468"
+  }
+ ],
+ "failed_sources": {}
+}
