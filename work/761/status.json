@@ -1,0 +1,195 @@
+{
+ "problem": 761,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T14:37:20Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-23, Bitmatico (all work by Anthropic Claude Opus 5.6 agents in Claude Code; account holder did not check by hand) (Graphs with at most 13 vertices): Claims every graph with chromatic number at least 7 and at most 13 vertices has an orientation of dichromatic number at least 3. It does not settle either implication.",
+   "url": "https://zenodo.org/records/25558107"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-22, Cinna Davis with OpenAI Codex (written results); Farzan Ahmed Hossain with Claude Code (Lean formalization) (Checked orientation and directed four-cycle bounds): Write s=χ(G), n=|V(G)| and δ(G) for the maximum dichromatic number over orientations of G. The checked package shows that for fixed q≥2, δ(G)≤q implies s=O_q(ln n/L_q(n)), where L_q is the q-fold iterated logarithm. In particular δ(G) is unbounded along families with n→∞ and s≥ε ln n for fixed ε>0. ",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/blob/dd2584e21e5bb05065f018a47a31dd6f748972f6/lean/Conjectures/Erdos761Orientations.lean"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-22, Cinna Davis with OpenAI Codex (written results); Farzan Ahmed Hossain with Claude Code (Lean formalization) (Orientation and four-cycle bounds adopted upstream): The merged module is unchanged from the previously checked submission. It bounds chromatic number when all orientations have bounded dichromatic number, and gives a directed four-cycle coloring obstruction for a fixed-dimensional set-defined graph class. It does not prove the unrestricted conjecture",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/blob/6b24abb50a79931156bc0a19d78c4d18541ccfae/lean/Conjectures/Erdos761Orientations.lean"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-12, Cinna Davis, with OpenAI Codex (Bound report): If every orientation of an n-vertex graph can be partitioned into q acyclic classes, then χ=O_q(log n/L_q(n)) where L_q is q-fold iterated natural logarithm. For fixed-dimensional set-defined graphs with χ=s, some orientation needs ≥c_d s/(log(2s))³ classes even when only directed 4-cycles are forbi",
+   "url": "https://itsdavis.com/solved-conjectures/results/erdos-761-orientations/"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-07, Skyler Niedzielski (formalization) (Checked implication from part (ii) to part (i)): If for every k a sufficiently large cochromatic number forces a subgraph of dichromatic number at least k in every finite graph, then for every k a sufficiently large chromatic number forces the finite graph itself to have dichromatic number at least k. The subgraph in the hypothesis need not be ind",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-07-000052&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-03-01, Ararat Harutyunyan, Lucas Picasarri-Arrieta and Gil Puig i Surroca (Special case or related result): Proves a list-colouring analogue of the first question: large list chromatic number forces some orientation with large list dichromatic number. In particular minimum degree d guarantees an orientation of list dichromatic number Ω(log d).",
+   "url": "https://arxiv.org/abs/2603.01020"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2025-07-04, Ararat Harutyunyan and Gil Puig i Surroca (Bound report): For sufficiently large n and 2≤k≤n/2 the worst-orientation dichromatic number of the Kneser graph KG(n,k) is at least χ(KG(n,k))/16. For sufficiently large a the Borsuk graph BG(n+1,a) has dichromatic number n+2.",
+   "url": "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v32i3p1/pdf/"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos761.erdos_761.variants.parts_ii_imp_i: solved",
+   "url": "https://lefttosolve.com/p/Erdos761.erdos_761.variants.parts_ii_imp_i"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_761.variants.parts_ii_imp_i solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/761.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 1 files: Erdos761.erdos_761.parts.ii.R1 (2026-12-15)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/298462"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 12 verified Lean 4 files: Erdos317.erdos_317, Erdos890.erdos_890.parts.b, Erdos601.erdos_601.variants.omega_1_omega_plus_2, Erdos734 (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/290253"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 15 verified Lean 4 files: wp-erdos-conjecture-on-arithmetic-progressions, MagicSquares.exists_magic_square_squares, Erdos75.erdos_75 (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/290386"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: opg-goldbergs-conjecture, WieferichPrime.infinite_isWieferichPrime, Erdos761.erdos_761.parts.ii, wp-finite (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/286807"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Open flagship & Erdős conjectures batch 13 (Beck-Fiala, Petersen Coloring, Pierce-Birkhoff, Brennan Bounded, Erdős #274, #282, #394, #761, # (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/193878"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos761.erdos_761.parts.i.R2 (2026-12-15)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/299139"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos761.erdos_761.variants.parts_ii_imp_i (2026-12-15)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/297424"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos761.erdos_761.parts.i.R1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/20969"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos761.erdos_761.variants.parts_ii_imp_i (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/150694"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems/761): link Lean proof of `parts_ii_imp_i` (2026-11-30)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/8833"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos761.erdos_761.variants.parts_ii_imp_i (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/891"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems/761): add Erdős Problem 761 (2026-10-20)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/7477"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000761: Lean formalization — k-critical graph edges (2026-09-25)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/4498"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős–Neumann-Lara conjecture (2026-11-20)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/69"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 761 (2025-10-09)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/929"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000761: register Lean formalization (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3425"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Prove two orientation bounds for Erdős 761 in Lean (2026-12-22)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/pull/2727"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Bound orientations on all set-defined classes and improve the order bound for Erdős 761 (2026-12-12)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/pull/1863"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Publish 27 proposed resolutions and reconcile the December 12 partial results (2026-12-12)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/pull/1892"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-761-erd-s-problem-761-3179d565: Vibe Mathing single-problem candidate research: Erdős Problem #761",
+   "url": "https://github.com/vibemathing/problem-um-ep-761-erd-s-problem-761-3179d565"
+  },
+  {
+   "source": "catalogues",
+   "level": "lead",
+   "text": "solved-conjectures catalogue: - [Orientations of high-chromatic graphs](results/erdos-761-orientations/). For every fixed acyclic palette the [order bound](results/erdos-761-orientations/fixed-palette-order-bound.md) improves by an iterated logarithm. [Fractional local covers](results/erdo",
+   "url": "https://raw.githubusercontent.com/1337isnot1337/solved-conjectures/main/CONTENTS.md"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Graph Coloring: Chromatic/Clique Ratio, Infinite Chromatic Cardinals, Cochromatic Number, and χ-Boundedness",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20761"
+  }
+ ],
+ "failed_sources": {}
+}

@@ -1,7 +1,7 @@
 # Erdős 644: partial result
 
 Neither question is settled here. This file proves (A) a lower bound for every r, which equals the
-1992 theorem exactly at r = 3,4,5,6 and gives 5/7 at r = 8, and (B) an upper bound in terms of the number of
+1992 theorem exactly at r = 3,4,5,6 and gives 5/7 at r = 8 and 2/3 at r = 9, and (B) an upper bound in terms of the number of
 vertices, which matches (A) for families on few vertices. Together they suggest a formula for c_r (unproved).
 
 Notation: tau(F) is the least size of a set meeting every member of F. F has property (r,2) if any r members are all
@@ -51,20 +51,26 @@ s*nu <= sum_h w(h)|h| <= r. Hence **nu_r <= max_s min(s, r/s) <= sqrt(r)**. (*)
 
 Lower bounds for nu_r (elements written as digits; the degrees are at most 1 in each case):
   r=3: 12,13,23, weight 1/2 each.   r=4: 12,13,14 weight 1/3, 234 weight 2/3.
-  r=5: 01x-type solution from nu.py: 12:1/5, 14:1/5, 013:3/5, 024:2/5, 234:2/5 (points 0..4).
+  r=5: 12:1/5, 14:1/5, 013:3/5, 024:2/5, 234:2/5 (points 0..4).
   r=6: 024,134,015,235 weight 1/2 (points 0..5).   r=7: the Fano plane, weight 1/3.
   r=8: 014:.3, 025:.3, 345:.2, 1236:.4, 456:.2, 247:.3, 157:.3, 0367:.4 (points 0..7).
-Upper bounds: r = 3, 6, 7 follow from (*). r = 4, 5, 8 use `nucert.py`. By (*), a value above the target needs
-least member size s = 2 (r=4,5) or s = 3 (r=8), and that member may be taken to be {0,..,s-1}. H may be taken
-maximal, so it contains exactly one of a and its complement, for every a. The script branches on this and at each leaf checks
+Upper bounds: r = 3, 6, 7 follow from (*). r = 4, 5, 8 use `nucert.py`. First extend H to a
+maximal intersecting family (this does not lower the optimum); it then contains exactly one of a and its complement, for
+every a. Let s be the least member size of this maximal H. By (*), a value above the target needs s = 2 (r=4,5) or
+s = 3 (r=8), and a smallest member may be taken to be {0,..,s-1}. The script branches on this and at each leaf checks
 in exact rational arithmetic a fractional cover y (y(h) >= 1 for every set h still allowed) of total at most the target;
 LP duality then gives nu <= target. Runs: `nucert.py 4 5 3 2 20` (4 leaves), `nucert.py 5 9 5 2 20` (18 leaves),
-`nucert.py 8 12 5 3 60` (3563 leaves, 6 s), all CERTIFIED.
+`nucert.py 8 12 5 3 60` (3563 leaves, 6 s), all CERTIFIED. As a negative control, `nucert.py 4 8 5 2 9` correctly
+refuses the false target 8/5. `check_wit.py` checks all the lower-bound weights with exact fractions.
 
-| r | 3 | 4 | 5 | 6 | 7 | 8 |
-|---|---|---|---|---|---|---|
-| lower bound of Theorem A | 2k | ceil(3k/2) | ceil(5k/4) | k | ceil(3k/4) | ceil(5k/7) |
-| known f(k,r) | 2k | ceil(3k/2) | ceil(5k/4) | k | open | open |
+**r = 9: nu_9 = 5/2.** Lower: 1234:1/2, 035:1/4, 256:1/4, 0467:1/2, 028:1/4, 368:1/4, 1578:1/2 (points 0..8).
+Upper: by (*) only s = 3 can exceed 9/4. `nucert.py 9 5 2 3 1500 0 2` and `nucert.py 9 5 2 3 1500 1 2` are two halves of one
+search tree (the breadth-first start is repeated identically in both). Both CERTIFIED (10339 and 155141 leaves, 25 s and 414 s).
+
+| r | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|
+| lower bound of Theorem A | 2k | ceil(3k/2) | ceil(5k/4) | k | ceil(3k/4) | ceil(5k/7) | ceil(2k/3) |
+| known f(k,r) | 2k | ceil(3k/2) | ceil(5k/4) | k | open | open | open |
 
 ## Conjecture (not proved)
 c_r = 1/(nu_r - 1) for every r >= 3. It holds for r <= 6 by the 1992 theorem, and at r = 7 it is Erdős's 3/4.

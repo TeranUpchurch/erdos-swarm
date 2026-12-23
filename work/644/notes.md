@@ -4,7 +4,7 @@
 nu_r := max fractional matching number of an INTERSECTING family of nonempty subsets of [r].
 - Proved: f(k,r) >= ceil(k/(nu_r-1)) for all k,r. Exactly the 1992 values for r=3..6; ceil(3k/4) at r=7; 5k/7 at r=8.
 - Proved: tau(F) <= n/nu_r + r for families on n vertices, so the formula is tight when n <= nu_r k/(nu_r-1).
-- nu_3..nu_8 = 3/2, 5/3, 9/5, 2, 7/3, 12/5, certified exactly (nucert.py, check_wit.py). nu_9 >= 5/2 (see partial.md).
+- nu_3..nu_9 = 3/2, 5/3, 9/5, 2, 7/3, 12/5, 5/2, certified exactly (nucert.py, check_wit.py). So f(k,9) >= 2k/3.
   nu_r <= max_s min(s, r/s). nu_12 <= 3, nu_13 <= 13/4.
 - CONJECTURE: c_r = 1/(nu_r-1) for all r. It would settle both questions. All that is missing is the upper bound for large n.
 
