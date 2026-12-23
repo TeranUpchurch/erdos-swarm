@@ -31,13 +31,18 @@ SCHEMAS = {
                         known_results=ARR, literature=ARR, open_steps=ARR, failed_approaches=ARR, tractability={"type": "integer", "minimum": 1, "maximum": 5}, attack=S),
     "solver": schema(result={"enum": ["full", "partial", "none"]}, direction={"enum": ["proved", "disproved", "neither"]}, summary=S, weakest_step=S),
     "verifier": schema(verdict={"enum": ["correct", "gap", "wrong"]}, issues=ARR, summary=S),
+    "researcher": schema(verdict={"enum": ["open", "answered_or_claimed", "unsure"]}, evidence=ARR, findings=ARR, similar_problems=ARR,
+                         techniques=ARR, ideas=ARR, not_checked=ARR),
 }
+SCHEMAS["focus_solver"] = schema(**SCHEMAS["solver"]["properties"], ideas_left={"type": "boolean"})
 # The agent that reads the web cannot run code; the agents that run code have no web tools.
 TOOLS = {
     "prior_art": ("Read,Glob,Grep,WebSearch,WebFetch", ["Read", "Glob", "Grep", "WebSearch", "WebFetch"]),
     "solver": ("Read,Write,Edit,Glob,Grep,Bash", ["Bash(python *)"]),
     "verifier": ("Read,Write,Edit,Glob,Grep,Bash", ["Bash(python *)"]),
 }
+TOOLS["researcher"], TOOLS["focus_solver"] = TOOLS["prior_art"], TOOLS["solver"]
+PROMPTS = {"focus_solver": ["solver.md", "focus.md"]}  # roles whose system prompt joins several files
 
 
 class LimitReached(Exception):
@@ -186,7 +191,7 @@ def record(n, outcome, note="", **extra):
 SECRET = re.compile(r"gh[opsu]_\w{20}|github_pat_|sk-ant-|-----BEGIN [A-Z ]*PRIVATE KEY")
 LABELS = {"candidate": "Candidate, NOT verified", "rejected": "Claimed proof, rejected by an AI referee", "partial": "Partial result, not refereed",
           "no_progress": "No progress", "blocked": "Skipped: answered or claimed elsewhere", "prior_art": "Skipped: answered, claimed or unclear",
-          "unknown": "Skipped: a source was down", "error": "Error"}
+          "unknown": "Skipped: a source was down", "error": "Error", "exhausted": "Focus problem: ideas exhausted"}
 
 
 def git(*args):
@@ -304,13 +309,22 @@ def kill(p):
         p.kill()
 
 
+def prompt_file(role):
+    parts = PROMPTS.get(role, [role + ".md"])
+    if len(parts) == 1:
+        return ROOT / "prompts" / parts[0]
+    out = STATE / ("%s.md" % role)
+    out.write_text("\n\n".join((ROOT / "prompts" / x).read_text(encoding="utf-8") for x in parts), encoding="utf-8")
+    return out
+
+
 def agent(role, folder, task):
     cfg, (tools, allowed) = CFG["roles"][role], TOOLS[role]
     env = {k: v for k, v in os.environ.items() if not k.startswith("CLAUDE") and k not in ("ANTHROPIC_API_KEY", "GH_TOKEN", "GITHUB_TOKEN")}
     env.update(PYTHONUTF8="1", PYTHONPATH=os.pathsep.join(PYLIBS))
     cmd = CFG["claude_cmd"] + [
         "-p", "--model", cfg["model"], "--output-format", "stream-json", "--verbose",
-        "--append-system-prompt-file", str(ROOT / "prompts" / (role + ".md")),
+        "--append-system-prompt-file", str(prompt_file(role)),
         "--json-schema", json.dumps(SCHEMAS[role]), "--max-budget-usd", str(cfg["max_usd"]),
         "--tools", tools, "--allowedTools", *allowed,
         "--disallowedTools", "WebFetch(domain:erdosproblems.com)", "WebFetch(domain:www.erdosproblems.com)",
@@ -365,7 +379,7 @@ def attempt(n):
     here.n = n
     stage("1/5 status check", "searching the trackers")
     try:
-        return pipeline(n)
+        return focus_round(n) if n in CFG.get("focus", []) else pipeline(n)
     finally:
         stage()
 
@@ -406,6 +420,42 @@ def pipeline(n):
     if not old.exists():
         return record(n, "error", "solver said full but wrote no proof.md")
     return referee(n, folder, s)
+
+
+def focus_round(n):
+    """One round on a focus problem: fresh targeted research, then a long solver run that builds on everything so far."""
+    folder = WORK / str(n)
+    folder.mkdir(parents=True, exist_ok=True)
+    r = status_check(n, folder)
+    if r["verdict"] == "BLOCKED":
+        return record(n, "blocked", "; ".join(b["text"] for b in r["blocks"]))
+    if r["verdict"] == "UNKNOWN":
+        return record(n, "unknown", "could not read " + ", ".join(r["failed_sources"]))
+    rounds = sum(x["outcome"] in ("no_progress", "partial", "rejected") for x in history().get(n, []))
+    stage("2/5 research round %d" % (rounds + 1))
+    say("#%d focus round %d: researching the current obstacle and similar problems" % (n, rounds + 1))
+    res = agent("researcher", folder, "Research round %d for Erdős Problem %d. Start with statement.md, notes.md, partial.md and research.md." % (rounds + 1, n))
+    with open(folder / "research.md", "a", encoding="utf-8") as f:
+        f.write("\n\n# Research round %d (%s)\n\n%s" % (rounds + 1, time.strftime("%Y-%m-%d %H:%M"), "\n".join(
+            "## %s\n%s\n" % (k.replace("_", " "), "\n".join("- " + x for x in v) if isinstance(v, list) else v) for k, v in res.items())))
+    if res["verdict"] == "answered_or_claimed":
+        return record(n, "prior_art", "answered_or_claimed: " + "; ".join(res["evidence"][:3]))
+    if not wait_for_budget():
+        raise KeyboardInterrupt
+    old = folder / "proof.md"
+    if old.exists():
+        old.replace(folder / ("proof.%d.md" % time.time()))
+    stage("3/5 focus solver, round %d" % (rounds + 1))
+    s = agent("focus_solver", folder, "Focus round %d on Erdős Problem %d. Start with statement.md, notes.md, partial.md, research.md and prior_art.md." % (rounds + 1, n))
+    if s["result"] == "full":
+        if not old.exists():
+            return record(n, "error", "solver said full but wrote no proof.md")
+        return referee(n, folder, s)
+    outcome = record(n, s["result"] == "partial" and "partial" or "no_progress", "focus round %d: %s" % (rounds + 1, s["summary"]))
+    recent = [x["outcome"] for x in history().get(n, []) if x["outcome"] in ("no_progress", "partial", "rejected")][-3:]
+    if not s["ideas_left"] or recent == ["no_progress"] * 3:
+        record(n, "exhausted", "no promising untried idea left after round %d" % (rounds + 1))
+    return outcome
 
 
 def referee(n, folder, s):
@@ -462,6 +512,15 @@ def due(n, hist):
 
 
 def take():
+    with lock:
+        hist = history()
+        active = [n for n in CFG.get("focus", []) if not {"exhausted", "candidate", "blocked", "prior_art"} & {x["outcome"] for x in hist.get(n, [])}]
+        for n in active:  # focus problems come first and skip the cooldowns
+            if n not in busy:
+                busy.add(n)
+                return n
+        if CFG.get("focus_only") and len(active) >= CFG["workers"]:
+            return None  # every worker has a focus problem; once one is exhausted, its worker goes back to the queue
     q = check.queue(CFG["exclude"])
     with lock:
         hist = history()

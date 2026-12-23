@@ -14,7 +14,7 @@ if step == "limit":
 rate(plan.get("used", 0.1))
 if step == "crash":
     print("boom"); sys.exit(1)
-if role == "solver" and step["result"] == "full":
+if role in ("solver", "focus_solver") and step["result"] == "full":
     Path("proof.md").write_text("proof"); Path("notes.md").write_text("private notes")
 if role == "verifier":
     assert not Path("notes.md").exists() and Path("proof.md").exists()

@@ -56,6 +56,28 @@ class Pipeline(unittest.TestCase):
     def test_crash(self):
         with self.assertRaises(RuntimeError):
             self.go(solver="crash")
+    def test_focus(self):
+        RES = dict(verdict="open", evidence=[], findings=["paper"], similar_problems=[], techniques=[], ideas=["idea"], not_checked=[])
+        def go(n, **plan):
+            swarm.busy.clear()
+            swarm.CFG["focus"] = [n]
+            (HOME / "plan.json").write_text(json.dumps({"prior_art": "crash", "researcher": RES, "verifier": OK, **plan}))
+            check.check = lambda n: CLEAR
+            check.ledger_index = lambda: {n: {"statement": "Is it?"}}
+            return swarm.attempt(n)
+        try:
+            self.assertEqual(go(900, focus_solver={**FULL, "ideas_left": True}), "candidate")
+            self.assertEqual(go(901, focus_solver={**FULL, "result": "partial", "ideas_left": True}), "partial")
+            self.assertIn("paper", (swarm.WORK / "901" / "research.md").read_text(encoding="utf-8"))
+            swarm.busy.clear()
+            self.assertEqual(swarm.take(), 901)  # still a focus problem: no cooldown
+            self.assertEqual(go(901, focus_solver={**FULL, "result": "none", "ideas_left": True}), "no_progress")
+            self.assertEqual(go(901, focus_solver={**FULL, "result": "none", "ideas_left": False}), "no_progress")
+            self.assertEqual(swarm.history()[901][-1]["outcome"], "exhausted")
+            self.assertEqual(go(902, researcher={**RES, "verdict": "answered_or_claimed"}, focus_solver="crash"), "prior_art")
+        finally:
+            swarm.CFG["focus"] = []
+            swarm.busy.clear()
     def test_live_view(self):
         swarm.here.n = 62
         swarm.stage("3/5 solver")
