@@ -1,0 +1,195 @@
+{
+ "problem": 969,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:43:34Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (claimed, proved, partial): Liu's bound for the squarefree error term by H.-Q. Liu",
+   "url": "https://erdosledger.com/problems/969"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-11, Skyler Niedzielski (formalization) (Variant): Lean-checked scope · Evelyn–Linfoot Ω(x^(1/4)) Lower Bound for the Squarefree Counting Error (Erdős Problem #969)",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-11-000036&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2021, Michael J. Mossinghoff, Tomás Oliveira e Silva and Timothy S. Trudgian (Bound report): Theorem 1 gives liminf E(x)/x^(1/4)<−3 and limsup E(x)/x^(1/4)>3. Theorem 2 proves −1.12543x^(1/4)<E(x)<1.11653x^(1/4) through 10^18.",
+   "url": "https://arxiv.org/html/1912.04972v2"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2015_01_01_liu.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/diophantine_problems/E0969/claims/2015_01_01_liu.md"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos969.erdos_969.variants.evelyn_linfoot: solved",
+   "url": "https://lefttosolve.com/p/Erdos969.erdos_969.variants.evelyn_linfoot"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos969.erdos_969.variants.prime_number_theorem: solved",
+   "url": "https://lefttosolve.com/p/Erdos969.erdos_969.variants.prime_number_theorem"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_969.variants.prime_number_theorem solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/969.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_969.variants.evelyn_linfoot solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/969.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 3 files: Erdos969.erdos_969, mo-191790 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/265710"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 13 files: ERH.extended_riemann_hypothesis.R1.H2.R2.H2.R2.H1, Erdos1035.erdos_1035.R1.H1, Erdos1052.erdos_1052.R2.H1.R3.H2.R1.H1.R2.H (2026-12-15)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/298294"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 8 files (2026-12-20)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/326365"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: shorter proof: Erdos969.erdos_969.variants.evelyn_linfoot.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/64810"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 38 files: arxiv-2402.01471.R2.H4.R1.H4.R1.H2, ColossallyAbundantNumber.alaoglu_erdos_prime_or_semiprime_ratio, Erdos1100.erdos_1100. (2026-12-08)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/225544"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 47 files: AlspachConjecture.alspach_conjecture.R1.H3.R1.H1.R1.H1, arxiv-2402.01471.R3.H4.R1.H2.R1.H2, arxiv-2402.01471.R3.H4.R1.H2.R (2026-12-08)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/226008"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems/969): link a Lean proof of `erdos_969.variants.evelyn_linfoot` (2026-11-26)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/8351"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos969.erdos_969.variants.evelyn_linfoot (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/3403"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos969.erdos_969.variants.prime_number_theorem (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/1990"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos969.erdos_969.variants.evelyn_linfoot.R1.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/148884"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos969.erdos_969.variants.evelyn_linfoot.R1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/2243"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: shorter proof: Erdos969.erdos_969.variants.evelyn_linfoot (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/64800"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos969.erdos_969.variants.evelyn_linfoot.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/57966"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos969.erdos_969.variants.evelyn_linfoot.R1.H1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/3117"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos969.erdos_969.variants.evelyn_linfoot.R1.H3 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/2920"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos969.erdos_969.variants.evelyn_linfoot.R1.H2 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/2734"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos969.erdos_969.variants.evelyn_linfoot (shorter proof) (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/20552"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos969.erdos_969.variants.prime_number_theorem.R1.H2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/99923"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos969.erdos_969.variants.prime_number_theorem.R1.H3 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/131233"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos969.erdos_969.variants.evelyn_linfoot.R1.H2 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/2773"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-969-erd-s-problem-969-b52313e0: Vibe Mathing single-problem candidate research: Erdős Problem #969",
+   "url": "https://github.com/vibemathing/problem-um-ep-969-erd-s-problem-969-b52313e0"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo ChironTheCentaur/rh-lab-evelyn-linfoot: Evelyn-Linfoot 1931 in Lean 4: the squarefree counting error is not o(x^(1/4)); formal-conjectures' Erdos 969 variant, no hypothesis. Standalone package.",
+   "url": "https://github.com/ChironTheCentaur/rh-lab-evelyn-linfoot"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Evelyn–Linfoot Ω(x^(1/4)) Lower Bound for the Squarefree Counting Error (Erdős Problem #969)",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20969"
+  }
+ ],
+ "failed_sources": {}
+}
