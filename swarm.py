@@ -123,7 +123,7 @@ def publish(message):
         return
     with lock:
         write(ROOT / "RESULTS.md", results_page())
-        files = ["RESULTS.md", "state/attempts.jsonl", *publishable()]
+        files = ["RESULTS.md", *(["state/attempts.jsonl"] if LOG.exists() else []), *publishable()]
         for i in range(0, len(files), 100):
             git("add", "--", *files[i:i + 100])
         if git("diff", "--cached", "--name-only").strip():
