@@ -4,6 +4,7 @@ Written by the swarm. Everything here is AI-generated. **Nothing listed is a ver
 
 | Problem | Latest outcome | Date (UTC) | Runs | Summary |
 |---|---|---|---|---|
+| [15](work/15) | Skipped: answered or claimed elsewhere | 2026-12-23 | 1 | Ledger claim (accepted, proved, conditional): Tao's conditional convergence of the alternating series by Terence Tao |
 | [17](work/17) | No progress | 2026-12-23 | 1 | skipped, no plausible line of attack: There is no realistic line to the full statement. A YES answer implies that every even number n is a difference of two primes: take any cluster prime p ≥ n+3. That is Maillet's conje |
 | [62](work/62) | Partial result, not refereed | 2026-12-23 | 1 | The question is not settled. partial.md proves a partial positive result in ZFC, in which one of the two graphs is completely arbitrary. Theorem 1: if chi(G)=aleph_1 and H is any finite graph with chi(H)>k, then G has a  |
 | [68](work/68) | No progress | 2026-12-23 | 1 | skipped, no plausible line of attack: Use the factorial criterion: if S = a/q, then N!*S is an integer for every N >= q. So it is enough to show, for infinitely many N, that the fractional part of sum_{n<=N} N!/(n!-1) pl |

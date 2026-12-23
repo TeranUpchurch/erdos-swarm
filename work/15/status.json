@@ -1,0 +1,178 @@
+{
+ "problem": 15,
+ "verdict": "BLOCKED",
+ "checked_at": "2026-12-23T19:08:09Z",
+ "blocks": [
+  {
+   "source": "ledger",
+   "level": "claimed",
+   "text": "Ledger claim (accepted, proved, conditional): Tao's conditional convergence of the alternating series by Terence Tao",
+   "url": "https://erdosledger.com/problems/15"
+  }
+ ],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-19, Adam Haytoumi (A sufficient parity estimate): Write E(x) for the sum of (−1)^π(m) over 2 ≤ m < x. The verified implication gives convergence if E(x) = O(x/(log log x)^(1+δ)) for some δ > 0. The required cancellation remains unproved.",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000186&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-02, Yi Yu (Proposed result): For fixed 7/12<θ<1 and 0<η<θ²/64, sufficiently large N and all M>N, the alternating block truncated to even length is bounded in magnitude by (1/2−η)log(log p_M/log p_N) if p_M−p_N≥p_N^θ. For shorter blocks add O_θ(p_N^(θ−1)/log p_N).",
+   "url": "https://zenodo.org/records/24732143"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Long Even-Truncated Blocks Obey Logarithmic Bounds in Erdős's Alternating Prime Sum Convergence Problem”",
+   "url": "https://zenodo.org/records/24732143"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “A Tail Bound for Erdős Problem #15 Beats the 1/2 Coefficient”",
+   "url": "https://zenodo.org/records/24718800"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-08-25, Public solver 5FqLp5…FfZZiK (Formalization defect): The Lean task used rational summability. Its refutation leaves convergence over the reals untouched.",
+   "url": "https://conjectures.io/results/f8fbf2ed-4ae2-49ab-b0b0-f2f7924af6b4"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-07-26, Erdős Problem a Day working report (no named author on the report) (Special case or related result): For F(x)=sum_(1≤m≤x)(−1)^π(m), reports exact extrema through 10^8: minimum −25,630 first at x=22,578,648 and maximum 23,758 first at 76,085,520. Gives an independently coded finite parity-correlation check and an exact Abel summation criterion for the signed convergence problem.",
+   "url": "https://erdosproblemaday.com/report/15"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2023_08_14_tao.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/primes/E0015/claims/2023_08_14_tao.md"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems/15): add Tao's reductions to the parity of π(m), with their Palomar proof (2026-12-20)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/10930"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 12 verified Lean 4 files: Green9.green_9_ii, Erdos5.erdos_5, ChebyshevBias.rubinstein_sarnak_unconditional_chebyshev_bias, Quasiperf (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/289093"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: arxiv-2412.16883, arxiv-2509.13432.R2.H1, BalancedPrimes.balanced_primes.R1.H1.R1.H2, Erdos101.erdos_101.R1.H1.R1.H1.R3.H2 (2026-12-17)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/308647"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 149 files: Erdos137.erdos_137.variants.multiple_powerful_factors.R1.H2.R1, Erdos137.erdos_137.variants.multiple_powerful_factors.R1. (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277120"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos15.erdos_15.R2.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/162575"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos15.erdos_15.R2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/118099"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos15.erdos_15.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/74585"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos15.erdos_15.R2.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/162560"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos15.erdos_15.R2.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/129386"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos15.erdos_15.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/94485"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Proof: Erdos15.erdos_15.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/114707"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos15.erdos_15.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/75239"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős 15: `Summable` encodes absolute convergence, so the RHS is provably false; the question is about conditional convergence (2026-08-15)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/4979"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: fix(ErdosProblems/15): state conditional convergence, not `Summable` (2026-08-15)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/4990"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős 952: the Gaussian moat question is asserted as a positive existence theorem rather than `answer(sorry) ↔` (2026-08-15)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/4981"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: mo-338377.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/111424"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000015: register Lean formalization (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3465"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-15-erd-s-problem-15-3896166b: Vibe Mathing single-problem candidate research: Erdős Problem #15",
+   "url": "https://github.com/vibemathing/problem-um-ep-15-erd-s-problem-15-3896166b"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo PalomarArchive/ahaytoumi97--erdos-15-formalization--d13086b36fa8: Palomar archive copy of ahaytoumi97/erdos-15-formalization (preserved commits only)",
+   "url": "https://github.com/PalomarArchive/ahaytoumi97--erdos-15-formalization--d13086b36fa8"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Erdős Problem 15: reduction of the alternating prime series to the parity of the prime counting function",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%2015"
+  }
+ ],
+ "failed_sources": {}
+}
