@@ -1,0 +1,153 @@
+{
+ "problem": 693,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:30:01Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-12, Bennet Luis Koch (Bound report): For each ε>0, along a subsequence the maximum gap is at least a positive constant times (log n)(log log n)/(log log log log n)^{1+ε}. For fixed k≥2 the typical gaps and forward waiting times up to n^k have size (log n)^{δ+o(1)}, where δ≈0.086071.",
+   "url": "https://zenodo.org/records/25129874"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-12, Bennet Luis Koch (Preprint): “Waiting times and short correlations for integers with a divisor in an interval”",
+   "url": "https://zenodo.org/records/25129874"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 2 files: Erdos693.erdos_693.R2.H2.R2, Erdos693.erdos_693.R2.H2.R2.H1 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/288105"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 22 files: Erdos657.erdos_657.variants.higher_dim.R2.H2.R1, Erdos657.erdos_657.variants.higher_dim.R2.H2.R1.H1, Erdos660.erdos_660.R2 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277995"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 15 verified Lean 4 files: Erdos812.erdos_812.parts.ii, Erdos693.erdos_693, Erdos889.erdos_889, Homogeneous.monolithicSpace_exists_nh (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/290994"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 32 files: arxiv-2010.00648, arxiv-2404.17458, arxiv-2506.02770, arxiv-2610.30139, DiophantineTuple.rational_7_tuple.R1.H1, Erdos101. (2026-12-17)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/308201"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 120 files: Erdos238.erdos_238.R1.H1.R1.H2.R1, Erdos238.erdos_238.R1.H1.R1.H2.R1.H2, Erdos238.erdos_238.R1.H2.R1.H2.R1, Erdos238.erdo (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/286367"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos693.erdos_693.R2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/115204"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos693.erdos_693.R3 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/132190"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Shorter proof of Erdos693.erdos_693.R2.H1: drop auxiliary positivity facts and merge casts (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/314313"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos693.erdos_693.R2.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/159366"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos693.erdos_693.R2.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/133593"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos693.erdos_693.R1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/33602"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos693.erdos_693.R1.H1.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/119596"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos693.erdos_693.R1.H1.R1.H1 (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/166847"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos693.erdos_693.R1.H1.R1.H1 (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/167601"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos693.erdos_693.R1.H1.R1.H1 (2026-12-02)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/178556"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos693.erdos_693.R1.H1.R1.H1 (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/165832"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos693.erdos_693.R1.H1.R1.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/134524"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Add Erdős problem 693 (2026-05-27)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/4086"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 693 (2025-10-07)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/884"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000693: register Lean formalization (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3791"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-693-erd-s-problem-693-6d5d1011: Vibe Mathing single-problem candidate research: Erdős Problem #693",
+   "url": "https://github.com/vibemathing/problem-um-ep-693-erd-s-problem-693-6d5d1011"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo chy4pro/erdos-693-divisor-gaps: Erdős Problem #693: exact maximal gaps in the set of integers in [n,n^k] with a divisor in (n,2n). k=2 to n=10000 (extends OEIS A391118 from 81 to 9998 terms), k=3 to n=400; cross-checked. Data only, ",
+   "url": "https://github.com/chy4pro/erdos-693-divisor-gaps"
+  }
+ ],
+ "failed_sources": {}
+}
