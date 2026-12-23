@@ -1,0 +1,232 @@
+{
+ "problem": 706,
+ "verdict": "BLOCKED",
+ "checked_at": "2026-12-23T14:37:08Z",
+ "blocks": [
+  {
+   "source": "ledger",
+   "level": "claimed",
+   "text": "Ledger claim (claimed, disproved, full): Bass, exponential growth with explicit distances, and a Lean negation by Henry Bass",
+   "url": "https://erdosledger.com/problems/706"
+  },
+  {
+   "source": "ledger",
+   "level": "claimed",
+   "text": "Ledger claim (claimed, disproved, full): Galán, exponential growth from OpenAI's transfer and Bukh's theorem by Sergi Galán",
+   "url": "https://erdosledger.com/problems/706"
+  },
+  {
+   "source": "ledger",
+   "level": "claimed",
+   "text": "Ledger claim (claimed, disproved, conditional): Crocker, exponential growth conditional on OpenAI's rigidity theorem by Carson Crocker",
+   "url": "https://erdosledger.com/problems/706"
+  },
+  {
+   "source": "plasma",
+   "level": "claimed",
+   "text": "plasma-ai/erdos: status solved, claim disproved",
+   "url": "https://erdosproblems.ai/problems/706"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "claimed",
+   "text": "Left to Solve Erdos706.erdos_706: solved",
+   "url": "https://lefttosolve.com/p/Erdos706.erdos_706"
+  }
+ ],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-18, Sergi Galán, building on OpenAI and Bukh · independent Lean by KirAnRumyantsev1 (Independent Lean check of the exact polynomial-growth disproof): Left to Solve accepted a separate Lean proof of the exact negation for finite planar graphs with a set of exactly r positive distances. No fixed polynomial bounds L(r) for all sufficiently large r. This checks the negative answer, not the exact growth base. The team’s exposition is cited in the subm",
+   "url": "https://lefttosolve.com/p/Erdos706.erdos_706"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-09, Mira Leung (formalization) (Disproof): The proposed uniform polynomial growth bound for chromatic numbers of planar multi-distance graphs fails.",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-09-000020&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-21, Will Howe, Grant Huffman, Jensen Kohlmeyer, Liam Kruer (Bound report): For a fixed finite weighted unit-distance graph with independence ratio ≤a, proves all-length exponential bounds of every base b<1/a with sufficient separation O((1−ab)^(−5/2)). Separately proves a uniform product estimate for arbitrary nonempty compact distance clusters in a fixed normalization ban",
+   "url": "https://hexagonmath.org/pdf/2611.00779v1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-21, Contributed by Will Howe, Grant Huffman, Jensen Kohlmeyer, Liam Kruer (no human authorship claimed) (Exposition and refinement): Explains the OpenAI–Galán negative answer and Galán’s use of Bukh’s theorem to exceed 4.0485ʳ colours for r forbidden distances.",
+   "url": "https://hexagonmath.org/abs/2611.00779v1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-04, Will Howe, Grant Huffman, Jensen Kohlmeyer and Liam Kruer · submitted by @Ghuffy1 (Solution and Lean): Open PR · Submitted as “full negative solution of Erdős 706 and complete Lean proof”.",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/5532"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2026_10_10_crocker.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/graph_coloring/E0706/claims/2026_10_10_crocker.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2026_11_04_galan.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/graph_coloring/E0706/claims/2026_11_04_galan.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2026_11_15_bass.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/graph_coloring/E0706/claims/2026_11_15_bass.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2026_12_06_leung.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/graph_coloring/E0706/claims/2026_12_06_leung.md"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Review: Erdos706.erdos_706.R2.H2 — false: the other hypotheses are proved and the parent is disproved on main (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/issues/316873"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Review: Erdos706.erdos_706.R1.H2 — false: H1 is proved and the parent is disproved on main (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/issues/317192"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Proof: Erdos706.erdos_706.R2.H1 (2026-12-15)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/297797"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos706.erdos_706.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/103794"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems/706): link formal disproof of Erdos706.erdos_706 (2026-12-06)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/9342"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 1 verified step proofs (reduction tree closures) (2026-12-15)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/297807"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: arxiv-2602.20390, arxiv-2603.00344, arxiv-2603.08510, Superperfect.twoFivePerfect (+13 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292467"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos706.erdos_706 (2026-12-15)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/298509"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos706.erdos_706.R2.H1 (2026-12-15)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/300368"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos706.erdos_706.R2.H1 (2026-12-15)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/298318"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Reduction: Erdos706.erdos_706.R2 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/285452"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos706.erdos_706.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/81465"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos706.erdos_706.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/107057"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos706.erdos_706.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/103621"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000706: Lean formalization — smallest even prime gap not seen (2026-09-23)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/4436"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems/706): add Erdős Problem 706 (2026-10-09)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/7016"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: JSP-000576: full negative solution of Erdős 706 and complete Lean proof (2026-11-04)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/5532"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 706 (2025-10-09)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/907"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000706: record formalization status (no complete proof known) (2026-09-23)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/4320"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Bukh’s algebraically independent distance conjecture for Euclidean colourings (2026-12-11)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/1540"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-706-erd-s-problem-706-dd0d2723: Vibe Mathing single-problem candidate research: Erdős Problem #706",
+   "url": "https://github.com/vibemathing/problem-um-ep-706-erd-s-problem-706-dd0d2723"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Ghuffy1/erdos-706-lean: Complete Lean formalization of the negative answer to Erdos problem 706, with verification evidence and an attributed manuscript.",
+   "url": "https://github.com/Ghuffy1/erdos-706-lean"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Disproof of Erdős Problem 706 (Chromatic Number of Multi-Distance Plane Graphs)",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20706"
+  }
+ ],
+ "failed_sources": {}
+}
