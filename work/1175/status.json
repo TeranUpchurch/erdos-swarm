@@ -1,0 +1,107 @@
+{
+ "problem": 1175,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T18:57:07Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Erdős Problem 1175 Holds With λ=κ at Singular Strong Limits Under Lexicographic Rank Restrictions”",
+   "url": "https://zenodo.org/records/24731821"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Erdős Problem 1175 Holds Under Decreasing-Clique Rank, Vertex Overlap, and Beth Bounds”",
+   "url": "https://zenodo.org/records/24731693"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Erdős Problem 1175 Holds With μ(κ)=κ Under the Stated Completion and Rank Bounds”",
+   "url": "https://zenodo.org/records/24731673"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Simultaneous Triangle-Free Subgraphs at Singular Strong Limits under a Clique-Rank Bound”",
+   "url": "https://zenodo.org/records/24715715"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “A Bounded Clique-Rank Result at Singular Cardinals”",
+   "url": "https://zenodo.org/records/24715711"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-07-28, Erdős Problem a Day (Special case or related result): If a K_q-free graph has all triangle-free subgraphs of chromatic number at most an infinite cardinal kappa, its chromatic number is at most beth_(q-3)(kappa). A finite-clique-number host with chromatic number beth_omega(kappa) therefore has a triangle-free subgraph of chromatic number strictly above",
+   "url": "https://www.erdosproblemaday.com/report/1175"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 1988, Péter Komjáth and Saharon Shelah (Special case or related result): Theorem 2 gives a model of CH with an aleph_1-chromatic graph on omega_1 whose triangle-free subgraphs are all countably chromatic. Theorem 4 shows that a K4-free graph of chromatic number greater than the continuum contains an uncountably chromatic triangle-free subgraph.",
+   "url": "https://doi.org/10.2307/2274566"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos1175.erdos_1175.variants.aleph_one: pending",
+   "url": "https://lefttosolve.com/p/Erdos1175.erdos_1175.variants.aleph_one"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Review: Erdos1175.erdos_1175.variants.aleph_one — Already disproved in ZFC and Lean 4 by Johan Land (Sep 2026) and earlier Erdos740 solve (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/issues/265776"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten Erdős 1189, Erdős 1175 and Green 100 variants (2026-12-21)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/332815"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1175.erdos_1175.variants.aleph_one (2026-12-16)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/304368"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: fix(ErdosProblems/1175): state the aleph_1 case as an open question (2026-09-11)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/5815"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [batch] 168 files: 75 statements and 93 proofs (solves 01) (2026-12-02)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/185601"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: ErdosProblems/1175: `variants.shelah_consistency` asserts the counterexample outright, not its consistency (2026-09-11)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/5624"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Add Erdős Problem 1175 (triangle-free subgraph of uncountable chromatic graph) (2026-04-16)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/3786"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 1175: Chromatic Number and Triangle-Free Subgraphs (2026-02-01)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/1998"
+  }
+ ],
+ "failed_sources": {
+  "datacite": "RuntimeError: HTTP 000 curl: (28) Operation timed out after 30009 milliseconds with 0 bytes received"
+ }
+}
