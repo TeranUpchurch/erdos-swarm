@@ -1,0 +1,234 @@
+{
+ "problem": 208,
+ "verdict": "BLOCKED",
+ "checked_at": "2026-12-23T09:56:45Z",
+ "blocks": [
+  {
+   "source": "ledger",
+   "level": "claimed",
+   "text": "Ledger claim (accepted, proved, conditional): Granville's squarefree gap bound under the abc conjecture by Andrew Granville",
+   "url": "https://erdosledger.com/problems/208"
+  }
+ ],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (claimed, proved, partial): Pandey's exponent below one fifth for squarefree gaps by Mayank Pandey",
+   "url": "https://erdosledger.com/problems/208"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Filaseta and Trifonov's gap bound of order the fifth root by Michael Filaseta, Ognian Trifonov",
+   "url": "https://erdosledger.com/problems/208"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-19, Ahraz Arifuddin (@ahrazzle), Math0 submission (Math0 submission for part (i) only): The submission addresses only the subpower gap question in part (i), already marked proved. It does not address the sharp logarithmic bound in part (ii). The GitHub review approved the submission on Dec 20, but the PR is still open and the proof-build jobs for its pinned head were cancelled. This re",
+   "url": "https://github.com/Foundation-0/math0/pull/253"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-16, Levent Alpöge, an anonymous collaborator and Claude · Andrew V. Sutherland (verification and readable edition) (Bound report): For each natural a there is an explicit threshold N₀(a) such that (N,N+L] contains a squarefree integer if N≥N₀(a), N≤L^(a+1), and L≤N. A separate Lean bridge derives part (i), gaps Oε(sₙ^ε) for every ε>0.",
+   "url": "https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd9/further/statements/SquarefreeInShortIntervals.lean"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-16, Max Guillabert / CRX (formalization) (Part (i) · subpower gap bound independently checked): The registered Lean proof shows that for each ε>0 the successive squarefree gaps are Oε(sₙ^ε). It adapts Granville’s argument using OpenAI’s joint radical bound. The sharp logarithmic estimate in part (ii) is not proved here.",
+   "url": "https://github.com/max-otc/crx-erdos-208/tree/87931bb4580e5e9846def9cd66d1cf8e6760aadc"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-08-07, Mayank Pandey (Bound report): The explicit Lean formalization gives a squarefree counting estimate on [X,X+H] for H=X^(1/5−2/90935+ε), 0<ε≤1/90935 and X≥exp(10^27/ε²). The absolute error from (6/π²)H is at most (10^450/ε)H X^(−ε/10^25). This yields the gap bound s_(n+1)−s_n ≪ε s_n^(1/5−2/90935+ε).",
+   "url": "https://arxiv.org/abs/2608.06682v1"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1992_04_01_filaseta_trifonov.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/integer_sequences/E0208/claims/1992_04_01_filaseta_trifonov.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1998_01_01_granville.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/integer_sequences/E0208/claims/1998_01_01_granville.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2024_01_25_pandey.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/integer_sequences/E0208/claims/2024_01_25_pandey.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2026_12_12_guillabert.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/integer_sequences/E0208/claims/2026_12_12_guillabert.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2026_12_12_liu.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/integer_sequences/E0208/claims/2026_12_12_liu.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2026_12_16_sutherland.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/integer_sequences/E0208/claims/2026_12_16_sutherland.md"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: chore(ErdosProblems/208): link the Palomar entry for `erdos_208.parts.i` (2026-12-22)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/11128"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos208.erdos_208.variants.log_bound.R1.H1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/6287"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 149 files: Erdos137.erdos_137.variants.multiple_powerful_factors.R1.H2.R1, Erdos137.erdos_137.variants.multiple_powerful_factors.R1. (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277120"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 26 files: Erdos102.erdos_102.R2.H2.R1, Erdos102.erdos_102.R2.H2.R1.H1, Erdos102.erdos_102.variants.five.R2.H2.R1, Erdos102.erdos_102 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/270341"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos208.erdos_208.variants.log_bound.R2.H1 (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/169209"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos208.erdos_208.variants.log_bound.R1.H1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/6756"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Proof: Erdos208.erdos_208.parts.ii.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/114732"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos208.erdos_208.parts.i.R1.H2.R1.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/148829"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 84 files: Erdos10.erdos_10.R1.H2.R1.H2.R1, Erdos10.erdos_10.R1.H2.R1.H2.R1.H1, Erdos10.erdos_10.R1.H2.R2.H2.R1, Erdos10.erdos_10.R1. (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/283081"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: OeisA120424.conjecture1, arxiv-1804.10336, OeisA153330.conjecture2, arxiv-2504.17184 (+14 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292495"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 16 verified Lean 4 files: Erdos1109.erdos_1109, riemannZeta.distinct_prop_lt, Erdos1085.erdos_1085.variants.upper_d3, Constant6a.c6a (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/290533"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Erdos208.erdos_208.variants.log_bound.R2.H2.R1 — distinct large prime-square hits (2026-12-15)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/299309"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 files: Erdos1087.erdos_1087.R2.H2.R1.H1, Erdos208.erdos_208.variants.log_bound.R1.H2.R1.H1, OeisA245211.conjecture.R3.H2.R1.H2, o (2026-12-03)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/186835"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 117 files: Erdos101.erdos_101.R16.H2.R3.H2.R3, Erdos101.erdos_101.R16.H2.R3.H2.R3.H1, Erdos101.erdos_101.R21.H2.R3.H1.R2, Erdos101.e (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/287924"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos208.erdos_208.parts.ii.R2.H1 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/210825"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos208.erdos_208.variants.log_bound.R3 (2026-12-09)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/232783"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos208.erdos_208.variants.log_bound.R3 (2026-12-08)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/229625"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos208.erdos_208.variants.log_bound.R3 (2026-12-08)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/227769"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos208.erdos_208.variants.log_bound.R1.H1 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/264660"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos208.erdos_208.parts.ii.R2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/117709"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-208-erd-s-problem-208-52956c61: Vibe Mathing single-problem candidate research: Erdős Problem #208",
+   "url": "https://github.com/vibemathing/problem-um-ep-208-erd-s-problem-208-52956c61"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo PalomarArchive/max-otc--crx-erdos-208--41251433b52e: Palomar archive copy of max-otc/crx-erdos-208 (preserved commits only)",
+   "url": "https://github.com/PalomarArchive/max-otc--crx-erdos-208--41251433b52e"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo max-otc/crx-erdos-208: Erdős Problem #208(i): Lean 4 proof from the openai/math joint radical bound, no hypothesis",
+   "url": "https://github.com/max-otc/crx-erdos-208"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Erdős Problem 208, part (i)",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20208"
+  }
+ ],
+ "failed_sources": {
+  "datacite": "RuntimeError: HTTP 000 curl: (28) Operation timed out after 30016 milliseconds with 0 bytes received"
+ }
+}
