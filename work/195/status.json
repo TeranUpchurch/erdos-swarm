@@ -1,0 +1,273 @@
+{
+ "problem": 195,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T08:59:13Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Adenwalla's permutation of the integers without a monotone 5-term progression by Sarosh Adenwalla",
+   "url": "https://erdosledger.com/problems/195"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Geneson's permutation of the integers without a monotone 6-term progression by Jesse Geneson",
+   "url": "https://erdosledger.com/problems/195"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-18, ahrazzle / Math0 (Mistral Vibe assistance) (Restricted monotone progressions in two indexing models): The reported one-sided Lean construction avoids even–odd–even monotone 3-term progressions, odd-difference monotone 4-term progressions and all monotone 5-term progressions. Even-difference 4-term progressions remain. A separate doubly infinite construction avoids odd-difference 3-term progressions,",
+   "url": "https://github.com/Foundation-0/math0/pull/186"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-17, Nicolas Fernando Martini (Bound report): Any enumeration of ℤ avoiding monotone four-term arithmetic progressions must have limsup T(r)/r ≥ 3.6563, where T(r) is the last position occupied by an integer of [−r,r].",
+   "url": "https://github.com/rolottr/erdos-195-rank-growth"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-15, Skyler Niedzielski (formalization) (Variants): Lean-checked scope · The registered proof bundle includes leq 5 bound, leq 4 bound.",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000018&version=1"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2018_03_15_geneson.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/additive_combinatorics/E0195/claims/2018_03_15_geneson.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2022_11_05_adenwalla.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/additive_combinatorics/E0195/claims/2022_11_05_adenwalla.md"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos195.erdos_195.variants.leq_4_bound: solved",
+   "url": "https://lefttosolve.com/p/Erdos195.erdos_195.variants.leq_4_bound"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos195.erdos_195.variants.leq_5_bound: solved",
+   "url": "https://lefttosolve.com/p/Erdos195.erdos_195.variants.leq_5_bound"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_195.variants.leq_5_bound solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/195.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_195.variants.leq_4_bound solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/195.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems/195): link verified Lean 4 proofs for leq_4_bound and leq_5_bound (2026-12-07)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/9591"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten 49 proofs including Erdős 588, 629, 790 and 974 (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/322972"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos195.erdos_195.variants.leq_4_bound (2026-12-07)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/224369"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(Palomar): link PALOMAR-2026-12-15-000018 (`AdditiveComplementsDistancesAndRamseyI`, 28 theorems) (2026-12-15)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/10583"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 6 files: BatemanHornConjecture.bateman_horn_conjecture.R1.H3.R1.H1, ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R1.H (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/204242"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos195.erdos_195.variants.leq_5_bound (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/139434"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos195.erdos_195.variants.leq_4_bound (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/68511"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos195.erdos_195.variants.leq_5_bound (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/36124"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos195.erdos_195.variants.leq_4_bound (2026-11-26)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/456"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos195.erdos_195.variants.leq_5_bound (2026-11-26)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/155"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos195.erdos_195.variants.leq_4_bound (shorter proof) (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/147898"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000184: Lean formalization, Erdős 195, Adenwalla's bound: some permutation of ℤ has no monotone 5-term arithmetic progression (k ≤ 4) (2026-09-17)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/424"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [Recipient] JSP-000184: Lean formalization, Erdős 195, Adenwalla's bound: some permutation of ℤ has no monotone 5-term arithmetic progressio (2026-09-17)",
+   "url": "https://github.com/TheJustinSunPrize/awards/issues/425"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: fix(ErdosProblems/195): range over one-sided permutations ℕ ≃ ℤ (2026-09-11)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/5808"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: ErdosProblems/195: `erdos_195` ranges over `ℤ ≃ ℤ`, doubly infinite arrangements instead of one-sided ones (2026-09-11)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/5631"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: solve(ErdosProblems): formally solved leq_5_bound and leq_4_bound variants in 195 (2026-03-03)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/2530"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: solve(ErdosProblems): formally solved leq_5_bound and leq_4_bound variants in 195 (2026-03-03)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/3055"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős–Graham monotone progression conjecture (2026-11-26)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/810"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000195: register Lean formalization (2026-09-21)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/2672"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 195 (2025-07-16)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/416"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-195-erd-s-problem-195-edcbdaad: Vibe Mathing single-problem candidate research: Erdős Problem #195",
+   "url": "https://github.com/vibemathing/problem-um-ep-195-erd-s-problem-195-edcbdaad"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Alex-lop/erdos-195-197-paper: Draft overview paper: partial results on Erdős problems #195 and #197 (neither is solved)",
+   "url": "https://github.com/Alex-lop/erdos-195-197-paper"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo AbrahamCete/erdos-195-lean: Lean 4.34.1 kernel-verified partial results and structural obstructions for Erdős #195 (monotone APs in permutations of Z, Wave 1)",
+   "url": "https://github.com/AbrahamCete/erdos-195-lean"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Iro007/erdos-problem-195: ",
+   "url": "https://github.com/Iro007/erdos-problem-195"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo llopez-s/erdos-195-finite-cuts: A finite packing inequality for Erdős problem 195 (partial result with proof and reproducible checks)",
+   "url": "https://github.com/llopez-s/erdos-195-finite-cuts"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Alex-lop/erdos-195-valuation-bands: Erdős #195, partial result: one permutation of Z with only finitely many monotone 4-term APs per 2-adic valuation, and for every t one with none whose difference is not divisible by 2^t (Lean 4 + Math",
+   "url": "https://github.com/Alex-lop/erdos-195-valuation-bands"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Roma-Shem/erdos-195-partial-results: Lean-verified partial results on Erdős problem #195 (monotone 4-term APs in listings of ℤ): only one sign pattern is left. Plus an independent check of the #196 Lean proof. Not peer-reviewed.",
+   "url": "https://github.com/Roma-Shem/erdos-195-partial-results"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Alex-lop/erdos-195-odd-difference: Partial progress on Erdős #195: a permutation of ℤ with no monotone 4-term AP of odd difference, formalized in Lean 4 (done with Claude)",
+   "url": "https://github.com/Alex-lop/erdos-195-odd-difference"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Javilop/erdos-195-opposing-fans: Opposing demands on a single ray in listings of the integers. A partial result on Erdős #195 with finite checks and a partial Lean formalization.",
+   "url": "https://github.com/Javilop/erdos-195-opposing-fans"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo rolottr/erdos-195-rank-growth: Lean 4 proof of a rank-growth lower bound for bijections avoiding monotone 4-term progressions (partial result related to Erdős problem #195)",
+   "url": "https://github.com/rolottr/erdos-195-rank-growth"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Alex-lop/erdos-195-difference-not-div-4: Erdős #195, partial result: a permutation of Z with no monotone 4-term AP whose common difference is not divisible by 4 (Lean 4 + Mathlib, AI-assisted)",
+   "url": "https://github.com/Alex-lop/erdos-195-difference-not-div-4"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo lean4human/L4H-20261212-201440-3254-Erdos195IntegerPermutationMonotoneProgressions: Lean4Human publication HWOHd9jlUapn4VPZiqbsOg",
+   "url": "https://github.com/lean4human/L4H-20261212-201440-3254-Erdos195IntegerPermutationMonotoneProgressions"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Additive Complements, Planar Distinct Distances, Cube Sums, and Ramsey Theory",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20195"
+  }
+ ],
+ "failed_sources": {}
+}
