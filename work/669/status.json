@@ -1,0 +1,267 @@
+{
+ "problem": 669,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:27:23Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, answered, partial): Green and Tao's exact orchard bound for large n by Ben Green, Terence Tao",
+   "url": "https://erdosledger.com/problems/669"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, answered, partial): Burr, Grünbaum and Sloane's orchard bound for k = 3 by Stefan A. Burr, Branko Grünbaum, N. J. A. Sloane",
+   "url": "https://erdosledger.com/problems/669"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-11, Daniil Demin (Bound report): Claims liminf f_k(n)/n²≥1/[4A*(k)] with minimal lattice-zonotope areas A*(3–8)=3,7,14,24,40,59 and large-k lower constant (1.688574−o(1))/k³. Claims limsup F_k(n)/n²≤1/(k²+3k−15) for k=5–8 and F_k(n)≤max{57963n²/(4000k³),6.95n/k} for k≥2.",
+   "url": "https://zenodo.org/records/25081003"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-11, Daniil Demin (Preprint): “Dual Lattice-Zonotope Lower Bounds and Spherical Double-Cover Upper Bounds for k-Rich Lines”",
+   "url": "https://zenodo.org/records/25081003"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-07-31, Erdős Problem a Day working report (Bound report): For fixed k≥4, the report bounds limsup F_k(n)/n² by 1/14 at k=4, 1/24 at k=5 and 2/[3k(k−2)] for k≥6. For fixed k≥3, a rectangular construction gives liminf f_k(n)/n²≥1/[k²(k−1)].",
+   "url": "https://erdosproblemaday.com/report/669"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-26, Genbox (formalization) (Lean formalization of the classical pair-count bound): Left to Solve records Genbox’s Lean 4 proof of the classical pair-count upper bound Fₖ(n) ≤ binom(n,2)/binom(k,2) for every k≥2 and n. Fₖ(n) counts lines containing at least k of the n points. This checks only the known inequality, not a sharper bound or the asymptotic question.",
+   "url": "https://lefttosolve.com/p/Erdos669.erdos_669.variants.upper_bound"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1974_02_01_burr_grunbaum_sloane.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/discrete_geometry/E0669/claims/1974_02_01_burr_grunbaum_sloane.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2012_08_23_green_tao.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/discrete_geometry/E0669/claims/2012_08_23_green_tao.md"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos669.erdos_669.variants.k_two: solved",
+   "url": "https://lefttosolve.com/p/Erdos669.erdos_669.variants.k_two"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos669.erdos_669.variants.upper_bound: solved",
+   "url": "https://lefttosolve.com/p/Erdos669.erdos_669.variants.upper_bound"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos669.erdos_669.variants.limit_le: solved",
+   "url": "https://lefttosolve.com/p/Erdos669.erdos_669.variants.limit_le"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos669.erdos_669.variants.burr_grunbaum_sloane_atLeast: solved",
+   "url": "https://lefttosolve.com/p/Erdos669.erdos_669.variants.burr_grunbaum_sloane_atLeast"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos669.erdos_669.variants.burr_grunbaum_sloane_exactly: solved",
+   "url": "https://lefttosolve.com/p/Erdos669.erdos_669.variants.burr_grunbaum_sloane_exactly"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_669.variants.exactly_le_atLeast solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/669.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_669.variants.k_two solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/669.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_669.variants.burr_grunbaum_sloane_exactly solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/669.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_669.variants.burr_grunbaum_sloane_atLeast solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/669.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_669.variants.upper_bound solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/669.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_669.variants.limit_le solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/669.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten two line-counting proofs for Erdos 669 (2026-12-21)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/331393"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 3 files: Erdos669.erdos_669.parts.i, mo-423221 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/266299"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 3 files: Erdos669.erdos_669.parts.ii, mo-289063 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/266137"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems/669): link verified Lean 4 proofs for Burr–Grünbaum–Sloane orchard theorems (exactly & atLeast) (2026-12-07)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/9518"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorter planar geometry proofs for Erdős 668 and 669 (2026-12-17)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/305786"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 10 shorter proofs (Erdos problems) (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/205151"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems): link formal proofs of 902 f_two, 652 first, 123 powers_2_3, 669 k_two (2026-10-29)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/7678"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten 32 proofs including Erdős 88, Erdős 91 and both Erdős 875 bounds (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/323637"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten 48 proofs including the two Erdős 357 bounds and Erdős 627 (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/323560"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos669.erdos_669.variants.k_two (2026-12-16)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/301362"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: feat(ErdosProblems/669): link Lean proofs of `upper_bound` and `limit_le` (2026-11-30)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/8828"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos669.erdos_669.variants.k_two (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/161315"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos669.erdos_669.variants.limit_le (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/129892"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos669.erdos_669.variants.upper_bound (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/129917"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos669.erdos_669.variants.k_two (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/148030"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos669.erdos_669.variants.k_two (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/65530"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos669.erdos_669.variants.upper_bound (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/39483"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos669.erdos_669.variants.k_two (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/35995"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos669.erdos_669.variants.limit_le (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/14832"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos669.erdos_669.variants.upper_bound (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/13370"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo 8xp4jtb47i5h/erdos669-lean: Erdős Problem 669: the counting upper bound, in Lean 4",
+   "url": "https://github.com/8xp4jtb47i5h/erdos669-lean"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo yooeonwoo/erdos-669-orchard-lean: Lean 4 formalization · Erdős 669 · Sylvester's orchard problem",
+   "url": "https://github.com/yooeonwoo/erdos-669-orchard-lean"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-669-erd-s-problem-669-f64dac01: Vibe Mathing single-problem candidate research: Erdős Problem #669",
+   "url": "https://github.com/vibemathing/problem-um-ep-669-erd-s-problem-669-f64dac01"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Svyable/erdos-669: Erdos Problem 669 counting variants in Lean 4: f_k(n) <= F_k(n), f_2(n)=F_2(n)=C(n,2), F_k(n) <= C(n,2)/C(k,2), limit <= 1/(k(k-1)). Classical formalization; BGS asymptotics not claimed.",
+   "url": "https://github.com/Svyable/erdos-669"
+  }
+ ],
+ "failed_sources": {}
+}
