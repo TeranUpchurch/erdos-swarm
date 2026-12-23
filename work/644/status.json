@@ -1,0 +1,387 @@
+{
+ "problem": 644,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T14:11:09Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (claimed, proved, partial): Nine sets force a three-quarter bound for every r from nine by Plasma AI",
+   "url": "https://erdosledger.com/problems/644"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Exact transversal numbers for r from 3 to 6 by P. Erdős, D. Fon-Der-Flaass, A. V. Kostochka, Zs. Tuza",
+   "url": "https://erdosledger.com/problems/644"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-23, Keven Crick (Limit of one proof method at 115/137): Shows that one linear system used for seven edges is infeasible exactly from slope 115/137 upward within [5/6,1). The paper says this is neither an upper nor a lower bound on f(k,7).",
+   "url": "https://zenodo.org/records/25560268"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-21, Fernando Moreno Ruiz (Claude Code and OpenAI Codex assistance) (Upper bounds f(k,7) and f(k,8)): Claims f(k,7) ≤ ⌈157k/187⌉ + 1 for every k ≥ 1, so limsup f(k,7)/k ≤ 157/187 ≈ 0.83957, below 37/44 ≈ 0.84091; as an integer bound it beats ⌈37k/44⌉ for all k ≥ 1496. Also claims f(k,8) ≤ ⌈4k/5⌉ for k ≥ 2. If only exactly r distinct edges are tested, take the maximum with r − 1.",
+   "url": "https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/f68ffe4219ac92bb4cdc1deabe90e2499305ba25/refined.pdf"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-18, Keven Crick (Bound report): The latest proposed upper bound for f(k,7) is ⌈37k/44⌉ when every selection of at most seven members has a two-point transversal. For seven distinct members the bound is max(6,⌈37k/44⌉).",
+   "url": "https://zenodo.org/records/25390600"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-18, Keven Crick (Bound report): For r = 8, 9, 10, the proposed bounds are ⌊4k/5⌋+2, ⌊11k/15⌋+2 and ⌊17k/25⌋+2 respectively.",
+   "url": "https://zenodo.org/records/25379820"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-18, ahrazzle / Math0 (Mistral Vibe assistance) (Seven-edge upper bound with large pairwise intersections): If each pair of edges of the k-uniform family intersects in at least k/2 vertices and the family has the stated seven-edge two-point hitting property, the submitted Lean theorem gives τ≤⌊3k/4⌋+1. The authors did not verify that the known examples attain it under this intersection hypothesis. The unr",
+   "url": "https://github.com/Foundation-0/math0/pull/188"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-17, Carlos Ibáñez Sánchez (Special case or related result): Reports Lean verification that f(12,7)=10. If every seven members of a family of 12-element sets can be hit by two points, ten points hit the whole family.",
+   "url": "https://zenodo.org/records/25323031"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-15, Katsutoshi Hashimoto (Special case or related result): Obtains f(4m+1,7)≥3m+2 for m≥1 using all (4m+1)-subsets of [7m+2], f(5,7)=5, f(9,7)=8 and f(2,5)=3. Repairs three cases of the earlier proof to obtain f(k,r)≤ceil(7k/8) for k≥8, r≥7. Counterexamples to supermultiplicativity include f(40,7)≤35<8f(5,7) and f(72,7)≤63<8f(9,7).",
+   "url": "https://github.com/ramuza0113-sketch/erdos-644-transversals-lean4"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-15, Katsutoshi Hashimoto (Related preprint): “Bounds and exact values for 2-transversals in uniform hypergraphs with property (7,2)”",
+   "url": "https://zenodo.org/records/25224235"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-15, Katsutoshi Hashimoto (Lean deposit): “erdos-644-transversals-lean4: Pure-Kernel Lean 4 Formalization for Erdos Problem 644”",
+   "url": "https://zenodo.org/records/25223442"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-13, Jonathan Agustin (Preprint): “Maximum Transversal Numbers for Parity Hypergraphs with Property (7,2)”",
+   "url": "https://zenodo.org/records/25168562"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-12, Cinna Davis with OpenAI Codex (Bound report): For fixed local hitting budget r and growing sample size p, when k/p^(1/r) also grows, the maximum global transversal number for k-uniform families whose p-member samples are r-hittable is (1+o(1))k/p^(1/r), including r=2. Also gives a sharp fixed-seven estimate in a restricted additive-score model.",
+   "url": "https://itsdavis.com/solved-conjectures/results/erdos-local-transversals/"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-12, Jonathan Agustin (Manuscript): “A Symmetric Difference Criterion for Two-Point Transversals”",
+   "url": "https://zenodo.org/records/25128487"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-11, Chucheng Xiang (Preprint): For all integers k≥1, Xiang claims f(k,7)≤floor(173k/200)+10 and f(k,8)≤floor(21k/25)+2 for k-uniform families in which every subfamily of at most r edges can be hit by at most two points. If the hypothesis is imposed only on exactly r distinct edges, the r=7 bound is unchanged and the r=8 bound is ",
+   "url": "https://zenodo.org/records/25101124"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1992_01_01_erdos_fon_der_flaass_kostochka_tuza.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/set_systems/E0644/claims/1992_01_01_erdos_fon_der_flaass_kostochka_tuza.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2026_10_19_plasma_ai.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/set_systems/E0644/claims/2026_10_19_plasma_ai.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page evidence",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/set_systems/E0644/claims/evidence"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page evidence/assets",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/set_systems/E0644/claims/evidence/assets"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page evidence/assets/second_reader_p9_bound",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/set_systems/E0644/claims/evidence/assets/second_reader_p9_bound"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page evidence/assets/second_reader_p9_bound/entry.md.txt",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/set_systems/E0644/claims/evidence/assets/second_reader_p9_bound/entry.md.txt"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page evidence/verify",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/set_systems/E0644/claims/evidence/verify"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page evidence/verify/second_reader_p9_bound",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/set_systems/E0644/claims/evidence/verify/second_reader_p9_bound"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page evidence/verify/second_reader_p9_bound/report.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/set_systems/E0644/claims/evidence/verify/second_reader_p9_bound/report.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page evidence/verify/second_reader_p9_bound/util",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/set_systems/E0644/claims/evidence/verify/second_reader_p9_bound/util"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page evidence/verify/second_reader_p9_bound/util/check_referee.py",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/set_systems/E0644/claims/evidence/verify/second_reader_p9_bound/util/check_referee.py"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős Problem 644: uniformity monotonicity and solved variants from [EFKT92] and [FKW99] (2026-12-15)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/10602"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems/644): add uniformity monotonicity and EFKT92/FKW99 variants (2026-12-15)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/10604"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 22 files: Erdos420.erdos_420.parts.ii.R1.H1.R1, Erdos420.erdos_420.parts.ii.R1.H1.R1.H1, Erdos542.erdos_542.variants.one_add_little_ (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/280624"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 3 files: Erdos644.erdos_644.parts.i.R1.H2.R2, Mandelbrot.MLC_general_exponent.R2.H1, mo-401719.R1.H2.R1 (2026-12-15)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/299850"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 1 files: Erdos644.erdos_644.parts.ii.R2.H1 (2026-12-07)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/220864"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos644.erdos_644.parts.i.R2 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/157512"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 3 files: Erdos382.erdos_382.parts.ii.R1.H2.R1.H2.R1.H2.R2.H1.R1, Erdos644.erdos_644.parts.ii.R1.H2.R1, Erdos920.erdos_920.variants.l (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/287343"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Shorter proof of Erdos644.erdos_644.parts.ii.R1.H1.R1.H1: simplify the finite case closures (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/312382"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Prove finite transversal obstruction and graph padding steps (2026-12-22)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/334431"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 17 verified Lean 4 files: arxiv-2502.13411, CarmichaelTotient.charmichaelTotient, OeisA105020.conjecture, Erdos680.erdos_680.parts.i (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292450"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: arxiv-2302.14194, Erdos101.erdos_101.R1.H1.R1.H1.R3.H2.R1.H2.R3.H1, Erdos1029.erdos_1029.R1.H2.R1.H2.R2.H1, Erdos1109.erdo (2026-12-07)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/224457"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: Erdos640.erdos_640, Erdos644.erdos_644.parts.ii, mo-464253, Erdos881.erdos_881 (+13 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/290922"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 80 files: Erdos409.erdos_409.variants.sigma_prime_termination.R1.H2.R3, Erdos409.erdos_409.variants.sigma_prime_termination.R1.H2.R3 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/284705"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 41 files: arxiv-2110.02175.R1.H1, arxiv-2402.01471.R1.H1, Erdos101.erdos_101.R3.H2.R1.H2.R1.H2.R3.H3.R2.H1, Erdos101.erdos_101.R5.H2 (2026-12-17)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/309131"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 117 files: Erdos101.erdos_101.R16.H2.R3.H2.R3, Erdos101.erdos_101.R16.H2.R3.H2.R3.H1, Erdos101.erdos_101.R21.H2.R3.H1.R2, Erdos101.e (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/287924"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos644.erdos_644.parts.i.R1.H1 (2026-12-10)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/247789"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [batch] 1 files: Erdos644.erdos_644.parts.i.R1.H2.R1.H2 (2026-12-03)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/186645"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos644.erdos_644.parts.ii.R2.H1 (2026-12-07)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/220788"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos644.erdos_644.parts.i.R2 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/137416"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos644.erdos_644.parts.ii.R2 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/156439"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-644-erd-s-problem-644-d0087801: Vibe Mathing single-problem candidate research: Erdős Problem #644",
+   "url": "https://github.com/vibemathing/problem-um-ep-644-erd-s-problem-644-d0087801"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo cartiyoungercousin/erdos644: ",
+   "url": "https://github.com/cartiyoungercousin/erdos644"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo cubres/erdos-644-research: Erdős problem 644: structured bounds, proof audits and exact certificates (the conjecture stays open)",
+   "url": "https://github.com/cubres/erdos-644-research"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Ovidio1988/Erdos-644-Transversals: Erdős 644 · A Lean 4 proof of f(12,7) = 10 for 12-uniform families with property (7,2). Partial result for review · Casibus Perplexis.",
+   "url": "https://github.com/Ovidio1988/Erdos-644-Transversals"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo machbel/erdos-644-f47: Erdős problem #644: f(4,7)=3 by two independent exhaustive searches - code, logs, READMEs",
+   "url": "https://github.com/machbel/erdos-644-f47"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo f3rnandomoreno/erdos-644-transversal-bounds: Partial results on Erdős problem 644. Upper bounds for uniform hypergraphs with properties (7,2) and (8,2), proofs and reproducible checks.",
+   "url": "https://github.com/f3rnandomoreno/erdos-644-transversal-bounds"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo xccElephant/erdos-644-transversal-bounds: Pure Lean 4 kernel-verified transversal upper bounds for uniform hypergraphs with properties (7,2) and (8,2) (Erdos Problem #644)",
+   "url": "https://github.com/xccElephant/erdos-644-transversal-bounds"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo skyvegetable666/erdos-644-11-over-13: Research release: an internally checked 11/13 upper bound for Erdos Problem 644, with proof and exact verification artifacts.",
+   "url": "https://github.com/skyvegetable666/erdos-644-11-over-13"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo ramuza0113-sketch/erdos-644-transversals-lean4: Pure-kernel Lean 4 (v4.36.0 + Mathlib) formalization and manuscript for Erdos Problem 644: local-to-global 2-transversals in uniform hypergraphs",
+   "url": "https://github.com/ramuza0113-sketch/erdos-644-transversals-lean4"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Keven-Crick/erdos-644-115-137-lp-barrier: An Exact Linear-Programming Barrier at 115/137 for a Local Configuration System Related to Erdos Problem #644 (DOI 10.5281/zenodo.25552998)",
+   "url": "https://github.com/Keven-Crick/erdos-644-115-137-lp-barrier"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Keven-Crick/erdos-644-unified-transversal-lean4: Unified Transversal Bounds for Erdős Problem #644 and Three-Bin Hitting-Set Dichotomies in Pure-Core Lean 4 (v1.0.0)",
+   "url": "https://github.com/Keven-Crick/erdos-644-unified-transversal-lean4"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Keven-Crick/erdos-644-property-r2-transversal-bounds: Upper Bounds on Transversal Numbers of k-Uniform Hypergraphs with Property (r, 2) for r in {8, 9, 10} (v1.0.0 — Pure Lean 4.37.0)",
+   "url": "https://github.com/Keven-Crick/erdos-644-property-r2-transversal-bounds"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Keven-Crick/erdos-644-property-7-2-upper-bound: An Explicit Upper Bound on Transversal Numbers of k-Uniform Hypergraphs with Property (7, 2) (v1.0.0 — Pure Lean 4.37.0)",
+   "url": "https://github.com/Keven-Crick/erdos-644-property-7-2-upper-bound"
+  },
+  {
+   "source": "catalogues",
+   "level": "lead",
+   "text": "solved-conjectures catalogue: - **Local transversals of uniform hypergraphs (partial).** For each fixed $`r\\ge1`$ the sharp asymptotic is $`(1+o(1))k/p^{1/r}`$ when both $`p`$ and $`k/p^{1/r}`$ tend to infinity. Complete families attain the leading term. The [fixed-seven theorem](results/e",
+   "url": "https://raw.githubusercontent.com/1337isnot1337/solved-conjectures/main/CONTENTS.md"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-15: erdos-644-transversals-lean4: Pure-Kernel Lean 4 Formalization for Erdos Problem 644",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.25223441"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-15: erdos-644-transversals-lean4: Pure-Kernel Lean 4 Formalization for Erdos Problem 644",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.25223442"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-15: Local-to-Global 2-Transversals in Uniform Hypergraphs: Complete Extremal Families, Four-Candidate Cover Bounds, and Monotonicity on Erdos Problem 644",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.25223344"
+  }
+ ],
+ "failed_sources": {}
+}
