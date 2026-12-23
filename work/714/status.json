@@ -1,0 +1,201 @@
+{
+ "problem": 714,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:32:31Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Brown's K_{3,3}-free graphs, the cases r = 3 and r = 2 by W. G. Brown",
+   "url": "https://erdosledger.com/problems/714"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Erdős, Rényi and Sós's C_4 asymptotic, the case r = 2 by P. Erdős, A. Rényi, V. T. Sós",
+   "url": "https://erdosledger.com/problems/714"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Kővári, Sós and Turán's Zarankiewicz asymptotic, the case r = 2 by T. Kővári, V. T. Sós, P. Turán",
+   "url": "https://erdosledger.com/problems/714"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1954_01_01_kovari_sos_turan.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/extremal_graph_theory/E0714/claims/1954_01_01_kovari_sos_turan.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1966_02_01_erdos_renyi_sos.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/extremal_graph_theory/E0714/claims/1966_02_01_erdos_renyi_sos.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1966_08_01_brown.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/extremal_graph_theory/E0714/claims/1966_08_01_brown.md"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos714.erdos_714.R1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/16844"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos714.erdos_714.R2.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/159645"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 19 files: Erdos454.erdos_454.R1.H2.R1, Erdos454.erdos_454.R1.H2.R1.H1, Erdos462.erdos_462.R2.H2.R1, Erdos462.erdos_462.R2.H2.R1.H1,  (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/278115"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Prove the window lcm normalization and the incidence graph transfer (2026-12-22)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/334476"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 16 verified Lean 4 files: opg-approximation-ratio-for-maximum-edge-disjoint-paths-problem, Erdos942.erdos_942, Erdos714.erdos_714, B (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/291159"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: Erdos101.erdos_101.R16.H2.R3.H2.R2.H2.R1.H1, Erdos101.erdos_101.R9.H2.R2.H2.R1.H1, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3. (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/322018"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 40 proofs (2026-12-03)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/186660"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos714.erdos_714.R2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/115366"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos714.erdos_714.R1.H2.R1.H1 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/211141"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos714.erdos_714.R1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/25280"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos714.erdos_714.R2.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/133622"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos714.erdos_714.R1.H2.R1.H1 (2026-12-05)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/197412"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos714.erdos_714.R1.H2.R1.H1 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/213818"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos714.erdos_714.R1.H1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/29700"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [batch] 4 files: Erdos572.erdos_572.R1.H3.R1.H1, Erdos714.erdos_714.R1.H2.R1.H1, Erdos749.erdos_749.R1.H2.R1.H1, Erdos810.erdos_810.R1.H2.R1 (2026-12-03)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/186212"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos714.erdos_714.R1.H2.R1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/140724"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [batch] 10 files: Erdos1087.erdos_1087.R2.H2.R1.H1, Erdos126.erdos_126.variants.isLittleO.R1.H2.R1.H1, Erdos714.erdos_714.R1.H2.R1.H1, Eswar (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/192448"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [batch] 124 files: Erdos210.erdos_210.variants.green_tao_odd.R2.H2.R1.H1.R1, Erdos210.erdos_210.variants.green_tao_odd.R2.H2.R1.H1.R1.H3, Er (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/285793"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000714: Lean formalization — counting Sidon subsets (2026-09-21)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/2563"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Link Erdős problem 714 to OEIS A400308 (2026-12-01)",
+   "url": "https://github.com/teorth/erdosproblems/pull/621"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-714-erd-s-problem-714-baae7c7f: Vibe Mathing single-problem candidate research: Erdős Problem #714",
+   "url": "https://github.com/vibemathing/problem-um-ep-714-erd-s-problem-714-baae7c7f"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo backlands420/erdos-714-fixed-h: Erdos Problem 714: ex(2r+h; K_{r,r}) for fixed h and large r (partial result)",
+   "url": "https://github.com/backlands420/erdos-714-fixed-h"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo backlands420/erdos-714-near-complete: Erdos Problem 714: exact value of ex(2r+2; K_{r,r}) for every r (partial result)",
+   "url": "https://github.com/backlands420/erdos-714-near-complete"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo backlands420/erdos-714-2r-plus-3: Erdos Problem 714: exact value of ex(2r+3; K_{r,r}) for every r (partial result)",
+   "url": "https://github.com/backlands420/erdos-714-2r-plus-3"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo f3rnandomoreno/erdos-714-krr-on-2r-plus-2-vertices: Erdős Problem 714: the exact value of ex(2r+2; K_{r,r}) for every r >= 2 (partial result, AI-produced)",
+   "url": "https://github.com/f3rnandomoreno/erdos-714-krr-on-2r-plus-2-vertices"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo f3rnandomoreno/erdos-714-krr-on-2r-plus-3-vertices: Erdős Problem 714: ex(2r+3; K_{r,r}) exact for r <= 8 and a bound for all r (partial result, AI-produced)",
+   "url": "https://github.com/f3rnandomoreno/erdos-714-krr-on-2r-plus-3-vertices"
+  }
+ ],
+ "failed_sources": {}
+}
