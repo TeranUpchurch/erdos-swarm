@@ -1,0 +1,166 @@
+{
+ "problem": 177,
+ "verdict": "BLOCKED",
+ "checked_at": "2026-12-23T08:58:46Z",
+ "blocks": [
+  {
+   "source": "lefttosolve",
+   "level": "claimed",
+   "text": "Left to Solve erdos-177: solved",
+   "url": "https://lefttosolve.com/p/erdos-177"
+  }
+ ],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (claimed, proved, partial): Korsky's polynomial bound for the discrepancy of one coloring on arithmetic progressions by Samuel Korsky",
+   "url": "https://erdosledger.com/problems/177"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (claimed, proved, partial): Beck's polynomial bound h(d) <= d^{8+epsilon} by József Beck",
+   "url": "https://erdosledger.com/problems/177"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): The antisymmetric construction with bounded sums on each progression by Erdős Pál",
+   "url": "https://erdosledger.com/problems/177"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Roth's discrepancy lower bound along progressions by K. F. Roth",
+   "url": "https://erdosledger.com/problems/177"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-11, Cinna Davis and OpenAI Codex (project curators) (Discrepancy): The paper places entropy restrictions on any candidate square-root colouring, building on Korsky and Shi.",
+   "url": "https://itsdavis.com/solved-conjectures/results/erdos-177-discrepancy/"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-04, Samuel Korsky (Bound report): If g(d)>0 and Σ g(d)⁻² converges, one two-coloring has discrepancy O(g(d)) on every finite progression of common difference d. Together with Roth this makes 1/2 the infimum attainable exponent. The O(√d) endpoint remains open.",
+   "url": "https://hexagonmath.org/2612.00414v1"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1964_01_01_roth.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/discrepancy/E0177/claims/1964_01_01_roth.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1966_01_01_cantor_erdos_schreiber_straus.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/discrepancy/E0177/claims/1966_01_01_cantor_erdos_schreiber_straus.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2017_05_30_beck.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/discrepancy/E0177/claims/2017_05_30_beck.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2026_09_19_korsky.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/discrepancy/E0177/claims/2026_09_19_korsky.md"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems): 177 (2026-09-30)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/6756"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős Problem 177 (2025-07-16)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/406"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Review: erdos-177 — main only restates the already-known Beck (d^{8+ε}) and Roth (d^{1/2}) bounds (2026-12-02)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/issues/184511"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-177 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/112595"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-177 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/133350"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000177: record independent Lean formalization evidence (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3729"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-432 (2026-12-09)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/240830"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős #177 — can one coloring attain square-root discrepancy for every common difference? (2026-12-11)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/1346"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Characterize positive entropy for common-difference discrepancy in Erdős 177 (2026-12-11)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/pull/1402"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős #567(ii) — is K₃,₃ Ramsey size-linear? (2026-12-11)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/1574"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Publish 49 reviewed results in one batch (2026-12-13)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/pull/2069"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-177-erd-s-problem-177-32bba0d7: Vibe Mathing single-problem candidate research: Erdős Problem #177",
+   "url": "https://github.com/vibemathing/problem-um-ep-177-erd-s-problem-177-32bba0d7"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo backlands420/erdos-177-small-bounds: Erdos 177: exact small bounds for signs on arithmetic progressions (partial result)",
+   "url": "https://github.com/backlands420/erdos-177-small-bounds"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo AItoBit/erdos-177-lean: ",
+   "url": "https://github.com/AItoBit/erdos-177-lean"
+  },
+  {
+   "source": "catalogues",
+   "level": "lead",
+   "text": "solved-conjectures catalogue: - **Erdős’s common-difference discrepancy problem.** For a nondecreasing envelope, positive entropy up to a constant factor is equivalent to summability of its reciprocal squares. A finite Fourier estimate and two automatic-sequence obstructions restrict possi",
+   "url": "https://raw.githubusercontent.com/1337isnot1337/solved-conjectures/main/CONTENTS.md"
+  }
+ ],
+ "failed_sources": {}
+}

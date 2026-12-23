@@ -7,3 +7,4 @@ Written by the swarm. Everything here is AI-generated. **Nothing listed is a ver
 | [70](work/70) | No progress | 2026-12-23 | 1 | skipped, no plausible line of attack: Do not aim at the full problem. The only concrete target is the first open case, c -> (omega*2+2, 4)^3, ideally through omega_1. One line is to follow Milner-Prikry and Jones: work i |
 | [87](work/87) | No progress | 2026-12-23 | 1 | skipped, no plausible line of attack: The only line that avoids determining the growth rate of R(k) is a relative transfer. Start from an extremal two-colouring with no monochromatic clique on (1-o(1))k vertices, or on k |
 | [102](work/102) | Skipped: answered or claimed elsewhere | 2026-12-23 | 1 | plasma-ai/erdos: status solved, claim proved; Left to Solve Erdos102.erdos_102: pending |
+| [177](work/177) | Skipped: answered or claimed elsewhere | 2026-12-23 | 1 | Left to Solve erdos-177: solved |
