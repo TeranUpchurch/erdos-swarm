@@ -1,0 +1,141 @@
+{
+ "problem": 463,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:13:32Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-10, Yi Yu (Preprint): “near-extremal counts near √n, positive proportion at scale X^{1/4} log X, and a quadratic prime-pair criterion”",
+   "url": "https://zenodo.org/records/25065057"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Contributed by Meng Tong (no human authorship claimed) (Almost-all version): Reports a composite m with n + (1 − o(1))√n < m < n + p(m) for almost all n, where p is the least prime factor.",
+   "url": "https://hexagonmath.org/abs/2611.01517v2"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 20 files: Erdos409.erdos_409.parts.ii.R1.H2.R1, Erdos409.erdos_409.parts.ii.R1.H2.R1.H1, Erdos410.erdos_410.R2.H2.R1, Erdos410.erdos (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277224"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 16 verified Lean 4 files: Erdos1109.erdos_1109, riemannZeta.distinct_prop_lt, Erdos1085.erdos_1085.variants.upper_d3, Constant6a.c6a (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/290533"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 80 files: Erdos409.erdos_409.variants.sigma_prime_termination.R1.H2.R3, Erdos409.erdos_409.variants.sigma_prime_termination.R1.H2.R3 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/284705"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos463.erdos_463.R2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/117852"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: proof(Erdos463.erdos_463.R1.H1): prove Erdos463.erdos_463.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/112619"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos463.erdos_463.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/76727"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos463.erdos_463.R2.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/162468"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos463.erdos_463.R2.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/128765"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos463.erdos_463.R1.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/128796"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos463.erdos_463.R2.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/162470"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos463.erdos_463.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/99443"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos463.erdos_463.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/109537"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos463.erdos_463.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/77293"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [batch] 62 files: Erdos463.erdos_463.R1.H1, OeisA218585.conjecture_2.R1.H1, OeisA219023.conjecture_4.R1.H1, OeisA227923.conjecture_2.R1.H1,  (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/174330"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000463: Lean formalization — max edges without C_3 or C_4 (2026-09-23)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/4415"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: solve(ErdosProblems): formally solved `erdos_463.variants.known_result` in 463 (2026-03-03)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/2924"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000463: register Lean formalization (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3115"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: JSP-000463: complete disproof of Erdos 573 with Lean formalization (2026-11-13)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/5575"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 463 (2026-02-02)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/2083"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-463-erd-s-problem-463-52bba043: Vibe Mathing single-problem candidate research: Erdős Problem #463",
+   "url": "https://github.com/vibemathing/problem-um-ep-463-erd-s-problem-463-52bba043"
+  }
+ ],
+ "failed_sources": {}
+}
