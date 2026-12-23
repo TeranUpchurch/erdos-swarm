@@ -1,0 +1,393 @@
+{
+ "problem": 112,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:51:58Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (claimed, answered, partial): Muhamadiev's computation of k(3,4) = 21 by Muhamadiev Faridun",
+   "url": "https://erdosledger.com/problems/112"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-21, Sergio (@sergiopereez) (Partial certificate audit for the order-30 structure): For an oriented graph on 30 vertices with no transitive triangle or independent six-set, total degree 10 at every vertex and at least 65 arcs in every vertex’s non-neighbour set, the submitted result forces a nonadjacent pair with at least five common neighbours. The reviewer regenerated six formula",
+   "url": "https://erdosproblemaday.com/submission/brrrue"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-21, Jesús Sánchez Santamaría, with OpenAI Codex (Partial audit of proposed cyclic-symmetry maxima): Among oriented graphs with no transitive triangle or independent k-set, the author proposes maximum orders 38, 46 and 60 for k=7,8,9 when an automorphism has two equal cycles, and 60 for k=9 with one full cycle. The review independently reproduced only an order-38 witness with two 19-cycles. It did ",
+   "url": "https://github.com/jsanchezs/erdos-112/blob/faa75836b6d0b7041f9d7d40b1260ec6880e8a7a/Maxima.lean"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-20, Tyler Satchel Orden (Version 5 reduces the required inputs): Theorem 1 gives k(n,3) ≤ n²−n+1 for every n ≥ 6 assuming two finite statements. One is k(6,3) ≤ 31. The other requires minimum total degree nine in every 30-vertex oriented graph avoiding both an independent six-set and a transitive triangle. The implication and the computational inputs have differe",
+   "url": "https://zenodo.org/records/25437083"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-19, Sonny (GoCheckYourself.org) (Independent count of a 77-vertex witness): The published 24 increments on ℤ/77ℤ give k(4,5) ≥ 78. A separate enumeration counted 3,080 independent triples, zero independent four-sets, 20,405 transitive four-vertex tournaments and zero transitive five-vertex tournaments. This check covers the single witness only.",
+   "url": "https://zenodo.org/records/25430870"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-19, Paul Erdős and Richard Rado · formalized by Gonzalo Olivares Velázquez (The general Erdős–Rado bound): The Lean check verifies k(n,m) ≤ (2^(m−1)(n−1)^m + n−2)/(2n−3) for n ≥ 2 and positive m. This is a general upper bound. Particular parameters admit stronger estimates.",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000257&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-18, Tyler Satchel Orden (Conditional quadratic bound · independently checked): The Lean theorem deduces k(n,3)≤n²−n+1 for every n≥6 from five finite hypotheses about oriented graphs on 30 or 31 vertices with neither a transitive triangle nor six independent vertices. The mechanical check verifies the deduction, not those finite SAT inputs. This is not an unconditional bound or",
+   "url": "https://data.palomar-registry.org/entries/PALOMAR-2026-12-18-000173-v1.json"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-16, Tyler Satchel Orden (Record update): The deduction k(n,3)≤n²−n+1 for n≥6 assumes H31 (k(6,3)≤31) and H30 (every vertex of any 30-vertex oriented graph avoiding an independent six-set and a transitive triangle has degree at least nine).",
+   "url": "https://zenodo.org/records/25286796"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-16, Tyler Satchel Orden (Preprint): “The oriented Ramsey numbers k(n,3) are at most n^2 - n + 1 for n >= 6, given two finite statements obtained by computer search”",
+   "url": "https://zenodo.org/records/25286796"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-12, Blake Anderson (Research lead): Announced a doubling of the asymptotic lower-bound constant for the oriented Ramsey number k(n,3).",
+   "url": "https://x.com/blakeandersonw/status/2131560896690622517"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-03, Scott Schubr (Preprint): “Degrees in thirty-vertex oriented graphs with no transitive triangle and no six independent vertices”",
+   "url": "https://zenodo.org/records/24784731"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yitzchak Shmalo (Proposed result): Announces k(n,3) ≤ n²−n+2 for every n≥6, improving the earlier uniform n²−n+3 bound.",
+   "url": "https://doi.org/10.5281/zenodo.24729867"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, MOAI-cloud (GitHub account) (Bound report): Reports a computer-assisted proof of k(6,3) ≤ 31, leaving 30 ≤ k(6,3) ≤ 31.",
+   "url": "https://github.com/MOAI-cloud/Digraph-Ramsey-number"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-27, Tyler Satchel Orden (Related data deposit): “New bounds on the Erdős-Rado number k(6,3): 30 <= k(6,3) <= 32”",
+   "url": "https://zenodo.org/records/24580073"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-26, Daniel Kirtchakov (Bound report): An explicit 72-vertex Cayley digraph on Z₂₄ × Z₃ with 25 generators has neither an independent triple nor a transitive six-vertex tournament, giving k(3,6) ≥ 73.",
+   "url": "https://zenodo.org/records/24550669"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-22, Tyler Satchel Orden (formalization) (Related theorems): Lean-checked scope · Lower bounds for four small Erdős-Rado numbers: k(7,3) ≥ 39, k(8,3) ≥ 47, k(6,4) ≥ 78, k(3,6) ≥ 71 (Erdős Problem #112)",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-22-000008&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-20, Tyler Satchel Orden (Bound report): Claims k(7,3) ≥39, k(8,3) ≥47, and k(6,4) ≥78 via explicit oriented graphs.",
+   "url": "https://doi.org/10.5281/zenodo.24390890"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-20, Tyler Satchel Orden (Data deposit): “New lower bounds for small Erdős-Rado numbers k(7,3), k(8,3), k(6,4) and k(3,6) (Erdős problem #112)”",
+   "url": "https://zenodo.org/records/24390891"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-19, Daniel Kirtchakov (certificate); Erdős Problem a Day (independent audit) (Independent audit of the finite case k(3,4)=21): The independent audit checked 445 certificates: 346 essential order-21 cases and 99 redundant order-22–24 cases. It confirmed a witness at order 20. The checker was formally verified, but the problem-specific encoding and case reduction were not. This addresses the finite case, not the general growt",
+   "url": "https://erdosproblemaday.com/day/112-kirtchakov-k34-certificates-checked-by-a-verified-checker"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-17, Daniel Kirtchakov (Special case or related result): At least 14 nonisomorphic 20-vertex oriented graphs avoid both an independent triple and a transitive 4-tournament. Thirteen certified examples are rigid, and the previously known circulant is vertex-transitive.",
+   "url": "https://github.com/05oz/certify/blob/d44caac7ac9326e62d2dcef4a8d9c9334fd7c8e5/README.md#part-j--the-k34-extremal-graph-is-not-unique-v0100"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-16, Tyler Satchel Orden (Lean deposit): “Erdős Problem #112: a machine-checked proof that 30 ≤ k(6,3) ≤ 32 (Lean 4)”",
+   "url": "https://zenodo.org/records/24272901"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-15, Tyler Satchel Orden (formalization) (Bound): Lean-checked scope · Bounds on the Erdős-Rado number k(6,3): 30 ≤ k(6,3) ≤ 32 (Erdős Problem #112)",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-15-000004&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-08-11, Daniel Kirtchakov (Half Ounce Research); Erdős Problem a Day (priority and witness review) (Earlier exact k(3,4)=21 deposit and priority correction): Kirtchakov’s August 11 deposit states the exact finite value k(3,4)=21, predating Erdős Problem a Day’s October 11 write-up. The November 16 review corrected that write-up’s priority statement and independently checked the 20-vertex lower witness. That review did not replay the original deposit’s up",
+   "url": "https://zenodo.org/records/21890619"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2026_09_22_muhamadiev.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/ramsey_theory/E0112/claims/2026_09_22_muhamadiev.md"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_112.variants.erdos_rado solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/112.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_112.variants.larson_mitchell solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/112.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_112.variants.ramsey_le solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/112.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_112.variants.le_ramsey3 solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/112.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_112.variants.le_three_pow solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/112.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős 112: prove Hunter's bounds R(n,m) ≤ k(n,m) ≤ R(n,m,m) ≤ 3^(n+2m) and Larson–Mitchell's k(n,3) ≤ n² (2026-12-16)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/10677"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems/112): link proof of the Erdős–Rado bound (2026-12-19)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/10871"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems): add Erdős 112 (2026-09-27)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/6648"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Review: erdos-112 — the statement only records the known Erdős–Rado and Larson–Mitchell bounds, not the open question (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/issues/110805"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 112 (2025-07-15)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/357"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-112 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/80356"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Review: erdos-112 — 'Determine k(n,m)' is answered with the Erdős–Rado and Larson–Mitchell bounds the source already records (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/issues/128627"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-112 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/80037"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Review: erdos-112 — main is the bounds already recorded on the source page (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/issues/127288"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000112: register Lean formalization (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3061"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: erdos-112.R1.H3 (2026-12-15)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/299513"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: erdos-112.R1.H2 (2026-12-15)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/299506"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: erdos-112.R1.H1 (2026-12-15)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/299503"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-112.R1 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/287692"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [batch] 32 verified step proofs (reduction tree closures) (2026-12-16)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/302877"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-112 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/61767"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-432 (2026-12-09)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/240830"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: Erdos101.erdos_101.R1.H1.R3.H2.R3.H4.R3.H1, Erdos101.erdos_101.R1.H2.R3.H2.R1.H1, Erdos101.erdos_101.R2.H1.R1.H1.R2.H2.R1. (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/320006"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Prove erdos-112.R1.H2 (2026-12-17)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/304551"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Prove erdos-112.R1.H1 (2026-12-17)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/304548"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Tyorden/erdos-112-lean: The first Lean proof on Erdős Problem #112: a kernel-checked Lean 4 proof that 30 ≤ k(6,3) ≤ 32.",
+   "url": "https://github.com/Tyorden/erdos-112-lean"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-112-erd-s-problem-112-2601d1fe: Vibe Mathing single-problem candidate research: Erdős Problem #112",
+   "url": "https://github.com/vibemathing/problem-um-ep-112-erd-s-problem-112-2601d1fe"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Tyorden/erdos-112-small-bounds-lean: Lean 4 proofs of four new lower bounds for small Erdős-Rado numbers (Erdős Problem #112)",
+   "url": "https://github.com/Tyorden/erdos-112-small-bounds-lean"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo PalomarArchive/Tyorden--erdos-112-lean--8987a7d4c431: Palomar archive copy of Tyorden/erdos-112-lean (preserved commits only)",
+   "url": "https://github.com/PalomarArchive/Tyorden--erdos-112-lean--8987a7d4c431"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo jsanchezs/erdos-112: Lean 4 proofs of exact bicirculant maxima 38, 46 and 60 and the circulant maximum 60 for restricted cases of Erdős problem 112.",
+   "url": "https://github.com/jsanchezs/erdos-112"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo sergiopereez/erdos-112: Erdős Problem #112 · Partial results on k(6,3) for oriented graphs. Lean proofs, SAT encodings, certificate checks and open cases.",
+   "url": "https://github.com/sergiopereez/erdos-112"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo rsvaultpudgy-create/erdos-112-lower-bounds: New lower bounds for small cases of Erdős Problem #112 (digraph Ramsey numbers), with explicit witnesses. AI-generated, unrefereed.",
+   "url": "https://github.com/rsvaultpudgy-create/erdos-112-lower-bounds"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: The Erdős–Rado bound for independent sets and transitive tournaments (Erdős problem 112)",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20112"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: A conditional bound on the Erdős-Rado numbers: k(n,3) ≤ n² - n + 1 for n ≥ 6 from five finite statements about oriented graphs (Erdős Problem #112)",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20112"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Lower bounds for four small Erdős-Rado numbers: k(7,3) ≥ 39, k(8,3) ≥ 47, k(6,4) ≥ 78, k(3,6) ≥ 71 (Erdős Problem #112)",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20112"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Bounds on the Erdős-Rado number k(6,3): 30 ≤ k(6,3) ≤ 32 (Erdős Problem #112)",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20112"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-19: A 77-Vertex Circulant-Critical Oriented Graph Proving k(4, 5) >= 78 for Erdos Problem #112 (GCY Standard v1.2 Verify Kit, v1.0.1)",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.25430870"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-19: A 77-Vertex Circulant-Critical Oriented Graph Proving k(4, 5) >= 78 for Erdos Problem #112 (GCY Standard v1.2 Verify Kit, v1.0.1)",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.25430871"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-11-26: Certify v0.19.0: Part O, an explicit oriented graph gives k(3,6) >= 73 (Erdős Problem #112)",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24550669"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-08-11: Certify v0.7.0: the oriented Ramsey number k(3,4) = r(I_3, L_4) = 21 — a previously unknown value in Erdos Problem #112, determined and certified",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.21890619"
+  }
+ ],
+ "failed_sources": {}
+}

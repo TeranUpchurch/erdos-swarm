@@ -1,0 +1,5 @@
+# Erdős Problem 112
+
+Let $k=k(n,m)$ be minimal such that any directed graph on $k$ vertices must contain either an independent set of size $n$ or a transitive tournament of size $m$. Determine $k(n,m)$.
+
+Statement: T. F. Bloom, https://www.erdosproblems.com/112, via Erdős Ledger.
