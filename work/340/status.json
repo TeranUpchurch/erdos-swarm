@@ -1,0 +1,201 @@
+{
+ "problem": 340,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:10:20Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-17, Christopher Nelson (Related manuscript): “A Uniform Cubic Bound a_n ≤ (331/2000) n³ for the Greedy Sidon (Mian–Chowla) Sequence”",
+   "url": "https://zenodo.org/records/25312753"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-07, Govind Ramanan (Bound report): For the positive one-indexed Mian–Chowla sequence, limsup 6a_n/n³ < 1−164/1000000.",
+   "url": "https://data.palomar-registry.org/entries/PALOMAR-2026-12-06-000072-v2.json"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-03, Yi Yu · AI-assisted pipeline (Preprint): “A Two-Scale Bound and a Logarithmic Window Estimate”",
+   "url": "https://zenodo.org/records/24802041"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-03, Yi Yu · AI-assisted pipeline (Preprint): “Improved counting bounds on logarithmic windows for the Mian–Chowla sequence (OEIS A005282)”",
+   "url": "https://zenodo.org/records/24802039"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “A Two-Scale 1% Improvement to the Cube-Root Bound”",
+   "url": "https://zenodo.org/records/24720993"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-26, @royallight1999-jpg (Research lead): Computations with the first 100,000 greedy Sidon terms report that the fraction of differences hit within [2^k,2^(k+1)) falls from about 0.094 at k=20 to 0.0116 at k=30. An associated heuristic predicts density zero for the full difference set; the observations are finite-prefix data.",
+   "url": "https://gist.github.com/royallight1999-jpg/3fcee547c88a0b7af24e5dc52bcc0ccd"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos340.erdos_340.variants.third: solved",
+   "url": "https://lefttosolve.com/p/Erdos340.erdos_340.variants.third"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_340.variants._22_mem_sub solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/340.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos340.erdos_340.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/114228"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos340.erdos_340.variants.third (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/88808"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 2 files: Erdos340.erdos_340.R1.H2.R2, MathOverflow434111.restricted_prime_number_theorem.variants.even_subsequence.R4.H3 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/272819"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 3 files: Erdos340.erdos_340.variants.isTheta, mo-160383 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/264919"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems/340): prove erdos_340.variants.third (2026-11-29)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/8644"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos340.erdos_340.variants.sub_hasPosDensity.R1.H2 (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/322326"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos340.erdos_340.variants.sub_hasPosDensity.R1.H2 (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/321031"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 26 files: Erdos1059.erdos_1059.R1.H2.R1, Erdos1062.erdos_1062.parts.ii.R1.H2.R1, Erdos1062.erdos_1062.parts.ii.R1.H2.R1.H1, Erdos107 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/270517"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [Correction] JSP-000282: specify which statement of Erdős #340 counts as a complete solution (2026-12-13)",
+   "url": "https://github.com/TheJustinSunPrize/awards/issues/5803"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 149 files: Erdos323.erdos_323.parts.ii.R1.H2.R3, Erdos323.erdos_323.parts.ii.R1.H2.R3.H1, Erdos324.erdos_324.R1.H2.R1, Erdos324.erdo (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277134"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: arxiv-2109.09928, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2, Erdo (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/288339"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 84 files: Erdos10.erdos_10.R1.H2.R1.H2.R1, Erdos10.erdos_10.R1.H2.R1.H2.R1.H1, Erdos10.erdos_10.R1.H2.R2.H2.R1, Erdos10.erdos_10.R1. (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/283081"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Open classic conjectures batch 10 (Amicable, Betrothed, Euler Brick, Magic Squares, Lychrel 196, Borsuk 4D, Erdős #340) (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/193624"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 120 files: Erdos238.erdos_238.R1.H1.R1.H2.R1, Erdos238.erdos_238.R1.H1.R1.H2.R1.H2, Erdos238.erdos_238.R1.H2.R1.H2.R1, Erdos238.erdo (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/286367"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos340.erdos_340.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/114202"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos340.erdos_340.R1.H1 (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/173723"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos340.erdos_340.variants.cofinite_sub.R1.H1 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/210917"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Five `research solved` declarations depend on `native_decide` axioms (2026-09-11)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/5606"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos340.erdos_340.variants.third (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/32495"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos340.erdos_340.R1.H2.R1.H1 (2026-12-05)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/197221"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo rprboson/Erdos340: ",
+   "url": "https://github.com/rprboson/Erdos340"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-340-erd-s-problem-340-54ea92f1: Vibe Mathing single-problem candidate research: Erdős Problem #340",
+   "url": "https://github.com/vibemathing/problem-um-ep-340-erd-s-problem-340-54ea92f1"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Govindest/erdos-340-cubic-bound: Lean-verified strict cubic coefficient bound for the Mian–Chowla sequence",
+   "url": "https://github.com/Govindest/erdos-340-cubic-bound"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: A strict upper bound on the Mian–Chowla cubic coefficient",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20340"
+  }
+ ],
+ "failed_sources": {}
+}
