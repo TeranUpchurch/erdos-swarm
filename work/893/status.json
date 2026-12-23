@@ -1,0 +1,202 @@
+{
+ "problem": 893,
+ "verdict": "BLOCKED",
+ "checked_at": "2026-12-23T09:43:08Z",
+ "blocks": [
+  {
+   "source": "ledger",
+   "level": "claimed",
+   "text": "Ledger claim (accepted, proved, conditional): Kovač and Luca: divergence of the doubling ratios under either of two conjectures by Vjekoslav Kovač, Florian Luca",
+   "url": "https://erdosledger.com/problems/893"
+  }
+ ],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-04, Zakaria Simon (formalization) (Variant): Lean-checked scope · Erdős Problem 893: f(2n)/f(n) is unbounded",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-04-000035&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-27, Contributed by Ken Saso (no human authorship claimed) (Doubling lower bound): Reports f(2n) ≥ 3f(n) for every positive n. Divergence to infinity remains conditional in this paper.",
+   "url": "https://hexagonmath.org/abs/2611.01162v1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-12, Contributed by Sunay Venkat (no human authorship claimed) (Doubling ratio): Reports sharp lower bound 3 and a reduction of the divergence question to indices with few divisors.",
+   "url": "https://hexagonmath.org/abs/2611.00366v1"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2025_06_05_kovac_luca_conditional.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/divisors/E0893/claims/2025_06_05_kovac_luca_conditional.md"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos893.erdos_893.variants.unbounded: solved",
+   "url": "https://lefttosolve.com/p/Erdos893.erdos_893.variants.unbounded"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_893.variants.unbounded solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/893.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems/893): prove `erdos_893.variants.unbounded` (2026-12-02)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/9089"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: Erdos422.erdos_422.R1.H2.R1, Erdos422.erdos_422.R1.H2.R1.H1, Erdos422.erdos_422.R2.H2.R1, Erdos422.erdos_422.R2.H2.R1.H3,  (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/280255"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten 22 proofs including Ramsey bounds and the tree case of Meyniel’s conjecture (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/322218"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos893.erdos_893.R1.H2.R2 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/286008"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdős 893: add formal_proof link for variants.unbounded (2026-12-04)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/9243"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos893.erdos_893.R1.H1 (2026-12-03)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/186649"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos893.erdos_893.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/87346"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos893.erdos_893.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/108307"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos893.erdos_893.variants.unbounded (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/145662"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos893.erdos_893.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/117485"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos893.erdos_893.variants.unbounded (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/1614"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos893.erdos_893.variants.unbounded (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/24876"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos893.erdos_893.variants.unbounded (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/1483"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000744: Lean formalization, Erdős 893, Kovač–Luca: the doubling ratios f(2n)/f(n) of f(n) = Σ τ(2^k − 1) are unbounded (2026-09-17)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/403"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [Recipient] JSP-000744: Lean formalization, Erdős 893, Kovač–Luca: the doubling ratios f(2n)/f(n) of f(n) = Σ τ(2^k − 1) are unbounded (2026-09-17)",
+   "url": "https://github.com/TheJustinSunPrize/awards/issues/404"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: solve(ErdosProblems): formally solved erdos_893 unbounded variant in 893 (2026-03-03)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/3237"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: solve(ErdosProblems): formally solved erdos_893 unbounded variant in 893 (2026-03-03)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/2715"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Link problem 893 to OEIS A401468 (2026-10-26)",
+   "url": "https://github.com/teorth/erdosproblems/pull/496"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000893: register Lean formalization (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3365"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 893 (2026-02-02)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/2104"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo SimonZakaria/erdos-893-lean: Lean 4 formal proof that f(2n)/f(n) is unbounded (Erdős Problem 893 variant)",
+   "url": "https://github.com/SimonZakaria/erdos-893-lean"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-893-erd-s-problem-893-6f27d768: Vibe Mathing single-problem candidate research: Erdős Problem #893",
+   "url": "https://github.com/vibemathing/problem-um-ep-893-erd-s-problem-893-6f27d768"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo tunaovul/erdos893-mersenne-density-palomar: Palomar entry: positive lower density of large doubling ratios (Erdős #893), Lean 4 / Mathlib",
+   "url": "https://github.com/tunaovul/erdos893-mersenne-density-palomar"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo tunaovul/erdos893-mersenne-density-lean: Lean 4 proof: large doubling ratios of Σ τ(2^k−1) have positive lower density (Erdős #893, Venkat's theorem)",
+   "url": "https://github.com/tunaovul/erdos893-mersenne-density-lean"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Erdős Problem 893: f(2n)/f(n) is unbounded",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20893"
+  }
+ ],
+ "failed_sources": {}
+}
