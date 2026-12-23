@@ -24,6 +24,7 @@ Written by the swarm. Everything here is AI-generated. **Nothing listed is a ver
 | [222](work/222) | Skipped: answered or claimed elsewhere | 2026-12-23 | 1 | Left to Solve erdos-222: pending |
 | [234](work/234) | Skipped: answered or claimed elsewhere | 2026-12-23 | 1 | Ledger claim (accepted, proved, conditional): Gallagher: Poisson prime statistics under a uniform tuples hypothesis by P. X. Gallagher |
 | [247](work/247) | No progress | 2026-12-23 | 1 | skipped, no plausible line of attack: Do not attempt the full problem. It contains the transcendence of Σ2^{-n^3}, for which I found no known method. The natural line is to show that an algebraic irrational has ones with |
+| [322](work/322) | Skipped: answered, claimed or unclear | 2026-12-23 | 1 | unsure: The statement asks, for k≥3, for the order of growth of r_{k,k}(n) and whether r > n^c infinitely often. It is not clear whether this is per k or for all k.; k=3: Mahler (1936) gave infinitely many n with at leas |
 | [329](work/329) | Skipped: answered or claimed elsewhere | 2026-12-23 | 1 | Left to Solve Erdos329.erdos_329: liveAgents; Left to Solve Erdos329.exists_sidon_pos_density: solved |
 | [332](work/332) | Skipped: answered or claimed elsewhere | 2026-12-23 | 1 | Left to Solve Erdos332.erdos_332: solved |
 | [340](work/340) | No progress | 2026-12-23 | 1 | skipped, no plausible line of attack: The most concrete line is to show that the forbidden set {a+b−c : a,b,c ∈ A_n} has many repeats, so that it covers far fewer than about n³ integers and a_{n+1} = o(n³). This would ne |
