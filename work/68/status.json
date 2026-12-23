@@ -1,0 +1,159 @@
+{
+ "problem": 68,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:51:17Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-03, Yi Yu, directing an AI-assisted proof (Proposed result): Let Q_m(h) be the part of the reduced m-th partial-sum denominator supported on primes above m+h. For N≤m<2N, 0≤h≤N, t≥1, the note bounds the number of log Q_m(h)≤tN log N exceptions by O(t√N+min{h√N/log(2+h),N/log N+h}). At most O(X/log X) indices m≤X have log Q_m(m/log m)≤m^(3/2).",
+   "url": "https://zenodo.org/records/24766169"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-03, Yi Yu · AI-assisted pipeline (Preprint): “Large-prime factors in partial-sum denominators for Erdős Problem #68”",
+   "url": "https://zenodo.org/records/24766169"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Large Prime-to-m! Parts of Partial-Sum Denominators for Density-One Cutoffs”",
+   "url": "https://zenodo.org/records/24733014"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12, Will Cook (Bound report): For L_N=lcm_{2≤n≤N}(n!−1), proves liminf log(L_N)/(N^(3/2) log N)≥2√2/3. If the series has positive denominator q, the exact tests require q∤299999! and q≥2^39990.",
+   "url": "https://github.com/wcook04/plectis-erdos/blob/0fc0e21671bb36148166a4400b1b71f4d8fcfb5e/docs/RESULTS.md#result-68"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-10-07, Will Cook (Special case or related result): Classifies multipliers M in finite integer cancellation forms MS+k at depth D≥2 via an integral basis and a finite coefficient gcd calculated below 2D². At depth 4 the least positive multiplier is 1380 and an attaining form is nonintegral.",
+   "url": "https://wcook04.github.io/practical-formal-verification/papers/erdos-68-factorial-denominator-irrationality.pdf"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-07-02, Danylo Ivanov (Related preprint): “Constant D: A Factorial-Based Series with Applications to Game Theory, Cryptography, and Biology”",
+   "url": "https://zenodo.org/records/21131018"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 15 verified Lean 4 files: mo-11212, mo-141953, arxiv-2604.28116, arxiv-2208.07418 (+11 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292549"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 83 files: Erdos213.erdos_213.R1.H2.R1.H2.R1, Erdos213.erdos_213.R1.H2.R1.H2.R1.H1, Erdos322.erdos_322.R1.H2.R1.H2.R1, Erdos322.erdos (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/285190"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 10 files: arxiv-2608.27058.R1.H3.R1.H2.R1.H1, Erdos936.erdos_936.variants.factorial_add_one.R1.H3.R1.H3, Erdos936.erdos_936.variants (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/193148"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos68.erdos_68.R1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/36307"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos68.erdos_68.R1.H2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/123960"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos68.erdos_68.R1.H1.R1.H1 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/215172"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos68.erdos_68.R1.H2 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/40064"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 62 files: ABC.abc.R1.H2.R2.H2, ABC.abc.variants.lt_constant_mul.R1.H2.R1.H1, ABC.abc.variants.lt_constant_mul.R1.H2.R1.H2, Erdos382. (2026-12-05)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/194679"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős 68: add the cofinal strict-successor divisibility reformulation (2026-08-19)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/5053"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős 68: add the cofinal strict-successor divisibility reformulation (2026-08-18)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/5043"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: solve(ErdosProblems): formally solved `erdos_68.variants.known_result` in 68 (2026-03-03)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/2947"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000068: record formalization status (no complete proof known) (2026-09-23)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/4356"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 68 (2026-02-02)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/2027"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 68: Irrationality of sum 1/(n!-1) (2025-06-30)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/279"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [Mini-Roadmap] Irrationality (2025-06-03)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/151"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Add factorial-gap common-denominator growth (2026-10-13)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/7293"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-68-erd-s-problem-68-347f5d6a: Vibe Mathing single-problem candidate research: Erdős Problem #68",
+   "url": "https://github.com/vibemathing/problem-um-ep-68-erd-s-problem-68-347f5d6a"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo janpopowicz/erdos68: ",
+   "url": "https://github.com/janpopowicz/erdos68"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo jrusakie/erdos-68: Erdős Problem 68 · Reduced denominators of factorial reciprocal sums. Juan Rusakiewicz Serna. Partial result with a Lean proof of the cancellation estimate.",
+   "url": "https://github.com/jrusakie/erdos-68"
+  }
+ ],
+ "failed_sources": {}
+}
