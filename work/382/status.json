@@ -1,0 +1,195 @@
+{
+ "problem": 382,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T10:02:43Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-18, Manan Gupta (Lean formalization) (One width-17 witness independently checked): Palomar checked the existing example with endpoints 12339873448110272 and 12339873448110289: its largest prime divisor is 111084983 and occurs at least twice. The witness is already reported in OEIS A388850. This proof neither gives arbitrarily long intervals nor answers the subpower-bound question.",
+   "url": "https://data.palomar-registry.org/entries/PALOMAR-2026-12-18-000171-v1.json"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-05, Roberto Cababie (Bound report): Gives maximal bad intervals of widths 16, 17, 18, 19 and 20 beginning at 127533823742925945, 12339873448110272, 4347828757731537944, 9413433889652568153 and 14083836969988510181, respectively. Their largest prime factors are respectively 357118781, 111084983, 2085144781, 3068131987 and 3752843851. T",
+   "url": "https://oeis.org/A388850/internal"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Density Zero for the Union of Qualifying Intervals”",
+   "url": "https://zenodo.org/records/24721148"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-10-13, Leandre Jack, with LLM assistance (Bound report): Reports first maximal bad intervals of widths 9, 10, 11, 12, 13 and 15 starting at 4928180396, 40533366231, 111460496439, 436502026483, 17952448643078 and 52629641927627, respectively, and no maximal bad interval of width exactly 14 starting below 2×10¹⁴.",
+   "url": "https://github.com/leandrejack-afk/erdos-computations/blob/main/e382/README.md"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-03-30, Terence Tao (Bound report): Theorem 1.7 shows the number of integers ≤x in some qualifying interval is asymptotic to the number individually divisible by the square of their largest prime factor, namely x exp(−(√2+o(1))√(log x log log x)). The count of those in the union lacking the individual property is smaller by a factor O",
+   "url": "https://arxiv.org/html/2603.27990v2"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 1969, Kanakanahalli Ramachandra (Bound report): Qualifying intervals [u,v] have v−u ≤ v^(1/2−ε) for some absolute ε>0 and sufficiently large v.",
+   "url": "https://doi.org/10.1112/jlms/s2-1.1.303"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos382.erdos_382.variants.ramachandra: solved",
+   "url": "https://lefttosolve.com/p/Erdos382.erdos_382.variants.ramachandra"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_382.variants.ramachandra solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/382.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 10 files: Erdos1074.erdos_1074.variants.EHSNumbers_one.R1.H2.R1, Erdos1074.erdos_1074.variants.EHSNumbers_one.R1.H2.R1.H1, Erdos242. (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/269823"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos382.erdos_382.parts.ii.R3.H1 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/215182"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 3 files: Erdos382.erdos_382.parts.ii.R1.H2.R1.H2.R1.H2.R2.H1.R1, Erdos644.erdos_644.parts.ii.R1.H2.R1, Erdos920.erdos_920.variants.l (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/287343"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 4 files: Erdos297.erdos_297.variants.general.R1.H3.R1.H2.R1.H2.R1, Erdos382.erdos_382.parts.ii.R1.H2.R1.H2.R1.H1.R1, oeis-a087676.R1 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277579"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős 382: add solved variant for an interval of width 17 (2026-11-24)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/8241"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos382.erdos_382.parts.ii.R2.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/85420"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos382.erdos_382.parts.ii.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/87009"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 29 files: Erdos100.erdos_100.R1.H2.R1, Erdos100.erdos_100.R1.H2.R1.H1, Erdos11.erdos_11.variants.all_odd.R1.H2.R1, Erdos11.erdos_11. (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/270045"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos382.erdos_382.parts.ii.R1.H2.R2.H2.R1.H1 (2026-12-22)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/335092"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 20 files: Erdos200.erdos_200.R2.H1, Erdos382.erdos_382.parts.i.R2.H1, Erdos661.erdos_661.variants.little_o_distinct_distances.R2.H1, (2026-12-20)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/327988"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten four proofs on losses, even cycles, interval primes and density (2026-12-22)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/334914"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: Erdos382.erdos_382.parts.ii, arxiv-2108.10953, Erdos938.erdos_938, arxiv-2212.13719 (+14 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292415"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 149 files: Erdos323.erdos_323.parts.ii.R1.H2.R3, Erdos323.erdos_323.parts.ii.R1.H2.R3.H1, Erdos324.erdos_324.R1.H2.R1, Erdos324.erdo (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277134"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 10 shorter proofs (Erdos problems) (2026-12-07)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/219193"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: Erdos839.erdos_839.parts.ii, EulerSumOfPowers.eulers_sum_of_powers_conjecture, wp-are-all-mersenne-numbers (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/290904"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: Buchi.buchi_problem_M5.R1.H2.R1.H2, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R4.H1.R1.H3.R1.H2.R1.H1, Erdo (2026-12-20)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/326249"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten 40 proofs including Erdős 191, Catlin and Green 40 (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/322503"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos382.erdos_382.parts.ii.R1.H2.R1.H1 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/211414"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos382.erdos_382.parts.ii.R1.H2.R2.H2.R1.H1 (2026-12-21)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/333494"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos382.erdos_382.variants.ramachandra (2026-12-02)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/178676"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-382-erd-s-problem-382-1bf2f7c0: Vibe Mathing single-problem candidate research: Erdős Problem #382",
+   "url": "https://github.com/vibemathing/problem-um-ep-382-erd-s-problem-382-1bf2f7c0"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo rolottr/erdos-382-prime-rich-intervals: Pure-kernel Lean 4 verified width-20 witness (p=3752843851, [p^2-20, p^2]) and sharp structural theorems for Erdos Problem #382",
+   "url": "https://github.com/rolottr/erdos-382-prime-rich-intervals"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Erdős Problems 383 and 382: two explicit witnesses",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20382"
+  }
+ ],
+ "failed_sources": {}
+}
