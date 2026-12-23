@@ -55,6 +55,11 @@ def solve(T, need, tl, seed=0):
         for r in N:
             q = B(); m.AddImplication(q, Y[r][v]); m.AddBoolOr([q.Not(), x[r], s[r]]); L.append(q)
         m.AddBoolOr(L+[hit[v].Not()])
+    if need == 2:      # at least one constant class and one S class, full coverage
+        zs = []
+        for r in N:
+            c = B(); m.AddImplication(c, x[r].Not()); m.AddImplication(c, s[r].Not()); zs.append(c)
+        m.AddBoolOr(zs)
     if need: m.Add(sum(hit) == T)
     else: m.Maximize(sum(hit))
     S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = tl; S.parameters.num_workers = 1; S.parameters.random_seed = seed
