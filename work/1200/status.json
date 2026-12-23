@@ -1,0 +1,105 @@
+{
+ "problem": 1200,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T19:06:35Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-12, Cinna Davis, with OpenAI Codex (Bound report): For bounded prime reciprocal cost K, arbitrary prime classes with primes at most N^(1/2+c exp(−K)) leave a positive fraction uncovered in any N consecutive integers for sufficiently large N and an absolute c>0.",
+   "url": "https://itsdavis.com/solved-conjectures/results/erdos-ruzsa-prime-covers/"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-26, Cinna Davis, with OpenAI Codex (Special case or related result): For 0<θ<1/2, claims that independent uniform classes at the primes above N^θ leave a positive proportion uncovered with probability at least 1−exp(−bN^θ log N), simultaneously against every small-prime choice respecting the reciprocal budget.",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/63"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-26, Cinna Davis, with OpenAI Codex (Special case or related result): For each bounded reciprocal budget and two fixed shifts, claims a positive surviving fraction when each prime may independently forbid either shift, including a common translation and arbitrary residues on a fixed exceptional prime set of convergent reciprocal sum.",
+   "url": "https://itsdavis.com/solved-conjectures/docs/research-results/erdos-ruzsa-prime-covers/two-shifts/"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-20, Cinna Davis, with OpenAI Codex (Special case or related result): Claims positive survival at bounded reciprocal cost for any fixed θ<1/4 when every chosen prime above N^θ uses the residue of one common shift a=O(N), with arbitrary classes below the cutoff.",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/63"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-07-27, Erdős Problem a Day research run (Patrick White project, with Claude) (Special case or related result): Reports exact minimum reciprocal costs of covers of [1,N] by one residue class per selected prime p≤N for 1≤N≤40. The largest finite cost in this range is 24403493/17160990 at N=28.",
+   "url": "https://www.erdosproblemaday.com/report/1200"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems/1200): Erdős–Ruzsa covering conjecture (2026-11-27)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/8367"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: feat(ErdosProblems): 1200 (2026-04-26)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/3840"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős Problem 1200 (2026-04-22)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/3819"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős–Ruzsa conjecture (2026-11-20)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/63"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-1200 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/1118"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: feat(ErdosProblems): formalise Erdős Problem 1200 (2026-09-12)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/5909"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-001005: literal solution and Lean proof for omitted modulus upper bound (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3829"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: External results for the catalogue: Solved Conjectures proofs, counterexamples, and partial results (2026-12-08)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/issues/225838"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: erdos-1200, erdos-84, Erdos770.erdos_770.parts.ii, WeaklyFirstCountable.cardinalMk_le_continuum_of_weaklyF (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/290934"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo f3rnandomoreno/erdos-1200-covering-values: Erdős Problem 1200: exact values of mu(N) for 41 <= N <= 64 (partial result, AI-produced)",
+   "url": "https://github.com/f3rnandomoreno/erdos-1200-covering-values"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo backlands420/erdos-1200-mu-65-78: ",
+   "url": "https://github.com/backlands420/erdos-1200-mu-65-78"
+  }
+ ],
+ "failed_sources": {}
+}
