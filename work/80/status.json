@@ -1,0 +1,208 @@
+{
+ "problem": 80,
+ "verdict": "BLOCKED",
+ "checked_at": "2026-12-23T09:51:46Z",
+ "blocks": [
+  {
+   "source": "lefttosolve",
+   "level": "claimed",
+   "text": "Left to Solve Erdos80.erdos_80.parts.i: solved",
+   "url": "https://lefttosolve.com/p/Erdos80.erdos_80.parts.i"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "settled",
+   "text": "formal-conjectures marks erdos_80.parts.i solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/80.lean"
+  }
+ ],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, disproved, partial): Fox and Loh, no power of n is forced below density one quarter by Jacob Fox, Po-Shen Loh",
+   "url": "https://erdosledger.com/problems/80"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (claimed, proved, partial): Khadzhiivanov and Nikiforov, a linear book above density one quarter by N. Khadzhiivanov, V. Nikiforov",
+   "url": "https://erdosledger.com/problems/80"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-27, Jacob Fox and Po-Shen Loh (result); siraustin (formalization) (Separate Lean check of part (i)): The Lean kernel checked the negative answer to the uniform power-law question: for some fixed density 0<c<1/2, no positive exponent gives the eventual guaranteed book-size lower bound. This formalizes a known result. It does not settle the logarithmic guarantee.",
+   "url": "https://lefttosolve.com/p/Erdos80.erdos_80.parts.i"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-16, nyapicom (formalization) (Part i): Lean-checked scope · Dense graphs with every edge in a triangle need no large book (Erdős Problem 80, part i)",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000003&version=1"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1979_01_01_khadzhiivanov_nikiforov.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/ramsey_theory/E0080/claims/1979_01_01_khadzhiivanov_nikiforov.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2011_06_01_fox_loh.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/ramsey_theory/E0080/claims/2011_06_01_fox_loh.md"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems/80): link Lean 4 formal proof of erdos_80.parts.i (2026-12-01)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/8934"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos80.erdos_80.parts.ii.R1.H2.R1.H1 (2026-12-02)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/179848"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: GapConjecture.gap_conjecture, Erdos445.erdos_445, Erdos950.erdos_950.parts.i, LennonPittel.lennon_pittel_c (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/291245"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 13 files including Erdős 470, Erdős 80, A065806 and A254668 (2026-12-21)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/333171"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems/80): link a Lean proof of part i (2026-12-16)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/10665"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos80.erdos_80.parts.i (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/3257"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos80.erdos_80.parts.ii.R1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/29242"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos80.erdos_80.parts.ii.R1.H2.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/119880"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos80.erdos_80.parts.ii.R1.H1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/34410"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos80.erdos_80.parts.ii.R1.H2.R1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/140832"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos80.erdos_80.parts.ii.R1.H2.R1.H1 (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/165252"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos80.erdos_80.parts.ii.R1.H2.R1.H1 (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/167013"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos80.erdos_80.parts.ii.R1.H2.R1.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/134637"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [batch] 35 files: Erdos101.erdos_101.R1.H1.R2.H2.R1.H2.R1.H3.R2.H2.R1.H1, Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R2.H2.R2.H1, Erdos101.erdos_1 (2026-12-07)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/223558"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: ErdosProblems/80: `erdos_80` is false (2026-09-30)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/6715"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: fix(ErdosProblems/80): `erdos_80.parts.i` is false (2026-09-30)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/6751"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 80: both open statements are false for c = 2 (2026-08-11)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/4867"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000080: register Lean formalization (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3045"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 80 (2025-07-04)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/309"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos617.erdos_617.variants.r2 (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/190506"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-80-erd-s-problem-80-3b35bf89: Vibe Mathing single-problem candidate research: Erdős Problem #80",
+   "url": "https://github.com/vibemathing/problem-um-ep-80-erd-s-problem-80-3b35bf89"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo nyapicom/erdos80-books: Lean 4 proof of Erdős Problem 80 (i): dense graphs with every edge in a triangle need no book of size n^ε (Fox–Loh)",
+   "url": "https://github.com/nyapicom/erdos80-books"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo acikgozibrahim032-hub/erdos80-fox-loh-lean4: Standalone kernel-checked Lean 4 formalization of the Fox-Loh (2012) disproof of Erdos Problem #80",
+   "url": "https://github.com/acikgozibrahim032-hub/erdos80-fox-loh-lean4"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo PalomarArchive/nyapicom--erdos80-books--4be991a2e168: Palomar archive copy of nyapicom/erdos80-books (preserved commits only)",
+   "url": "https://github.com/PalomarArchive/nyapicom--erdos80-books--4be991a2e168"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Dense graphs with every edge in a triangle need no large book (Erdős Problem 80, part i)",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%2080"
+  }
+ ],
+ "failed_sources": {}
+}
