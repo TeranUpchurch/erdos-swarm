@@ -7,3 +7,5 @@ So suffices LEMMA: for all Z,R there is c:Z->{0,1}, c=0 on [-R,R], c=1 off a fin
 Single-threshold-per-class-and-sign colourings fail (hand argument).
 RESULT: that LEMMA is FALSE: UNSAT for Z=4,R=20 (E=400) already even with free node orientations (sat2.py). Next: allow extra finite layers (sat3.py),
 order: [L2] p [L1] S [R1] q, each layer with own orientation of the bit tree; q must be outermost on its side.
+sat3 also UNSAT (extra layers don't help for UNIFORM start/end states). KEY NEW IDEA: don't use uniform states. Side(x)=sign(x)*(-1)^floor(log2|x|):
+the condition c(x)=c(2x-z) => c(2z-x)=c(x) then holds for free. Order: left/right by side, outward by floor(log2|x|), tree order inside, mirrored twist. Testing in chk.py

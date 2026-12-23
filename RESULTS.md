@@ -12,3 +12,4 @@ Written by the swarm. Everything here is AI-generated. **Nothing listed is a ver
 | [187](work/187) | Skipped: answered or claimed elsewhere | 2026-12-23 | 1 | Left to Solve erdos-187: pending |
 | [200](work/200) | No progress | 2026-12-23 | 1 | skipped, no plausible line of attack: The most concrete line is the Selberg or Brun sieve upper bound for the number of k-term prime APs with k = c log N, combined with the primorial constraint on the difference d. One w |
 | [201](work/201) | No progress | 2026-12-23 | 1 | skipped, no plausible line of attack: This is my assessment, not a line from the literature. A negative answer looks like the more testable direction: find a structured family, such as projections of high-dimensional box |
+| [222](work/222) | Skipped: answered or claimed elsewhere | 2026-12-23 | 1 | Left to Solve erdos-222: pending |

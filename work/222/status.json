@@ -1,0 +1,214 @@
+{
+ "problem": 222,
+ "verdict": "BLOCKED",
+ "checked_at": "2026-12-23T09:07:39Z",
+ "blocks": [
+  {
+   "source": "lefttosolve",
+   "level": "claimed",
+   "text": "Left to Solve erdos-222: pending",
+   "url": "https://lefttosolve.com/p/erdos-222"
+  }
+ ],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-19, Bambah and Chowla · formalized by Gonzalo Olivares Velázquez (Gaps between sums of two squares): The checked upper estimate is nₖ₊₁−nₖ ≤ 2 + (64(nₖ+1))^(1/4). The package also proves unboundedness of the gaps. The asymptotic size of the largest gaps remains open.",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000256&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-18, Wenxuan Chen (Bound report): Let F(X)=log X·log₃ X/√log₄ X. Palomar registers that the maximal consecutive sum-of-two-squares gap in (X/2,X) exceeds F(X)/300000 for all sufficiently large X. For each fixed 0<ε≤1, at least X^(1−ε) distinct consecutive pairs there have gaps exceeding εF(X)/300000 once X is sufficiently large in t",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000048&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-13, Wenxuan Chen (Special case or related result): Theorem 1 reports that for all sufficiently large X, every integer 1≤d≤c log X·log₃ X/√log₄ X occurs as a consecutive gap between sums of two squares in (X/2,X) at least X^(1−o(1)) times, uniformly in d. Thus the maximum gap in every such interval divided by log X tends to infinity.",
+   "url": "https://hexagonmath.org/pdf/2612.01536v1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-02, Yuxuan Zhou, Rundao Li (Preprint): “一族两平方和数的后继间距上界”",
+   "url": "https://zenodo.org/records/24742548"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-08-11, Erdős Problem a Day (Bound report): An explicit gap of 112 lies between 133,858,454,292 and 133,858,454,404. The source reports this is the maximum through 2·10¹¹.",
+   "url": "https://www.erdosproblemaday.com/day/222-sums-two-squares-gap-112"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks sumTwoSq_gap_le solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/222.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks sumTwoSq_gap_isBigO solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/222.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks sumTwoSq_gap_unbounded solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/222.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks richards_lower_bound solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/222.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Review: erdos-222 — main only conjoins already-published Erdős (1951), DEKKM (2022), and Bambah–Chowla (1947) gap bounds (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/issues/315131"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős Problem 222 (2025-07-17)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/428"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Review: erdos-222 — main only states already-known Erdős (1951), DEKKM (2022), and Bambah–Chowla (1947) bounds (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/issues/213347"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Add supplied Erdős 222 sums-of-two-squares formalization (2026-10-02)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/6785"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [batch] 9 files: Riemann (Lagarias/Robin 5040 & Zeta Zeros), Goldbach Wheel, Erdős 222.H2, mo-447826 (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/193623"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000222: register Lean formalization (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3315"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 1 files: erdos-222 (2026-12-02)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/183057"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-222 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/210471"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-222.R1.H1 (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/313753"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-222 (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/313711"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-222.R1.H2 (2026-12-02)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/180581"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-222.R1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/129668"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: erdos-222.R1.H1 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/264117"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-222 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/58719"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: erdos-222.R1.H2 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/134159"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: arxiv-2510.17135.R1.H1 (2026-12-10)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/245318"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [infra] credit backfill receipt for merged PR #178167 (mo-418507.R1.H1) (2026-12-10)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/247588"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-222.R1.H1 (2026-12-10)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/242647"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: fix(scripts): read every labelled Erdős declaration in the status check (2026-12-20)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/10929"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-222-erd-s-problem-222-01c8bce3: Vibe Mathing single-problem candidate research: Erdős Problem #222",
+   "url": "https://github.com/vibemathing/problem-um-ep-222-erd-s-problem-222-01c8bce3"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo AItoBit/erdos222-palomar: Lean 4 proofs of a quarter-power upper bound and unbounded gaps for Erdős Problem 222.",
+   "url": "https://github.com/AItoBit/erdos222-palomar"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo lluiseriksson/erdos-222-two-squares-gap-barriers: Pure Init Lean 4.36.0 Fermat 4k+3 descent, constructive Bambah-Chowla quartic upper bound, 2-adic CRT cascades, and exact record gaps to g=48 (Erdos #222)",
+   "url": "https://github.com/lluiseriksson/erdos-222-two-squares-gap-barriers"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo mengxing2514/exact-gaps-lean: Lean 4.36.0 proofs of a quantitative lower bound and a count of large gaps between consecutive sums of two squares (Erdős #222).",
+   "url": "https://github.com/mengxing2514/exact-gaps-lean"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Gaps between sums of two squares (Erdős problem 222): Bambah–Chowla bounds and unboundedness",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20222"
+  }
+ ],
+ "failed_sources": {}
+}
