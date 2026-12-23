@@ -1,0 +1,159 @@
+{
+ "problem": 1158,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T18:50:29Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (claimed, proved, partial): Menezes's box-free construction, the case t = 3, r = 2 by Dean Menezes",
+   "url": "https://erdosledger.com/problems/1158"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-11, Cinna Davis and OpenAI Codex (project curators) (Affine and paired constructions): A rank obstruction rules out a paired-array construction in seven dimensions. A second restriction concerns affine methods in odd characteristic.",
+   "url": "https://itsdavis.com/solved-conjectures/results/erdos-1158-affine-boxes/paired/"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2026_09_18_menezes.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/extremal_graph_theory/E1158/claims/2026_09_18_menezes.md"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos1158.erdos_1158.R2 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/149263"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten intermediate proofs for Green 100 and Erdős 494 and 1158 (2026-12-22)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/333731"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten three reduction steps for Erdos 670, 1158 and 352 (2026-12-22)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/334208"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: arxiv-2610.32694, Erdos461.erdos_461, arxiv-2208.14359, Erdos830.erdos_830.parts.ii (+14 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292175"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 150 files: Erdos1095.erdos_1095.variants.log_equivalent.R1.H2.R1, Erdos1095.erdos_1095.variants.log_equivalent.R1.H2.R1.H1, Erdos109 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277112"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 84 files: Erdos10.erdos_10.R1.H2.R1.H2.R1, Erdos10.erdos_10.R1.H2.R1.H2.R1.H1, Erdos10.erdos_10.R1.H2.R2.H2.R1, Erdos10.erdos_10.R1. (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/283081"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1158.erdos_1158.R2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/110849"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1158.erdos_1158.R1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/17502"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1158.erdos_1158.R2.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/110920"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos1158.erdos_1158.R2.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/158668"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1158.erdos_1158.R1.H3.R2 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/157625"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1158.erdos_1158.R1.H2 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/35129"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1158.erdos_1158.R1.H1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/34856"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1158.erdos_1158.R1.H3.R1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/141827"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 44 files: DirichletCharacter.simple_prop_one_hundred.R1.H2.R1.H1, Equidistribution.isEquidistributedModuloOne_three_halves_pow.R1.H1 (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/188753"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [batch] 100 proofs (2026-12-03)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/186792"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000963: Lean formalization, Erdős 1158, Erdős's 1964 bounds n^{t − O(r^{1−t})} ≤ ex_t(n, K_t(r)) ≪ n^{t − r^{1−t}} for complete t-partit (2026-09-17)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/547"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [Recipient] JSP-000963: Lean formalization, Erdős 1158, Erdős's 1964 bounds n^{t − O(r^{1−t})} ≤ ex_t(n, K_t(r)) ≪ n^{t − r^{1−t}} for compl (2026-09-17)",
+   "url": "https://github.com/TheJustinSunPrize/awards/issues/548"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 1158: Turán Number for Complete Multipartite Hypergraphs (2026-02-01)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/1988"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Bound the rank of box-free scalar lifts and classify sharp affine arrays (2026-12-11)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/pull/1566"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo nicogarrr/erdos-1158-ex3: Replayable DIMACS and DRAT certificates for the nine-vertex case of Erdős Problem #1158.",
+   "url": "https://github.com/nicogarrr/erdos-1158-ex3"
+  },
+  {
+   "source": "catalogues",
+   "level": "lead",
+   "text": "solved-conjectures catalogue: - **Rank and affine obstructions for the Erdős box problem.** For four parts of size $q^{d+1}$ and $d\\ge6$, in the model with one additive scalar per vertex, the table of the other inputs must have rank at least $d+1$ after centering across every split into tw",
+   "url": "https://raw.githubusercontent.com/1337isnot1337/solved-conjectures/main/CONTENTS.md"
+  }
+ ],
+ "failed_sources": {}
+}

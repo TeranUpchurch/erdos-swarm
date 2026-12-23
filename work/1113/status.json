@@ -1,0 +1,147 @@
+{
+ "problem": 1113,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T18:50:27Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-07-28, Erdős Problem a Day working report (Patrick White and Claude) (Bound report): For m=734110615000775⁴, supplies 686 pairwise coprime composite terms among exponents of the form 4u+2 with 0≤u≤5000. Any prime cover of the full sequence therefore has at least 686 primes. A separate certified factorization of the term at exponent 334 forces at least one covering prime ≥37684382224",
+   "url": "https://www.erdosproblemaday.com/report/1113"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_1113.variants.infinitely_many_sierpinski solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1113.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Proof: Erdos1113.erdos_1113.variants.filaseta_finch_kozek.R2.H1 (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/316000"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: Erdos291.erdos_291.parts.i, Erdos1093.erdos_1093.parts.ii, arxiv-1908.03647, arxiv-2010.11023 (+13 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292344"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 150 files: Erdos1095.erdos_1095.variants.log_equivalent.R1.H2.R1, Erdos1095.erdos_1095.variants.log_equivalent.R1.H2.R1.H1, Erdos109 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277112"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 10 files: arxiv-2608.27058.R1.H3.R1.H2.R1.H1, Erdos936.erdos_936.variants.factorial_add_one.R1.H3.R1.H3, Erdos936.erdos_936.variants (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/193148"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 84 files: Erdos10.erdos_10.R1.H2.R1.H2.R1, Erdos10.erdos_10.R1.H2.R1.H2.R1.H1, Erdos10.erdos_10.R1.H2.R2.H2.R1, Erdos10.erdos_10.R1. (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/283081"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [Erdos1113.erdos_1113.variants.filaseta_finch_kozek.R2.H1] (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/315861"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [Erdos1113.erdos_1113.variants.filaseta_finch_kozek.R2.H1] (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/315850"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: Erdos1113.erdos_1113.variants.filaseta_finch_kozek.R1.H1, Erdos114.erdos_114.R1.H2.R1.H4.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1. (2026-12-21)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/330790"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1113.erdos_1113.variants.filaseta_finch_kozek.R1.H2.R1.H1.R1 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/285991"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Reduction: Erdos1113.erdos_1113.variants.filaseta_finch_kozek.R2 (2026-12-16)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/302038"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos1113.erdos_1113.variants.filaseta_finch_kozek.R2.H1 (2026-12-20)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/325345"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Shorter proof of Erdos1113.erdos_1113.variants.filaseta_finch_kozek.R1.H1: calc-based power congruence and term-mode witnesses (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/314649"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1113.erdos_1113.variants.filaseta_finch_kozek.R2.H1 (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/315843"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1113.erdos_1113.R1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/18734"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos1113.erdos_1113.variants.filaseta_finch_kozek period-gap reduction (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/172169"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1113.erdos_1113.R1.H1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/19669"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Prove Erdos1113.erdos_1113.variants.filaseta_finch_kozek.R1.H1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/27073"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1113.erdos_1113.variants.filaseta_finch_kozek.R1.H2 (2026-12-09)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/231728"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1113.erdos_1113.variants.filaseta_finch_kozek.R1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/20936"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1113.erdos_1113.variants.filaseta_finch_kozek.R1.H1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/26648"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-1113-erd-s-problem-1113-d485b2ab: Vibe Mathing single-problem candidate research: Erdős Problem #1113",
+   "url": "https://github.com/vibemathing/problem-um-ep-1113-erd-s-problem-1113-d485b2ab"
+  }
+ ],
+ "failed_sources": {}
+}
