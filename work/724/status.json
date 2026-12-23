@@ -1,0 +1,207 @@
+{
+ "problem": 724,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:34:04Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Samuel Korsky (contributor) (Bound report): Theorem 1.2 claims, under Dirichlet GRH, f(n) ≫_D X^(1/4)/(log X)^(3+D/2) outside O_D(X/(log X)^D) odd exceptions in [X,2X]. For 0<ε<1/12 it claims f(n) ≫ n^(1/4−ε) outside O_ε(X^(1−2ε)(log X)^6) odd exceptions.",
+   "url": "https://hexagonmath.org/pdf/2612.00072v1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Samuel Korsky (Bound report): Under Dirichlet GRH, every sufficiently large order n admits at least c n^(1/5)/(log n)^4 mutually orthogonal Latin squares, with c>0 absolute.",
+   "url": "https://hexagonmath.org/2612.00072v1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-12, Christopher D. Rosin with GPT-6 Astra (Bound report): Reports improved MOLS lower bounds at 33 orders from 22 to 494. Four mutually orthogonal Latin squares of order 22 complete the lower bound f(n)≥4 for every n>10 using prior cases.",
+   "url": "https://arxiv.org/abs/2611.16299"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos724.erdos_724.variants.wilson: solved",
+   "url": "https://lefttosolve.com/p/Erdos724.erdos_724.variants.wilson"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos724.erdos_724.variants.beth: solved",
+   "url": "https://lefttosolve.com/p/Erdos724.erdos_724.variants.beth"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos724.erdos_724.variants.chowla_erdos_straus: solved",
+   "url": "https://lefttosolve.com/p/Erdos724.erdos_724.variants.chowla_erdos_straus"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos724.erdos_724.variants.bose_parker_shrikhande: solved",
+   "url": "https://lefttosolve.com/p/Erdos724.erdos_724.variants.bose_parker_shrikhande"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_724.variants.euler_conjecture solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/724.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_724.variants.bose_parker_shrikhande solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/724.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_724.variants.chowla_erdos_straus solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/724.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_724.variants.wilson solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/724.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_724.variants.beth solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/724.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos724.erdos_724.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/107205"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems/724): link verified Lean 4 proof for Bose–Shrikhande–Parker (1960, 2 ≤ maxMOLS n for n ≥ 7) (2026-12-07)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/9511"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: arxiv-2004.06204, OpenQuantumProblem23.hasSICPOVM_58, arxiv-2205.09237, Erdos976.erdos_976.parts.i (+14 mo (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292361"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Erdos724.erdos_724.R1.H2.R1 via field and product orders (2026-12-10)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/250068"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 10 shorter proofs (Erdos problems) (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/208832"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 25 files: arxiv-2611.13676, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2, Erdos1052.erdos_1052.R1.H2.R1.H1.R (2026-12-09)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/231039"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten 43 proofs including Erdős 975, 1042 and 1154 (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/323194"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos724.erdos_724.variants.wilson (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/312561"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos724.erdos_724.variants.wilson.R1.H4 (2026-12-18)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/313353"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos724.erdos_724.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/83929"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos724.erdos_724.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/107640"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos724.erdos_724.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/109446"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos724.erdos_724.variants.beth (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/34379"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos724.erdos_724.variants.beth (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/32530"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos724.erdos_724.variants.wilson (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/17538"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos724.erdos_724.variants.beth.R1.H3 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/29993"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos724.erdos_724.variants.beth.R1.H2 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/29964"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos724.erdos_724.variants.beth.R1.H1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/29946"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos724.erdos_724.variants.chowla_erdos_straus (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/168159"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos724.erdos_724.variants.wilson (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/5231"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-724-erd-s-problem-724-b05a9c93: Vibe Mathing single-problem candidate research: Erdős Problem #724",
+   "url": "https://github.com/vibemathing/problem-um-ep-724-erd-s-problem-724-b05a9c93"
+  }
+ ],
+ "failed_sources": {}
+}
