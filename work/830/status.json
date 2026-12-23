@@ -1,0 +1,219 @@
+{
+ "problem": 830,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:39:59Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-03, Yi Yu · AI-assisted pipeline (Preprint): “A Near-Square-Root Counting Bound for a Class of Amicable Pairs”",
+   "url": "https://zenodo.org/records/24766997"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-02, Yi Yu · AI-assisted pipeline (Preprint): “An Upper Bound for Amicable Pairs with Prime and Semiprime Quotients”",
+   "url": "https://zenodo.org/records/24738621"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-02, Yi Yu · AI-assisted pipeline (Preprint): “Erdős Problem 830 Holds with Shared-Prime Minimum Exponents Bounded Except at Joint Maxima”",
+   "url": "https://zenodo.org/records/24738587"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “An Explicit Finiteness Bound for Amicable Pairs with Bounded Non-Largest-Prime Exponents”",
+   "url": "https://zenodo.org/records/24702009"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-22, Sergei Chernykh (Amicable Numbers project) (Special case or related result): The November 22 database snapshot reports 1,255,448,965 known distinct amicable pairs and claims completeness for pairs whose smaller member is below 10²⁰.",
+   "url": "https://sech.me/ap/"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-10-05, Paul Pollack (proof found by ChatGPT Astra) (Bound report): Bounds the number of integers ≤x belonging to distinct amicable pairs by x exp(−(1/2+o(1)) log x·log₃x/log₂x). The count of pairs with both members ≤x is at most half that member count.",
+   "url": "https://arxiv.org/abs/2610.05661"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos830.erdos_830.variants.erdos: solved",
+   "url": "https://lefttosolve.com/p/Erdos830.erdos_830.variants.erdos"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos830.erdos_830.variants.pomerance: solved",
+   "url": "https://lefttosolve.com/p/Erdos830.erdos_830.variants.pomerance"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos830.erdos_830.variants.pomerance_stronger: solved",
+   "url": "https://lefttosolve.com/p/Erdos830.erdos_830.variants.pomerance_stronger"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_830.variants.erdos solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/830.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_830.variants.pomerance solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/830.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_830.variants.pomerance_stronger solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/830.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 13 files: Erdos410.erdos_410.R3.H1.R1, Erdos410.erdos_410.R3.H1.R1.H2, Erdos422.erdos_422.R2.H1.R1, Erdos422.erdos_422.R2.H1.R1.H1,  (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/278247"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 17 files: Erdos406.erdos_406.R1.H2.R1, Erdos406.erdos_406.R1.H2.R1.H1, Erdos456.erdos_456.parts.ii.R1.H2.R1, Erdos456.erdos_456.part (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277843"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos830.erdos_830.parts.i.R1.H2.R1 (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/323784"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: Erdos422.erdos_422.R1.H2.R1, Erdos422.erdos_422.R1.H2.R1.H1, Erdos422.erdos_422.R2.H2.R1, Erdos422.erdos_422.R2.H2.R1.H3,  (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/280255"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: Erdos291.erdos_291.parts.i, Erdos1093.erdos_1093.parts.ii, arxiv-1908.03647, arxiv-2010.11023 (+13 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292344"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: arxiv-2610.32694, Erdos461.erdos_461, arxiv-2208.14359, Erdos830.erdos_830.parts.ii (+14 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292175"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 10 shorter proofs (Erdos problems) (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/207360"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: arxiv-2606.12271.R2.H1, Erdos101.erdos_101.R1.H1.R5.H2.R3.H1.R2.H2.R1.H1, Erdos101.erdos_101.R1.H2.R3.H2.R3.H4.R1.H2.R1.H1 (2026-12-17)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/308776"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos830.erdos_830.variants.pomerance.R1.H2 (2026-12-08)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/228649"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos830.erdos_830.variants.erdos (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/135687"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos830.erdos_830.parts.i.R2.H1 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/206755"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos830.erdos_830.parts.i.R2.H1 (2026-12-07)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/223164"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 5 files: Erdos1065.erdos_1065.parts.ii.R2.H1, oeis-a086920.R1.H1, Erdos349.erdos_349.variants.floor_3_halves_even.R2.H1, Erdos1072.e (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/193662"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: AmicableNumbers.infinitely_many_amicable.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/126072"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos830.erdos_830.parts.ii.R2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/115858"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos830.erdos_830.parts.i.R2 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/161186"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos830.erdos_830.variants.pomerance (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/8505"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos830.erdos_830.variants.erdos (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/4289"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos830.erdos_830.parts.i.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/87324"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos830.erdos_830.parts.ii.R2.H1 (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/168898"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-830-erd-s-problem-830-237281eb: Vibe Mathing single-problem candidate research: Erdős Problem #830",
+   "url": "https://github.com/vibemathing/problem-um-ep-830-erd-s-problem-830-237281eb"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 830: An Explicit Finiteness Bound for Amicable Pairs with Bounded Non-Largest-Prime Exponents",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24702008"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 830: An Explicit Finiteness Bound for Amicable Pairs with Bounded Non-Largest-Prime Exponents",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24702009"
+  }
+ ],
+ "failed_sources": {}
+}
