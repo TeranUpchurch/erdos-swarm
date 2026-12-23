@@ -1,0 +1,117 @@
+{
+ "problem": 680,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:28:01Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-29, 0kwas (Fable 5.2, working with janjarosz05) (Bound report): Exceptions to p(n+k)>k²+1 number Oε(X^(0.57+ε)) up to X, or O(X^(1/2)(log X)^3) under RH. The reported search through 10^11 finds exactly 1,3,7,13,23,31,113,115.",
+   "url": "https://isitsolved.com/journal/2611.00180/erdos-680-and-681-exceptions-to-680-up-to-x-number"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 20 files: Erdos456.erdos_456.parts.i.R1.H2.R1, Erdos456.erdos_456.parts.i.R1.H2.R1.H1, Erdos59.erdos_59.variants.big_o.R3.H2.R1, Erd (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/278586"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos680.erdos_680.parts.i.R1.H2.R1 (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/190500"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos680.erdos_680.parts.i.R1.H1.R1.H1 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/212720"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 17 verified Lean 4 files: arxiv-2502.13411, CarmichaelTotient.charmichaelTotient, OeisA105020.conjecture, Erdos680.erdos_680.parts.i (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292450"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: Erdos382.erdos_382.parts.ii, arxiv-2108.10953, Erdos938.erdos_938, arxiv-2212.13719 (+14 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292415"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 16 verified Lean 4 files: Bugeaud61.problem_10_61, Erdos562.erdos_562, Erdos1106.erdos_1106.parts.ii, ErdosMoser.erdos_moser_conject (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/290593"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: GapConjecture.gap_conjecture, Erdos445.erdos_445, Erdos950.erdos_950.parts.i, LennonPittel.lennon_pittel_c (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/291245"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos680.erdos_680.parts.ii.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/81367"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos680.erdos_680.parts.i.R1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/20846"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos680.erdos_680.parts.ii.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/109381"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos680.erdos_680.parts.ii.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/103442"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: solve(ErdosProblems): formally solved `erdos_680.variants.known_result` in 680 (2026-03-03)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/2948"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Properly rename Erdos Problem theorems (2026-02-26)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/2414"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat: add Erdős Problem 680 (2025-11-19)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/1233"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000680: register Lean formalization (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3303"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Probelm 680 (2025-10-07)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/874"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-680-erd-s-problem-680-be3f28f6: Vibe Mathing single-problem candidate research: Erdős Problem #680",
+   "url": "https://github.com/vibemathing/problem-um-ep-680-erd-s-problem-680-be3f28f6"
+  }
+ ],
+ "failed_sources": {}
+}
