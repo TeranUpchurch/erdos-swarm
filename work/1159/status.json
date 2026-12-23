@@ -1,0 +1,125 @@
+{
+ "problem": 1159,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T18:52:23Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-16, Joaquim Manji-Jung (Code archive): “erdos-1159: c(PG(2,13)) = 5 and computational work on Erdős problem #1159”",
+   "url": "https://zenodo.org/records/25298162"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-26, Cinna Davis with OpenAI Codex (written proof) · Jaaaayden (December 11 Lean proof) (Special case or related result): Translation planes of bounded dimension over a kernel field of bounded characteristic have blocking sets that meet every line in at most a uniform number of points. An external Lean proof covers the spread bound and the line at infinity.",
+   "url": "https://itsdavis.com/solved-conjectures/results/erdos-bounded-blocking-set/"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-20, Arhan Canli (Special case or related result): Computes the exact blocking cap 4 for PG(2,8) and PG(2,16), using explicit cap-4 point sets and a counting lower bound. Also tabulates ten previously accessible small cases.",
+   "url": "https://github.com/arhancanli/quantavane-erdos-results/tree/main/1159"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 14 verified Lean 4 files: wp-are-the-nim-sequences-of-all-finite-octal-games-eventually-periodic, Erdos789.erdos_789.variants.sq_isB (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/290457"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 150 files: Erdos1095.erdos_1095.variants.log_equivalent.R1.H2.R1, Erdos1095.erdos_1095.variants.log_equivalent.R1.H2.R1.H1, Erdos109 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277112"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1159.erdos_1159.R3 (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/324001"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1159.erdos_1159.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/82402"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1159.erdos_1159.R2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/96769"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1159.erdos_1159.R2.H2 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/145941"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1159.erdos_1159.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/108568"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1159.erdos_1159.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/105246"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős’s bounded blocking-set problem (2026-11-26)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/803"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 1159: Blocking Sets in Finite Projective Planes (2026-02-01)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/1986"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Heinz1729/erdos1159-shallow-blocking: A Lean-verified universal upper bound for shallow blocking sets in finite projective planes, with leading coefficient e and a negative second-order term (Erdős #1159).",
+   "url": "https://github.com/Heinz1729/erdos1159-shallow-blocking"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo joaquimmj/erdos-1159: ",
+   "url": "https://github.com/joaquimmj/erdos-1159"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo jrusakie/erdos-1159: A second-order bound for shallow blocking sets in arbitrary finite projective planes. Partial result on Erdős 1159 with selected proofs in Lean 4.",
+   "url": "https://github.com/jrusakie/erdos-1159"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo backlands420/erdos-1159-order16: Erdős #1159: what is known for the 22 known projective planes of order 16",
+   "url": "https://github.com/backlands420/erdos-1159-order16"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo Victorlavado/erdos-1159-prime-power-planes: Erdős #1159: explicit sets giving c(PG(2,q)) <= 7, 8, 9, 9, 10 for q = 121, 169, 289, 361, 529, with certificates and an independent checker",
+   "url": "https://github.com/Victorlavado/erdos-1159-prime-power-planes"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo lluiseriksson/erdos-1159-projective-blocking-caps: Cauchy-Schwarz phase transitions, Baer saturation, Hall H9 & constructive Lean 4.36.0 blocking caps for Erdos Problem #1159",
+   "url": "https://github.com/lluiseriksson/erdos-1159-projective-blocking-caps"
+  }
+ ],
+ "failed_sources": {
+  "datacite": "RuntimeError: HTTP 000 curl: (28) Operation timed out after 30005 milliseconds with 0 bytes received"
+ }
+}
