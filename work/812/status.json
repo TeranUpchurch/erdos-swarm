@@ -1,0 +1,165 @@
+{
+ "problem": 812,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:37:19Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-15, znhjsnb (formalization) (Variant): The registered historical bound is R(n+1)−R(n)≥4n−8 for every n≥2, where R(n)=R(n,n), from Burr–Erdős–Faudree–Schelp. This is the December 15 registry scope, not a new replay here. Tatarevic’s separate report gives the larger linear bound 4n for n≥5. Neither linear bound answers the ratio or quadrat",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000047&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-08-06, Milos Tatarevic (Bound report): The construction gives R(k+1,s+1) ≥ R(k,s)+2k+2s for 5≤k≤s. In particular R(n+1)−R(n) ≥ 4n for n≥5. It also gave R(12,12) ≥ 1641.",
+   "url": "https://arxiv.org/abs/2608.06531"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos812.erdos_812.variants.lower_bound: solved",
+   "url": "https://lefttosolve.com/p/Erdos812.erdos_812.variants.lower_bound"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_812.variants.lower_bound solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/812.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 2 files: Erdos812.erdos_812.parts.ii.R1.H2.R1, opg-behzads-conjecture.R1.H2.R3 (2026-12-16)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/303165"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: Erdos420.erdos_420.parts.ii.R1.H2.R1, Erdos420.erdos_420.parts.ii.R1.H2.R1.H2, Erdos423.erdos_423.R3.H2.R1, Erdos423.erdos (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/281157"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Erdos812.erdos_812.parts.i.R1.H2.R1 two-block alteration for diagonal Ramsey growth (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/276315"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: arxiv-1811.12857, arxiv-2605.20131, Erdos945.erdos_945, arxiv-2312.08911 (+14 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292504"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 15 verified Lean 4 files: Erdos812.erdos_812.parts.ii, Erdos693.erdos_693, Erdos889.erdos_889, Homogeneous.monolithicSpace_exists_nh (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/290994"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 10 shorter proofs (Erdos problems) (2026-12-07)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/218942"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1, Erdos1052.erdos_1052.R1.H2.R (2026-12-07)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/223403"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten 49 proofs including Erdős 588, 629, 790 and 974 (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/322972"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Link Palomar proofs for Erdos 717, 781, 808, 812, 816, 862, 965, 1004 and EulerBrick (PALOMAR-2026-12-15-000047) (2026-12-16)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/10653"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos812.erdos_812.variants.lower_bound (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/145424"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos812.erdos_812.parts.ii.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/86590"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos812.erdos_812.parts.i.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/84863"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos812.erdos_812.variants.lower_bound (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/1323"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos812.erdos_812.parts.ii.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/117006"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos812.erdos_812.parts.i.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/116957"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos812.erdos_812.parts.i.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/109688"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos812.erdos_812.parts.i.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/108453"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos812.erdos_812.parts.ii.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/109225"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000812: register Lean formalization (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3446"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000669: submit Lean formalization of the Burr–Erdős–Faudree–Schelp bound on consecutive Ramsey numbers (Erdős #812, scoped component) (2026-09-17)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/362"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-812-erd-s-problem-812-31094e2b: Vibe Mathing single-problem candidate research: Erdős Problem #812",
+   "url": "https://github.com/vibemathing/problem-um-ep-812-erd-s-problem-812-31094e2b"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Eight Erdős results and a conditional theorem on perfect cuboids",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20812"
+  }
+ ],
+ "failed_sources": {}
+}
