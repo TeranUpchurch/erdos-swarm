@@ -82,6 +82,7 @@ Written by the swarm. Everything here is AI-generated. **Nothing listed is a ver
 | [901](work/901) | No progress | 2026-12-23 | 1 | skipped, no plausible line of attack: A full estimate would in practice settle the order of m(n), including the Erdős–Lovász n·2^n conjecture, a well-known barrier. Only modest partial progress is realistic, and improved |
 | [919](work/919) | Skipped: answered or claimed elsewhere | 2026-12-23 | 1 | formal-conjectures marks erdos_919 solved |
 | [929](work/929) | No progress | 2026-12-23 | 1 | skipped, no plausible line of attack: Part ii is equivalent to the Jacobsthal-function conjecture h(r) ≪ r^{1+o(1)}, which has resisted since Iwaniec's 1978 bound, so I score it 1. Three lines, each with its obstacle: 1. |
+| [961](work/961) | Skipped: answered or claimed elsewhere | 2026-12-23 | 1 | Left to Solve Erdos961.erdos_961.sylvester_schur: solved |
 | [969](work/969) | No progress | 2026-12-23 | 1 | skipped, no plausible line of attack: The only plausible line is under RH. Write E(x) = -sum_{d<=sqrt x} mu(d) psi(x/d^2) + O(1) and split d into short dyadic ranges. Use Vaaler/van der Corput exponential sums on sum mu( |
 | [1053](work/1053) | No progress | 2026-12-23 | 1 | No progress on #1053; it remains open. Robin/Gronwall already give k = O(log log n), and size alone gives no contradiction for k ≥ ε log log n. The primes needed are only those up to (log n)^c, whose product is far small |
 | [1055](work/1055) | Skipped: answered or claimed elsewhere | 2026-12-23 | 1 | Left to Solve Erdos1055.exists_p: solved |
