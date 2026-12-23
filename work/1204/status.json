@@ -1,0 +1,262 @@
+{
+ "problem": 1204,
+ "verdict": "BLOCKED",
+ "checked_at": "2026-12-23T19:07:39Z",
+ "blocks": [
+  {
+   "source": "ledger",
+   "level": "claimed",
+   "text": "Ledger claim (accepted, disproved, conditional): Granville: Siegel zeros would make A(k) ~ k log k fail by A. Granville",
+   "url": "https://erdosledger.com/problems/1204"
+  }
+ ],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-15, Skyler Niedzielski (formalization) (Variant): Lean-checked scope · The registered proof bundle includes A lower.",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000013&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-12, Cinna Davis with OpenAI Codex (Special case or related result): Proves that successful two-color simultaneous prime covers up to the length cutoff at infinitely many scales, under the stated balanced partition and small-prime hypotheses, would imply liminf A(k)/(k log k)≤π/4.",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/blob/66011b0f/results/erdos-467-two-prime-covers/balanced-partitions.md"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Erdős Problem 1204 Has a Uniform Bound on the Weighted Normalized Gap”",
+   "url": "https://zenodo.org/records/24717486"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Logarithmic bounds for the diameter--mean gap of admissible tuples”",
+   "url": "https://zenodo.org/records/24704447"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-01, Yi Yu · AI-assisted pipeline (Preprint): “Comparing the Minimum Diameter and Mean of Admissible Tuples”",
+   "url": "https://zenodo.org/records/24701308"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-07-29, Erdős Problem a Day research run (Patrick White project, with Claude) (Special case or related result): Computes exact minimum diameters and means of admissible k-tuples for 1≤k≤22 and reports greedy-prefix mean optimality in this range. A(22)=90 and B(22)=469/11.",
+   "url": "https://www.erdosproblemaday.com/report/1204"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2020_10_02_granville.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/integer_sequences/E1204/claims/2020_10_02_granville.md"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos1204.erdos_1204.variants.B_upper: solved",
+   "url": "https://lefttosolve.com/p/Erdos1204.erdos_1204.variants.B_upper"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos1204.erdos_1204.variants.A_upper: solved",
+   "url": "https://lefttosolve.com/p/Erdos1204.erdos_1204.variants.A_upper"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos1204.erdos_1204.variants.A_lower: solved",
+   "url": "https://lefttosolve.com/p/Erdos1204.erdos_1204.variants.A_lower"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_1204.variants.A_lower solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1204.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_1204.variants.A_upper solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1204.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_1204.variants.B_upper solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1204.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems/1204): prove variants.A_upper and B_upper (2026-11-24)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/8238"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 2 files: Erdos1204.erdos_1204.variants.A_lower.R1.H1, erdos-811.R1.H2.R1.H1 (2026-12-02)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/183029"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős 1204: prove `erdos_1204.variants.A_upper` and `B_upper` (2026-11-24)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/8237"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 7 files: Erdos1204.erdos_1204.variants.A_lower.R1.H2.R1, OeisA195441.conjecture.R3.H1.R1, OeisA212496.conjecture_3.R1.H1.R1, oeis-a0 (2026-12-15)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/297636"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 7 files: Erdos1204.erdos_1204.parts.ii, Erdos687.erdos_687.parts.i, mo-204471, mo-37779, oeis-a272620 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/262283"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: erdos-1200, erdos-84, Erdos770.erdos_770.parts.ii, WeaklyFirstCountable.cardinalMk_le_continuum_of_weaklyF (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/290934"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 84 files: Erdos10.erdos_10.R1.H2.R1.H2.R1, Erdos10.erdos_10.R1.H2.R1.H2.R1.H1, Erdos10.erdos_10.R1.H2.R2.H2.R1, Erdos10.erdos_10.R1. (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/283081"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 31 files: arxiv-2405.03626.R1.H1, arxiv-2405.03626.R1.H2, BealConjecture.beal_conjecture.R1.H2.R1.H1.R1.H4.R1.H1.R1.H1, Erdos1052.er (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/324245"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1204.erdos_1204.variants.A_upper (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/127429"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1204.erdos_1204.variants.B_upper (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/127418"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos1204.erdos_1204.parts.i.R1.H1.R1.H1 (2026-12-02)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/178581"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1204.erdos_1204.variants.A_upper.R1.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/158042"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1204.erdos_1204.parts.i.R1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/4795"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1204.erdos_1204.variants.A_lower (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/2155"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1204.erdos_1204.variants.A_upper.R1.H2 (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/190242"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1204.erdos_1204.variants.B_upper.R1.H2 (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/190246"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [batch] 4 files: Erdos101.erdos_101.R1.H1.R1.H1.R1.H2.R3.H3.R3.H2, Erdos101.erdos_101.R7.H2.R2.H2.R2.H2.R1.H2, Erdos1204.erdos_1204.parts.i. (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/171916"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1204.erdos_1204.variants.A_upper (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/1675"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos1204.erdos_1204.variants.B_upper (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/1665"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos1204.erdos_1204.parts.i.R1.H1.R1.H1 (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/168526"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo laughingbear/erdos-1204-lean: Lean 4 proofs of the Erdős Problem 1204 upper bounds A(k) <= (1+o(1)) k log k and B(k) <= (1/2+o(1)) k log k, for google-deepmind/formal-conjectures",
+   "url": "https://github.com/laughingbear/erdos-1204-lean"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo backlands420/erdos-1204-min-mean: Erdős problem #1204: exact minimal means B(k) of admissible tuples for k <= 110; the greedy sequence A135311 stops being optimal at k = 93",
+   "url": "https://github.com/backlands420/erdos-1204-min-mean"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo VictorUceda/erdos-1204-minimal-sums: Erdős problem #1204: exact minimal sums k·B(k) of admissible k-sets for all k ≤ 234, with all minimisers (extends prior k ≤ 121). Computer-assisted, AI-produced.",
+   "url": "https://github.com/VictorUceda/erdos-1204-minimal-sums"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Analytic Number Theory, Domination, Equidistribution, and Lp Rogers-Shephard",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%201204"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 1204: Logarithmic bounds for the diameter--mean gap of admissible tuples",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24704447"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 1204: Logarithmic bounds for the diameter--mean gap of admissible tuples",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24704446"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 1204: Comparing the Minimum Diameter and Mean of Admissible Tuples",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701307"
+  },
+  {
+   "source": "datacite",
+   "level": "lead",
+   "text": "DataCite/Zenodo 2026-12-01: Erdos Problem 1204: Comparing the Minimum Diameter and Mean of Admissible Tuples",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.24701308"
+  }
+ ],
+ "failed_sources": {}
+}
