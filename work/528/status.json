@@ -1,0 +1,243 @@
+{
+ "problem": 528,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T13:56:11Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Clisby, Liang and Slade's 1/(2k) expansion of the connective constant by Nathan Clisby, Richard Liang, Gordon Slade",
+   "url": "https://erdosledger.com/problems/528"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Conway and Guttmann's lower bound 2.62 for the square lattice by A R Conway, A J Guttmann",
+   "url": "https://erdosledger.com/problems/528"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Alm's upper bound 2.696 for the square lattice by Sven Erick Alm",
+   "url": "https://erdosledger.com/problems/528"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Kesten's expansion of the connective constant in powers of 1/k by Harry Kesten",
+   "url": "https://erdosledger.com/problems/528"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-18, Nakul Tiruviluamala (Proposed square-lattice lower bound): For the square-lattice connective constant the submitted certificate claims μ > 2^64/7005132100000000000 > 2.6333185, improving the proposed lower endpoint 2.633308226535349. The cited upper endpoint is separate. No independent replay was located; no exact square-lattice value or general dimension r",
+   "url": "https://github.com/teorth/optimizationproblems/pull/1221"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-17, antigravity-triad (submitted by treybeathard-jpg) (Research lead): A proposed conditional upper refinement gives 2.65865124160008384951017928982298 using the reported automaton certificate.",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/305420/files"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-17, Devin Wright (NIGHTFALL) (Bound report): Reports C₂ > 2.633308226535349 using the trial value 2⁶⁴/7005159475000000000.",
+   "url": "https://github.com/teorth/optimizationproblems/pull/1040"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-16, Nakul Tiruviluamala (Bound report): Claims C₂ > 2^64/7005160740000000000 > 2.63330775 by outward-rounded length transport of exact bridge transfer tables.",
+   "url": "https://github.com/theslyprofessor/saw-connective-c38a/tree/dcd6d600f8aecd55cacb1ef858495e3cbb02b6ac"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-14, ZeHua Lu (Bound report): Version 2 reports 0 ≤ log(cₙ/C₂ⁿ) ≤ exp(C√log n) for n ≥ 2.",
+   "url": "https://arxiv.org/abs/2612.12470v2"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-08, ZeHua Lu (Bound report): Claims log(cₙ/C₂ⁿ)=o(n^(1/3)) through all positive lengths, where cₙ counts nearest-neighbour self-avoiding walks on the square lattice.",
+   "url": "https://arxiv.org/abs/2612.12470"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-11-29, Tejasvi Singh Tomar (Bound report): Claims C₂ ≤ 105432502045487/39656386815908 < 2.6586513 using a finite bridge automaton with exact-integer checking and two reported Lean proofs.",
+   "url": "https://hexagonmath.org/pdf/2611.00474v2"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-08-02, Numaro AI Autoresearch (Bound report): Reports C₂ ≥ 2.6273856 via Kesten renewal with a span-17 and length-260 exact transfer-matrix bridge census.",
+   "url": "https://numaro.tech/research/self-avoiding-walk-connective-constant-2026/"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2022-11-29, Olivier Couronné (Proof update): The square-lattice connective constant satisfies C₂ ≤ 2.662342426 using loops through length 26.",
+   "url": "https://arxiv.org/pdf/2211.16146"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2004, Iwan Jensen (Bound report): Irreducible-bridge enumeration yields C₂ > 2.625622.",
+   "url": "https://arxiv.org/abs/cond-mat/0409381"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2000-04-13, Axel Pönitz and Peter Tittmann (Proof update): An automaton excluding short loops bounds C₂ above by 2.679192495.",
+   "url": "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v7i1r21"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 1998-06, John Noonan (Proof update): Gives an upper estimate of 2.6939 for the square-lattice connective constant.",
+   "url": "https://link.springer.com/article/10.1023/A:1023023831510"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1964_08_01_kesten.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/discrete_geometry/E0528/claims/1964_08_01_kesten.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1993_06_01_alm.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/discrete_geometry/E0528/claims/1993_06_01_alm.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1993_08_07_conway_guttmann.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/discrete_geometry/E0528/claims/1993_08_07_conway_guttmann.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2007_08_21_clisby_liang_slade.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/discrete_geometry/E0528/claims/2007_08_21_clisby_liang_slade.md"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős 528 statements and verified limit-existence proof (2026-10-10)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/7077"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős Problem 528 (2025-10-06)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/771"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Review: erdos-528 — Every conjunct of main restates an already-proved published theorem for Erdos #528 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/issues/267163"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: erdos-528.R1.H3 (2026-12-19)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/320785"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 5 files: OeisA245211.conjecture.R2.H3.R1.H2.R1.H2.R1.H1.R1, arxiv-2608.27058.R1.H3.R1.H1.R1.H2.R1.H1.R1, erdos-528.R2.H1.R1, oeis-a2 (2026-12-15)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/299869"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: erdos-528.R1.H2 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/133671"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-528.R1.H2 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/213191"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-528.R1.H1 (2026-12-02)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/182938"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-528.R1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/133373"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-528 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/58713"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: feat(ErdosProblems/529): self-avoiding walk displacement (2026-11-27)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/8364"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 12 verified Lean 4 files: opg-2-accessibility-of-primes, oeis-a002106, MovingSofa.ambidextrousSofaConstant_eq_romiksSofa_area, Erdos (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/288272"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Reduction: erdos-528.R2 (2026-12-11)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/252339"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Proof: erdos-528.R2.H1 (2026-12-11)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/254863"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] proofs of statements and reduction steps on main (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/189939"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 20 files: oeis-a110096.R1.H1, oeis-a128666.R1.H1, oeis-a152139.R1.H1, Erdos40.erdos_40.variants.weaker.R2.H1.R1.H2, Erdos40.erdos_40 (2026-12-05)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/195019"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [batch] 45 files: arxiv-1810.06660.R1.H1.R1.H2, erdos-528.R1.H2, Erdos101.erdos_101.R33.H1, Erdos101.erdos_101.R45.H1, Erdos101.erdos_101.R4 (2026-12-02)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/183621"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-528-erd-s-problem-528-1f723fa9: Vibe Mathing single-problem candidate research: Erdős Problem #528",
+   "url": "https://github.com/vibemathing/problem-um-ep-528-erd-s-problem-528-1f723fa9"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo AItoBit/erdos528-lean: Lean verification of known limit existence for Erdos 528; not an exact-constant solution",
+   "url": "https://github.com/AItoBit/erdos528-lean"
+  }
+ ],
+ "failed_sources": {}
+}
