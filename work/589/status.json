@@ -1,0 +1,177 @@
+{
+ "problem": 589,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T13:58:45Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Balogh and Solymosi's upper bound g(n) <= n^{5/6+o(1)} by Jozsef Balogh, Jozsef Solymosi",
+   "url": "https://erdosledger.com/problems/589"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Füredi's bounds c sqrt(n log n) < g(n) = o(n) by Zoltán Füredi",
+   "url": "https://erdosledger.com/problems/589"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-22, Bitmatico (pseudonym) · Claude Opus 5.6 agents (Small exact values of g(n)): Reports g(n)=6 for 10≤n≤13, g(14)=g(15)=7 and g(20)=g(21)=8. Growth remains open.",
+   "url": "https://zenodo.org/records/25528685"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-22, Füredi (mathematics); Gonzalo Olivares Velázquez (formalization) (Lower bound): g(n)≫√(n log n). The order of g(n) stays open.",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-22-000069&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-07-31, Erdős Problem a Day (working report) (Special case or related result): Reports g(1),…,g(9) = 1,2,2,3,4,4,4,5,5. The eight-point lower bound enumerates triangle decompositions of K₈ minus a perfect matching and shows the resulting Möbius–Kantor incidence configuration is unrealizable over ℝ; rational-coordinate examples supply the small upper bounds. These are working-r",
+   "url": "https://www.erdosproblemaday.com/report/589"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1991_05_01_furedi.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/discrete_geometry/E0589/claims/1991_05_01_furedi.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2017_04_17_balogh_solymosi.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/discrete_geometry/E0589/claims/2017_04_17_balogh_solymosi.md"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_589.variants.furedi_lower_bound solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/589.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_589.variants.sublinear solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/589.lean"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_589.variants.balogh_solymosi solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/589.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: ErdosProblems/589: `erdos_589.lower_bound` and `erdos_589.upper_bound` admit trivial answers (2026-12-13)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/10477"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: fix(ErdosProblems/589): use =Θ[atTop] to avoid trivial answer bounds (2026-12-13)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/10478"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat: link proofs of Erdős 1208 (plane), Erdős 589 (Füredi) and the two cliques theorem (2026-12-22)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/11303"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Review: erdos-589 — Formalizes already-proved bounds [Fu91b], [FuKa91], [BaSo18] instead of the open question (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/issues/267156"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat: formalize Erdős problem 589 (2026-10-11)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/7136"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 589 (2025-10-06)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/812"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-589.R1.H2.R1 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/217790"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: erdos-589.R1.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/130467"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-589.R1.H1 (2026-12-01)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/164193"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-589.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/118280"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Review: erdos-589 — lower bound c·√n·log n is stronger than Füredi's proved c·√(n log n) (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/issues/285293"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-589 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/58730"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000478: Lean proof of the classical greedy general-position bound (2026-09-17)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/507"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: erdos-589.R1.H2.R1.H2 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/261301"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 11 verified Lean 4 files: Goormaghtigh.goormaghtigh_conjecture, opg-subgroup-formed-by-elements-of-order-dividing-n, erdos-1163, opg (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/287307"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: Erdos101.erdos_101.R7.H2.R1.H1, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R4.H1.R1.H1.R1.H2, Erdos1052.erdo (2026-12-15)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/298112"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-589-erd-s-problem-589-f0097d39: Vibe Mathing single-problem candidate research: Erdős Problem #589",
+   "url": "https://github.com/vibemathing/problem-um-ep-589-erd-s-problem-589-f0097d39"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: Füredi's lower bound for points with no three on a line (Erdős problem 589)",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20589"
+  }
+ ],
+ "failed_sources": {}
+}
