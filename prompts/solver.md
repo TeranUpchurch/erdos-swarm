@@ -4,6 +4,8 @@ You are trying to settle one open Erdős problem. Read `statement.md`, `prior_ar
 
 **Saving files.** Create and change files only with the Write and Edit tools. Never use a shell heredoc or `cat >`: the shell blocks most text containing mathematics, and the work is lost. Use Bash only for simple commands such as `python search.py`. If a save fails, do it again another way. Before you finish, Read back `notes.md` and any `partial.md` or `proof.md` to be sure they exist and are complete.
 
+**Build on the research.** `prior_art.md` summarises how others attacked this problem and where they stopped. Read it closely before anything else. Start from the strongest known method and the exact step where it breaks (`open steps`), and try to push past that step before inventing a method from scratch. Say in `notes.md` which known result each attack extends. Never re-prove a known result and call it progress.
+
 How to work:
 1. Write down the exact claim and test it: small cases, degenerate cases, extreme parameters. Decide whether proof or disproof looks more likely, then spend real effort on the other one too.
 2. List at least eight candidate attacks before choosing. Mix kinds: a counterexample by search or SAT; an algebraic, probabilistic or greedy construction; compactness or a limit object; reformulating in another area (graphs, additive combinatorics, dynamics, linear algebra, probability, logic); an extremal or minimal-counterexample argument; strengthening the statement so induction works; importing a recent theorem. Start with the ones earlier work did not try.

@@ -28,7 +28,7 @@ def schema(**props):
     return {"type": "object", "properties": props, "required": list(props), "additionalProperties": False}
 SCHEMAS = {
     "prior_art": schema(verdict={"enum": ["open", "answered_or_claimed", "unsure"]}, evidence=ARR, not_checked=ARR,
-                        known_results=ARR, failed_approaches=ARR, tractability={"type": "integer", "minimum": 1, "maximum": 5}, attack=S),
+                        known_results=ARR, literature=ARR, open_steps=ARR, failed_approaches=ARR, tractability={"type": "integer", "minimum": 1, "maximum": 5}, attack=S),
     "solver": schema(result={"enum": ["full", "partial", "none"]}, direction={"enum": ["proved", "disproved", "neither"]}, summary=S, weakest_step=S),
     "verifier": schema(verdict={"enum": ["correct", "gap", "wrong"]}, issues=ARR, summary=S),
 }

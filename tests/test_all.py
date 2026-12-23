@@ -12,7 +12,7 @@ cfg["claude_cmd"] = [sys.executable, str(SRC / "tests" / "fake_claude.py")]
 import check, swarm
 swarm.STATE.mkdir()
 
-PA = dict(verdict="open", evidence=[], not_checked=[], known_results=[], failed_approaches=[], tractability=3, attack="x")
+PA = dict(verdict="open", evidence=[], not_checked=[], known_results=[], literature=[], open_steps=[], failed_approaches=[], tractability=3, attack="x")
 FULL = dict(result="full", direction="proved", summary="s", weakest_step="w")
 OK = dict(verdict="correct", issues=[], summary="fine")
 CLEAR = {"verdict": "CLEAR", "leads": [], "blocks": [], "failed_sources": {}}
