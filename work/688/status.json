@@ -1,0 +1,189 @@
+{
+ "problem": 688,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T09:29:07Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-05, İbrahim Açıkgöz (formalization) (Variant): Lean-checked scope · erdos688-lean4-proof",
+   "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-05-000041&version=1"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-07-27, Erdős Problem a Day working report (Special case or related result): Reports exact ε_n=log_n 3 for n∈[43,44]∪[47,49]∪[61,65]∪[67,70], and ε_n=log_n 2 for other 11≤n≤70. ε_n is a supremum because the cutoff inequality is strict.",
+   "url": "https://erdosproblemaday.com/report/688"
+  },
+  {
+   "source": "lefttosolve",
+   "level": "lead",
+   "text": "Left to Solve variant Erdos688.erdos_688.variants.lglglg_over_lglg_is_big_o: solved",
+   "url": "https://lefttosolve.com/p/Erdos688.erdos_688.variants.lglglg_over_lglg_is_big_o"
+  },
+  {
+   "source": "formal_conjectures",
+   "level": "lead",
+   "text": "formal-conjectures marks erdos_688.variants.lglglg_over_lglg_is_big_o solved",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/688.lean"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 2 files: Erdos688.erdos_688.parts.i, Green97.green_97.variants.toroidal (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/262952"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 7 files: Erdos688.erdos_688.parts.ii.R1.H2.R1, mo-325977, mo-395035.R1.H2.R1, mo-432432.R1.H2.R2, mo-456166, mo-510861, oeis-a249541 (2026-12-21)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/331866"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos688.erdos_688.variants.lglglg_over_lglg_is_big_o.R1.H1 (2026-12-20)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/327256"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 22 files: Erdos657.erdos_657.variants.higher_dim.R2.H2.R1, Erdos657.erdos_657.variants.higher_dim.R2.H2.R1.H1, Erdos660.erdos_660.R2 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/277995"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 17 verified Lean 4 files: arxiv-2502.13411, CarmichaelTotient.charmichaelTotient, OeisA105020.conjecture, Erdos680.erdos_680.parts.i (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292450"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: Erdos101.erdos_101.R3.H2.R3.H2.R1.H2.R4.H2, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1. (2026-12-07)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/223124"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos688.erdos_688.parts.ii.R1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/88670"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos688.erdos_688.parts.ii.R1.H1 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/161434"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos688.erdos_688.parts.ii.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/116691"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos688.erdos_688.parts.ii.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/107242"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos688.erdos_688.variants.lglglg_over_lglg_is_big_o (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/4308"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems/688): link Lean 4 formal proof of lglglg_over_lglg_is_big_o (2026-12-03)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/9201"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos688.erdos_688.variants.lglglg_over_lglg_is_big_o (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/162786"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos688.erdos_688.variants.lglglg_over_lglg_is_big_o.R1.H1 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/51249"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos688.erdos_688.variants.lglglg_over_lglg_is_big_o.R1.H2 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/3589"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos688.erdos_688.variants.lglglg_over_lglg_is_big_o.R1.H1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/3586"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos688.erdos_688.variants.lglglg_over_lglg_is_big_o.R1.H3 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/3582"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [batch] 24 files: Erdos1013.erdos_1013.variants.upper.R1.H1.R1.H3, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H (2026-12-07)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/223284"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos688.erdos_688.variants.lglglg_over_lglg_is_big_o.R1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/3216"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems/766): add Erdős Problem 766 (2026-10-08)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/6964"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo acikgozibrahim032-hub/erdos688-lean4-proof: ",
+   "url": "https://github.com/acikgozibrahim032-hub/erdos688-lean4-proof"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-688-erd-s-problem-688-fc313830: Vibe Mathing single-problem candidate research: Erdős Problem #688",
+   "url": "https://github.com/vibemathing/problem-um-ep-688-erd-s-problem-688-fc313830"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo backlands420/erdos-688-small-values: Erdos problem 688: L(n) = 3 for 71 <= n <= 162 (exhaustive search, two programs)",
+   "url": "https://github.com/backlands420/erdos-688-small-values"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo ZeroxLeVrai/erdos-688-lean-proof: Formalized prime covering certificates (3 <= n <= 100) in Lean 4 + Mathlib for Erdos Problem #688",
+   "url": "https://github.com/ZeroxLeVrai/erdos-688-lean-proof"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo f3rnandomoreno/erdos-688-prime-residue-covering-up-to-179: Erdős #688: exact values of L(n) (eps_n = log L(n)/log n) for 11 ≤ n ≤ 179; L(n) = 3 for 67 ≤ n ≤ 179",
+   "url": "https://github.com/f3rnandomoreno/erdos-688-prime-residue-covering-up-to-179"
+  },
+  {
+   "source": "palomar",
+   "level": "lead",
+   "text": "Palomar: erdos688-lean4-proof",
+   "url": "https://data.palomar-registry.org/api/v1/results?q=erdos%20688"
+  }
+ ],
+ "failed_sources": {}
+}
