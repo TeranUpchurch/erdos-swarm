@@ -1,0 +1,153 @@
+{
+ "problem": 695,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T14:35:56Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-10, Yi Yu (Preprint): “prime chains m(k) ≥ c·2^k·5400^{log* k}, and chains with multipliers {2,4,6,8} are almost all doublings”",
+   "url": "https://zenodo.org/records/25064433"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-09, Yi Yu (Special case or related result): Reports that the least terminal prime m(k) of a length-k prime chain equals OEIS A082449(k−1) for k≤20 and that 1.536×10¹³ < m(21) ≤ 64750853277599.",
+   "url": "https://zenodo.org/records/25014744"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 2 files: Erdos695.erdos_695.variants.upperBound.R2.H1.R1, wp-frankl-conjecture.R2.H2.R2 (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/287252"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 7 files: Erdos393.erdos_393.R1.H1.R1.H1.R1.H2, Erdos40.erdos_40.variants.weaker.R3.H1.R1.H2.R1.H1, Erdos402.erdos_402.R2.H2.R1.H3.R1 (2026-12-22)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/333656"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: Erdos422.erdos_422.R1.H2.R1, Erdos422.erdos_422.R1.H2.R1.H1, Erdos422.erdos_422.R2.H2.R1, Erdos422.erdos_422.R2.H2.R1.H3,  (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/280255"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: Erdos420.erdos_420.parts.ii.R1.H2.R1, Erdos420.erdos_420.parts.ii.R1.H2.R1.H2, Erdos423.erdos_423.R3.H2.R1, Erdos423.erdos (2026-12-13)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/281157"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdos695.erdos_695.variants.upperBound.R1.H2.R1.H1.R1.H3 (2026-12-22)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/335096"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] Shorten intermediate proofs for Erdos 769, 1201 and 695 (2026-12-22)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/334123"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 18 verified Lean 4 files: mo-144208, arxiv-2408.13477, mo-212361, mo-113959 (+14 more) (2026-12-14)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/292563"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 24 files: Erdos101.erdos_101.R2.H1.R5.H2.R1.H1.R1.H2.R2.H2.R1.H2, Erdos101.erdos_101.R9.H2.R2.H2.R1.H3.R3.H1, Erdos142.erdos_142.var (2026-12-17)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/308347"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos695.erdos_695.R2 (2026-11-29)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/114918"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 1 files: Erdos695.erdos_695.variants.upperBound.R2.H2 (2026-12-04)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/193355"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos695.erdos_695.R1 (2026-11-28)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/19772"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos695.erdos_695.R2.H2 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/159701"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos695.erdos_695.R2.H2 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/133558"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos695.erdos_695.variants.upperBound.R2.H2 (2026-12-05)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/198482"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos695.erdos_695.variants.upperBound.R2.H2 (2026-12-06)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/206158"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos695.erdos_695.variants.upperBound.R2 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/156131"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: [batch] 3 files: Erdos695.erdos_695.variants.upperBound.R1.H2.R1.H3, Erdos94.erdos_94.variants.regular_ngon.R2.H1, Erdos94.erdos_94.variants (2026-12-05)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/197144"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Erdos695.erdos_695.variants.upperBound.R1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/6433"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos695.erdos_695.variants.upperBound.R2.H2 (2026-11-30)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/156589"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdos695.erdos_695.variants.upperBound.R1.H1 (2026-11-27)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/8200"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-695-erd-s-problem-695-014ffc9d: Vibe Mathing single-problem candidate research: Erdős Problem #695",
+   "url": "https://github.com/vibemathing/problem-um-ep-695-erd-s-problem-695-014ffc9d"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo backlands420/erdos-695-prime-chain-minima: ",
+   "url": "https://github.com/backlands420/erdos-695-prime-chain-minima"
+  }
+ ],
+ "failed_sources": {}
+}
