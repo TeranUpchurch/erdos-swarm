@@ -230,7 +230,7 @@ def publish(message):
         for i in range(0, len(files), 100):
             git("add", "--", *files[i:i + 100])
         if git("diff", "--cached", "--name-only").strip():
-            git("commit", "-q", "-m", message, "-m", "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>")
+            git("commit", "-q", "-m", message)
         git("push", "-q", "origin", "HEAD:main")
 
 
