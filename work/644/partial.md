@@ -5,7 +5,8 @@ Neither question is settled here. This file proves (A) a lower bound for every r
 vertices, which matches (A) for families on few vertices. Together they suggest a formula for c_r (unproved).
 It also proves (C) a light-triple lemma and (D) a forbidden-window theorem. These give the conjectured value 2k/3 at r = 9
 for families with no two members meeting in between about k/3 and 2k/3 points. (F) (round 4) shrinks that window to
-between k/3 and 7k/12 (at the cost of +1).
+between k/3 and 7k/12 (at the cost of +1). (G) (round 5) shrinks it to between k/3 and 5k/9, and gives the window (t/2, k-2t/3]
+for every target t in [2k/3, 3k/4].
 
 Notation: tau(F) is the least size of a set meeting every member of F. F has property (r,2) if any r members are all
 met by some pair {x,y}. f(k,r) is the maximum of tau(F) over k-uniform F with (r,2).
@@ -226,6 +227,35 @@ and G_j contains neither. Contradiction. This contradicts property (r,2), r >= 9
 Remarks. (i) Only Step 3 needs beta >= 7k/12. Steps 1, 2, 4, 5 and 6 work for beta >= 5k/9 (Step 6: e <= t - d iff 3beta >= 3k - 2t - 1).
 So proving transitivity of closeness for beta in [5k/9, 7k/12) would give window (k/3, 5k/9].
 (ii) A (9,2)-family with tau > ceil(2k/3) + 1 therefore contains two members meeting in between k/3 and 7k/12 points.
+
+## Theorem G (round 5). Window (k/3, 5k/9], and a version for every t between 2k/3 and 3k/4
+Let r >= 9, and let k, t, beta be integers with 2k/3 <= t <= 3k/4 (or t = ceil(2k/3)), t >= k/2, beta >= k - 2t/3, k/2 <= beta < k.
+Let F be k-uniform with property (r,2) and at least r members, and suppose NO two members satisfy t/2 < |E ∩ F| <= beta.
+Then tau(F) <= max(t, 2 ceil(k/3)).
+In particular (t = ceil(2k/3), beta = ceil(5k/9), k >= 3): if no two members meet in (t/2, ceil(5k/9)], then tau(F) <= ceil(2k/3)+1.
+This contains Theorem F (whose window is larger).
+
+Proof. As for Theorem F, with d = 2k - t - 2beta and with a new Step 3. Suppose tau(F) > max(t, 2 ceil(k/3)). From beta >= k - 2t/3 we get
+d <= t/3. CLOSE means meeting in more than beta points; other pairs of distinct members are DISTANT and meet in at most t/2 points.
+Step 1 (distant pairs meet in at most d points): the proof in Theorem F uses only a <= t/2, t <= k, ceil((t-a)/2) <= k-a (true: t+a+1 <= 9k/8+1 <= 2k
+for k >= 2; k = 1 is vacuous since beta < k forces no integer beta >= k/2), and k-(t+a-1)/2 <= beta for a >= d+1 = 2k-t-2beta+1. All hold.
+Step 2 (no three pairwise distant members): the proof uses 3d <= t and 2(beta+1) > k. Both hold.
+Step 3 (new; closeness is transitive). Let X, Y be close, Y, Z close, and suppose X, Z are distinct and distant.
+Choose R_0 ⊆ X ∩ Y with |R_0| = k - beta (possible: |X∩Y| > beta >= k/2 >= k - beta) and R_1 ⊆ Z \ Y with
+|R_1| = min(|Z \ Y|, max(0, k-2beta+d-1)). Then |R_0|+|R_1| <= max(k-beta, 2k-3beta+d-1) = max(k-beta, 4k-t-5beta-1) <= t:
+first k - beta <= k/2 <= t; second, 5beta >= 5k - 10t/3 and 4k - 2t <= 5k - 10t/3 iff t <= 3k/4 (for t = ceil(2k/3) with t > 3k/4 see the end).
+So some member D is disjoint from R_0 ∪ R_1. Now |D∩X| <= beta and |D∩Y| <= beta, so (as beta < k) D differs from X and Y and is distant from both;
+by Step 1 |D∩X|, |D∩Y| <= d. Also D ≠ Z since |Z∩Y| > beta. By Step 2 the members D, X, Z are not pairwise distant, so D is close to Z:
+|D∩Z| >= beta+1. Hence |D ∩ (Z\Y)| >= beta+1-d > 0 (d <= t/3 <= k/3 < beta). But |Z\Y| <= k-beta-1. If R_1 = Z\Y, then D ∩ (Z\Y) = ∅, a contradiction.
+Otherwise |R_1| >= k-2beta+d-1, so |D∩(Z\Y)| <= (k-beta-1)-(k-2beta+d-1) = beta-d, a contradiction.
+Step 4: as in Theorem F (needs ceil(k/2) <= t and k/2 <= beta). Step 5 is unchanged.
+Step 6: with e = k-beta-1, the inequalities used are e <= t-d, i.e. 3k-2t-1 <= 3beta (true, since 3beta >= 3k-2t), and, for |J| = 3, k <= 3(t-d)
+(true, since t-d >= 2t/3 and 2t >= k). The rest is unchanged.
+Remaining rounding case: t = ceil(2k/3) > 3k/4 happens only for k = 1, 2, 4, 5 (t - 2k/3 <= 2/3 forces k < 8). For k <= 5 with beta >= k-2t/3 and beta >= k/2
+one checks 5beta >= 4k-2t-1 directly: k=1: no beta < k; k=2 (t=2): beta >= 1, 5 >= 3; k=4 (t=3 = 3k/4, already covered); k=5 (t=4): beta >= 3, 15 >= 11. QED
+
+Remarks. (i) The idea of avoiding a piece of X ∩ Y in Step 3 is from Javilop's unreviewed r = 9 preprint (via research.md); the proof above is self-contained.
+(ii) So a (9,2)-family with tau > t+1 (2k/3 <= t <= 3k/4) contains two members meeting in more than t/2 and at most ceil(k-2t/3) points.
 
 ## Conjecture (not proved)
 c_r = 1/(nu_r - 1) for every r >= 3. It holds for r <= 6 by the 1992 theorem, and at r = 7 it is Erdős's 3/4.

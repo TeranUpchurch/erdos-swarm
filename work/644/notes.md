@@ -1,5 +1,32 @@
 # Notes, problem 644. Proved results are in partial.md.
 
+## Round 5 (focus, 2026-12-23): Theorem G, closing-step slack, adaptive tests on minimal window pairs
+Extends: research round-5 idea 1 (transitivity through X∩Y, from Javilop's preprint), partial.md Theorem F, adv1/tune searches of round 4.
+- PROVED (partial.md Theorem G): no pair in (t/2, beta] with beta >= k-2t/3, 2k/3 <= t <= 3k/4  ==>  tau <= max(t, 2ceil(k/3)).
+  At t = ceil(2k/3): window (k/3, 5k/9]. New Step 3: D avoids k-beta points of X∩Y plus up to k-2beta+d-1 points of Z\Y. Every step re-checked with integers.
+  General-t form: a (9,2)-family with tau > t+1 has a pair meeting in (t/2, k-2t/3]. At t = 0.70: (0.35, 0.533]; at t = 0.72: (0.36, 0.52].
+- CLOSING STEP HAS LARGE SLACK (heuristic; closing.py, hallcl.py, clcheck.py, clshow.py). Arbitrary A, 4 rows, all 15 Venn atoms of B_1..B_4:
+  the best general 4-row covers give worst values of about 0.58 at beta = 13/24 and 0.65 at beta = 1/2 (t = 2/3). The Hall layout of Step 6
+  (row j contains A∩B_j) is tight at 5/9 and fails below it (0.708 at 13/24, even "need-based", where points with no partner get no row).
+  The LP covers broadcast A∩T_j (A's points lying in 3 B's) to all rows and put A's private and degree-2 points in only 1-2 rows.
+  So the window top is limited by Step 2 (13/24, research's alternative proof, not yet written) and Step 3 (8/15), not by the closing step.
+  Gain at most 5/9 -> 13/24. Not written up: a hand proof needs a non-Hall cover for every Venn configuration (28 masses).
+- MINIMAL WINDOW PAIR: let p0 = the least intersection in (t/2, 5/9]. If p0 > (2-t)/3, the balanced reply has traces < p0, hence <= t/2,
+  and (Step 1 argument with beta just below p0) every pair <= t/2 is <= d0 = 2-t-2p0. So the profiles left are (p0, y, z), y,z <= d0.
+  ONE ADAPTIVE ROW + 5 static (tune.py, vertices only, heuristic) at t = 2/3 FAILS everywhere tested: (0.52, {0.29,0.15,0.05,0.01}, ...) 0.70-0.727;
+  (0.54, 0.25, 0.25) 0.737; (0.505, 0.32, 0.32) 0.713. Typical worst reply: F = (P1 minus R) plus almost all of Q1.
+  At t = 0.70 one row wins (0.5,0.3,0.1), (0.5,0.3,0.3), (0.475,0.35,*), (0.44,0.35,*), (0.39,0.455,*) and loses (0.5333,y,z) with
+  small y,z (0.71-0.726) and (0.43,0.433,0.433) at 0.7167. So even beating the claimed 33/46 needs at least 2 adaptive rows.
+  TWO ADAPTIVE ROWS (adv2.py, weak search): (0.52,0.01,0.01) -> 0.671; (0.54,0.25,0.25) stays 0.719 (no gain over static).
+- THE (x, eps, eps) DISCONTINUITY. With p_2 = p_3 = eps -> 0, Q_2 and Q_3 (mass 1-x each) stay live but pair only with the tiny P_2, P_3.
+  In the limit P_2, P_3 cost nothing (put them in every row), and Q_2 ∪ Q_3 become "singletons" that need one row each. Static: 2/3 + x/6 > 2/3.
+  In the game a singleton dies as soon as a reply misses it, so adaptivity should win, and 2 rows nearly do (0.671). Corner profiles
+  (p0, d0, d0) are the hard ones, and they sit at the Step 1 boundary (the pair E_1,E_3 meets in exactly d0).
+
+**Read `papers/papers.md`:** digest of FKW 1999 (f(k,7) <= 7k/8 by a good-triple lemma; the same method as our Theorem C) and Kostochka 2002 (Erdos asked whether complete hypergraphs are asymptotically worst, which is our c_r = 1/(nu_r-1) conjecture). Neither paper covers r = 8, r = 9 or nu_r.
+
+**Read `epad_submissions.md`:** all ten erdosproblemaday.com submissions on 644, summarised. Moreno has f(k,8) <= 4k/5 and an r = 7 window theorem. No one has posted r = 9 work.
+
 ## Round 4 (focus, 2026-12-23): r = 9, evaluator fix, adaptive search, Theorem F
 Extends: research round-4 ideas 1-3 (evaluator bug, Theorem F, one adaptive row) and Javilop's closing step (1+4+4 edges).
 - PROVED (partial.md Theorem F): if no two members meet in (t/2, ceil(7k/12)], t = ceil(2k/3), then tau <= ceil(2k/3)+1.
@@ -53,8 +80,23 @@ Extends: research round-2 light-triple lemma, research round-3 idea 1 (FKW windo
 - r = 7 has no light-triple lemma of this kind: with 3 shared rows plus one common row, Hall's condition for I = {1,2,3} reads
   4t - P >= 3k, so at t = 3k/4 it forces P = 0 (pairwise disjoint, trivial).
 
-## Next (round 5)
-1. TOP: transitivity of closeness for beta in [5k/9, 7k/12) (partial.md Theorem F, remark (i)). The bad configuration is
+## Next (round 6)
+1. TOP: corner profiles (p0, d0, d0), p0 in (1/2, 13/24], d0 = 4/3-2p0, which are hard for the triple game (0.72 even with 2 adaptive rows).
+   Do NOT keep playing the triple game there. Use the global structure: E_1,E_3 and E_2,E_3 meet in exactly about d0, so the Step 1 request on
+   the pair (E_1,E_3) returns a member whose traces are about p0, i.e. a NEW window pair at minimal size. Look for a configuration of 4-5
+   members (two window pairs sharing E_3, say) where a light triple or a Theorem-G-type class argument is forced. Separate the regimes:
+   class arguments for p0 near 13/24, the triple game (2 adaptive rows) for p0 well below 1/2, and the (x,eps,eps) family.
+   CONCRETE FORCING TOOL (round 5, unchecked sketch): at the corner the Step 1 request on (E_1,E_3) (avoid I = E_1∩E_3 and halves U_1, U_3 of
+   size p0-1/3) is TIGHT. So the reply E_4 is either light with both (contradiction), or meets E_1 (or E_3) in EXACTLY p0 points, and then
+   contains all of E_1 \ (I ∪ U_1). The player chooses U_1. With U_1 = E_1 \ (I ∪ P) (sizes match exactly: p0-1/3), the alternative is E_4 ∩ E_1 = P.
+   So corner configurations are rigid: the replies contain prescribed sets. Near the corner (y = d0-delta) the same holds up to delta/2.
+   Push this into a stability argument: a rigid chain E_1,E_2,E_3,E_4,... should give a light triple or a Step-2 type contradiction.
+2. Write up research's Step 2 alternative (13/24) plus a non-Hall closing proof. Closing has slack (0.58 at 13/24), so this should work.
+   The proof needs a uniform cover rule. The candidate from the LP: A∩T_j in all rows, other A-points in 1-2 rows, V-points need-based. Gain: window top 13/24.
+3. Full game search with eps slack (t = 0.68-0.70) and 2-3 adaptive rows, with requests not limited to static-solution rows. Needed for any
+   bound below 33/46. Rigorous version: fixed-mask covers are linear in the reply, so cover the reply polytope by mask regions.
+## Old Next (round 5)
+1. DONE in round 5 (Theorem G). Was: transitivity of closeness for beta in [5k/9, 7k/12) (partial.md Theorem F, remark (i)). The bad configuration is
    X~Y~Z with X,Z distant, |X∩Z| <= d (d in (k/6, 2k/9]), |X∩Y∩Z| > 2beta-k. An unbalanced request avoiding X∩Z gives D close to
    exactly one of X, Z (the traces are disjoint). Then look for a light triple or a 3-distant set built from D, Y and the classes. Success gives
    window (k/3, 5k/9]. Then attack the window by a lexicographic choice of pair (research round-4 idea 5).
