@@ -456,7 +456,9 @@ def focus_round(n):
     if old.exists():
         old.replace(folder / ("proof.%d.md" % time.time()))
     stage("3/5 focus solver, round %d" % (rounds + 1))
-    s = agent("focus_solver", folder, "Focus round %d on Erdős Problem %d. Start with statement.md, notes.md, partial.md, research.md and prior_art.md." % (rounds + 1, n))
+    s = agent("focus_solver", folder, "Focus round %d on Erdős Problem %d. Start with statement.md, notes.md, partial.md, research.md and prior_art.md. "
+              "This round started at %s and is cut off at %s (local time): to see the time, print it from a script."
+              % (rounds + 1, n, time.strftime("%H:%M"), time.strftime("%H:%M", time.localtime(time.time() + CFG["roles"]["focus_solver"]["timeout_min"] * 60))))
     if s["result"] == "full":
         if not old.exists():
             return record(n, "error", "solver said full but wrote no proof.md")
