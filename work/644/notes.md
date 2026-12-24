@@ -1,5 +1,46 @@
 # Notes, problem 644. Proved results are in partial.md.
 
+## Round 3 (focus, 2026-12-23): r = 9 at the conjectured 2/3. Two sessions; the first was cut off before writing notes.
+Extends: research round-2 light-triple lemma, research round-3 idea 1 (FKW windows at r=9), the b_s(G) static relaxation.
+- PROVED (partial.md Theorem C): light-triple lemma for r = 6+3n. A triple with empty common intersection and pair
+  intersections <= t/2 gives tau <= t whenever t >= 2k/(n+2).
+- PROVED (partial.md Theorem D, new this session): if no two members meet in (t/2, T] points (T = max(t, 2k-2t)), then
+  tau <= t. At r=9 with t = ceil(2k/3): window (k/3, 2k/3]. Proof: E_2 avoids t points of E_1, and E_3 avoids the remaining
+  k-t points of E_1 plus 2t-k points of E_2 \ E_1. All three pairwise intersections are then <= t, hence <= t/2 by hypothesis,
+  and Theorem C applies. This is the r=9 analogue of the r=7 middle-window theorem (structure.tex), without the entropy argument.
+- EXACT STATIC MAP (exact_static.py / static_map.py: CP-SAT, integer masses; static_cont.py: SCIP, slow, 40 s per point).
+  OLD map12.txt and seeded.py/g9.py are HEURISTIC and too pessimistic (they said (1/3,1/3,0) is 0.722; the exact value is 2/3).
+  Do not trust them. smapc12.txt = exact L on the 1/12 grid with k=120 (some points NOTOPT within 20 s; those values are upper bounds).
+  OK at 2/3: the whole light region; (1/2,1/2,1/2); (2/3,1/3,1/3); (5/12,5/12,1/3); (5/12,0,0); (1/3,1/3,0).
+  BAD: (1/2,0,0) 0.7167; (5/12,5/12,0) 0.7083; (1/2,1/2,0) 0.75; (3/4,1/4,1/4) 0.7083; (5/12,1/4,0) 0.6833.
+  L is NOT monotone in p (more overlap shrinks the Q classes).
+- WHERE THE STATIC METHOD STOPS: a pair in the window. With |E_1 ∩ E_2| = x in (5k/12, 2k/3] and E_3 disjoint from E_1 ∪ E_2
+  (allowed to the adversary: E_3 only has to avoid E_1 ∩ E_2 plus 2k/3-x more points), the profile (x,0,0) is statically bad (checked at x = 1/2 only; 5/12 is exactly 2/3).
+  With x = 0 (disjoint opening) the reachable profiles include (1/2,1/2,0), bad. So any proof of c_9 = 2/3 needs adaptive rows
+  or another anchor choice exactly for "window pairs". One adaptive step did not close (1/2,1/2,0) in the first session's
+  heuristic runs (adapt1.py, 0.733), but those runs used the weak heuristic static evaluator, so re-test with exact_static.
+- Longer CP-SAT runs (few.py, 90 s): (5/12,1/3,1/3) <= 0.683, (1/2,1/3,1/3) <= 0.70, (7/12,1/3,1/3) <= 0.708, (5/12,5/12,5/12) = 0.683
+  (proved optimal), (5/12,5/12,1/3) = 2/3 (proved optimal). For the unproved points the lower bound stays at the trivial 1/2.
+  CP-SAT needs symmetry breaking (rows are interchangeable) or LP-dual cuts to prove optimality.
+- WHY THE WINDOW (k/3, 2k/3] CANNOT BE SHRUNK BY THIS SELECTION: if E_1 ∩ E_2 = y, forcing both |E_3 ∩ E_i| <= a costs
+  2 - 2a - y, so a >= 2/3 - y/2. The binding case is y = 0, i.e. disjoint openings. A family with no two members meeting in
+  fewer than delta*k points would get the window (k/3, 2k/3 - delta/2]. Not written up; small gain.
+- r = 7 has no light-triple lemma of this kind: with 3 shared rows plus one common row, Hall's condition for I = {1,2,3} reads
+  4t - P >= 3k, so at t = 3k/4 it forces P = 0 (pairwise disjoint, trivial).
+
+## Next (round 4)
+1. TOP, concrete: an EXACT one-adaptive-step evaluator for r=9 at t = 2k/3. Use exact_static.py's CP-SAT model with s = 5 rows
+   and atom classes refined by the reply F (in F or not in F). Remaining bad pairs are those with an endpoint in F. The adversary
+   places F's k points on non-requested atoms. Run it on the disjoint opening (1/2,1/2,0) and on window pairs (x,0,0) with
+   x in (5/12, 2/3]. If one adaptive step plus 5 static rows wins there, Theorem D plus a case split on whether window pairs
+   exist could give c_9 = 2/3. The adversary's choice set is a polytope and L is not concave in it, so grid the reply (not only
+   its vertices) before believing a win.
+2. The disjoint board game at 7 moves, continuous value: is it <= 2/3? Discrete: (k,t) = (6,4) lost, (7,5) won (board.py).
+   Try (9,6) and (12,8) with board.py plus symmetry reduction. If it is lost in the limit, c_9 = 2/3 needs edges outside E_1 ∪ E_2,
+   or it suggests (it does not imply: the replies must also satisfy (9,2) among themselves) a family on 2k points with (9,2)
+   and tau > (2/3+eps)k. Theorem B allows up to 0.8k on 2k points, so families on 2k points are a genuine disproof test of the
+   conjectured formula at r=9 (not of 644 itself).
+
 ## Round 2 (focus): r = 12 = q^2+q via AG(2,3), and the online game. Done; see "Round 2 details" at the bottom.
 No new proved result in round 2. partial.md is unchanged. The main output is a computed signal, shown below:
 the random-replier barrier seems to occur exactly at r = 7 and r = 12, not at r = 6, 8, 9.

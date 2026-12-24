@@ -3,6 +3,8 @@
 Neither question is settled here. This file proves (A) a lower bound for every r, which equals the
 1992 theorem exactly at r = 3,4,5,6 and gives 5/7 at r = 8 and 2/3 at r = 9, and (B) an upper bound in terms of the number of
 vertices, which matches (A) for families on few vertices. Together they suggest a formula for c_r (unproved).
+It also proves (C) a light-triple lemma and (D) a forbidden-window theorem. These give the conjectured value 2k/3 at r = 9
+for families with no two members meeting in between about k/3 and 2k/3 points.
 
 Notation: tau(F) is the least size of a set meeting every member of F. F has property (r,2) if any r members are all
 met by some pair {x,y}. f(k,r) is the maximum of tau(F) over k-uniform F with (r,2).
@@ -71,6 +73,92 @@ search tree (the breadth-first start is repeated identically in both). Both CERT
 |---|---|---|---|---|---|---|---|
 | lower bound of Theorem A | 2k | ceil(3k/2) | ceil(5k/4) | k | ceil(3k/4) | ceil(5k/7) | ceil(2k/3) |
 | known f(k,r) | 2k | ceil(3k/2) | ceil(5k/4) | k | open | open | open |
+
+## Theorem C (round 3). Light triples, r = 6+3n
+Let n >= 0, r >= 6+3n, k >= 1, and let t be an integer with t >= 2k/(n+2). Let F be k-uniform with property (r,2)
+and at least r members. Suppose F contains E_1, E_2, E_3 with E_1 ∩ E_2 ∩ E_3 empty and |E_i ∩ E_j| <= t/2 for all i != j.
+Then tau(F) <= t.
+
+Proof. Write P_i = E_j ∩ E_l ({i,j,l} = {1,2,3}), p_i = |P_i|, Q_i = E_i \ (E_j ∪ E_l), q_i = |Q_i| = k - p_j - p_l.
+The six sets are pairwise disjoint because there is no common point.
+(1) Which pairs cover E_1, E_2, E_3. A point of P_i lies in E_j and E_l but not in E_i; a point of Q_i lies only in E_i;
+other points lie in none. So a pair {x,y} meeting all three is of the form x in P_i and y in P_j ∪ P_l ∪ Q_i.
+Hence the "bad pairs" are those in P_i x P_j (i != j) and in P_i x Q_i.
+(2) Rows. We build 3+3n sets ("rows"), each of size <= t, such that every bad pair lies inside one row:
+R_12 ⊇ P_1 ∪ P_2, R_13 ⊇ P_1 ∪ P_3, R_23 ⊇ P_2 ∪ P_3, and for each i the rows S_i^1, ..., S_i^n ⊇ P_i.
+Every pair in P_i x P_j lies in R_ij. A row "belongs to i" if it contains P_i: these are R_ij, R_il and S_i^1..S_i^n.
+It remains to put each point y of Q_i into some row belonging to i; then every pair in P_i x {y} lies in that row.
+Free capacities: R_ij has t - p_i - p_j >= 0 and S_i^m has t - p_i >= 0 (since p_i <= t/2).
+This is a transportation problem in which all points of Q_i have the same set of admissible rows, so by Hall's theorem
+(with capacities, i.e. max-flow min-cut, integrally) it is solvable iff for every nonempty I ⊆ {1,2,3} the demand
+sum_{i in I} q_i is at most the total free capacity of the rows belonging to some i in I. Write P = p_1+p_2+p_3.
+ - I = {i}: capacity n(t-p_i) + (t-p_i-p_j) + (t-p_i-p_l), demand k - p_j - p_l. Condition: k <= (n+2)(t-p_i).
+   True because t - p_i >= t/2 >= k/(n+2).
+ - I = {i,j}: all three R-rows and the 2n solo rows of i and j. Capacity (2n+3)t - (n+2)(p_i+p_j) - 2p_l,
+   demand 2k - p_i - p_j - 2p_l. Condition: 2k <= (2n+3)t - (n+1)(p_i+p_j). True because p_i+p_j <= t gives
+   RHS >= (n+2)t >= 2k.
+ - I = {1,2,3}: capacity n(3t - P) + 3t - 2P, demand 3k - 2P. Condition: 3k <= 3(n+1)t - nP. True because P <= 3t/2
+   gives RHS >= 3(n+2)t/2 >= 3k.
+So the rows exist, all of size <= t.
+(3) If tau(F) > t, then for each of the 3+3n rows X there is a member E_X of F avoiding X. Consider E_1, E_2, E_3 and
+the E_X (at most 6+3n <= r members; if some coincide or there are fewer than r, add further members of F to reach r
+distinct ones, which cannot create a 2-cover). A pair {x,y} meeting E_1, E_2, E_3 is bad, so it lies inside some row X,
+and E_X contains neither x nor y. So these members have no 2-point transversal, contradicting (r,2). QED
+
+**Corollary C1 (small pairwise intersections).** Let r = 9 and t = ceil(2k/3), or r = 12 and t = ceil(k/2) (also r = 6, t = k).
+If F is k-uniform with (r,2), at least r members, and |E ∩ F| <= t/2 for all distinct E, F in F, then tau(F) <= t.
+This is exactly the conjectured value 1/(nu_r - 1) (= 2/3 at r = 9, 1/2 at r = 12) and it is sharp up to O(1) by Theorem A
+(the extremal complete families have pairwise intersections >= t/2 - O(1), so they are at the boundary).
+Proof. If some three members have no common point, Theorem C (n = 1 or 2) applies. Otherwise every three members share a
+point, and then tau(F) <= ceil(k/2) <= t: split any member E into X, Y with |X|, |Y| <= ceil(k/2); if tau > ceil(k/2) there
+are members avoiding X and avoiding Y, and these two together with E have no common point. QED
+
+Remarks. (i) For n >= 3 Theorem C still holds but 2k/(n+2) exceeds the conjectured 1/(nu_r - 1) (e.g. r = 15: 2/5 against
+nu_15 <= 15/4), and the 3-wise intersecting fallback (k/2) is too weak for the corollary.
+(ii) Equivalently: if a (9,2) family has tau > ceil(2k/3), then every triple of members with no common point contains a pair
+meeting in more than ceil(2k/3)/2 points. The whole difficulty for c_9 = 2/3 is therefore "heavy" triples. Computations
+(round 3, notes.md) show the static 6-row method fails for heavy triples such as (p_1,p_2,p_3) = (k/2, k/2, 0).
+(iii) Theorem C was sketched by hand in research.md (round 2, "light-triple lemma"); this is the first written proof here.
+It is elementary and may well be folklore; it is recorded as a tool, not as a main result.
+
+## Theorem D (round 3, second session). Forbidden window of intersections
+Let n >= 1, r >= 6+3n, k >= 1, and let t be an integer with k/2 <= t <= k and t >= 2k/(n+2). Put T = max(t, 2k-2t).
+Let F be k-uniform with property (r,2) and at least r members, and suppose NO two distinct members E, F of F satisfy
+t/2 < |E ∩ F| <= T. Then tau(F) <= t.
+
+**Corollary D1 (r = 9).** Let t = ceil(2k/3), so T = t. If no two members of a k-uniform (9,2)-family meet in more than t/2
+and at most t points, then tau <= ceil(2k/3), the conjectured value. (A family with tau > ceil(2k/3) therefore has two members
+meeting in between about k/3 and 2k/3 points. This is the r = 9 analogue of the "middle window" theorem claimed for r = 7 in
+f3rnandomoreno's structure.tex, window (0.458k, 0.75k]. That one needs an entropy argument; here the window follows from Theorem C.)
+
+Proof. Suppose tau(F) > t. Then every set of at most t points is disjoint from some member.
+Take any member E_1 and any R ⊆ E_1 with |R| = k - t. Since |E_1 \ R| = t, some member E_2 is disjoint from E_1 \ R.
+Then E_1 ∩ E_2 ⊆ R, so |E_1 ∩ E_2| <= k - t <= T (because t <= k). Hence, by hypothesis, |E_1 ∩ E_2| <= t/2.
+Also |E_2 \ E_1| >= k - (k-t) = t >= 2t - k >= 0, so we can choose S ⊆ E_2 \ E_1 with |S| = 2t - k.
+The set R ∪ S has k - t + 2t - k = t points, so some member E_3 is disjoint from R ∪ S. Then:
+ - |E_3 ∩ E_1| <= |E_1 \ R| = t <= T, so |E_3 ∩ E_1| <= t/2 by hypothesis;
+ - E_3 ∩ E_2 avoids S and avoids E_1 ∩ E_2 (which lies in R), so |E_3 ∩ E_2| <= k - (2t-k) - |E_1 ∩ E_2| <= 2k - 2t <= T,
+   so |E_3 ∩ E_2| <= t/2 by hypothesis;
+ - E_1 ∩ E_2 ∩ E_3 ⊆ R ∩ E_3 = ∅.
+E_1, E_2, E_3 are distinct because their pairwise intersections have at most t/2 < k points.
+So E_1, E_2, E_3 have empty common intersection and pairwise intersections at most t/2. Theorem C (with this n, r >= 6+3n and
+t >= 2k/(n+2)) gives tau(F) <= t, a contradiction. QED
+
+Remarks. (i) Only the three intersections among E_1, E_2, E_3 are used. So the hypothesis may be weakened to: for some member
+E_1 and every choice of R and S above, the replies meet in sizes outside (t/2, T].
+(ii) For r = 12 at the conjectured t = k/2 we get T = k, so Theorem D is just Corollary C1 there. It has content at r = 12 only
+for t > k/2, e.g. t = 0.6k with window (0.3k, 0.8k].
+(iii) The window cannot simply be shrunk by the same static method. The exact static values below show that a heavy pair
+such as |E_1 ∩ E_2| = k/2 with E_3 disjoint from E_1 ∪ E_2 already needs rows bigger than 2k/3 (0.7167k), and so do disjoint
+openings with profile (k/2, k/2, 0) (3k/4). These are computed values, not proved bounds.
+
+## Exact static values at r = 9 (computation, round 3; `static_map.py`, `static_cont.py`, `exact_static.py`)
+L(p) is the least possible maximum row size when the 2-covers of a triple with empty common intersection and profile
+p = (p_1,p_2,p_3) (p_i = |E_j ∩ E_l|/k) must be covered by 6 rows. It is computed exactly by CP-SAT (integer masses, k = 120;
+`opt` marked in `smapc12.txt`) or by SCIP (continuous). Values in units of k: L(1/3,1/3,0) = 2/3 (agrees with Theorem C, refuting
+the old heuristic map12.txt, which said 0.722); L(1/2,1/2,1/2) = 2/3; L(2/3,1/3,1/3) = 2/3; L(5/12,5/12,1/3) = 2/3;
+L(1/2,1/2,0) = 3/4; L(3/4,1/4,1/4) = 17/24; L(5/12,0,0) = 2/3; L(1/2,0,0) = 0.7167; L(5/12,5/12,0) = 0.7083.
+This is a finite computation and not part of any theorem; it locates the obstacle (heavy pairs, nearly disjoint openings).
 
 ## Conjecture (not proved)
 c_r = 1/(nu_r - 1) for every r >= 3. It holds for r <= 6 by the 1992 theorem, and at r = 7 it is Erdős's 3/4.

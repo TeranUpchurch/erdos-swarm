@@ -1,7 +1,7 @@
 {
  "problem": 644,
  "verdict": "CLEAR",
- "checked_at": "2026-12-24T00:35:46Z",
+ "checked_at": "2026-12-24T04:52:01Z",
  "blocks": [],
  "leads": [
   {
@@ -313,6 +313,12 @@
   {
    "source": "github_repos",
    "level": "lead",
+   "text": "GitHub repo Javilop/erdos-644-local-transversals: Four upper bounds on transversal numbers for Erdős problem 644, with rational certificates and Lean checks of the numerical deductions.",
+   "url": "https://github.com/Javilop/erdos-644-local-transversals"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
    "text": "GitHub repo f3rnandomoreno/erdos-644-transversal-bounds: Partial results on Erdős problem 644. Upper bounds for uniform hypergraphs with properties (7,2) and (8,2), proofs and reproducible checks.",
    "url": "https://github.com/f3rnandomoreno/erdos-644-transversal-bounds"
   },
@@ -383,5 +389,7 @@
    "url": "https://zenodo.org/doi/10.5281/zenodo.25223344"
   }
  ],
- "failed_sources": {}
+ "failed_sources": {
+  "arxiv": "RuntimeError: HTTP 000 curl: (28) Operation timed out after 15012 milliseconds with 0 bytes received"
+ }
 }
