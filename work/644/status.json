@@ -1,7 +1,7 @@
 {
  "problem": 644,
  "verdict": "CLEAR",
- "checked_at": "2026-12-24T07:17:53Z",
+ "checked_at": "2026-12-24T11:06:09Z",
  "blocks": [],
  "leads": [
   {
@@ -15,6 +15,12 @@
    "level": "lead",
    "text": "Ledger claim (accepted, proved, partial): Exact transversal numbers for r from 3 to 6 by P. Erdős, D. Fon-Der-Flaass, A. V. Kostochka, Zs. Tuza",
    "url": "https://erdosledger.com/problems/644"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-24, Javi Lopez (with OpenAI Codex, GPT-6) (Upper bounds for r = 7, 8, 9, 10): Claims, for every k ≥ 1, f(k,7) ≤ ⌈73k/87⌉ + 1, f(k,8) ≤ ⌊34k/43⌋ + 2, f(k,9) ≤ ⌊33k/46⌋ + 2 and f(k,10) ≤ ⌊101k/150⌋ + 2. The condition is that every subfamily of at most r sets can be hit by two points. These lower the leading coefficients, though earlier bounds can be better for small k. The coef",
+   "url": "https://github.com/Javilop/erdos-644-local-transversals"
   },
   {
    "source": "ledger",
@@ -93,6 +99,12 @@
    "level": "lead",
    "text": "Ledger report 2026-12-11, Chucheng Xiang (Preprint): For all integers k≥1, Xiang claims f(k,7)≤floor(173k/200)+10 and f(k,8)≤floor(21k/25)+2 for k-uniform families in which every subfamily of at most r edges can be hit by at most two points. If the hypothesis is imposed only on exactly r distinct edges, the r=7 bound is unchanged and the r=8 bound is ",
    "url": "https://zenodo.org/records/25101124"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 1999-09, Dmitry G. Fon-Der-Flaass, Alexandr V. Kostochka, Douglas R. Woodall (Seven-set threshold): For every m ≥ 10, f(4m,7) ≥ 3m+1, one more than the best complete 4m-uniform family gives. The paper also proves f(k,7) ≤ ⌈7k/8⌉ for k ≥ 8. A 2026 preprint by Hashimoto says three boundary cases were missing from that upper-bound proof and supplies them. Neither bound decides whether the coefficient",
+   "url": "https://doi.org/10.1016/S0012-365X(99)00114-4"
   },
   {
    "source": "plasma",
@@ -259,12 +271,6 @@
   {
    "source": "github_prs",
    "level": "lead",
-   "text": "GitHub merged: [batch] 1 files: Erdos644.erdos_644.parts.i.R1.H2.R1.H2 (2026-12-03)",
-   "url": "https://github.com/lefttosolve2/open-math-agents/pull/186645"
-  },
-  {
-   "source": "github_prs",
-   "level": "lead",
    "text": "GitHub merged: Erdos644.erdos_644.parts.ii.R2.H1 (2026-12-07)",
    "url": "https://github.com/lefttosolve2/open-math-agents/pull/220788"
   },
@@ -273,6 +279,12 @@
    "level": "lead",
    "text": "GitHub merged: Erdos644.erdos_644.parts.i.R2 (2026-11-30)",
    "url": "https://github.com/lefttosolve2/open-math-agents/pull/137416"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: [batch] 1 files: Erdos644.erdos_644.parts.i.R1.H2.R1.H2 (2026-12-03)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/186645"
   },
   {
    "source": "github_prs",

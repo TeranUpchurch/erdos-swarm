@@ -6,7 +6,9 @@ vertices, which matches (A) for families on few vertices. Together they suggest 
 It also proves (C) a light-triple lemma and (D) a forbidden-window theorem. These give the conjectured value 2k/3 at r = 9
 for families with no two members meeting in between about k/3 and 2k/3 points. (F) (round 4) shrinks that window to
 between k/3 and 7k/12 (at the cost of +1). (G) (round 5) shrinks it to between k/3 and 5k/9, and gives the window (t/2, k-2t/3]
-for every target t in [2k/3, 3k/4].
+for every target t in [2k/3, 3k/4]. (K) (round 7) handles heavy triples with one reply-dependent member (two explicit
+families of profiles, including the corner that limits Javilop's static 33/46 chain). (L) (round 8) proves
+f(k,9) <= 0.71k + O(1) (computer-certified, exact independent checker), below every bound claimed elsewhere for r = 9.
 
 Notation: tau(F) is the least size of a set meeting every member of F. F has property (r,2) if any r members are all
 met by some pair {x,y}. f(k,r) is the maximum of tau(F) over k-uniform F with (r,2).
@@ -256,6 +258,166 @@ one checks 5beta >= 4k-2t-1 directly: k=1: no beta < k; k=2 (t=2): beta >= 1, 5 
 
 Remarks. (i) The idea of avoiding a piece of X ∩ Y in Step 3 is from Javilop's unreviewed r = 9 preprint (via research.md); the proof above is self-contained.
 (ii) So a (9,2)-family with tau > t+1 (2k/3 <= t <= 3k/4) contains two members meeting in more than t/2 and at most ceil(k-2t/3) points.
+
+## Theorem K (round 7). One adaptive member against a heavy triple (r = 9)
+(Lemmas K1, K2 were sketched by hand in research.md round 7. The proof below was re-derived and every load re-checked
+in round 7, including the filler totals, which the sketch did not write out.)
+
+Let r >= 9, k >= 1, and let t be an integer with 2k/3 <= t <= 3k/4. Let F be k-uniform with property (r,2) and at least r
+members. Suppose F contains E_1, E_2, E_3 with E_1 ∩ E_2 ∩ E_3 = ∅. Write P_1 = E_2 ∩ E_3, P_2 = E_1 ∩ E_3, P_3 = E_1 ∩ E_2,
+x = |P_1|, s = |P_2| + |P_3|, Q_i = E_i \ (E_j ∪ E_l). (Index 1 may be any of the three indices: relabel.) If either
+ (K1) x + s <= t, 2x <= 3t - k and 3s <= 3t - k, or
+ (K2) s <= t <= x + s, 2x <= 3t - k, 4x + 3s <= 7t - 2k and 2x + 3s <= 4t - k,
+then tau(F) <= t + 2.
+
+Proof. Suppose tau(F) > t + 2. Then every set of at most t + 2 points misses some member. Recall (Theorem C, step (1)) that a
+2-cover of E_1, E_2, E_3 is a pair in P_i x P_j (i != j) or in P_i x Q_i. |Q_1| = k - s, |Q_2| = k - x - |P_3|, |Q_3| = k - x - |P_2|.
+We pick one member G avoiding a request R of t points, and then five ROWS R_1..R_5 of at most t+2 points each such that every
+pair {u,v} that meets E_1, E_2, E_3 and G lies inside one row. Then the members E_1, E_2, E_3, G and members H_j avoiding R_j
+(j = 1..5) are at most 9 members with no 2-point transversal (a 2-cover of all of them meets E_1, E_2, E_3 and G, so it lies in
+some R_j, which H_j misses), contradicting (r,2) (add further members if some coincide). Write G_i = G ∩ Q_i, g_i = |G_i|,
+g_23 = g_2 + g_3. "Halves" (thirds, quarters) of a set are a partition into 2 (3, 4) parts whose sizes differ by at most 1;
+each such part exceeds its exact share by less than 1. Below, all inequalities first are proved for the exact shares;
+each row is a union of at most two split parts, so its true size is at most the bound plus 2.
+
+(K1) Let R = P_1 ∪ P_2 ∪ P_3 ∪ (t - x - s points of Q_1) (possible since t - x - s <= k - s). G misses R. A pair in P_i x P_j
+has no point in G, so the pairs meeting E_1, E_2, E_3, G are those in P_i x G_i, i = 1,2,3. Here g_1 <= k - s - (t-x-s) = k - t + x,
+and g_1 + g_2 + g_3 <= k because the G_i are disjoint subsets of G.
+ Case A, g_1 >= k - t + s. Rows R_1..R_4 = (half of P_1) ∪ (half of G_1), all four combinations: every pair of P_1 x G_1 is in
+ one of them, size (x + g_1)/2 <= (2x + k - t)/2 <= t since 2x <= 3t - k. R_5 = P_2 ∪ P_3 ∪ G_2 ∪ G_3, size s + g_23 <= s + k - g_1 <= t.
+ Case D, k - 2t + 2s <= g_1 < k - t + s. Let c = max(0, (g_1 - x/2)/2) and C ⊆ G_1 with |C| = c. R_1 = P_1 ∪ C, R_2 and R_3 =
+ (half of P_1) ∪ (G_1 \ C). A pair (p,g) of P_1 x G_1 lies in R_1 if g is in C, otherwise in R_2 or R_3. If g_1 >= x/2 all three
+ have size 3x/4 + g_1/2 < 3x/4 + (k - t + s)/2 <= 3x/4 + (k - x)/2 = k/2 + x/4 <= t (using s <= t - x, and x <= t <= 4t - 2k as
+ t >= 2k/3). If g_1 < x/2 the sizes are x <= t and x/2 + g_1 < x. R_4, R_5 = P_2 ∪ P_3 ∪ (half of G_2 ∪ G_3), size
+ s + g_23/2 <= s + (k - g_1)/2 <= s + (2t - 2s)/2 = t.
+ Case S, g_1 < k - 2t + 2s. R_1, R_2 = P_1 ∪ (half of G_1), size x + g_1/2 < x + s + k/2 - t <= k/2 <= t. R_3, R_4, R_5 =
+ P_2 ∪ P_3 ∪ (third of G_2 ∪ G_3), size s + g_23/3 <= s + k/3 <= t since 3s <= 3t - k.
+(K2) Let R = P_2 ∪ P_3 ∪ (t - s points of P_1) (possible since s <= t <= x + s). Put W = G ∩ P_1, w = |W| <= x + s - t, and
+P_1' = P_1 \ W. Now w + g_1 + g_2 + g_3 <= k and g_1 <= k - s. A pair meeting E_1, E_2, E_3 and G is: in P_1 x P_j (j = 2,3) with
+the P_1 point in W; or in P_1 x Q_1 with the P_1 point in W or the Q_1 point in G_1; or in P_j x Q_j (j = 2,3) with the Q_j point
+in G_j (P_j misses G); pairs in P_2 x P_3 miss G. So all such pairs lie in W x (P_2 ∪ P_3 ∪ Q_1), P_1 x G_1, P_2 x G_2 or
+P_3 x G_3. Every row below contains W, so it suffices that every point of P_2 ∪ P_3 ∪ Q_1 lies in some row and that the three
+boards P_1 x G_1, P_2 x G_2, P_3 x G_3 are covered. The FILLER Φ = Q_1 \ G_1 (size f = k - s - g_1) can go into any rows;
+it fits iff the rows without it have size <= t each and total size + f <= 5t (then split Φ into the free spaces).
+ Case A, g_1 >= k - t + s. R_1..R_4 = W ∪ (half of P_1') ∪ (half of G_1), four combinations, size (x + w + g_1)/2 <=
+ (x + (x+s-t) + (k-s))/2 = (2x + k - t)/2 <= t. R_5 = W ∪ P_2 ∪ P_3 ∪ G_2 ∪ G_3, size w + s + g_23 <= s + k - g_1 <= t.
+ Total + f = 2(x+w+g_1) + (w+s+g_23) + (k-s-g_1) = 2x + 3w + g_1 + g_23 + k <= 2x + 2w + 2k <= 4x + 2s + 2k - 2t <= 5t, because
+ 4x + 2s <= 4x + 3s <= 7t - 2k.
+ Case D, k - 2t + 2s + w <= g_1 < k - t + s. Let c = max(0, (g_1 - (x-w)/2)/2), C ⊆ G_1 with |C| = c. R_1 = W ∪ P_1' ∪ C, size x + c;
+ R_2, R_3 = W ∪ (half of P_1') ∪ (G_1 \ C), size (x+w)/2 + g_1 - c. If c > 0 both equal 3x/4 + w/4 + g_1/2 < 3x/4 + (x+s-t)/4 +
+ (k-t+s)/2 = x + 3s/4 + k/2 - 3t/4 <= t by 4x + 3s <= 7t - 2k; if c = 0 both are <= x <= t. R_4, R_5 = W ∪ P_2 ∪ P_3 ∪ (half of
+ G_2 ∪ G_3), size w + s + g_23/2 <= w + s + (k - w - g_1)/2 <= t by the case condition. Total + f = 2x + 3w + 2g_1 - c + 2s + g_23
+ + (k - s - g_1) <= 2x + 3w + s + k + (k - w) = 2x + 2w + s + 2k <= 4x + 3s + 2k - 2t <= 5t.
+ Case S, g_1 < k - 2t + 2s + w. R_1 = W ∪ P_1' ∪ G_1, size x + g_1 < x + k - 2t + 2s + (x + s - t) = 2x + 3s + k - 3t <= t by
+ 2x + 3s <= 4t - k. R_2..R_5 = W ∪ P_2 ∪ P_3 ∪ (quarter of G_2 ∪ G_3), size w + s + g_23/4 <= (x + s - t) + s + k/4 <= t, because
+ x + 2s <= 2t - k/4 [from 2x + 3s <= 4t - k: x + 2s <= 2t - k/2 + s/2, and s <= 2t - k (from 2(t - s) + 3s <= 2x + 3s <= 4t - k)
+ <= k/2]. Total + f = (x + g_1) + 4(w + s) + g_23 + (k - s - g_1) <= x + 4w + 3s + k + (k - w - g_1) <= x + 3w + 3s + 2k <=
+ 4x + 6s + 2k - 3t <= 5t by 2x + 3s <= 4t - k.
+In every case the rows exist (sizes <= t + 2 after rounding), which gives the contradiction. QED
+
+Consequences (units of k). At t = 0.71k: K1 covers every triple with |Z| = x + s <= 0.71 and x <= 0.565, s <= 0.3767; K2 covers
+x + s >= 0.71, x <= 0.565, 4x + 3s <= 2.97, 2x + 3s <= 1.84. Since Theorem G's window top at t is k - 2t/3 <= (3t - k)/2 for
+t >= 9k/13, K1 removes for such t every triple whose largest intersection is in the window and whose Z = P_1 ∪ P_2 ∪ P_3 has
+at most t points (take x = the largest intersection, so x > t/2 and s <= t - x < t/2 <= t - k/3, so the condition 3s <= 3t - k
+holds automatically). The corner (d0, d0, b) = (0.1167, 0.1167, 0.5333)k at t = 0.70k satisfies K2 (4x+3s = 2.833 <= 2.9,
+2x+3s = 1.767 <= 1.8). This is the first proved use of an
+adaptive (reply-dependent) row in the r = 9 problem here; it removes the corner (d0, d0, b) that stops Javilop's static chain.
+It does NOT by itself give a new bound on f(k,9): the remaining profiles of the Theorem-G chain are listed in notes.md.
+
+## Theorem L (round 8). f(k,9) <= 0.71k + O(1)
+**Statement.** There is an absolute constant C such that every k-uniform family with property (9,2) has tau <= 71k/100 + C.
+(This is below 33/46 = 0.7174, the best bound claimed elsewhere for r = 9 (Javilop, unreviewed), and below 11/15 (Crick).
+The conjectured value is 2/3, by Theorem A.) The proof is a hand argument (the chain of Theorem G plus two new "reply lemmas")
+that reduces everything to finitely many polytopes, plus a computer certificate for those polytopes, checked by an
+independent exact verifier.
+
+Notation. tau0 = 71/100. Lengths are in units of k unless an integer is meant. For k <= k0 the bound holds with C = 2k0
+since tau <= f(k,3) = 2k; families with fewer than 9 members have tau <= 8. Fix T = ceil(tau0 k) + C0 (C0 an absolute
+constant fixed at the end) and suppose tau(F) > T, so every set of at most T points misses a member. "x = y up to O(1)"
+means |x - y| <= c for an absolute c; all constants below are absolute. For k large, 2k/3 <= T <= 3k/4.
+
+**Step 1 (a minimal window pair).** By Theorem G (with t = T, beta = ceil(k - 2T/3)) and tau > T >= 2 ceil(k/3), some two
+members meet in more than T/2 and at most beta points. Let p0 be the least such size. So no two members meet in a size in
+(T/2, p0), and every pair meets in <= T/2 ("distant") or >= p0 ("close") points.
+
+**Step 2 (distant pairs are small).** If |X cap Y| = a <= T/2 then a <= 2k - T - 2p0 + 1. Proof: let I = X cap Y and let D avoid
+I plus floor((T-a)/2) points of X \ I and ceil((T-a)/2) points of Y \ I (T points in all; possible as T + a <= 2k). Then
+|D cap X|, |D cap Y| <= k - (T+a-1)/2. If a > 2k - T - 2p0 + 1 both are < p0, hence <= T/2 (Step 1, they are < p0 <= beta);
+D cap X cap Y is empty; so X, Y, D is a light triple and Theorem C (n = 1, t = T) gives tau <= T. Contradiction.
+
+**Step 3 (the extremal triple).** Among all pairs (E1, E2) with |E1 cap E2| = p0 and all members E3 disjoint from E1 cap E2,
+choose one minimising q := max(|E1 cap E3|, |E2 cap E3|); name them so that q = |E1 cap E3| >= r := |E2 cap E3|.
+Write P3 = E1 cap E2 (p0 points), P2 = E1 cap E3 (q), P1 = E2 cap E3 (r), Q_i = points of E_i only; E1 cap E2 cap E3 is empty.
+(i) q <= k - (T + p0 - 1)/2: the balanced request (P3 plus about (T-p0)/2 points of each of E1 \ P3, E2 \ P3) has a reply
+that is a candidate. (ii) EXTREMALITY: every member G disjoint from P3 has max(|G cap E1|, |G cap E2|) >= q.
+(iii) each of q, r is distant (<= min(T/2, 2k-T-2p0+1), Step 2) or close (>= p0).
+Scaled by k and up to O(1/k), with lam = (2-tau0)/3 = 0.43, b = 1-2tau0/3, h(p) = 1-tau0/2-p/2, d(p) = 2-tau0-2p, the profile
+z = (p, q, r) therefore lies in the piece matching its TYPE:
+ - B  (q, r distant, p >= lam): lam <= p <= b, 0 <= r <= q <= min(tau0/2, d(p));
+ - LL (q, r distant, p <= lam): tau0/2 <= p <= lam, 0 <= r <= q <= tau0/2;
+ - LH (q close, r distant): tau0/2 <= p <= lam, p <= q <= h(p), 0 <= r <= tau0/2;
+ - HH (q, r close): tau0/2 <= p <= lam, p <= r <= q <= h(p).
+(If q is close, p0 <= q <= k - (T+p0-1)/2 forces p <= lam + O(1/k); if p > lam + O(1/k) both are distant.)
+By Hoffman's bound (A. J. Hoffman, J. Res. Nat. Bur. Standards 49 (1952) 263-265: for a fixed matrix A, a point satisfying
+Az >= b - eps is within H_A |eps| of the nonempty polyhedron Az >= b) there is a point z* of that piece with |z - z*| = O(1/k).
+
+**Step 4 (what a certificate leaf proves).** The certificate (below) splits each piece into polytopes ("leaves"), each with one
+TEST that holds at all its vertices, hence on the whole leaf (every test is convex in z). Let z* lie in the leaf.
+ (a) STATIC PATTERN: for each of the six atoms P1,P2,P3,Q1,Q2,Q3 a nonempty set of masks (subsets of six rows), such that
+   for every "bad" atom pair (P_i,P_j) and (P_i,Q_i) every mask of one meets every mask of the other, and the masses m_a(z*)
+   can be split over the masks of a with all six row loads <= tau0. ROUNDING: the true atoms have sizes k m_a(z*) + O(1);
+   split each in the same proportions (floors) and put the remainder (O(1) points) on one of its masks. Each row then has
+   <= tau0 k + O(1) <= T points (choose C0 large). Every pair meeting E1, E2, E3 lies in P_i x P_j or P_i x Q_i (Theorem C,
+   step (1)), hence inside one row. Members avoiding the six rows plus E1, E2, E3 are 9 members with no 2-cover: contradiction.
+ (b) K1 for the index p (Theorem K) at tau0 with margin O(1/k) absorbed by C0 (apply Theorem K with t = T - 2): tau <= T.
+ (c) REPLY LEMMA adB (piece B; test: p+q+r >= tau0, q+r <= 1/2, p+q+r <= 49/50, r <= p+tau0-1-1/1000). Request
+   R = P1 u P2 u (T - q - r points of P3) (if p0 + q + r < T take all of P1 u P2 u P3 and pad with other points). Let G avoid R,
+   W = G cap P3, w = |W|, g = |G cap Q3|, hh = |G cap (Q1 u Q2)|, x = p0, s = q + r. Then |G cap E1| <= k - T + r + O(1) < p0,
+   so G is distant from E1. The triple E1, E3, G has empty common part (G misses P2) and |E1 cap E3| = q is distant; if G were
+   distant from E3 it would be light (Theorem C). So G is close to E3: g >= p0. Next, |G cap E2| = w + |G cap Q2|: if G is
+   distant from E2 (case A) then w + |G cap Q1| and w + |G cap Q2| are <= d(p0) + O(1/k); otherwise (case B) w + hh >= p0, which
+   needs g + p0 <= 1, i.e. p0 <= 1/2 + O(1/k). Also w <= x + s - tau0, g <= 1 - s, w + g + hh <= 1, hh <= 2 - 2x - s.
+   So z_G = (x, s, w, g, hh) satisfies, up to O(1/k), the constraints of the polytope "rep A" or "rep B" listed below, and
+   Hoffman gives a certified point z_G* within O(1/k). Its leaf has a 5-row pattern on the reduced atoms
+   W, P3 \ W, G cap Q3, Q3 \ G, P1 u P2, G cap (Q1 u Q2), covering the bad atom pairs
+   (W, P1uP2), (W, Q3\G), (W, G cap Q3), (P3\W, G cap Q3), (P1uP2, G cap (Q1uQ2)).
+   These contain every pair meeting E1, E2, E3 and G: P1 x P2 misses G; P_i x P3 needs its P3 point in W; P3 x Q3 needs a point
+   of G, i.e. lies in W x Q3 or (P3\W) x (G cap Q3); P_i x Q_i (i = 1,2) needs the Q_i point in G (merging P1,P2 and Q1,Q2 only
+   adds pairs). Rounding as in (a) gives 5 rows of size <= T; with E1, E2, E3, G and members avoiding the rows, 9 members have no
+   2-cover. Contradiction.
+ (d) REPLY LEMMA adC / adC2 (piece LH; tests p+q+r >= tau0, p + r <= 1/2 (adC) or <= 11/20 with q >= 2/5 (adC2),
+   p+q+r <= 49/50, r <= q+tau0-1-1/1000). Request R = P1 u P3 u (T - p0 - r points of P2). G avoids P3, so by extremality
+   max(|G cap E1|, |G cap E2|) >= q, while |G cap E1| <= k - T + r + O(1) < q. Hence g := |G cap Q2| = |G cap E2| >= q.
+   With x = q, s = p0 + r, W = G cap P2, hh = |G cap (Q1 u Q3)|: w <= x + s - tau0, g >= x, g <= 1 - s, w + g + hh <= 1,
+   hh <= 2 - 2x - s: the polytope "rep C". The board is the same as in (c) with P2 in the role of P3 (pairs P1 x P3 miss G).
+   Same conclusion.
+ (e) adBx / adCx: p + q + r >= 1 + 1/1000 together with the hypothesis on r (and p + r <= tau0 for adCx, so that the request
+   fits): the lemma forces g >= p0 (resp. >= q) but g <= k - s < p0 (resp. < q). Contradiction.
+In all cases tau <= T, contradicting the assumption. QED, given the certificate.
+
+**The certificate** (round 8; scripts eng8.py, stat8.py, adB8.py, cert8.py; checker verify8.py; data cert8_*.pkl).
+Profile pieces B, LL, LH, HH as above at tau0 = 71/100 (tests: static 6-row patterns, K1/K2 for each index, adB, adBx,
+adC, adC2, adCx). Reply polytopes in z = (x, s, w, g, hh), all with box bounds, x + s >= tau0, w <= x + s - tau0, g >= x,
+g <= 1 - s, w + g + hh <= 1, hh <= 2 - 2x - s, x + s <= 49/50:
+  rep0 = rep A, x in [1/2, b], s <= 1/2;  rep1 = rep A, x in [43/100, 1/2], s <= 1/2;  rep2 = rep B, x in [43/100, 1/2], s <= 3/5;
+  rep3 = rep C, x in [71/200, 187/400], s <= 1/2;  rep4 = rep C, x in [2/5, 187/400], s <= 11/20;
+  rep A adds s <= 2 d(x), hh <= 2(d(x) - w), w <= d(x);  rep B adds s <= 2 d(x), w + hh >= x.
+These cover what (c), (d) need: in B, x = p0 in [lam, b] = [43/100, b], s = q + r <= 1/2, and case B only for x <= 1/2;
+in LH, x = q in [p0, h(p0)] within [tau0/2, 1 - 3tau0/4] = [71/200, 187/400].
+`python verify8.py cert8_prof_B.pkl cert8_prof_LL.pkl cert8_prof_LH.pkl cert8_prof_HH.pkl cert8_rep0.pkl ... cert8_rep4.pkl`
+re-encodes every root polytope and every linear test from the formulas above (it imports nothing from the search code),
+checks that each tree's splits are complementary half-spaces (so its leaves cover the root), enumerates the vertices of every
+leaf by brute force over all n-subsets of its constraints and solves them exactly in rationals, checks linear tests exactly,
+and for patterns checks cross-intersection on the bad pairs, nonempty masks for every atom, and an explicit split
+(from an LP, rationalised and rescaled per atom to the exact mass) with all exact row loads <= 71/100. Output: all 9 files OK;
+29 leaves, 434 vertex checks (B: static x4, K1p, adB; LL, HH: one static pattern each; LH: static, adC, adC2).
+Negative controls (`python neg8.py`): a tree with one leaf removed, a tampered pattern, and a wrong linear test are all REJECTED.
+
+Weakest points for a referee: (1) the O(1)/Hoffman bookkeeping in Step 3-4, which is routine but not written with explicit
+constants; (2) the extremal choice in Step 3 is over ALL minimal pairs, so the same triple serves every piece, and adC uses
+it only through (ii); (3) the vertex enumeration of the checker is a float prefilter (tolerance 1e-8) followed by exact
+solving: a vertex could only be missed if the float solve of a nonsingular 3x3 or 5x5 rational system were off by more than
+1e-8, which does not happen for these small integer-coefficient systems.
 
 ## Conjecture (not proved)
 c_r = 1/(nu_r - 1) for every r >= 3. It holds for r <= 6 by the 1992 theorem, and at r = 7 it is Erdős's 3/4.

@@ -1,6 +1,96 @@
 # Notes, problem 644. Proved results are in partial.md.
 
-**PRIORITY FOR THE NEXT ROUND: "Next (round 7)" item 1** (certify f(k,9) <= 0.70k + O(1) via one adaptive fourth member).
+## Round 8 RESULT: f(k,9) <= 0.71k + O(1) CERTIFIED (partial.md Theorem L). Beats Javilop's claimed 33/46 = 0.7174.
+cert8.py builds 9 certificate trees (cert8_*.pkl); verify8.py (independent re-encoding of all regions and tests, brute-force
+exact vertex enumeration, coverage of each tree, exact loads) prints OK for all 9. Total: 29 leaves, 434 vertex checks.
+
+Proof chain (partial.md Theorem L): Theorem G window pair -> least p0 -> Step 2 gap (distant <= min(t/2, 2-t-2p0)) ->
+EXTREMAL triple (min over all minimal pairs and E3 avoiding P3 of the larger trace q) -> profile pieces B/LL/LH/HH by TYPE
+(distant/close of q, r) -> leaves: static 6-row patterns, K1, reply lemmas adB (K2 request, gap rule) and adC (extremality).
+O(1) errors handled by Hoffman's bound + pattern rounding.
+
+## Next (round 9)
+1. TOP: push below 0.71. At t = 0.705 (delta = 1/25; cert8.py prof 141 200 1 25) the reply polytopes all pass, but the
+   profile map leaves two pockets: (a) B near the corner (p0, d0, d0) with p0 ~ 0.505, q ~ 0.283, r ~ 0.262: BOTH q, r exceed
+   p0+t-1, so adB does not apply (G need not be distant from E1). Needed: a request making G distant from E1 AND E2 (avoid u of
+   P3 with u > 2-t-2p0 plus parts of P1, P2; research r8 'requests tuned to the gap rule'), then G must be close to E3 or a
+   light triple appears; certify with adB8-type polytopes (6 dims if g1, g2 split). (b) LH near (0.43, 0.432, 0.10) with
+   p+q+r in (0.96, 1): adC with delta = 1/50 is needed there; at 0.705 case A with delta = 1/50 left cells near x+s = 0.978.
+   Try splitting hh into g1, g2 (exact constraints w+g1 <= d, w+g2 <= d in case A; g1 <= d-w in case B) before giving up.
+2. Engine bug seen once (adB8 141/200 A without a seeded library): it looped on a 0-diameter cell (cut slack min(1/4000,
+   ev/2) can be ~0). Seed libraries with seed8.py; add a guard that bisects when a cut does not shrink the cell.
+3. The same engine can certify the Theorem-G-free parts of other r (r = 8: 5 rows after anchors) if wanted.
+
+## Round 8 (focus, 2026-12-24): exact polytope-splitting certifier; pocket lemmas (gap rule on the K2 reply) at t = 0.70
+Extends: research round-8 ideas 1-4 (gap rule on replies, extremal E3, cap d = min(t/2, 2-t-2p0)) and round-7 certify7.py.
+- NEW TOOL eng8.py (exact): state polytopes in Q^n with exact vertex lists (double description, combinatorial adjacency);
+  a cell is won if ALL vertices pass ONE test (fixed mask pattern LP re-verified in exact rationals, or linear tests).
+  Splitting is along the violated LP-dual inequality of the best pattern (t - sum_a m_a(z) min_{S in pat_a} lam(S) >= 0),
+  not by grid bisection. Much faster than certify7.py. stat8.py = profile pieces (B, LL, LH, HH with the cap) and
+  adB8.py = the reply polytopes of the pocket lemmas (5 rows, reduced atoms W, P', G, Phi, P12, G12).
+- POCKET LEMMA B (research r8 idea 1, generalised): profile in B (p = p0 in [lam, b], q,r <= d), K2 request
+  (avoid P1, P2 and t-s of P3), r = min(q,r) < p0+t-1. Then G distant from E1, close to E3 (else light triple), so
+  g = |G cap Q3| >= p0 and s <= 1-p0; for p0 >= 1/2 G distant from E2; for p0 < 1/2 either distant from E2 (case A)
+  or close to E2 (case B: w + g2 >= p0). adB8.py at t = 0.70: cases A (p in [13/30, b]) and B (p in [13/30,1/2])
+  are FULLY WON for s <= 9/20. Case A at t = 0.69 (s <= 21/50) and t = 0.68 (s <= 2/5) leaves cells near s ~ 0.36-0.39.
+  At s up to 1/2 cells remain near the boundary s = 1-p0 (g ~ p0, w ~ 0.05) and near p0 ~ 0.48 (case B).
+- POCKET LEMMA C (research r8 idea 2): piece LH, extremal E3 (least larger trace q among all E3 avoiding P3 over all
+  minimal pairs), request P1 + P3 + (t-p-r) of P2; if r < q+t-1 then g2 = |G cap Q2| >= q. adB8.py case C at
+  t = 0.70 and 0.71, x = q in [t/2, 1-3t/4], s = p+r <= 11/25: FULLY WON. Also won at t = 0.69 (s <= 11/25); at t = 0.68
+  and 0.67 (s <= 11/25, 21/50) cells remain near x ~ 0.44-0.50, s ~ 0.42-0.44.
+- PROFILE MAP AT t = 0.70 (stat8.py with light, K1, K2, static 6 rows, adB (s <= 9/20), adC (s <= 11/25)):
+  LL fully won; HH one cell left near (0.354, 0.47, 0.369); LH 3 cells near (0.3665,0.4665,0.2835), (0.38,0.42,0.05)
+  [probably timeout], (0.41,0.43,0.33); B 7 cells, mostly s in (0.45, 0.49) plus one big timeout cell (0.48,0.11,0.04).
+  Several B leftovers have s > 1-p0, which the lemma makes CONTRADICTORY (add that test).
+
+## Round 7 (focus, 2026-12-24): Theorem K proved; rigorous cell certifier; t = 0.71 leftover map
+Extends: research round-7 Lemmas K1/K2 (now partial.md Theorem K) and the round-6 B_res / C reduction (Theorem G chain).
+- PROVED (partial.md Theorem K): K1 (request Z + filler of Q1) and K2 (request P2 u P3 + t-s of P1) with all row loads AND the
+  filler totals written out. Conditions: K1: x+s <= t, 2x <= 3t-k, 3s <= 3t-k.  K2: s <= t <= x+s, 2x <= 3t-k, 4x+3s <= 7t-2k,
+  2x+3s <= 4t-k. tau <= t+2. (The research sketch omitted the filler total in case A; it needs 4x+2s <= 7t-2, implied by case D's.)
+- MAP AT t = 0.71 (left7.py, grid step 1/6 of each range, 413 points; static = CP-SAT 2 s, 1 worker = WEAK upper bound):
+  40 points not covered by light/K1/K2/static6. Two families:
+  (i) region C piece "LH": p0 in (0.355, 0.43], q = |E1 cap E3| in [p0, h(p0)], r <= 0.355, e.g. (0.3836,0.4532,0.0592) 0.72,
+      (0.412,0.421,0.118) 0.72, (0.355,0.4675,0.1775) 0.72; also (0.355,0.411,0.355). Static values 0.711-0.72.
+  (ii) B_res corner p0 = b = 0.5267 with q in [0.16,0.24], r in [0.04,0.24] (values 0.713-0.732), plus (0.44,0.41,0.07) 0.73,
+      (0.469,0.35,0.29) 0.72, (0.498,0.29,0.05).
+  So at t = 0.71 static + K1 + K2 is NOT enough; one more adaptive lemma per family is needed.
+- KEY FINDING: K2's HAND LAYOUTS ARE FAR FROM OPTIMAL. With the SAME K2 request and optimal 5-row layouts on the reduced atoms
+  (W, P1', G1, Phi, P23, G23; k2red.py, grid of maximal replies, heuristic) the worst value at (x,s) = (0.5267,0.316), t=0.71, is
+  0.67 (hand K2 conditions fail there). k2scan.py at x = 0.36: worst <= 0.70 for s <= 0.45, about 0.715 for s >= 0.5.
+  k2scan.py t=0.71 (1 s CP-SAT, 5x5 reply grid, merged model; columns s = .2 .3 .35 .4 .45 .5 .55 .6, '-' = s>t or x+s<t):
+    x=.36:  -    -   .593 .667 .698 .715 .715 .715
+    x=.40:  -    -   .630 .672 .703 .718 .722 .720
+    x=.43:  -  .607 .643 .677 .708 .730 .717 .730
+    x=.46:  -  .625 .658 .675 .707 .725 .717 .738
+    x=.50:  -  .645 .672 .677 .717 .715 .730 .723
+    x=.527: .663 .658 .683 .693 .723 .712 .723 .712
+    x=.55:  .675 .673 .702 .705 .730 .713 .713 .742
+  So K2' should win s <= 0.45 (x <= 0.46) and s <= 0.40 (x = 0.5); it fails for s >= 0.5 (values may drop with longer CP-SAT
+  and without merging P2,P3). Family (ii) has s <= 0.473: mostly inside. Family (i) at (0.3836,0.4532,0.0592) is x=.453, s=.443:
+  borderline (.707).
+  So the natural next lemma is K2' = K2 request + better layouts, certified in the REDUCED 5-dim space (x,s,w,g1,g23),
+  where cells have 32 corners: feasible. The reduced model merges P2,P3 and G2,G3 (over-cover), so its wins are sound.
+- TOOL (certify7.py, rigorous except the GLOP solve, whose solution is then re-checked in exact rationals): grid cells in
+  [0,1]^3 mapped multilinearly onto a piece (B, LL, LH, HH); image of a cell is inside the hull of its 8 corner images, and
+  every test is convex (light; K1/K2 with fixed index; fixed static mask pattern), so all 8 corners passing one test proves the
+  cell. Library of patterns in cert7_lib.pkl. First run on B at t = 71/100 (n=4, depth 3): after 2 of 4 slabs
+  K 13, static 59, left 13 cells; then crashed with MemoryError (two CP-SAT processes at once; the machine was short of memory).
+  RUN ONE PROCESS AT A TIME.
+- Rounding for static cells: floor each x_{a,S}, leftover < 63 per atom on one mask: +O(1) per row. For K: +2 (partial.md).
+
+## Next (round 8)
+1. TOP: lemma K2' — keep K2's request, find layouts for its reduced 6-atom board problem by CP-SAT, and certify them over cells of
+   (x, s, w, g1, g23) with g23 = min(1-w-g1, 2-2x-s) handled by splitting into the two linear pieces (value is monotone in
+   w, g1, g23, so maximal replies suffice; moving a point from Phi to G1 only adds bad pairs). Then rerun certify7.py with K2'
+   as a test. Target: B_res corner at p0 = b (family ii) at t = 0.71.
+2. Family (i) (two large intersections through the hub E1, |Q1| = 1-p0-q small): the same reduced approach with the request
+   "P_c (small) + all of P_b + t-b-c of P_a" (K2 with x = p0) and with x = q; check by k2red.py-type scans which index wins.
+3. If both pockets close, certify7.py over B, LL, LH, HH at t = 71/100 gives f(k,9) <= 0.71k + O(1) (< 33/46 = 0.7174).
+
+**PRIORITY FOR THE NEXT ROUND: "Next (round 9)" item 1 (round 8 section at the top). Round-8 items below are DONE.**
+(Old priority: "Next (round 8)" item 1) (lemma K2' in reduced variables, then certify7.py at t = 0.71).
+(Old: "Next (round 7)" item 1, partly done in round 7: Theorem K proved, certifier written, leftover pockets mapped.)
 DONE in round 6: Javilop paper.tex Section 5 read. His chain = our Theorem G at general t plus static six-row certificates
 (regions I, II); the static certificates are the ONLY thing stopping him at 33/46 (corner (d0,d0,b) has static value ~t there).
 `external/INDEX.md` lists the other repos (untrusted; never run their scripts).
