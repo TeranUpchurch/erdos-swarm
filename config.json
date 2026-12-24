@@ -1,7 +1,7 @@
 {
   "workers": 1,
   "weekly_stop": 0.8,
-  "five_hour_stop": 1.0,
+  "five_hour_stop": 0.97,
   "max_attempts_per_problem": 3,
   "cooldown_days": {
     "blocked": 3,
@@ -53,5 +53,6 @@
   "focus": [
     644
   ],
-  "focus_only": true
+  "focus_only": true,
+  "focus_start_max": 0.72
 }

@@ -250,19 +250,19 @@ def save_usage(info):
             write(USAGE, json.dumps({"at": time.time(), "windows": windows}))
 
 
-def paused_until():
+def paused_until(five_hour=None):
     """Time to wait for, or 0. Unknown usage counts as fine; the first call reports the real numbers."""
     if not USAGE.exists():
         return 0
-    limits = {"five_hour": CFG["five_hour_stop"], "seven_day": CFG["weekly_stop"]}
+    limits = {"five_hour": five_hour or CFG["five_hour_stop"], "seven_day": CFG["weekly_stop"]}
     w = json.loads(USAGE.read_text(encoding="utf-8"))["windows"]
     return max([x["resets"] for k, x in w.items() if x["resets"] > time.time() and x["used"] >= limits.get(k, CFG["weekly_stop"])] or [0])
 
 
-def wait_for_budget():
+def wait_for_budget(five_hour=None):
     told = 0
     while not halted():
-        until = paused_until()
+        until = paused_until(five_hour)
         if not until:
             return True
         if until != told:
@@ -270,7 +270,7 @@ def wait_for_budget():
             told = until
         stopping.wait(min(60, max(1, until + 60 - time.time())))
         with probe_lock:  # the plan may have been reset early, so look again now and then
-            if not halted() and paused_until() and time.time() - USAGE.stat().st_mtime > RECHECK:
+            if not halted() and paused_until(five_hour) and time.time() - USAGE.stat().st_mtime > RECHECK:
                 os.utime(USAGE)
                 try:
                     probe(required=False)
@@ -438,6 +438,8 @@ def focus_round(n):
         say("#%d focus round %d: research already done, going straight to the solver" % (n, rounds + 1))
     else:
         stage("2/5 research round %d" % (rounds + 1))
+        if not wait_for_budget(CFG.get("focus_start_max")):
+            raise KeyboardInterrupt
         say("#%d focus round %d: researching the current obstacle and similar problems" % (n, rounds + 1))
         res = agent("researcher", folder, "Research round %d for Erdős Problem %d. Start with statement.md, notes.md, partial.md and research.md." % (rounds + 1, n))
         with open(notes, "a", encoding="utf-8") as f:
@@ -445,7 +447,7 @@ def focus_round(n):
                 "## %s\n%s\n" % (k.replace("_", " "), "\n".join("- " + x for x in v) if isinstance(v, list) else v) for k, v in res.items())))
         if res["verdict"] == "answered_or_claimed":
             return record(n, "prior_art", "answered_or_claimed: " + "; ".join(res["evidence"][:3]))
-    if not wait_for_budget():
+    if not wait_for_budget(CFG.get("focus_start_max")):  # a solver needs about 25% of the 5-hour window
         raise KeyboardInterrupt
     old = folder / "proof.md"
     if old.exists():
