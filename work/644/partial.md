@@ -4,7 +4,8 @@ Neither question is settled here. This file proves (A) a lower bound for every r
 1992 theorem exactly at r = 3,4,5,6 and gives 5/7 at r = 8 and 2/3 at r = 9, and (B) an upper bound in terms of the number of
 vertices, which matches (A) for families on few vertices. Together they suggest a formula for c_r (unproved).
 It also proves (C) a light-triple lemma and (D) a forbidden-window theorem. These give the conjectured value 2k/3 at r = 9
-for families with no two members meeting in between about k/3 and 2k/3 points.
+for families with no two members meeting in between about k/3 and 2k/3 points. (F) (round 4) shrinks that window to
+between k/3 and 7k/12 (at the cost of +1).
 
 Notation: tau(F) is the least size of a set meeting every member of F. F has property (r,2) if any r members are all
 met by some pair {x,y}. f(k,r) is the maximum of tau(F) over k-uniform F with (r,2).
@@ -148,17 +149,83 @@ Remarks. (i) Only the three intersections among E_1, E_2, E_3 are used. So the h
 E_1 and every choice of R and S above, the replies meet in sizes outside (t/2, T].
 (ii) For r = 12 at the conjectured t = k/2 we get T = k, so Theorem D is just Corollary C1 there. It has content at r = 12 only
 for t > k/2, e.g. t = 0.6k with window (0.3k, 0.8k].
-(iii) The window cannot simply be shrunk by the same static method. The exact static values below show that a heavy pair
-such as |E_1 ∩ E_2| = k/2 with E_3 disjoint from E_1 ∪ E_2 already needs rows bigger than 2k/3 (0.7167k), and so do disjoint
-openings with profile (k/2, k/2, 0) (3k/4). These are computed values, not proved bounds.
+(iii) [CORRECTED in round 4] An earlier version said that a heavy pair |E_1 ∩ E_2| = k/2 with E_3 disjoint from
+E_1 ∪ E_2 needs rows bigger than 2k/3. That came from an evaluator bug (classes with no bad pair were forced into rows) and is
+false: for profile (x,0,0) the only bad pairs are P_1 x Q_1; cut P_1 in 2 and Q_1 in 3 to get 6 rows of size x/2 + 1/3 <= 2/3 for x <= 2/3.
+The disjoint opening (k/2,k/2,0) does need more than 2k/3 statically (area argument: the bad-pair graph is bipartite with
+area 3/4 k^2, while 6 rows of size t cover at most 6t^2/4). Theorem F below shrinks the window to (t/2, 7k/12].
 
 ## Exact static values at r = 9 (computation, round 3; `static_map.py`, `static_cont.py`, `exact_static.py`)
 L(p) is the least possible maximum row size when the 2-covers of a triple with empty common intersection and profile
 p = (p_1,p_2,p_3) (p_i = |E_j ∩ E_l|/k) must be covered by 6 rows. It is computed exactly by CP-SAT (integer masses, k = 120;
 `opt` marked in `smapc12.txt`) or by SCIP (continuous). Values in units of k: L(1/3,1/3,0) = 2/3 (agrees with Theorem C, refuting
 the old heuristic map12.txt, which said 0.722); L(1/2,1/2,1/2) = 2/3; L(2/3,1/3,1/3) = 2/3; L(5/12,5/12,1/3) = 2/3;
-L(1/2,1/2,0) = 3/4; L(3/4,1/4,1/4) = 17/24; L(5/12,0,0) = 2/3; L(1/2,0,0) = 0.7167; L(5/12,5/12,0) = 0.7083.
+L(1/2,1/2,0) = 3/4; L(3/4,1/4,1/4) = 17/24.
+[CORRECTED in round 4] The old values L(5/12,0,0) = 2/3, L(1/2,0,0) = 0.7167 and L(5/12,5/12,0) = 0.7083 are wrong: when some p_i = 0
+the old evaluator forced the isolated class Q_i into a row. Corrected upper bounds (cov.py, explicit LP covers): L(x,0,0) <= x/2+1/3;
+L(5/12,5/12,0) <= 0.6875; L(1/2,1/3,0) <= 0.6905; L(4/9,4/9,0) <= 0.7083 (the area test gives >= 0.679).
 This is a finite computation and not part of any theorem; it locates the obstacle (heavy pairs, nearly disjoint openings).
+
+## Theorem F (round 4). A smaller forbidden window at r = 9
+Let r >= 9, k >= 1, t = ceil(2k/3) and beta = ceil(7k/12). Let F be k-uniform with property (r,2) and at least r members,
+and suppose NO two members E, F satisfy t/2 < |E ∩ F| <= beta. Then tau(F) <= max(t, 2 ceil(k/3)) <= ceil(2k/3) + 1.
+
+Compared with Theorem D (window (t/2, t]), the excluded window shrinks from (k/3, 2k/3] to (k/3, 7k/12].
+(Research round 4 sketched this with 5k/9 in place of 7k/12. I could not verify its transitivity step at 5/9. The 7/12 below
+comes from a simple count; the closing step itself works down to 5/9.)
+
+Proof. Suppose tau(F) > max(t, 2 ceil(k/3)). Then every set of at most t points is disjoint from some member. Call a pair of
+distinct members CLOSE if they meet in more than beta points, and DISTANT otherwise. By hypothesis a distant pair meets in at most t/2 points.
+Put d = 2k - t - 2beta. Then d <= 2k - 2k/3 - 7k/6 = k/6.
+
+Step 1 (distant pairs are small): every distant pair E_1, E_2 has a := |E_1 ∩ E_2| <= d.
+Let I = E_1 ∩ E_2 and choose U_1 ⊆ E_1 \ I, U_2 ⊆ E_2 \ I of sizes floor((t-a)/2) and ceil((t-a)/2). This is possible because
+a <= t/2, so (t-a)/2 <= t/2 <= k - a. Let E_3 be a member disjoint from I ∪ U_1 ∪ U_2 (t points). Then
+|E_3 ∩ E_i| <= k - a - (t-a-1)/2 = k - (t+a-1)/2 for i = 1, 2. If a >= d+1 = 2k - t - 2beta + 1, this is <= beta, so E_3 is not close
+to E_1 or to E_2. Both intersections are then <= t/2, and E_1 ∩ E_2 ∩ E_3 ⊆ I ∩ E_3 = ∅. So E_1, E_2, E_3 is a light triple, and
+Theorem C (n = 1, r >= 9, t >= 2k/3) gives tau <= t, a contradiction. (E_3 differs from E_1, E_2 because it meets each in <= t/2 < k points.)
+
+Step 2 (no three pairwise distant members). Let X, Y, Z be pairwise distant. By Step 1 the set J = (X∩Y) ∪ (X∩Z) ∪ (Y∩Z) has at most
+3d <= k/2 <= t points, so some member D is disjoint from J. The traces D∩X, D∩Y, D∩Z are pairwise disjoint. If D were close to two of
+them, say X and Y, then |D| >= |D∩X| + |D∩Y| >= 2(beta+1) > k, which is impossible since beta >= 7k/12 > k/2. So D is distant from two of
+them, say X and Y. Then D, X, Y have empty common intersection (D avoids X∩Y) and all pairwise intersections <= t/2: a light triple,
+so tau <= t by Theorem C. Contradiction.
+
+Step 3 (closeness is transitive). Let X, Y be close, Y, Z close, and suppose X, Z are not close (so distant). Inside Y,
+|X ∩ Y ∩ Z| >= |X∩Y| + |Z∩Y| - k >= 2beta + 2 - k. But |X ∩ Y ∩ Z| <= |X ∩ Z| <= d = 2k - t - 2beta by Step 1. So 4beta + 2 <= 3k - t.
+With beta >= 7k/12 and t >= 2k/3 the left side is >= 7k/3 + 2 and the right side is <= 7k/3. Contradiction.
+So "equal or close" is an equivalence relation on F. Members in different classes are distant.
+
+Step 4 (at most two classes, and the one-class case). Three classes would give three pairwise distant members, which Step 2 rules out.
+If there is only one class, take any member E and split it into X, Y with |X| = ceil(k/2), |Y| = floor(k/2). Since tau > ceil(k/2)
+(because t >= ceil(k/2)), some member avoids X. It meets E in <= k/2 < beta points, so it is not close to E, which contradicts having one class.
+So there are exactly two classes C_1 and C_2. Since tau(F) <= tau(C_1) + tau(C_2) and tau(F) > 2 ceil(k/3), we may assume tau(C_2) > ceil(k/3).
+
+Step 5 (four members of C_2 with no common point). Take B_1 in C_2 and split it into three parts of size <= ceil(k/3). For each part
+there is a member of C_2 avoiding it: B_2, B_3, B_4. Then B_1 ∩ B_2 ∩ B_3 ∩ B_4 = ∅. All pairs among the B_i are close (they lie in one class),
+and this forces them to be distinct.
+
+Step 6 (closing). Take any A in C_1, so |A ∩ B_i| <= d for each i. Let V = B_1 ∪ ... ∪ B_4 and, for y in V, M(y) = {i : y not in B_i}.
+M(y) is nonempty because no point lies in all four B_i. We build rows R_1, ..., R_4 of size <= t such that R_i ⊇ A ∩ B_i and every y in V
+lies in R_j for some j in M(y). This is a capacitated assignment: bin i has free capacity c_i = t - |A∩B_i| >= t - d. By Hall's theorem
+(max-flow min-cut, integral), it suffices that for every nonempty J ⊆ {1,2,3,4}, N(J) := #{y in V : M(y) ⊆ J} <= sum_{i in J} c_i.
+Note: B_i close to B_j gives |B_i \ B_j| <= k - beta - 1 =: e. Key inequality: e <= t - d, i.e. 3k - 2t - 1 <= 3beta, which holds since
+3beta >= 7k/4 >= 5k/3.
+ - |J| = 1, J = {j}: N(J) <= |B_i ∩ B_l ∩ B_m| ({i,l,m} the other indices) <= |B_i \ B_j| <= e <= t - d <= c_j.
+ - |J| = 2, J = {i,j}, others l, m: N(J) <= |B_l ∩ B_m|. The sets B_i ∩ B_l ∩ B_m and B_j ∩ B_l ∩ B_m are disjoint (no common point)
+   and each has size >= |B_l ∩ B_m| - e (because |B_l \ B_i| <= e). So |B_l ∩ B_m| <= 2e <= 2(t-d) <= c_i + c_j.
+ - |J| = 3, missing i: N(J) <= |B_i| = k <= 3(t - d), since t - d >= 2k/3 - k/6 = k/2.
+ - J = {1,2,3,4}: N(J) = |V|. Each point of V lies in deg(y) in {1,2,3} of the B_i, and deg - (2/3) C(deg,2) >= 1 for deg = 1,2,3. Summing,
+   |V| <= sum_i |B_i| - (2/3) sum_{i<j} |B_i ∩ B_j| <= 4k - (2/3)*6(beta+1) = 4(k - beta - 1) = 4e <= 4(t - d) <= c_1+c_2+c_3+c_4.
+So the rows exist. For each i let G_i be a member disjoint from R_i (|R_i| <= t).
+Claim: the members A, B_1, ..., B_4, G_1, ..., G_4 (at most 9; add further members if some coincide or r > 9) have no 2-point transversal.
+Let {x,y} meet all of them. Some point, say x, lies in A. The point y is in V: otherwise x would lie in all four B_i. Let j be the index
+with y in R_j and j in M(y), i.e. y not in B_j. Since {x,y} meets B_j, x is in B_j, so x is in A ∩ B_j ⊆ R_j. So x, y are both in R_j,
+and G_j contains neither. Contradiction. This contradicts property (r,2), r >= 9. QED
+
+Remarks. (i) Only Step 3 needs beta >= 7k/12. Steps 1, 2, 4, 5 and 6 work for beta >= 5k/9 (Step 6: e <= t - d iff 3beta >= 3k - 2t - 1).
+So proving transitivity of closeness for beta in [5k/9, 7k/12) would give window (k/3, 5k/9].
+(ii) A (9,2)-family with tau > ceil(2k/3) + 1 therefore contains two members meeting in between k/3 and 7k/12 points.
 
 ## Conjecture (not proved)
 c_r = 1/(nu_r - 1) for every r >= 3. It holds for r <= 6 by the 1992 theorem, and at r = 7 it is Erdős's 3/4.

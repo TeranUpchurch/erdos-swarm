@@ -1,5 +1,30 @@
 # Notes, problem 644. Proved results are in partial.md.
 
+## Round 4 (focus, 2026-12-23): r = 9, evaluator fix, adaptive search, Theorem F
+Extends: research round-4 ideas 1-3 (evaluator bug, Theorem F, one adaptive row) and Javilop's closing step (1+4+4 edges).
+- PROVED (partial.md Theorem F): if no two members meet in (t/2, ceil(7k/12)], t = ceil(2k/3), then tau <= ceil(2k/3)+1.
+  This shrinks Theorem D's window (k/3,2k/3] to (k/3,7k/12]. Steps: distant pairs are <= d = 2k-t-2beta (balanced request plus Theorem C);
+  no 3 pairwise distant members; closeness is transitive (a count inside Y, the ONLY step needing 7/12); two classes; 1+4+4 closing by Hall.
+  Research's 5/9 version: I could not verify its transitivity (8/15 claim). The closing step itself works at 5/9.
+- NEW EVALUATOR cov.py (local search over spectrum families plus exact GLOP LPs; drops atoms with no bad pair, merges twins).
+  It gives UPPER bounds only, with explicit covers. lib.py keeps a pattern library with dual-price screening: about 500 LPs/s.
+  Corrected static values at t=2/3 (upper bounds): (1/2,1/3,0) .6905, (4/9,4/9,0) .7083, (5/12,5/12,0) .6875, (1/2,1/3,1/3) .70,
+  (5/9,1/3,1/3) .711, (4/9,1/3,1/3) .689, (5/12,5/12,5/12) .683, (4/9,4/9,4/9) .685, (1/3,1/2,1/2) .6875.
+- ONE ADAPTIVE ROW (adv1.py, map1.py; the reply vertices plus random interior points were tested, so this is heuristic):
+  it wins at 2/3 for (1/2,1/3,0) [request 1/3 of P1 + 1/3 of P2], (5/12,5/12,0) [same], (1/2,1/6,1/6) [1/3,1/6,1/6].
+  Not won by one adaptive row: (1/2,1/3,1/3) best 0.6875, (5/12,5/12,5/12) 0.674, (4/9,1/3,1/3) 0.670, (4/9,4/9,0) 0.6825,
+  (5/9,2/9,2/9) 0.68. Two adaptive rows (adv2.py) found nothing better, but that search is weak.
+- STATIC LIMIT OF THE THREE-ANCHOR SCHEME (region.py): with the region the balanced request leaves (cube [0,(2-t)/3]^3 plus
+  p in [lam, 1-2t/3], q,r <= min(1-t/2-p/2, 2-t-2p)), static 6-row covers fail at t = 0.70 and 0.71. The worst profiles found are
+  (b, 0.24, ~0) and (b, 0.38, ~0) with values about 0.718-0.722. So static rows stall near 0.72, consistent with Javilop's 33/46 = 0.7174.
+  Note: L is DISCONTINUOUS at p_i = 0, because a tiny P_i makes the whole of Q_i live (each Q_i point needs a row).
+- DEAD, AND WHY (important): the "confined adversary" experiments (confined.py, confscan.py, conf2.py, lostmap.py, pairgame.py,
+  step.py, play.py). The adversary fixes S with |S| = k+t and always replies S \ request. At t = 2k/3 exactly, this is the complete
+  family on 5k/3 points, which IS a (9,2)-family with tau = t+1. So the player MUST lose those games: they test nothing.
+  The many "LOST" results there (for example the disjoint opening after the balanced (4,4) reply) carry no information.
+  With slack t = (2/3+eps)k the confined adversary is illegal (binom(S,k) breaks (9,2)). Any game search must keep slack
+  eps > 0, or use the random-replier LP of round 2.
+
 ## Round 3 (focus, 2026-12-23): r = 9 at the conjectured 2/3. Two sessions; the first was cut off before writing notes.
 Extends: research round-2 light-triple lemma, research round-3 idea 1 (FKW windows at r=9), the b_s(G) static relaxation.
 - PROVED (partial.md Theorem C): light-triple lemma for r = 6+3n. A triple with empty common intersection and pair
@@ -12,7 +37,7 @@ Extends: research round-2 light-triple lemma, research round-3 idea 1 (FKW windo
   OLD map12.txt and seeded.py/g9.py are HEURISTIC and too pessimistic (they said (1/3,1/3,0) is 0.722; the exact value is 2/3).
   Do not trust them. smapc12.txt = exact L on the 1/12 grid with k=120 (some points NOTOPT within 20 s; those values are upper bounds).
   OK at 2/3: the whole light region; (1/2,1/2,1/2); (2/3,1/3,1/3); (5/12,5/12,1/3); (5/12,0,0); (1/3,1/3,0).
-  BAD: (1/2,0,0) 0.7167; (5/12,5/12,0) 0.7083; (1/2,1/2,0) 0.75; (3/4,1/4,1/4) 0.7083; (5/12,1/4,0) 0.6833.
+  [ROUND 4: every value with some p_i = 0 here is WRONG (isolated-Q bug); see round 4.] BAD: (1/2,0,0) 0.7167; (5/12,5/12,0) 0.7083; (1/2,1/2,0) 0.75; (3/4,1/4,1/4) 0.7083; (5/12,1/4,0) 0.6833.
   L is NOT monotone in p (more overlap shrinks the Q classes).
 - WHERE THE STATIC METHOD STOPS: a pair in the window. With |E_1 ∩ E_2| = x in (5k/12, 2k/3] and E_3 disjoint from E_1 ∪ E_2
   (allowed to the adversary: E_3 only has to avoid E_1 ∩ E_2 plus 2k/3-x more points), the profile (x,0,0) is statically bad (checked at x = 1/2 only; 5/12 is exactly 2/3).
@@ -28,8 +53,22 @@ Extends: research round-2 light-triple lemma, research round-3 idea 1 (FKW windo
 - r = 7 has no light-triple lemma of this kind: with 3 shared rows plus one common row, Hall's condition for I = {1,2,3} reads
   4t - P >= 3k, so at t = 3k/4 it forces P = 0 (pairwise disjoint, trivial).
 
-## Next (round 4)
-1. TOP, concrete: an EXACT one-adaptive-step evaluator for r=9 at t = 2k/3. Use exact_static.py's CP-SAT model with s = 5 rows
+## Next (round 5)
+1. TOP: transitivity of closeness for beta in [5k/9, 7k/12) (partial.md Theorem F, remark (i)). The bad configuration is
+   X~Y~Z with X,Z distant, |X∩Z| <= d (d in (k/6, 2k/9]), |X∩Y∩Z| > 2beta-k. An unbalanced request avoiding X∩Z gives D close to
+   exactly one of X, Z (the traces are disjoint). Then look for a light triple or a 3-distant set built from D, Y and the classes. Success gives
+   window (k/3, 5k/9]. Then attack the window by a lexicographic choice of pair (research round-4 idea 5).
+2. Game searches with slack: repeat adv1/map1 at t = 0.68 (not 2/3) to see which profiles one adaptive row wins with margin.
+   Static rows stall near 0.72 (region.py), so any proof of c_9 < 0.717 must use adaptivity or the global window structure.
+   Round-4 attempts at item 1 (all failed):
+   (a) a D distant from both X and Z costs 2k-2beta-c > t unless c >= d;
+   (b) the balanced D is close to exactly one of X, Z, which gives no contradiction by itself;
+   (c) USEFUL FACT: since no 3 members are pairwise distant, the set C_A of members distant from A is pairwise close for EVERY A,
+       with or without transitivity. So the closing step works as soon as some A has tau(C_A) > ceil(k/3). But tau(N[A]) <= k-beta
+       only, and that gives tau <= k-beta+k/3 = 7k/9 at beta = 5k/9. A better bound on tau(members close to A) would replace transitivity.
+   (d) Three pairwise close members always share a point (2beta > k), so 4 B's are necessary in the closing step.
+## Old Next (round 4)
+1. DONE in round 4 (partly; see above). Was: an EXACT one-adaptive-step evaluator for r=9 at t = 2k/3. Use exact_static.py's CP-SAT model with s = 5 rows
    and atom classes refined by the reply F (in F or not in F). Remaining bad pairs are those with an endpoint in F. The adversary
    places F's k points on non-requested atoms. Run it on the disjoint opening (1/2,1/2,0) and on window pairs (x,0,0) with
    x in (5/12, 2/3]. If one adaptive step plus 5 static rows wins there, Theorem D plus a case split on whether window pairs
