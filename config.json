@@ -1,5 +1,5 @@
 {
-  "workers": 2,
+  "workers": 1,
   "weekly_stop": 0.8,
   "five_hour_stop": 0.8,
   "max_attempts_per_problem": 3,
@@ -51,8 +51,7 @@
   },
   "verifiers": 2,
   "focus": [
-    644,
-    568
+    644
   ],
   "focus_only": true
 }
