@@ -71,7 +71,9 @@ class Pipeline(unittest.TestCase):
             self.assertIn("paper", (swarm.WORK / "901" / "research.md").read_text(encoding="utf-8"))
             swarm.busy.clear()
             self.assertEqual(swarm.take(), 901)  # still a focus problem: no cooldown
-            self.assertEqual(go(901, focus_solver={**FULL, "result": "none", "ideas_left": True}), "no_progress")
+            with open(swarm.WORK / "901" / "research.md", "a", encoding="utf-8") as f:
+                f.write("\n# Research round 2 (now)\n")  # done before a limit cut-off: not redone
+            self.assertEqual(go(901, researcher="crash", focus_solver={**FULL, "result": "none", "ideas_left": True}), "no_progress")
             self.assertEqual(go(901, focus_solver={**FULL, "result": "none", "ideas_left": False}), "no_progress")
             self.assertEqual(swarm.history()[901][-1]["outcome"], "exhausted")
             self.assertEqual(go(902, researcher={**RES, "verdict": "answered_or_claimed"}, focus_solver="crash"), "prior_art")

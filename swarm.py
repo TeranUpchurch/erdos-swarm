@@ -432,14 +432,19 @@ def focus_round(n):
     if r["verdict"] == "UNKNOWN":
         return record(n, "unknown", "could not read " + ", ".join(r["failed_sources"]))
     rounds = sum(x["outcome"] in ("no_progress", "partial", "rejected") for x in history().get(n, []))
-    stage("2/5 research round %d" % (rounds + 1))
-    say("#%d focus round %d: researching the current obstacle and similar problems" % (n, rounds + 1))
-    res = agent("researcher", folder, "Research round %d for Erdős Problem %d. Start with statement.md, notes.md, partial.md and research.md." % (rounds + 1, n))
-    with open(folder / "research.md", "a", encoding="utf-8") as f:
-        f.write("\n\n# Research round %d (%s)\n\n%s" % (rounds + 1, time.strftime("%Y-%m-%d %H:%M"), "\n".join(
-            "## %s\n%s\n" % (k.replace("_", " "), "\n".join("- " + x for x in v) if isinstance(v, list) else v) for k, v in res.items())))
-    if res["verdict"] == "answered_or_claimed":
-        return record(n, "prior_art", "answered_or_claimed: " + "; ".join(res["evidence"][:3]))
+    notes = folder / "research.md"
+    heads = re.findall(r"^# Research round (\d+)", notes.read_text(encoding="utf-8"), re.M) if notes.exists() else []
+    if heads and int(heads[-1]) == rounds + 1:  # this round's research is done; the limit cut off its solver
+        say("#%d focus round %d: research already done, going straight to the solver" % (n, rounds + 1))
+    else:
+        stage("2/5 research round %d" % (rounds + 1))
+        say("#%d focus round %d: researching the current obstacle and similar problems" % (n, rounds + 1))
+        res = agent("researcher", folder, "Research round %d for Erdős Problem %d. Start with statement.md, notes.md, partial.md and research.md." % (rounds + 1, n))
+        with open(notes, "a", encoding="utf-8") as f:
+            f.write("\n\n# Research round %d (%s)\n\n%s" % (rounds + 1, time.strftime("%Y-%m-%d %H:%M"), "\n".join(
+                "## %s\n%s\n" % (k.replace("_", " "), "\n".join("- " + x for x in v) if isinstance(v, list) else v) for k, v in res.items())))
+        if res["verdict"] == "answered_or_claimed":
+            return record(n, "prior_art", "answered_or_claimed: " + "; ".join(res["evidence"][:3]))
     if not wait_for_budget():
         raise KeyboardInterrupt
     old = folder / "proof.md"
