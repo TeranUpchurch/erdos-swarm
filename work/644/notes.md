@@ -1,6 +1,45 @@
 # Notes, problem 644. Proved results are in partial.md.
 
-**PRIORITY FOR THE NEXT ROUND: study `external/INDEX.md`.** It holds the repos of everyone else working on 644, downloaded locally because you have no web access. Above all, Javilop paper.tex Section 5 claims f(k,9) <= 0.7174k by our own skeleton: find the exact step that stops it above 2/3, and see whether our Theorems C, F and G close it. Read these files only; never run their scripts.
+**PRIORITY FOR THE NEXT ROUND: "Next (round 7)" item 1** (certify f(k,9) <= 0.70k + O(1) via one adaptive fourth member).
+DONE in round 6: Javilop paper.tex Section 5 read. His chain = our Theorem G at general t plus static six-row certificates
+(regions I, II); the static certificates are the ONLY thing stopping him at 33/46 (corner (d0,d0,b) has static value ~t there).
+`external/INDEX.md` lists the other repos (untrusted; never run their scripts).
+
+## Round 6 (focus, 2026-12-23): Z-avoiding fourth member (in progress)
+Extends: Javilop Section 5 (read: his 33/46 is limited ONLY by the static six-row certificates, regions I/II; his gap lemma
+and closing step equal our Theorem G at general t, window top 1-2t/3 = 24/46), and the one-adaptive-row searches of rounds 4-5.
+- Static six rows at t = 0.70 FAIL on the region left even with window top 0.52 (r6scan.py): worst (0.518,0.053,0.053) 0.717,
+  (0.454,0.423,0.032) 0.7145. So beating 33/46 needs a fourth member.
+- NEW REQUEST: let G avoid Z = P1 u P2 u P3 (all three pairwise intersections) plus S. Then the 2-covers of E1,E2,E3,G are
+  only P_i x (Q_i cap G), i = 1,2,3 (P_i x P_j pairs miss G). Hand count for (x,eps,eps): 5 rows win for x up to ~0.55 at t = 2/3.
+- Earlier "one adaptive row fails at (0.52,0.01,0.01)" (tune.py) was an artefact of restricted requests AND of the weak
+  12-atom local search in lib.py (it reported 0.77 where an explicit cover gives 0.65; pat4.py). New exact CP-SAT evaluator
+  ex4.py + adv4x.py (worst over maximal reply vertices; value is monotone in G's masses, so maximal vertices suffice
+  for a fixed request; convex for a fixed mask pattern). (0.01,0.01,0.52), request Z + 0.1267 of Q3: worst 0.6417 < 2/3.
+- THE REGION THE PROOF NEEDS (rigorous chain, general t; lam = (2-t)/3, b = 1-2t/3 (Theorem G), h(p) = 1-t/2-p/2).
+  Let p0 = least intersection in W = (t/2, b]. If p0 >= lam: the balanced reply to E1,E2 has traces < p0, hence <= t/2,
+  hence (Step 1 with beta = p0-1) <= 2-t-2p0: region B_res = {p0 in [lam,b], q,r <= min(h(p0), 2-t-2p0)}.
+  If p0 < lam: region C = {p0 in (t/2,lam], q,r in [0,t/2] u [p0,h(p0)]}. NOTE region.py's "cube" version needs the
+  unrestricted B (q,r <= h(p)), which is strictly harder: (0.0731,0.3932,0.5136) and (0.0106,0.3256,0.5024) at t=0.70 are
+  lost there but are NOT in B_res.
+- SCAN AT t = 0.70 (scanR.py, grid vertices of B_res and C; static6 = CP-SAT 6 rows; else search4 request search):
+  EVERY grid point won. Static wins most; adaptive member needed at (eps, y, p) with eps = 0.02, e.g. (0.02,0.02,0.5)
+  [request Z + 0.16 of Q3], (0.02,0.4333,0.4333) [request 0.016,0.342,0.342 of P1,P2,P3: part of Z only], (0.02,0.47,0.36).
+  So f(k,9) <= 0.70k + O(1) looks reachable by: Theorem G at t=0.70 + p0 case split + these certificates. Heuristic only:
+  grid points, not regions; values are CP-SAT feasible solutions (upper bounds), so wins are genuine at those points.
+  Region C (p0 < lam): all 57 grid points won. Region B_res: grid points that search4's narrow search missed were then won
+  by one4.py (broad random requests, unconstrained adversary):
+    (0.02,0.30,0.50)       R = [0.02, 0.2209, 0.2072, 0.0739, 0.0044, 0.1735]   (static 0.7117)
+    (0.1167,0.1167,0.5333) R = [0.1167, 0.1167, 0.2106, 0.0751, 0.0045, 0.1764] (static 0.7167; this corner (d0,d0,b) is what
+                           stops Javilop's static chain at 33/46)
+  Pattern of winning requests at the corners: all of P1,P2 (the small intersections), about 0.21 of P3, 0.075 of Q1, 0.17 of Q3.
+    (0.02,0.2333,0.5333)   R = [0.02, 0.2333, 0.1125, 0.2334, 0.0789, 0.0219]   (static 0.72)
+    (0.1167,0.2333,0.5333) R = [0.0123, 0.2333, 0.3955, 0.0021, 0.0553, 0.0016] (static 0.7183)
+  (0.2333,0.2333,0.5333): static 0.70 with 2 CP-SAT workers (search4 run); 1 worker only found 0.7167, so ex4 static
+  values with num_workers=1 and tl=5 are weak upper bounds: retry before calling a point lost.
+  RESULT: all 41 + 57 grid points of B_res and C at t = 0.70 are won (static or one adaptive member). HEURISTIC: grid only.
+- adv4c.py: the same evaluator with the GLOBAL constraints on G at a minimal window pair (every trace <= d or >= p0; light
+  triples with a distant anchor pair excluded). Not yet needed; it is the fallback if some profile stays lost.
 
 ## Round 5 (focus, 2026-12-23): Theorem G, closing-step slack, adaptive tests on minimal window pairs
 Extends: research round-5 idea 1 (transitivity through X∩Y, from Javilop's preprint), partial.md Theorem F, adv1/tune searches of round 4.
@@ -82,7 +121,20 @@ Extends: research round-2 light-triple lemma, research round-3 idea 1 (FKW windo
 - r = 7 has no light-triple lemma of this kind: with 3 shared rows plus one common row, Hall's condition for I = {1,2,3} reads
   4t - P >= 3k, so at t = 3k/4 it forces P = 0 (pairwise disjoint, trivial).
 
-## Next (round 6)
+## Next (round 7)
+1. TOP: TURN THE t = 0.70 SCAN INTO A PROOF OF f(k,9) <= 0.70k + O(1) (beats Javilop's 33/46 = 0.7174, the best claim).
+   The theory is all in place (round 6 section): Theorem G at t = 0.70, the p0 case split into B_res and C, Theorem C.
+   What is missing is certificates over REGIONS, not grid points:
+   (a) finish the grid: rerun scanR.py B with one4.py-style broad random requests as fallback (search4's 7 Z-type seeds are too narrow);
+       add finer grid points near q or r = 0 (eps = 0.005, 0.01) because of the p_i -> 0 discontinuity;
+   (b) certificates: split the profile region into simplices; per simplex, a request affine in the profile and, for each piece
+       of the joint (profile, reply) polytope, ONE mask pattern checked by LP at all vertices of that piece (fixed pattern =>
+       LP value convex in the masses => vertices suffice). Static simplices: one pattern at the 4 vertices;
+   (c) rounding: fractional cover -> integer cover with O(1) extra load (floor every x_{a,S}; leftover < 31 points per atom; put them on one mask).
+   If the margins at t = 0.70 are too thin for few pieces, prove t = 0.71 first (still < 0.7174).
+2. Then push t down (0.69, 0.68) with the same scan; the global reply constraints of adv4c.py are the next resource.
+
+## Old Next (round 6)
 1. TOP: corner profiles (p0, d0, d0), p0 in (1/2, 13/24], d0 = 4/3-2p0, which are hard for the triple game (0.72 even with 2 adaptive rows).
    Do NOT keep playing the triple game there. Use the global structure: E_1,E_3 and E_2,E_3 meet in exactly about d0, so the Step 1 request on
    the pair (E_1,E_3) returns a member whose traces are about p0, i.e. a NEW window pair at minimal size. Look for a configuration of 4-5
