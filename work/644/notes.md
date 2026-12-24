@@ -1,4 +1,5 @@
 # Notes, problem 644. Proved results are in partial.md.
+**FIRST, READ `REFEREE_r8.md`:** Theorem L (0.71k) has a certificate gap (per-vertex atom skipping in verify8/eng8 `lp`); 9 vertices fail `verify8_strict.py`. Repairing it is the top priority; every certificate must pass verify8_strict.py.
 
 ## Round 8 RESULT: f(k,9) <= 0.71k + O(1) CERTIFIED (partial.md Theorem L). Beats Javilop's claimed 33/46 = 0.7174.
 cert8.py builds 9 certificate trees (cert8_*.pkl); verify8.py (independent re-encoding of all regions and tests, brute-force

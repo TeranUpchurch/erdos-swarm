@@ -325,6 +325,7 @@ adaptive (reply-dependent) row in the r = 9 problem here; it removes the corner 
 It does NOT by itself give a new bound on f(k,9): the remaining profiles of the Theorem-G chain are listed in notes.md.
 
 ## Theorem L (round 8). f(k,9) <= 0.71k + O(1)
+**REFEREE (between rounds 8 and 9): NOT YET PROVED. The hand argument checks out, but the certificate check skips atoms whose partners vanish at a vertex, which breaks the vertex-to-leaf convexity step; 9 vertices fail the correct test. See REFEREE_r8.md and run verify8_strict.py.**
 **Statement.** There is an absolute constant C such that every k-uniform family with property (9,2) has tau <= 71k/100 + C.
 (This is below 33/46 = 0.7174, the best bound claimed elsewhere for r = 9 (Javilop, unreviewed), and below 11/15 (Crick).
 The conjectured value is 2/3, by Theorem A.) The proof is a hand argument (the chain of Theorem G plus two new "reply lemmas")
