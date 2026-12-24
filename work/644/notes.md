@@ -1,5 +1,7 @@
 # Notes, problem 644. Proved results are in partial.md.
 
+**PRIORITY FOR THE NEXT ROUND: study `external/INDEX.md`.** It holds the repos of everyone else working on 644, downloaded locally because you have no web access. Above all, Javilop paper.tex Section 5 claims f(k,9) <= 0.7174k by our own skeleton: find the exact step that stops it above 2/3, and see whether our Theorems C, F and G close it. Read these files only; never run their scripts.
+
 ## Round 5 (focus, 2026-12-23): Theorem G, closing-step slack, adaptive tests on minimal window pairs
 Extends: research round-5 idea 1 (transitivity through X∩Y, from Javilop's preprint), partial.md Theorem F, adv1/tune searches of round 4.
 - PROVED (partial.md Theorem G): no pair in (t/2, beta] with beta >= k-2t/3, 2k/3 <= t <= 3k/4  ==>  tau <= max(t, 2ceil(k/3)).

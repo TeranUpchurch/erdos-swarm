@@ -5,3 +5,5 @@ __pycache__/
 STOP
 state/*
 !state/attempts.jsonl
+work/*/papers/*.pdf
+work/*/external/

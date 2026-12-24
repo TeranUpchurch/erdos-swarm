@@ -22,3 +22,6 @@ Notation: f(r,p,t) here means k-uniform with r = k (the papers use r for uniform
 - **Theorem A** (f >= ceil(k/(nu_p-1)), with nu_p certified for p <= 9): the bound in terms of h is from EFKT 1992. Expressing h through the fractional matching number nu_p of intersecting families, with exact values at p = 8 and 9 (5/7 and 2/3), appears in neither paper. The 1992 paper itself is still unread.
 - **Theorems C, D and F** (r = 9 light triples, forbidden windows) use the FKW 1999 "good triple plus queries" method, carried to p = 9. Neither paper has a p = 9 result.
 - **For the upper bound at p = 9:** follow FKW's 4-case structure. Their Cases 1–3 find a good triple from a pair in a middle range. Case 4 (all pairs > k/2 or < k/8) is handled by a separate argument. Our Theorem F leaves exactly the middle window (k/3, 7k/12], so a 4-case split on that window in FKW style is the natural next step.
+
+## zbMATH review of EFKT 1992 (relayed by the user)
+It determines f(k,p,2) for p <= 6, f(k,t+1,t) and f(k,t+2,t), and proves f(k,p,t) = O(k p^{-1/t}) for fixed t. It mentions no nu_p formula.
