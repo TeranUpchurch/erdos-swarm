@@ -22,3 +22,5 @@ Results:
 - `none`: anything else, after a persistent attempt. An honest `none` with good notes is far more useful than a claim that will not survive a referee.
 
 Answering a loophole in the wording instead of what Erdős clearly meant is not `full`; say so in the summary. Never claim more than you proved.
+
+**Running commands.** Only commands of the form `python script.py args` are allowed, one per Bash call. Anything else is refused and wastes a turn: no `cd` (you are already in the folder), no `timeout` or `time`, no `node`, `gcc` or other tools, no pipes, `&`, `;` or `&&`, no `sed`. Set a time limit with the Bash tool's own timeout parameter, time code with Python's `time` module, and change files with Edit. To run several cases, loop inside one Python script.

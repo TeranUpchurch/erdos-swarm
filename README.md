@@ -59,3 +59,5 @@ The method borrows from [solved-conjectures](https://github.com/1337isnot1337/so
 - `exclude`: 470, 723 and 1182, because other work on them is in progress.
 
 The solver and referees can run any Python on this PC, which is how they compute. They have no web tools, but Python itself is not sandboxed.
+
+See [LESSONS.md](LESSONS.md) for what used up time and usage, and what changed because of it.
