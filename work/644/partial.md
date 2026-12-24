@@ -11,7 +11,8 @@ families of profiles, including the corner that limits Javilop's static 33/46 ch
 f(k,9) <= 0.71k + O(1) (computer-certified, exact independent checker), below every bound claimed elsewhere for r = 9.
 [Round 9: the round-8 certificate has a gap (see the correction after Theorem L). (L2) (round 9) proves the stronger
 f(k,9) <= 0.705k + O(1) with a strictly checked certificate and three new reply lemmas M1, N1, N2, and (L3) the same
-proof gives f(k,9) <= 0.701k + O(1).]
+proof gives f(k,9) <= 0.701k + O(1).] [Round 10: (L4) f(k,9) <= 0.695k + O(1), by raising the light threshold to 0.42k
+(Lemma A, a certified light cube) and a new reply lemma D; not yet refereed.]
 
 Notation: tau(F) is the least size of a set meeting every member of F. F has property (r,2) if any r members are all
 met by some pair {x,y}. f(k,r) is the maximum of tau(F) over k-uniform F with (r,2).
@@ -503,6 +504,79 @@ prof_HH OK 2 (static), M1 OK 3 leaves 56 vertices, N1 OK 2 leaves 70 vertices, N
 Why the method stops near 0.70: at the HH corner (p, q, r) = (t/2, h(t/2), ~0.375) at t = 0.70 the static six-row value is
 exactly 0.70 (CP-SAT with exact masses, N = 400, 800, 1600). So below 0.70 that corner needs a reply lemma. At t = 0.70 itself
 every piece and reply polytope except a neighbourhood of that single point is certified (round 9, notes.md).
+
+## Theorem L4 (round 10). f(k,9) <= 0.695k + O(1)
+**REFEREE (between rounds 10 and 11): CHECKED.** Lemmas A, G', M2, D by hand; verify10.py ALL OK; 11,160 random interior points (sample10.py). See REFEREE_r10.md.
+**Statement.** There is an absolute constant C such that every k-uniform family with property (9,2) has tau <= 139k/200 + C.
+(Not yet refereed. Certificate: `python final10.py 139 200 21 50` builds cert10f_*_139_200_21_50.pkl; `python verify10.py 139 200 21 50`
+prints ALL OK.) The new ingredient: the light threshold t/2 of Theorem C is raised to dl = 21/50 = 0.42 > t/2 = 0.3475 by a
+certified LIGHT CUBE, which removes the HH corner (t/2, h(t/2), .) that stopped Theorem L3; plus a new reply lemma D for piece B
+whose certificate also uses the static cover of a DERIVED triple (E1, E3, G).
+
+Notation: tau0 = 139/200, dl = 21/50, T = ceil(tau0 k) + C0, lam = (2-tau0)/3, b = 1-2tau0/3, h(p) = 1-tau0/2-p/2,
+d(p) = 2-tau0-2p; lengths in units of k; O(1) handled exactly as in Theorem L (rounding of patterns, Hoffman's bound). Suppose
+tau(F) > T. A triple of members is LIGHT if its common intersection is empty and its three pairwise intersections have at most
+dl k points.
+
+**Lemma A (no light triple).** If tau(F) > T then F has no light triple.
+Proof. Suppose not. Among all light triples choose one whose sorted pair sizes (max, median) are lexicographically least; name it
+so that P3 = E1 cap E2 (p), P2 = E1 cap E3 (q), P1 = E2 cap E3 (r), p >= q >= r; profile z = (p, q, r) in the cube
+C_light = {dl >= p >= q >= r >= 0}. The certificate (piece 'light') splits C_light into polytopes, each with one test valid at
+all its vertices: (a) a static 6-row pattern (as in Theorem L Step 4(a)); (b) K1/K2 of Theorem K for some index (tau <= T);
+(c) M1L: test q >= 1-tau0, r <= q+tau0-1. Request P3 u Q1 u {one point of P2} u S2 (P1 in S2 in E2 \ P3, |S2| = T-k+q-1).
+G avoids it; G cap E1 lies in P2 minus a point, so |G cap E1| < q; the triple (E1, E2, G) has empty common part and pair
+sizes p, |G cap E1|, g = |G cap E2|. If g < q, all three are <= p <= dl, so it is light with max p and median < q, contradicting
+the choice. So g >= q, and g <= |Q2 \ S2| = 2-tau0-p-q. This is Lemma M1's state polytope with p <= dl, q <= p (root R_M1L)
+and M1's board. (d) N1L: test r <= p+tau0-1, q >= 1/20. Request P2 u Q1 u {one point of P3} u S3 (P1 in S3 in E3 \ P2,
+|S3| = T-k+p-1). Then |G cap E1| < p; the triple (E1, E3, G) has empty common part (G misses P2) and sizes q, |G cap E1|, g =
+|G cap E3|. If g < p then either q < p (max < p) or q = p (max p, median < q): both contradict the choice. So g >= p:
+Lemma N1's polytope with q <= p <= dl (root R_N1L). (e) N2L: test p+tau0-1 <= r <= p+tau0-1+3/50, q >= 3/10. Same request
+with S3 inside P1; the same argument gives |G cap E3| >= p, i.e. w + n <= 1-p: Lemma N2's board (root R_N2L).
+In each case five rows of size <= T plus E1, E2, E3, G give 9 members with no 2-cover, or the static/K case gives tau <= T.
+Contradiction. QED
+
+**Lemma G' (window).** Theorem G holds with "distant" meaning "meets in at most dl k points": if tau(F) > max(T, 2ceil(k/3)),
+then some two members meet in more than dl k and at most beta = ceil(k - 2T/3) points.
+Proof. The proof of Theorem G uses Theorem C only to exclude triples with empty common part and all pairs distant; Lemma A does
+this for the new meaning of distant. Step 1 needs a <= dl k only for (T-a)/2 <= k-a (true). Steps 2-6 are unchanged
+(they use 3d <= T, 2(beta+1) > k, d <= T/3 < beta, which do not involve the threshold; dl < beta since 0.42 < b = 0.5367). QED
+
+**Chain.** As Theorem L Steps 1-3 with dl in place of T/2: p0 = least intersection size in (dl k, beta]; every pair meets in
+<= dl k (distant) or >= p0 (close) points; distant pairs meet in <= 2k-T-2p0+1 points (Step 2, using Lemma A); the extremal triple
+of Step 3 (q = max trace minimal). Pieces (z = (p,q,r), q >= r): B: p in [max(lam,dl), b], q,r <= dl, q <= d(p);
+LL: p in [dl, lam], q,r <= dl; LH: p in [dl, lam], p <= q <= h(p), r <= dl; HH: p in [dl, lam], p <= r <= q <= h(p).
+(If q is close, p <= q <= h(p) forces p <= lam.) Lemma M1 (extremality) and M2 apply in every piece as before; Lemma N1 and the
+N2-type lemmas (gap rule + Lemma A) in B and LL, with w <= dl or w <= d(p) from Step 2.
+New tests in B (each with its own reply certificate, all strict):
+ - N2b, N2c, N2d: Lemma N2 restricted to bands p+tau0-1 <= r <= p+tau0-1+bn with (p range, q >=, bn) = ([lam, 12/25], 3/10, 3/50),
+   ([47/100, 12/25], 1/5, 1/50), ([12/25, b], 1/5, 1/25). State z = (q,p,r,w,n,T3) with T3 = |G cap E3| (p <= T3 <= 2-tau0-p-q,
+   w+n+T3 <= 1). Leaves may use Lemma N2's 5-row board OR the static 6-row cover / K1/K2 of the derived triple (E1, E3, G),
+   which has empty common part (G misses P2) and pair sizes (q, w, T3) (G cap E1 = W because G misses P2 and Q1).
+ - LEMMA D (new). Test p in [a, b'], q >= c, r >= d', r >= p+tau0-1 for the four boxes (a,b',c,d') = (23/50,49/100,8/25,8/25),
+   (47/100,12/25,1/5,19/100), (9/20,47/100,1/5,1/5), (12/25,27/50,1/5,1/5). Request: all of P2, a set U3 of k-p0-q+1 points of P3,
+   and S3 inside P1 with |S3| = T-k+p0-1 (total T). Let G avoid it; W = G cap P3 (w <= 2p+q-1), K = G cap P1 (k <= r-(tau0+p-1)),
+   g_i = |G cap Q_i|. Then |G cap E1| = w+g1 <= p0-1, so G is distant from E1 (gap) and w+g1 <= d(p) (Step 2). The triple
+   (E1, E3, G) has empty common part and q distant, so by Lemma A G is close to E3: k+g3 >= p. Case c: G close to E2
+   (w+k+g2 >= p); case d: distant (w+k+g2 <= d(p)). Also w+k+g1+g2+g3 <= 1. The live pairs (2-covers of E1,E2,E3 meeting G):
+   P1xP2 needs K; P1xP3 needs K or W; P2xP3 needs W; P1xQ1 needs K or G1; P2xQ2 needs G2 (P2 misses G); P3xQ3 needs W or G3.
+   Board: atoms W, P3\W, K, P1\K, P2, G1, Q1\G1, G2, G3, Q3\G3 with bad pairs (W,K), (W,P1\K), (P3\W,K), (K,P2), (W,P2), (W,G3),
+   (W,Q3\G3), (P3\W,G3), (K,G1), (K,Q1\G1), (P1\K,G1), (P2,G2), and 5 rows; alternatively the derived triple (E1,E3,G) with
+   pair sizes (q, w+g1, k+g3), by a static 6-row pattern or K1/K2. State z = (q,p,r,w,k,g1,g2,g3), 8 dimensions.
+Profile tests used (verify10 output): light {static, M1, N1, N2L}; B {static, N1, N2b, N2c, N2d, D1, D2, D3} (K1p at one leaf of
+an earlier run; not needed now); LL {static, M1, N1, N2L (reply root N2LL: w <= dl)}; LH {static, M1, M2 (band 3/50)}; HH {one
+static pattern}.
+
+**Certificate.** `python verify10.py 139 200 21 50` (independent of the search code: re-encodes every root, test and board; exact
+vertex enumeration by double description with the combinatorial adjacency test (checked against brute force by vtest10.py);
+coverage by complementary splits; strict pattern loads (every atom of positive mass split over its masks, exact row loads <= tau0);
+K-tests with one index for the whole leaf; projection check that every profile cell using a reply lemma satisfies the profile
+constraints of that lemma's root). Output: P_light 10 leaves, P_B 24, P_LL 16, P_LH 4, P_HH 1; reply roots R_M1, R_M1L, R_M2,
+R_N1, R_N1L, R_N2L, R_N2LL, X_N2b, X_N2c, X_N2d, X_D1c, X_D1d, X_D2c, X_D2d, X_D3c, X_D3d all OK (about 7,700 vertex checks).
+ALL OK. QED, given the certificate.
+
+Weakest points: (1) Lemma A's lex-min argument (hand proof above; it is the only new hand step besides Lemma D's derivation);
+(2) the same O(1)/Hoffman bookkeeping as Theorem L; (3) in Lemma D the bounds w+g1 <= d(p) and w+k+g2 <= d(p) drop the
+weaker "<= dl" (a relaxation, so sound).
 
 ## Conjecture (not proved)
 c_r = 1/(nu_r - 1) for every r >= 3. It holds for r <= 6 by the 1992 theorem, and at r = 7 it is Erdős's 3/4.

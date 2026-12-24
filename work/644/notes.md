@@ -1,5 +1,57 @@
 # Notes, problem 644. Proved results are in partial.md.
-**Referee:** Theorem L3 (0.701k) is CHECKED (REFEREE_r9.md). Keep every new certificate strict (verify9 rule) and also test it at random interior points (sample9.py).
+
+## Round 10 RESULT: f(k,9) <= 0.695k + O(1)  (partial.md Theorem L4; REFEREED: CHECKED, see REFEREE_r10.md)
+Run: python final10.py 139 200 21 50 ; python verify10.py 139 200 21 50 (ALL OK) ; python sample10.py 300 <names> (interior
+points, all OK) ; python vtest10.py (DD vertex enumeration = brute force).
+Ingredients: Lemma A (no light triple with threshold dl = 21/50; lex-min (max, median) light triple + M1L/N1L/N2L), Lemma G'
+(Theorem G with the new threshold), pieces B/LL/LH/HH with p >= dl, lemma D (4 boxes, cases c/d) and N2 bands N2b/N2c/N2d in B,
+derived-triple boards (r10b.Multi). The unbounded N2 (p >= 12/25) is NOT certified at 0.695 (fails at (q,p,r) = (0.27,0.48,0.27));
+it was replaced by D3 + N2d.
+REFEREE TODO: Lemma A's lex-min argument; Lemma D's live-pair list (r10b.py spec 'D' = verify10 E10); projection check semantics
+(only profile-only root constraints are checked; the mixed ones are lemma-derived, listed with comments in verify10.rep_root).
+
+## Next (round 11)
+1. TOP: t = 0.69 with dl = 0.42. Profile map (r10c.py 69 100 21 50 ... P_B / P_LL): pockets (a) B corner p = b = 0.54, q,r -> 0:
+   static 0.72 and K1 fails (2b = 1.08 > 3t-1 = 1.07). Extend N1's root to q >= 0 (now q >= 1/20) or use K2 / lemma D-type request
+   there; (b) LL near (lam, 0.355, 0.34) = (0.4367, 0.355, 0.34), static 0.6925: try N2L/N2LL-type and D-type (S3 in P1) at
+   p ~ lam, and M1/N1 with the derived triple (r10b.Multi); (c) LH, HH, light, M1, N1, M2 already won at 0.69 (round 10 runs).
+   Then recertify D boxes / N2 bands at 0.69 (final10.py takes all boxes from r10.DBOX and the NBOX table in final10/verify10:
+   KEEP THE TWO TABLES IN SYNC).
+2. dl is a free parameter: at t = 0.69 try dl = 0.41, 0.43 (light cube must stay won; LL/LH/HH move).
+3. Tooling: use r10c.solve2 (CP-SAT at uncovered vertices; floor t-0.01). lib.py local search is too weak on 8-10 atom boards.
+
+## Round 10 (focus, 2026-12-24): RAISED LIGHT THRESHOLD dl = 0.42 removes the HH corner. (Work log; result above.)
+Extends: research r10 idea 1 (raise the light threshold), Theorems C, G, L3 chain; research r10 idea 3 (derived triples).
+- THEORY (hand-checked this round, to go in partial.md once certified): call a triple LIGHT if empty common part and all three
+  pairs <= dl. CLAIM A: no light triple when tau > T. Proof plan: take a light triple with lexicographically least
+  (max, median) of its pair sizes, p >= q >= r. Tests: static 6 rows, K1/K2 (unconditional), and three reply lemmas that use
+  only the lex-min choice: M1L (= M1's request: |G cap E1| < q, so the new triple (E1,E2,G) forces |G cap E2| >= q, else its
+  median is < q with the same max p), N1L / N2L (N1/N2's request: |G cap E1| < p forces |G cap E3| >= p, by the same
+  argument applied to (E1,E3,G)). Then Theorem G and Theorem L Steps 1-3 go through VERBATIM with "distant" = "<= dl"
+  (Theorem C is used only through Claim A; Step 1 needs a <= dl only for (t-a)/2 <= k-a; Steps 2-6 unchanged; need dl < beta).
+  Pieces become B: p in [max(lam,dl), b], q,r <= min(dl, d(p)); LL: p in [dl, lam], q,r <= dl; LH: q in [p, h(p)], r <= dl;
+  HH: p <= r <= q <= h(p), p >= dl. The HH corner (t/2, h(t/2), .) is GONE (p >= dl = 0.42 > t/2).
+- r10.py (engine eng8, static finder = lib.py local search) at dl = 21/50:
+  t = 0.69: light cube ALL WON (static + N1 + N2(L) + M1); LH, HH WON (HH by one static pattern!), M1, N1, M2 (band 3/50),
+  N1L, N2L, N2LL reply polytopes WON. LL left 6 tiny cells near (0.436, 0.36, 0.34) (p just above lam; static ~0.685-0.69).
+  B: NOT done (pockets near (0.475,0.35,0.34) static 0.699, (0.48,0.27,0.25) 0.695, (0.48,0.0x,0.0x)).
+  t = 0.695: light, LH, HH, LL, M1, N1, M2, N1L, N2L, N2LL ALL WON. Only piece B is open.
+- dl = 0.40 is worse (HH corner moves to (0.40,0.45,0.40) with static ~0.69 at t=0.69); 0.42 is the right size.
+- NEW LEMMA D (piece B, r >= p+t-1): request P2 + (1-p-q, plus one point) of P3 + S3 inside P1 (|S3| = t+p-1). Then
+  |G cap E1| = w + g1 < p (w <= 2p+q-1), so G is distant from E1 (w+g1 <= d(p)); (E1,E3,G) has empty common part (G misses
+  P2) and q distant, so G is close to E3: k + g3 >= p (K = G cap P1). Case c: G close to E2 (w+k+g2 >= p); case d: distant
+  (w+k+g2 <= d(p)). Board (10 atoms W, P3\W, K, P1\K, P2, G1, Q1\G1, G2, G3, Q3\G3; Q2\G is dead): bad pairs listed in
+  r10b.py spec 'D'. PLUS the derived triple (E1,E3,G) (profile (q, w+g1, k+g3)) may be won statically or by K1/K2:
+  r10b.Multi = several boards per state. Certified (r10c.py, both cases) for p in [0.46,0.49], q,r >= 0.32 at t = 0.695.
+- KEY TOOL FINDING: for these 8-10 atom reply boards, lib.py local search gets stuck at ~0.6975 while CP-SAT (farm.cps /
+  r10c.cpsm, min max load, 3 workers) finds 0.68-0.69 in seconds (and proves optimality). r10c.solve2 = solver that asks
+  CP-SAT at the farthest UNCOVERED vertex; it reports "LOST?" with CP-SAT's value and bound.
+- N2 band (r in [p+t-1, p+t-1+3/50]) extends to p in [lam, 12/25] for q >= 3/10 at 0.695 (cert ok); for q >= 1/5 it FAILS
+  truly at (q,p,r) ~ (0.262, 0.464, 0.219), value 0.6975 = CP-SAT lower bound.
+- STATUS of piece B at 0.695 (r10c.py P_B, CP-SAT static finder): leftovers near (0.4777, 0.26, 0.175) [r = p+t-1 exactly:
+  between N1 (r <= p+t-1) and N2 (p >= 12/25)], (0.4733,0.22,0.07) and (0.45,0.34,0.22) (big cells, timeouts).
+
+**Referee:** Theorem L4 (0.695k) is CHECKED (REFEREE_r10.md); L3 too (REFEREE_r9.md). Keep certificates strict and audit them at random interior points (sample10.py).
 
 ## Round 9 RESULT: f(k,9) <= 0.701k + O(1) (partial.md Theorems L2 (0.705), L3 (0.701)), STRICT certificates;
 ## AND a gap found in round 8's certificate (Theorem L's statement survives via L2/L3).
@@ -139,7 +191,9 @@ Extends: research round-7 Lemmas K1/K2 (now partial.md Theorem K) and the round-
    "P_c (small) + all of P_b + t-b-c of P_a" (K2 with x = p0) and with x = q; check by k2red.py-type scans which index wins.
 3. If both pockets close, certify7.py over B, LL, LH, HH at t = 71/100 gives f(k,9) <= 0.71k + O(1) (< 33/46 = 0.7174).
 
-**PRIORITY FOR THE NEXT ROUND: "Next (round 10)" item 1 (top of file). "Next (round 9)" item 1 was DONE in round 9
+**PRIORITY FOR THE NEXT ROUND: "Next (round 11)" item 1 (top of file). Round 10 did NOT need the two-reply lemma R of
+"Next (round 10)" item 1: raising the light threshold removed that corner.
+(Old: "Next (round 10)" item 1. "Next (round 9)" item 1 was DONE in round 9
 (pocket (a) by N2, pocket (b) by M1), giving 0.701.**
 (Old priority: "Next (round 8)" item 1) (lemma K2' in reduced variables, then certify7.py at t = 0.71).
 (Old: "Next (round 7)" item 1, partly done in round 7: Theorem K proved, certifier written, leftover pockets mapped.)

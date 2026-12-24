@@ -1,7 +1,7 @@
 {
  "problem": 644,
  "verdict": "CLEAR",
- "checked_at": "2026-12-24T12:21:37Z",
+ "checked_at": "2026-12-24T14:50:13Z",
  "blocks": [],
  "leads": [
   {
@@ -217,6 +217,12 @@
   {
    "source": "github_prs",
    "level": "lead",
+   "text": "GitHub open: [batch] 7 files: Erdos30.erdos_30.variants.O_one.R1.H1.R2.H2, Erdos644.erdos_644.parts.ii.R1.H1.R1.H2.R1.H1, Green75.green_75.variants.exist (2026-12-24)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/352146"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
    "text": "GitHub open: Shorter proof of Erdos644.erdos_644.parts.ii.R1.H1.R1.H1: simplify the finite case closures (2026-12-18)",
    "url": "https://github.com/lefttosolve2/open-math-agents/pull/312382"
   },
@@ -285,12 +291,6 @@
    "level": "lead",
    "text": "GitHub merged: [batch] 1 files: Erdos644.erdos_644.parts.i.R1.H2.R1.H2 (2026-12-03)",
    "url": "https://github.com/lefttosolve2/open-math-agents/pull/186645"
-  },
-  {
-   "source": "github_prs",
-   "level": "lead",
-   "text": "GitHub merged: Erdos644.erdos_644.parts.ii.R2 (2026-11-30)",
-   "url": "https://github.com/lefttosolve2/open-math-agents/pull/156439"
   },
   {
    "source": "github_repos",
@@ -379,7 +379,7 @@
   {
    "source": "catalogues",
    "level": "lead",
-   "text": "solved-conjectures catalogue: - **Local transversals of uniform hypergraphs (partial).** For each fixed $`r\\ge1`$ the sharp asymptotic is $`(1+o(1))k/p^{1/r}`$ when both $`p`$ and $`k/p^{1/r}`$ tend to infinity. Complete families attain the leading term. The [fixed-seven theorem](results/e",
+   "text": "solved-conjectures catalogue: - **Local transversals of uniform hypergraphs (partial).** For each fixed $`r\\ge1`$ the sharp asymptotic is $`(1+o(1))k/p^{1/r}`$ when both $`p`$ and $`k/p^{1/r}`$ tend to infinity. Complete families attain the leading term. Both statements are [proved in Lean",
    "url": "https://raw.githubusercontent.com/1337isnot1337/solved-conjectures/main/CONTENTS.md"
   },
   {
