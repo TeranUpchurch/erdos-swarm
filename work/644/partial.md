@@ -12,7 +12,9 @@ f(k,9) <= 0.71k + O(1) (computer-certified, exact independent checker), below ev
 [Round 9: the round-8 certificate has a gap (see the correction after Theorem L). (L2) (round 9) proves the stronger
 f(k,9) <= 0.705k + O(1) with a strictly checked certificate and three new reply lemmas M1, N1, N2, and (L3) the same
 proof gives f(k,9) <= 0.701k + O(1).] [Round 10: (L4) f(k,9) <= 0.695k + O(1), by raising the light threshold to 0.42k
-(Lemma A, a certified light cube) and a new reply lemma D; not yet refereed.]
+(Lemma A, a certified light cube) and a new reply lemma D; not yet refereed.] [Round 12: (L5) 0.6925k, refereed.]
+[Round 14: (B+) an anchored version of Theorem B: tau <= (n+k)/4 + 9 for (9,2)-families on n vertices (also r = 7: (2n+k)/6 + 7,
+r = 8: (3n+2k)/10 + 8), tight at n = nu_r k/(nu_r - 1) and with smaller slope than Theorem B; not yet refereed.]
 
 Notation: tau(F) is the least size of a set meeting every member of F. F has property (r,2) if any r members are all
 met by some pair {x,y}. f(k,r) is the maximum of tau(F) over k-uniform F with (r,2).
@@ -638,6 +640,75 @@ Weakest points: Lemma U's case list (hand proof above); the O(1)/Hoffman bookkee
 
 Why the method stops near 0.69: on the line q = r = d(p), p in [0.45,0.47], the replies are rigid and reproduce the profile; static values
 (CP-SAT, N = 1000, upper bounds) are 0.692 there at t = 0.6925 and 0.691-0.693 at t = 0.69 (see notes.md, round 12).
+
+## Theorem B+ (round 14). Anchored vertex bound for r = 7, 8, 9
+**Statement.** Let F be a k-uniform family with property (r,2) and at least r members, and let n = |V| where V is the union of
+the members. Then
+ - r = 7: tau(F) <= (n-k)/3 + k/2 + 7 = (2n+k)/6 + 7;
+ - r = 8: tau(F) <= 3(n-k)/10 + k/2 + 8 = (3n+2k)/10 + 8   (for n <= 6k);
+ - r = 9: tau(F) <= (n-k)/4 + k/2 + 9 = (n+k)/4 + 9.
+At n = nu_r k/(nu_r - 1) (= 7k/4, 12k/7, 5k/3) these equal k/(nu_r - 1) = 3k/4, 5k/7, 2k/3, the value of the complete family
+(Theorem A), so they are tight there up to O(1). For larger n they are strictly better than Theorem B (slopes 1/3, 3/10, 1/4
+against 1/nu_r = 3/7, 5/12, 2/5). Consequence: a (7,2)-family with tau >= (3/4+eps)k needs n >= (7/4+3 eps)k - O(1) vertices
+(Theorem B gave 7/4 + 7eps/3); a (9,2)-family with tau >= (2/3+eps)k needs n >= (5/3+4 eps)k - O(1) (Theorem B: 5/3 + 5eps/2).
+For example a (9,2)-family with tau > 0.69k + 9 has more than 1.76k vertices.
+
+**Proof.** Fix any member E0 and put A = V \ E0 (|A| = n-k), B = E0 (|B| = k). Rows are indexed 1..r-1. We split A into parts
+A_S and B into parts B_S, where S runs over given "masks" (subsets of the row indices), and let row R_j be the union of all
+parts whose mask contains j. Suppose tau(F) > max_j |R_j|. Then for each j some member E_j avoids R_j. Consider the r members
+E0, E1, ..., E_{r-1} (if some coincide, add further members of F to have r distinct ones; this cannot create a 2-cover).
+For a point x let M(x) = {i : x not in E_i}. A point of A_S lies outside E0 and inside every R_j (j in S), so M(x) contains
+{0} u S. A point of B_S lies inside every R_j (j in S), so M(x) contains S. By the Observation (after the Definition), the r
+members have no 2-cover as soon as these lower bounds are pairwise intersecting, i.e. as soon as
+ (i) any two B-masks intersect, and (ii) every A-mask meets every B-mask   (two A-points share 0).
+That contradicts (r,2), so tau(F) <= max_j |R_j|. Part sizes: split A and B into parts whose sizes are the targets below
+rounded up or down (possible since the targets of A sum to n-k and those of B to k), so each part exceeds its target by less
+than 1; a row is a union of some of the parts and there are at most 8 parts in each case below, so every row exceeds its
+target load by less than 8 <= r.
+ - r = 7 (rows 1..6). A-masks {1,2}, {3,4}, {5,6}, each with 1/3 of A. B-masks {1,3,5}, {2,4,5}, {2,3,6}, {1,4,6}, each with
+   1/4 of B. (i): the six intersections are {5}, {3}, {1}, {2}, {4}, {6}. (ii): each B-mask takes one row from each A-pair.
+   Each row lies in one A-mask and in exactly two B-masks, so every row has load (n-k)/3 + 2k/4.
+ - r = 9 (rows 1..8). A-masks {2,4}, {1,6}, {5,7}, {3,8}, each with 1/4 of A. B-masks {1,2,3,7}, {3,4,6,7}, {1,4,5,8},
+   {2,5,6,8}, each with 1/4 of B. (i): intersections {3,7}, {1}, {2}, {4}, {6}, {5,8}. (ii): each B-mask contains one row of
+   each A-pair (e.g. {1,2,3,7} contains 2, 1, 7, 3). Each row lies in one A-mask and two B-masks: load (n-k)/4 + 2k/4.
+ - r = 8 (rows 1..7). Put x = (n-k)/(5k) (so x <= 1 iff n <= 6k). A-masks {1,2} and {2,6} with x k each, {4,5} and {3,7} with
+   (3x/2) k each (total (5x)k = n-k). B-masks {2,3,4} and {2,5,7} with (1/4 - x/4) k each, {1,3,5,6} and {1,4,6,7} with
+   (1/4 + x/4) k each (total k). (i): {2,3,4} n {1,3,5,6} = {3}, n {2,5,7} = {2}, n {1,4,6,7} = {4}; {1,3,5,6} n {2,5,7} = {5},
+   n {1,4,6,7} = {1,6}; {2,5,7} n {1,4,6,7} = {7}. (ii): {1,2} meets them in 2,1,2,1; {2,6} in 2,6,2,6; {4,5} in 4,5,5,4;
+   {3,7} in 3,3,7,7. Loads (in units of k): row 1: x + 2(1/4+x/4) = 1/2 + 3x/2; row 2: 2x + 2(1/4-x/4) = 1/2 + 3x/2;
+   rows 3, 4, 5, 7: 3x/2 + (1/4-x/4) + (1/4+x/4) = 1/2 + 3x/2; row 6: x + 2(1/4+x/4) = 1/2 + 3x/2. So every row has load
+   k/2 + 3(n-k)/10.  QED
+(`python chkbplus14.py` re-checks (i), (ii), the masses and all row loads in exact rational arithmetic at 200 values of n.)
+(The masks were found by CP-SAT, `bplus14.py r N tl n...` (uses `conf14.completion`); CP-SAT reports these values as the
+best it finds for this one-anchor scheme at every n tried, e.g. r = 9: 0.68 at n = 1.72, 0.6875 at 1.745 (grid 1/400), 0.70
+at 1.8, 0.725 at 1.9, 0.75 at 2.0; so the formulas are probably optimal for one anchor, but that is not claimed.)
+Remark. Outside a set U: if E0 is inside U and the rows are built on U only, a point x outside U is harmless unless it lies
+in all E_j, j in S, for some B-mask S (x outside E0 gives 0 in M(x); A-patterns contain 0; so only B-patterns can fail).
+This is why the scheme is not a bound for general families: replies may share points outside U.
+
+## Lemma Abs (round 14, a tool; not yet used in a theorem). Two anchors with absorption (r = 9)
+**Statement.** There is a constant C such that the following holds. Let F be k-uniform with property (9,2), T = 0.69k + C, and
+let E1, E2 be members with |E1 n E2| = 0.455k (up to O(1)). Split E1 n E2, E1 \ E2, E2 \ E1 into parts with the masks (subsets of
+the row indices 2..8) and sizes (units of k):
+ E1 n E2: {3,5,6,7} 0.135, {2,3,4,8} 0.3175, {2,3,4,5,8} 0.0025;
+ E1 \ E2: {2,5,7} 0.18, {4,6,7} 0.17, {3,5,6,7} 0.015, {3,4,6,8} 0.01, {5,6,8} 0.17;
+ E2 \ E1: {4,5} 0.18, {2,6} 0.1825, {7,8} 0.1825,
+and let R_j be the union of the parts whose mask contains j. Then |R_j| <= 0.6825k + 8 for every j and |R_3| <= 0.48k + 8.
+If tau(F) > T, let E_j (j = 2,4,5,6,7,8) be members avoiding R_j and X = ((E_5 n E_6 n E_7) u (E_2 n E_4 n E_8)) \ (E1 u E2).
+Then |X| > T - |R_3| >= 0.21k + C - 8.
+**Proof.** If |R_3 u X| <= T, some member E_3 avoids R_3 u X. Take the 9 members E1, E2, E_2, ..., E_8 and M(x) = {members not
+containing x}. A point of E1 n E2 with mask S has M(x) containing S; of E1 \ E2: S u {E2}; of E2 \ E1: S u {E1}. These lower
+bounds are pairwise intersecting (checked exactly by `chkabs14.py`: any two masks of E1 n E2 meet, every mask of E1 n E2 meets every
+other mask, every mask of E1 \ E2 meets every mask of E2 \ E1; a point of E1 \ E2 and one of E2 \ E1 need a common row since {E2}, {E1}
+are disjoint). A point x outside E1 u E2 has M(x) containing {E1, E2}, so it meets the patterns of E1 \ E2, E2 \ E1 and of other
+outside points; against a point of E1 n E2 with mask S: if x is in X then x is in R_3 u X, so x is not in E_3 and 3 lies in M(x) and
+in S (3 is in every mask of E1 n E2); if x is not in X, then x misses one of E_5, E_6, E_7 (which handles S = {3,5,6,7}) and one of
+E_2, E_4, E_8 (which handles {2,3,4,8} and {2,3,4,5,8}). So the nine members have no 2-cover, contradicting (9,2). QED
+(Row loads, exact: rows 2, 5, 6, 7, 8: 0.6825; rows 3 (without X), 4: 0.48, 0.68. Part sizes rounded as in Theorem B+.)
+**Meaning.** For ANY two members meeting in 0.455k (no gap rule, no E3, no extremality), tau > 0.69k forces three replies to known
+requests (E_5, E_6, E_7, or E_2, E_4, E_8) to share more than about 0.21k points outside E1 u E2. The unconstrained adversary can do
+this, so the lemma alone proves nothing; it reduces the problem to this "shared outside core" configuration (see notes.md, Next).
+With absorbed mass 0.25 (two absorbing rows 3 and 5, cores of two replies) a plan with value 0.6875 exists (notes.md, two14.py).
 
 ## Conjecture (not proved)
 c_r = 1/(nu_r - 1) for every r >= 3. It holds for r <= 6 by the 1992 theorem, and at r = 7 it is Erdős's 3/4.

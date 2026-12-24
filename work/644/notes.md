@@ -1,5 +1,58 @@
 # Notes, problem 644. Proved results are in partial.md.
 
+## Round 14 (focus, 2026-12-24, 13:02-15:32): TWO-REPLY BOARD ON THE LINE (work log, in progress)
+Extends: notes round-13 Next 1 (two-reply board), research r13 idea 1 (Javilop second request containing G's traces).
+- tw14.py: G = reply to R11_0_1 (rigid: G contains P1, T1 = d). NOTE g1 = |G n Q1| >= 0.09 there (P2 minus U has only 0.31).
+  Javilop-type G' (request P1 u (G n Q1) u rest of G n P2 / P3): 4-row boards 0.72-0.78. Bad first reply.
+- tw14b.py: G = WORST F3_2/3 state at (0.455,0.399,0.398), t = 0.69: (u_P1,u_P2,u_Q1,u_Q2,u_Q3) = (0.11,0.321,0.146,0.088,0.203)
+  (g13.py V=1 output; G-only main board 0.6925 by CP-SAT).  G' request = all of P1 + all of Q1 (inside G) + 0.146 of P3 (total 0.69).
+  Cases by close/distant of (T1',T2',T3',|G n G'|) + Lemma A on (E_i,E_j,G'), (E_i,G,G') + sum rule; boards: 4-row main board on 24 atoms,
+  G'-alone 5-row board, derived triple (E2,E3,G') (G' misses P1).  Sampled vertices (heuristic): worst 0.6925 (cccc), 0.7025 (ccdc),
+  0.6975 (cdcc), the other 7 labels <= 0.69.  Variant with 0.146 of G n P2 instead of P3: worse (0.70 in two labels).
+  CAVEAT (cpd): its argument t is the UPPER bound of the load variable and floor is measured from it: value >= t - floor. Use floor >= 0.2.
+- tw14s.py (local search over the 12 request amounts, 2 s CP-SAT, 3 samples per label; tw14e.py = evaluate one request, prints states):
+  plateau at 0.695 (60 iterations).  Best found: P1 all, P2nG 0.07, P3 0.136, Q1 0.046, Q2\G 0.02, Q3nG 0.02 (it makes T2' <= 0.446 < p0, so
+  G' is forced distant from E2).  Longer check (tl 6-8 s, 6 samples): worst 0.7025 in label cdcc.  So NO WIN at the worst G state.
+- WHY (main finding of round 14): the worst G' is a NEAR-CLONE INSIDE E1 u G: G' = P2 (0.33) + all free P3 (0.32) + (Q1 n G) + (Q3 n G) +
+  0.07 of G's outside part, i.e. G' is contained in E1 u G, trace on E1 = 0.75.  A confined reply always exists: |U* \ R| = |E1uE2uE3uG| - t
+  = 1.877 - 0.69 > 1.  Outside points are dead on every board, so the adversary prefers replies inside the current union U*.  The barrier
+  is a CONFINED, CLONING adversary: the family it reveals lives on ~1.75-1.88k points, where only Theorem B-type (static: 0.4|U*|) or
+  genuinely adaptive arguments apply.  No request can exclude confined replies; only structural rules (gap, Lemma A, sum rule) cut them.
+- IDENTITY on the line: the gap width p0 - d(p0) = 3p0 + t - 2 equals the confined slack |U| - t - 1 (U = E1 u E2 u E3): a reply
+  inside U is U \ R minus exactly the gap width.  (Both come from Step 2 being tight.)
+- CONFINED GAME (conf14.py; adversary = all k-subsets of U, |U| = n; completion = static CP-SAT plan for the remaining rows, ignoring
+  future extras, which is valid since extras only help): at n = 1.745 the completion after ONE free anchor is already 0.69 (< Theorem B
+  0.698), and with a greedy adversary the adaptive play reaches 0.685 and stays there.  So the confined adversary alone is NOT a barrier
+  at 0.69; the line's barrier comes from replies using points outside U (the 3-anchor board is the only scheme where outside points are
+  harmless, and with E1,E2,E3 fixed the static U-board is 0.691 > 0.686).
+- NEW PROVED RESULT (partial.md Theorem B+, checked by chkbplus14.py): one anchor E0, A = V \ E0, B = E0, explicit masks:
+  tau <= (n+k)/4 + 9 (r = 9), (2n+k)/6 + 7 (r = 7), (3n+2k)/10 + 8 (r = 8).  Tight at n = nu k/(nu-1); slopes 1/4, 1/3, 3/10 instead
+  of 1/nu.  E.g. a (9,2)-family with tau > 0.69k + 9 has n > 1.76k.  (bplus14.py finds the masks; values match the formulas at all n tried.)
+  Remark (partial.md): with rows on U only, an outside point is harmful only if it lies in all 4 replies of one B-mask.
+- NEW ARCHITECTURE (most promising lead of round 14): TWO ANCHORS + ABSORPTION.  Anchors E1, E2 with |E1 n E2| = s (P3), 7 rows on
+  E1 u E2 only.  Patterns: P3-points get a mask S (rows), E1\E2 points {E2} u mask, E2\E1 points {E1} u mask.  A point x OUTSIDE E1 u E2
+  has M(x) containing {E1, E2}, so it meets every pattern except P3-patterns; it is harmful only if x lies in E_j for ALL j in some
+  P3-mask S.  two14.py (static CP-SAT; atom 'rest' = absorbed outside mass, its masks must meet every P3-mask):
+    s = 0.455, rest 0   : 0.635   (!)  ; s = 0.455, rest 0.2 : 0.6825 (P3-masks {2,4,5,6}, {4,6,7,8}; rest-mask {4}).
+  ADAPTIVE ABSORPTION: request rows 2,3,5,6,7,8 first, then row 4 last with R_4 += X, X = outside points lying in E_2 n E_5 n E_6 or in
+  E_6 n E_7 n E_8.  Every non-absorbed outside point misses some E_j of each P3-mask; absorbed ones miss E_4 (4 is in every P3-mask).
+  So with the rest-0.2 plan: tau <= 0.69 UNLESS three early replies share > 0.2 points outside E1 u E2.  This uses NO structure
+  (any two members meeting in 0.455k), so it is a general lemma: "2-anchor absorption".  The open step: kill a large SHARED OUTSIDE
+  CORE W (|W| > 0.2, inside 3 replies to known rows).  Ideas: gap rule / Lemma A on pairs/triples of core-sharing replies; re-anchor on
+  a core-sharing pair; include W in later rows (it is now known) and iterate; choose plans whose P3-masks are bigger (4-wise cores).
+- abs14.py (largest absorbable outside mass sig with static value <= 0.69, t = 0.69):
+    s = 0.42: sig 0.2 -> 0.695 NO.   s = 0.455: sig 0.2 ok (0.6825), 0.25 ok (0.6875), 0.3 NO (0.695).
+    s = 0.50: 0.25 ok (0.69), 0.3 NO.   s = 0.54: 0.3 ok (0.69).   So larger anchor intersections absorb more.
+  Plan at s = 0.455, sig = 0.25 (two14.py 400 30 1.795 0.455; rows 2..8; value 0.6875):
+    P3 = E1nE2: {2,3,5,6} 0.205, {3,4,5,8} 0.25;  E1\E2: {2,3,6} 0.04, {2,4,7} 0.2525, {6,7,8} 0.2525;
+    E2\E1: {4,6} 0.1825, {3,7} 0.1775, {2,8} 0.1825 (+ tiny);  absorbed outside: {5} 0.2325, {3} 0.01 (+ tiny).
+  Adaptive use: request rows 2,4,6,7,8, then 3 and 5 with X = ((E_2 n E_6) u (E_4 n E_8)) \ (E1 u E2) added (mostly to R_5).
+  => tau <= 0.69k + O(1) unless two early replies (2,6) or (4,8) share about 0.25k points outside E1 u E2.  NOT CERTIFIED (grid 1/400
+  CP-SAT plan, not re-verified exactly; trivial to verify: fixed masks -> exact LP).
+- Two anchors with arbitrary s (two14.py n = 2.0): s = 0 gives 0.78 (worse than B+), s in [0.2,0.6] 0.715-0.735 (better than B+ 0.75):
+  a second anchor helps only if the overlap is not small, and the adversary controls the overlap.
+- Adaptive confined game at n = 1.7 (conf14.py): B+ 0.675, adaptivity gives nothing (0.68 with grid noise).
+
 ## Round 13 (focus, 2026-12-24, third session): SUM RULE + CHAINING THROUGH GAP-RULE "C-BOXES" (work log)
 Extends: research r12 ideas 1-2 (sum rule, rigid request R), notes round-12 Next item 1 (chained replies), Theorem L5 (g12 engine).
 - g13.py = g12 + SUM RULE (both-distant replies missing P3 have T1+T2 >= q+r) + rigid requests R<h><f>_mu_nu + piece 'C' (casesC).
@@ -36,6 +89,24 @@ Extends: research r12 ideas 1-2 (sum rule, rigid request R), notes round-12 Next
 - Caveat: "circular" is shown for the request families tried (F, D, R, X, T, TE, E, T2), not proved for all requests.
 - Tools added: g13.py (sum rule; C piece; R and X requests; FAKE/FZ/FY; SC), c13.py (C-cell certifier, clib_<t>.pkl), cmap13.py, xs13.py,
   val13.py (long CP-SAT on one reply state), cl13.py (list clib).
+
+## Next (round 15)
+1. TOP: TWO ANCHORS + ABSORPTION (round 14 above).  Everything is reduced to the SHARED OUTSIDE CORE case: replies to known rows
+   R_2, R_6 (or R_4, R_8) inside E1 u E2 share > ~0.25k points outside E1 u E2.  Concrete steps:
+   (a) verify the s = 0.455 plan exactly (fixed masks, exact LP) and find the s-interval where it works (s = p0 is in [0.445,0.47]
+       on the line, but the lemma is general: ANY pair of members meeting in about 0.455k-0.54k; Lemma G' always gives a pair with
+       intersection in (dl, beta] = (0.42, 0.54]; s = 0.42 fails, so the low end needs the gap rule / p0-minimality);
+   (b) find plans whose P3-masks need 3- or 4-wise cores (masks of size 5-6 with 2 absorbing rows), so the adversary must put a common
+       core into 3-4 replies;
+   (c) attack the core: the core-sharing replies E_a, E_b meet in >= 0.25 + (their overlap inside E1 u E2); choose R_a, R_b so that
+       either (E1,E_a,E_b) has empty common part (R_a u R_b contains E1) -> Lemma A forces a large pair, or the pair (E_a,E_b) is a new
+       window pair -> re-anchor on it; or re-plan the absorbing rows by CP-SAT with the core as a known atom (it lies in E_a, E_b);
+   (d) game check: adversary "all early replies contain the same core W, otherwise inside E1 u E2"; re-plan the last rows with the
+       actual atoms; find the largest w the player survives.  If that is >= the forced core size, the scheme closes.
+   If (a)-(d) work at t = 0.69 this would bypass the whole rigid line (it does not use E3 at all).
+2. Old: TWO-REPLY BOARD on the line (round 14 found it plateaus at 0.695-0.70 at the worst F3_2/3 state, the worst G' being a
+   near-clone of E1 inside E1 u G).  Low priority now.
+3. Old round-14 list below.
 
 ## Next (round 14)
 1. TOP: TWO-REPLY BOARD on the line (research r12 idea 5).  Under the sum rule, request R11_0_1 (all P3; 1-2p of P2; all of Q2 (= t+p-1 on the
