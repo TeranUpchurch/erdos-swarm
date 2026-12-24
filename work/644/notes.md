@@ -1,5 +1,7 @@
 # Notes, problem 644. Proved results are in partial.md.
 
+**Referee:** Theorem L5 (0.6925k) is CHECKED (REFEREE_L5.md; sample11.py draws reply/member states from the definitions). L4, L3 too.
+
 ## Round 12 (focus, 2026-12-24, second session of the day): GAP-RULE REPLIES FOR ARBITRARY REQUESTS (work log)
 Extends: the unfinished round 11 below (c11.py engine, cells11.py, verify11.py) and Theorem L4's gap rule + Lemma A.
 - g12.py: one reply G to ANY request (affine amounts of the six atoms P_i, Q_i, possibly "one more point" forcing |G n E_i| < p0); case split

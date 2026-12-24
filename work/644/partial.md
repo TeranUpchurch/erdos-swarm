@@ -580,7 +580,7 @@ weaker "<= dl" (a relaxation, so sound).
 
 ## Theorem L5 (round 12). f(k,9) <= 0.6925k + O(1)
 **Statement.** There is an absolute constant C such that every k-uniform family with property (9,2) has tau <= 277k/400 + C.
-(Not yet refereed. Certificate checks: see the end of this section.)
+**REFEREE (between rounds 11 and 12): CHECKED.** K1+, Lemmas T and U by hand; verify11.py CHECKED; verify12.py parts 0 and 1 OK; 18,881 random reply/member states drawn from the definitions pass (sample11.py, worst load 0.69239). See REFEREE_L5.md.
 
 Notation: tau0 = t = 277/400, dl = 21/50, T = ceil(t k) + C0, lam = (2-t)/3, b = 1-2t/3, d(p) = 2-t-2p; lengths in units of k; O(1)
 terms are handled as in Theorem L (pattern rounding, Hoffman's bound, C0 large). The chain (Lemma A, Lemma G', the least window size p = p0,
