@@ -1,4 +1,6 @@
-# Notes, problem 644 (attempt 1). Proved results are in partial.md.
+# Notes, problem 644. Proved results are in partial.md.
+
+## Round 2 (focus): r = 12 = q^2+q via AG(2,3), and the online game (IN PROGRESS, see bottom section "Round 2 details")
 
 ## Main finding
 nu_r := max fractional matching number of an INTERSECTING family of nonempty subsets of [r].
