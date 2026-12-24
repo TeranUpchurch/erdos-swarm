@@ -1,5 +1,18 @@
 # Notes, problem 644. Proved results are in partial.md.
 
+## Round 11 (focus, 2026-12-24): THE DOUBLE-CUT REPLY ("LEMMA T"), target t = 0.685 (work log)
+Extends: research r11 (K1+, K2+), Theorem L4 chain, the reply-lemma method of rounds 8-10.
+- K1+ / K2+ (research r11) re-derived by hand and checked by kplus.py (exact, extreme + random states): correct. In map11.Kforms.
+- KEY FINDING: requests that avoid about t/3 of EACH pairwise intersection P1, P2, P3 (T), or an affine variant (E: leave equal
+  remainders; TE: the mean; T2: all of P1 and (t-r)/2 of P2, P3), win almost every profile with p <= 0.5 using ONLY |G| = k:
+  no gap rule, no extremality, no light triples. So these wins are UNCONDITIONAL for any triple with empty common part.
+  Rounds 4-10 missed this: earlier searches used weak pattern finders that reported 0.69-0.70 where the optimum is 0.67.
+- WLOG |G| = 1 inside E1 u E2 u E3 (extending G only enlarges the set of live pairs on the main board). This saves one
+  dimension. WARNING: that reduction is NOT valid for the derived-triple board (E_i,E_j,G) nor for the gap rule: do not mix them.
+- Tools: win11.py (does a request win at a point), srch11.py (descending request search), fails11.py, umap11.py / pmap11.py (maps),
+  c11.py (new certifier: exact polytopes, vectorised, 8-dim reply polytopes in seconds), cells11.py (profile cells x requests).
+- At t = 0.68 one reply FAILS truly near (0.5111,0.252,0.252): CP-SAT proves main-board values 0.685 / 0.69 for D, bal13, bal23, T.
+
 ## Round 10 RESULT: f(k,9) <= 0.695k + O(1)  (partial.md Theorem L4; REFEREED: CHECKED, see REFEREE_r10.md)
 Run: python final10.py 139 200 21 50 ; python verify10.py 139 200 21 50 (ALL OK) ; python sample10.py 300 <names> (interior
 points, all OK) ; python vtest10.py (DD vertex enumeration = brute force).
