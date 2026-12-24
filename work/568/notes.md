@@ -1,5 +1,12 @@
 # Notes on 568
 
+## Round 2 (2026-12-23): incomplete
+- `partial.md` is known material (Bradač–Gishboliner–Sudakov, Balister–Schelp–Simonovits); now labelled so.
+- New work was done this round, but its write-up was stopped by a safety classifier partway through and is
+  not on disk. No new theorem is recorded, so treat nothing from this round as proved.
+- `check2.py` ran and passed. It only sanity-checks small finite statements and is not a proof. Its
+  docstring refers to lemma and theorem numbers that do not exist in `partial.md`.
+
 ## Attempt 1
 **Proved (partial.md):** vertex gluing costs a constant: R(G1·G2,H) <= (2ab+1)R(G1,H)+R(G2,H).
 So 568 reduces to 2-connected G. Novelty not checked (offline); look in EFRS 1993 first.

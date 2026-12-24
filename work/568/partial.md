@@ -1,4 +1,8 @@
-# Problem 568: reduction to 2-connected G (partial result)
+# Problem 568: reduction to 2-connected G (known result, kept for reference)
+
+**Status.** Problem 568 is open. Theorems 1–3 and Corollaries 4–5 are correct but **not new**: `research.md`
+reports that vertex gluing and the reduction to blocks are in Bradač–Gishboliner–Sudakov (arXiv 2202.10388,
+Lemma 5.3 and Corollary 5) and are listed as earlier results by Balister–Schelp–Simonovits.
 
 **Conventions.** Graphs are finite and simple. R(G,H) is the least N such that every graph Γ on N
 vertices contains G or has complement containing H; "contains" means as a not necessarily induced
@@ -79,8 +83,7 @@ Problem 568 itself is **open**. Nothing here handles a 2-connected G that is not
 size-linear, so no 2-connected case is newly settled.
 
 ## Novelty caveat
-The argument is short and elementary. I worked offline and could not check whether vertex gluing already
-appears in the literature, in particular in the 1993 EFRS paper. `prior_art.md` does not mention it.
+Settled in round 2: this is known (see Status above). Do not present it as new progress.
 
 ## Computation
 None is used in the proof. `check.py` checks the rich/poor decomposition on random G-free graphs with 13
