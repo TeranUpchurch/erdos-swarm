@@ -1,4 +1,5 @@
 # Notes, problem 644. Proved results are in partial.md.
+**Referee:** Theorem L3 (0.701k) is CHECKED (REFEREE_r9.md). Keep every new certificate strict (verify9 rule) and also test it at random interior points (sample9.py).
 
 ## Round 9 RESULT: f(k,9) <= 0.701k + O(1) (partial.md Theorems L2 (0.705), L3 (0.701)), STRICT certificates;
 ## AND a gap found in round 8's certificate (Theorem L's statement survives via L2/L3).
