@@ -232,6 +232,9 @@ def publish(message):
     with lock:
         write(ROOT / "RESULTS.md", results_page())
         files = ["RESULTS.md", *(["state/attempts.jsonl"] if LOG.exists() else []), *publishable()]
+        ignored = subprocess.run(["git", "check-ignore", "--stdin", "-z"], cwd=ROOT, input="\0".join(files).encode("utf-8"),
+                                 capture_output=True, timeout=120).stdout.decode("utf-8", "replace").split("\0")
+        files = [f for f in files if f not in set(ignored)]  # e.g. downloaded repos under work/*/external
         for i in range(0, len(files), 100):
             git("add", "--", *files[i:i + 100])
         if git("diff", "--cached", "--name-only").strip():
