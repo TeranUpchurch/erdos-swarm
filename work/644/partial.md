@@ -9,6 +9,9 @@ between k/3 and 7k/12 (at the cost of +1). (G) (round 5) shrinks it to between k
 for every target t in [2k/3, 3k/4]. (K) (round 7) handles heavy triples with one reply-dependent member (two explicit
 families of profiles, including the corner that limits Javilop's static 33/46 chain). (L) (round 8) proves
 f(k,9) <= 0.71k + O(1) (computer-certified, exact independent checker), below every bound claimed elsewhere for r = 9.
+[Round 9: the round-8 certificate has a gap (see the correction after Theorem L). (L2) (round 9) proves the stronger
+f(k,9) <= 0.705k + O(1) with a strictly checked certificate and three new reply lemmas M1, N1, N2, and (L3) the same
+proof gives f(k,9) <= 0.701k + O(1).]
 
 Notation: tau(F) is the least size of a set meeting every member of F. F has property (r,2) if any r members are all
 met by some pair {x,y}. f(k,r) is the maximum of tau(F) over k-uniform F with (r,2).
@@ -325,7 +328,7 @@ adaptive (reply-dependent) row in the r = 9 problem here; it removes the corner 
 It does NOT by itself give a new bound on f(k,9): the remaining profiles of the Theorem-G chain are listed in notes.md.
 
 ## Theorem L (round 8). f(k,9) <= 0.71k + O(1)
-**REFEREE (between rounds 8 and 9): NOT YET PROVED. The hand argument checks out, but the certificate check skips atoms whose partners vanish at a vertex, which breaks the vertex-to-leaf convexity step; 9 vertices fail the correct test. See REFEREE_r8.md and run verify8_strict.py.**
+**REFEREE (between rounds 8 and 9): NOT PROVED AS WRITTEN (now implied by Theorem L3, which is checked). The hand argument checks out, but the certificate check skips atoms whose partners vanish at a vertex, which breaks the vertex-to-leaf convexity step; 9 vertices fail the correct test. See REFEREE_r8.md and run verify8_strict.py.**
 **Statement.** There is an absolute constant C such that every k-uniform family with property (9,2) has tau <= 71k/100 + C.
 (This is below 33/46 = 0.7174, the best bound claimed elsewhere for r = 9 (Javilop, unreviewed), and below 11/15 (Crick).
 The conjectured value is 2/3, by Theorem A.) The proof is a hand argument (the chain of Theorem G plus two new "reply lemmas")
@@ -414,11 +417,92 @@ and for patterns checks cross-intersection on the bad pairs, nonempty masks for 
 29 leaves, 434 vertex checks (B: static x4, K1p, adB; LL, HH: one static pattern each; LH: static, adC, adC2).
 Negative controls (`python neg8.py`): a tree with one leaf removed, a tampered pattern, and a wrong linear test are all REJECTED.
 
+**CORRECTION (round 9).** verify8.py drops, at a vertex, every atom whose bad-pair neighbours all have mass 0 there (e.g. Q1
+at a vertex with r = 0). That breaks the convexity argument: at a nearby point with r > 0 (in particular the real profile,
+which Step 3 only places within O(1/k) of the leaf) Q1 must be placed. With the strict rule (every atom of positive mass
+placed), `python verify8s.py` REJECTS cert8_prof_B.pkl (vertex (0.43, 0.355, 0)) and cert8_rep2.pkl. So the round-8
+certificate does not prove Theorem L as written. The STATEMENT of Theorem L still holds, because Theorem L2 below
+(strictly checked) gives the stronger bound 0.705k + O(1).
+
 Weakest points for a referee: (1) the O(1)/Hoffman bookkeeping in Step 3-4, which is routine but not written with explicit
 constants; (2) the extremal choice in Step 3 is over ALL minimal pairs, so the same triple serves every piece, and adC uses
 it only through (ii); (3) the vertex enumeration of the checker is a float prefilter (tolerance 1e-8) followed by exact
 solving: a vertex could only be missed if the float solve of a nonsingular 3x3 or 5x5 rational system were off by more than
 1e-8, which does not happen for these small integer-coefficient systems.
+
+## Theorem L2 (round 9). f(k,9) <= 0.705k + O(1)
+**Statement.** There is an absolute constant C such that every k-uniform family with property (9,2) has tau <= 141k/200 + C.
+
+The chain is that of Theorem L (Steps 1-3 unchanged, tau0 = 141/200, T = ceil(tau0 k) + C0, lam = (2-tau0)/3, b = 1-2tau0/3,
+h(p) = 1-tau0/2-p/2, d(p) = 2-tau0-2p; pieces B, LL, LH, HH as there). Only the leaf tests change: the old reply lemmas
+adB/adC are no longer used, and three new reply lemmas replace them. Each kills a PRIVATE class with its request.
+(The idea of avoiding a whole private class plus one point of a double, so that one trace drops strictly below a
+threshold, is Javilop's r = 7 'first reply', via research.md round 9.) Notation as in Step 3: P3 = E1 cap E2 (p = p0),
+P2 = E1 cap E3 (q), P1 = E2 cap E3 (r), q >= r, Q_i the private parts; E1 cap E2 cap E3 is empty.
+
+**Lemma M1** (all pieces; profile test q >= 1-tau0, r <= q+tau0-1). Request R = P3 u Q1 u {one point of P2} u S2, where
+P1 is contained in S2, S2 is contained in E2 \ P3 = P1 u Q2, |S2| = T-k+q-1 (possible: r k <= T-k+qk-1 by the test and the
+slack C0; |R| = T). Let G avoid R. Then G cap E1 lies in P2 minus a point, so |G cap E1| < q. G avoids P3 = E1 cap E2, so
+(E1, E2, G) is a candidate in the extremal choice of Step 3, and EXTREMALITY gives max(|G cap E1|, |G cap E2|) >= q; hence
+g := |G cap E2| = |G cap (Q2 \ S2)| >= q. Also g <= |Q2 \ S2| = 2k-T-p-q+1. With W = G cap P2 (w < q) and N = G cap Q3 (n):
+w + g + n <= k. The 2-covers of E1, E2, E3 that also meet G are: P1 x P2 with the P2 point in W; P2 x P3 with the P2 point
+in W; P2 x Q2 with the P2 point in W or the Q2 point in G; P3 x Q3 with the Q3 point in N. (P1 x P3 and P1 x Q1 miss G: G
+avoids P1, P3, Q1.) So it suffices to cover the bad atom pairs (W, P3), (W, Phi), (W, G2), (P2 \ W, G2), (P3, N) of the
+six atoms W, P2 \ W, G2 = G cap Q2, Phi = P1 u (Q2 \ G), P3, N by five rows of size <= T. Scaled reply state
+z = (p, q, w, g, n) lies (up to O(1/k)) in the polytope rep M1:
+  t/2 <= p <= b, q >= 1-tau0, q <= h(p), q <= 2-tau0-2p, w <= q, q <= g <= 2-tau0-p-q, w + g + n <= 1
+(q <= 2-tau0-2p holds in every piece: in B by the cap, in LL, LH, HH because p <= lam makes 2-tau0-2p >= h(p) >= q).
+
+**Lemma N1** (pieces B, LL, where q is distant; profile test q >= 1/20, r <= p+tau0-1). Request R = P2 u Q1 u {one point
+of P3} u S3, P1 inside S3 inside E3 \ P2 = P1 u Q3, |S3| = T-k+p-1. Let G avoid R. Then |G cap E1| <= p0-1 < p0, so by the gap
+(Step 1) G is distant from E1, and by Step 2 w := |G cap P3| = |G cap E1| <= min(T/2, 2k-T-2p0+1). The triple (E1, E3, G) has
+empty common part (G misses P2 = E1 cap E3), and |E1 cap E3| = q is distant. If G were distant from E3, it would be a light
+triple and Theorem C gives tau <= T. So g := |G cap E3| = |G cap (Q3 \ S3)| >= p0, and g <= 2k-T-p-q+1. With N = G cap Q2:
+the live pairs are P1 x P3 and P2 x P3 with the P3 point in W, P3 x Q3 with the P3 point in W or the Q3 point in G, and
+P2 x Q2 with the Q2 point in N (P1 x P2 and P1 x Q1 miss G). This is the board of M1 with (A, B) = (P2, P3):
+atoms W, P3 \ W, G3 = G cap Q3, Phi = P1 u (Q3 \ G), P2, N. Polytope rep N1, z = (q, p, w, g, n):
+  1/20 <= q <= t/2, t/2 <= p <= b, w <= t/2, q <= 2-tau0-2p, w <= p, p <= g <= 2-tau0-p-q, w + g + n <= 1, w <= 2-tau0-2p.
+(If q > 2-tau0-2p there is no admissible g: contradiction directly.)
+
+**Lemma N2** (piece B; profile test q >= 1/5, p >= 12/25, r >= p+tau0-1). As N1 but with S3 inside P1 (|S3| = T-k+p-1 <= r).
+Now G may keep K = G cap P1 with |K| <= r-(T-k+p-1). G is again distant from E1 and close to E3 (same argument; the common
+part of E1, E3, G is still empty). Over-approximating (all of Q3 may lie in G), the live pairs lie in the bad atom pairs
+(W,K), (W, P1 \ G), (W, Q3), (W, P2), (P3 \ W, K), (P3 \ W, Q3), (K, P2), (K, Q1), (P2, N) of the eight atoms
+W, P3 \ W, K, P1 cap S3, Q3, P2, N = G cap Q2, Q1. (Check: P1 x P2 needs K; P1 x P3 needs W or K; P2 x P3 needs W;
+P1 x Q1 needs K, as G misses Q1; P2 x Q2 needs N, as G misses P2; P3 x Q3 needs W or a Q3 point of G.) The masses are taken
+at their maxima (K = r-(tau0+p-1)), which only adds pairs. Polytope rep N2, z = (q, p, r, w, n):
+  1/5 <= q <= t/2, max(lam, 12/25) <= p <= b, r <= t/2, w <= t/2, r >= tau0+p-1, w + n <= 1-p, n <= 1-p-r, q <= 2-tau0-2p,
+  r <= q, w <= 2-tau0-2p.
+
+In each lemma, if five rows of size <= T cover the live pairs, then E1, E2, E3, G and five members avoiding the rows are 9
+members with no 2-cover: contradiction. Rounding and the O(1/k) slack are handled exactly as in Theorem L, Step 4, with one
+correction: the certificate must place EVERY atom of positive mass at every vertex (see the correction above), and an atom of
+mass 0 at the certified point z* (true size O(1)) is put on one of its masks, at cost O(1) per row.
+
+**The certificate** (scripts cert9.py, verify9.py; data cert9_{prof_B,prof_LL,prof_LH,prof_HH,M1,N1,N2}_141_200.pkl).
+`python verify9.py 141 200` (independent re-encoding of all regions, tests and boards; exact vertex enumeration; coverage of
+each tree by complementary splits; STRICT pattern loads; check that every piece lies in the profile range of the reply roots):
+  prof_B OK 7 leaves (tests K1p, N1, N2, static), prof_LL OK 2 (K1p, static), prof_LH OK 2 (M1, static), prof_HH OK 2 (static),
+  M1 OK 3 leaves 56 vertices, N1 OK 3 leaves 100 vertices, N2 OK 3 leaves 72 vertices.
+`python neg9.py 141 200`: a removed leaf, a tampered mask, N2 used in LL, M1 used where its condition fails, and an
+overloaded pattern are all REJECTED. QED, given the certificate.
+
+Weakest points: the same O(1)/Hoffman bookkeeping as Theorem L, and the float prefilter in the vertex enumeration
+(tolerance 1e-8, exact re-solve). The lemmas use extremality (M1) and the gap rule plus Theorem C (N1, N2) only through the
+inequalities listed in the polytopes.
+
+## Theorem L3 (round 9). f(k,9) <= 0.701k + O(1)
+**REFEREE (between rounds 9 and 10): CHECKED.** Lemmas by hand, verify9.py at 701/1000 (also with exact vertex dedupe), and 10,500 random interior points (sample9.py). See REFEREE_r9.md. Routine O(1) bookkeeping remains.
+Same proof as Theorem L2 with tau0 = 701/1000: the same pieces, the same three reply lemmas M1, N1, N2 with the same profile
+tests (the constants 1/20, 1/5, 12/25 unchanged), static 6-row patterns and K1. Certificate: cert9_*_701_1000.pkl.
+`python verify9.py 701 1000`: prof_B OK 7 leaves (K1p, N1, N2, static), prof_LL OK 2 (K1p, static), prof_LH OK 2 (M1, static),
+prof_HH OK 2 (static), M1 OK 3 leaves 56 vertices, N1 OK 2 leaves 70 vertices, N2 OK 8 leaves 198 vertices; ALL OK.
+`python neg9.py 701 1000`: all five tampered certificates REJECTED.
+(The verifier also encodes a fourth lemma M2, the form of M1 with S2 inside P1 for r slightly above q+t-1; it is not used.)
+
+Why the method stops near 0.70: at the HH corner (p, q, r) = (t/2, h(t/2), ~0.375) at t = 0.70 the static six-row value is
+exactly 0.70 (CP-SAT with exact masses, N = 400, 800, 1600). So below 0.70 that corner needs a reply lemma. At t = 0.70 itself
+every piece and reply polytope except a neighbourhood of that single point is certified (round 9, notes.md).
 
 ## Conjecture (not proved)
 c_r = 1/(nu_r - 1) for every r >= 3. It holds for r <= 6 by the 1992 theorem, and at r = 7 it is Erdős's 3/4.

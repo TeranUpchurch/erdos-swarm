@@ -11,6 +11,8 @@ import numpy as np
 from ortools.linear_solver import pywraplp
 from ortools.sat.python import cp_model
 
+STRICT = True     # round 9: place EVERY atom of positive mass (dropping atoms whose neighbours vanish at a vertex breaks convexity)
+CUTSLACK = None   # round 9: set to Fr(0) to cut exactly along the LP-dual inequality (tight corners)
 class Poly:
     """vertices (tuples of Fraction) and constraints c=(a0,a1..an): a0+a.z >= 0 ; inc[v] = frozenset of tight constraint ids"""
     __slots__ = ('V', 'C', 'inc', 'path')
@@ -101,7 +103,7 @@ class Board:
         b.nlp += 1
         sv = pywraplp.Solver.CreateSolver('GLOP'); Z = sv.NumVar(0, 10, ''); X = {}; act = []
         for a in range(len(m)):
-            if m[a] <= 0 or all(m[v] <= 0 for v in b.nb[a]): continue
+            if m[a] <= 0 or (not STRICT and all(m[v] <= 0 for v in b.nb[a])): continue
             if not pat[a]: b.cache[key] = (False, None); return b.cache[key]
             act.append(a)
             for S in pat[a]: X[a, S] = sv.NumVar(0, 10, '')
@@ -139,7 +141,7 @@ class Board:
             if not pat[a]: continue
             ca = min(sum(lam[j] for j in range(b.s) if S >> j & 1) for S in pat[a])
             for i in range(n): f[i] -= ca*b.mass[a][i]
-        d = Fr(1, 4000)
+        d = Fr(1, 4000) if CUTSLACK is None else CUTSLACK
         if c is not None: d = min(d, max(Fr(0), ev(f, c)/2))
         f[0] -= d
         return tuple(f)
@@ -147,7 +149,7 @@ class Board:
         """CP-SAT: one pattern working at all states zs (loads <= t-margin)"""
         s = b.s; full = b.full; masks = range(1, full+1); M = cp_model.CpModel()
         ms = [[float(x) for x in b.m(z)] for z in zs]; A = len(b.mass)
-        act = [a for a in range(A) if any(m[a] > 1e-9 for m in ms) and any(m[v] > 1e-9 for m in ms for v in b.nb[a])]
+        act = [a for a in range(A) if any(m[a] > 1e-9 for m in ms) and (STRICT or any(m[v] > 1e-9 for m in ms for v in b.nb[a]))]
         y = {(a, S): M.NewBoolVar('') for a in act for S in masks}
         for u, v in b.E:
             if u in act and v in act:
@@ -196,6 +198,7 @@ def solve(P0, board, lins, mindiam=0.02, tl=5.0, maxtime=500, verbose=True, maxn
         if verbose and time.time()-last > 30:
             last = time.time(); print('  ..', nn, 'stack', len(stack), 'leaves', len(leaves), 'left', len(left), 'lib', len(board.lib) if board else 0, 'finds', nf, round(last-T0), flush=True)
         done = False; best = None
+        if len(P.path) > 90: left.append(P); continue      # round 9 guard against endless thin cuts
         for L in lins:
             bad = [f for f in (L.fail(v) for v in P.V) if f is not None]
             if not bad: leaves.append((P, L.name)); done = True; break

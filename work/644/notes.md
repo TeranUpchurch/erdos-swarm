@@ -1,7 +1,56 @@
 # Notes, problem 644. Proved results are in partial.md.
-**FIRST, READ `REFEREE_r8.md`:** Theorem L (0.71k) has a certificate gap (per-vertex atom skipping in verify8/eng8 `lp`); 9 vertices fail `verify8_strict.py`. Repairing it is the top priority; every certificate must pass verify8_strict.py.
 
-## Round 8 RESULT: f(k,9) <= 0.71k + O(1) CERTIFIED (partial.md Theorem L). Beats Javilop's claimed 33/46 = 0.7174.
+## Round 9 RESULT: f(k,9) <= 0.701k + O(1) (partial.md Theorems L2 (0.705), L3 (0.701)), STRICT certificates;
+## AND a gap found in round 8's certificate (Theorem L's statement survives via L2/L3).
+Run: python cert9.py {prof_B,prof_LL,prof_LH,prof_HH,M1,N1,N2,M2} 701 1000 ; python verify9.py 701 1000 ; python neg9.py 701 1000
+- GAP IN ROUND 8: eng8.py / verify8.py dropped atoms whose neighbours all vanish at a vertex (Q1 when r = 0). Not convex-sound
+  (the real profile has r = O(1/k) > 0 and Q1 must be placed). verify8s.py (strict copy) REJECTS cert8_prof_B and cert8_rep2.
+  eng8.STRICT = True now (default). verify9.py is strict. Theorem L's statement survives via L2.
+- NEW LEMMAS (extend research r9 Lemma M / Lemma N; Javilop r=7 'first reply' = kill a private class + one point of a double):
+  M1: request P3 + Q1 + pt of P2 + S2 (P1 in S2, |S2| = t+q-1). Extremality => g2 >= q, g2 <= 2-t-p-q. Needs q >= 1-t,
+      r <= q+t-1. lemM9.py: won at t = 0.705, 0.70, 0.69, 0.68, 0.67 (old narrow region q >= p; these early runs and the
+      N1 runs at 0.69/0.67 were NON-STRICT, so recheck with eng8.STRICT = True); at 2/3 cells left near
+      (4/9,4/9,4/9,...) and (1/3, 1/2, ...). Applies in every piece (only extremality used).
+  N1: request P2 + Q1 + pt of P3 + S3 (P1 in S3, |S3| = t+p-1). Gap + Theorem C => G close to E3, g3 >= p. Needs q distant,
+      r <= p+t-1, q >= 1/20. lemN9.py N1: won at 0.705, 0.70 (q >= 1/20), 0.69, 0.67.
+  N2: same with S3 inside P1 (r >= p+t-1). Won at t=0.705 and 0.70 for q >= 1/5, p >= 12/25. Fails at p ~ 0.465, w = t/2.
+  M2 / M2H (S2 inside P1, piece LH / HH): only partially won; M2 not needed at 0.705.
+- MAP at t = 0.705 with M1, N1, N2 + static + K1/K2: all pieces covered (cert9.py, verify9.py 141 200 OK, neg9.py all rejected).
+- MAP at t = 0.70: LL done; LH leaves a thin line p = q, r = q-0.3 (M1 boundary; M2 fails partly there); B covered except
+  cells at q,r ~ 0.25 with p in [0.44, 0.48) (N2 fails at p ~ 0.465) [LATER: B at 0.70 fully covered by static+K1+N1+N2,
+  LH by adding the M2 band]; HH: the corner (t/2, h(t/2), ~0.375) where the
+  STATIC VALUE IS EXACTLY 0.70 (CP-SAT with exact masses N=400, 800, 1600 all give 0.7000). Patterns there are all tight at
+  the corner; eng8.CUTSLACK = Fr(0) (exact cuts) added but the corner cell was still not closed in 45 s.
+**`REFEREE_r8.md`:** Theorem L (0.71k) has a certificate gap (per-vertex atom skipping in verify8/eng8 `lp`); 9 vertices fail `verify8_strict.py`.
+ADDRESSED IN ROUND 9 (found independently): eng8.STRICT = True; verify9.py places EVERY atom of positive mass at every
+vertex, so its per-vertex value is the all-atom fixed-pattern LP, which is convex in z. This implies the referee's leaf-wide
+NEED rule (atoms outside NEED are placed too, which only makes the test harder). Theorems L2/L3 pass it.
+(verify8_strict.py itself is written for the cert8 boards and was not run on cert9 files.)
+
+- t = 0.701 (L3): every piece and reply polytope certified (M2 not needed). t = 0.70: all but a neighbourhood of the single
+  HH corner point (t/2, h(t/2), 0.375) (static exactly 0.70 there; corner9.py with exact cuts got to 3 cells of diam 2e-4,
+  not closed). t = 0.69 leftovers (strict, cert9.py 69 100): HH around (0.384, 0.452, 0.385) (static ~0.69) and the corner
+  (0.345, 0.4825, r) (static ~0.70 > t); LH just beyond the M1 boundary r = q-0.31 with p ~ 0.386 < 2/5 (M2's band needs
+  p >= 2/5); plus timeout cells.
+- gen9.py (heuristic one-reply evaluator at a fixed profile; gap rule, light triples, extremality, K1/K2 on new triples):
+  BUG FIXED this round: eng8.cut drops lower-dimensional slivers, and the RIGID extremality case (trace = its maximum) is
+  exactly such a face, so it was treated as empty and produced bogus "WIN (0, 0)" results. Now bounds are relaxed by 1/1000.
+  Earlier gen9 WINs in this round (e.g. B profiles at 0.69) may be bogus; none entered a certificate.
+  With the fix: at the HH corner (0.347, 0.4815, 0.38), t = 0.69, 50 requests (incl. the rigid balanced ones) all LOSE.
+
+## Next (round 10)
+1. TOP: the HH corner p0 -> t/2, q = h(p0) (Q1 = (t-p0)/2 exactly). Static is exactly 0.70 there, one reply + 5 rows seems
+   to fail at 0.69 (gen9). Rigidity: by extremality EVERY member avoiding P3 has a trace >= h(p0) = the most the balanced
+   request allows, so for every balanced request (P3 + U1 + U2, |U_i| = (t-p0)/2) the reply contains E1\(P3+U1) or
+   E2\(P3+U2). Use TWO such replies G, G' (U1 = U1' = Q1, U2, U2' disjoint inside P1 u Q2) + 4 rows: write a two-reply
+   evaluator (reply polytope of G' depends on G only through atom refinements; both rigid cases give a face, so the state is
+   low-dimensional). If it wins at t = 0.69, add it as lemma R and rerun cert9.py at 0.69 / 0.695.
+2. LH below 0.70: extend M2's band to p >= t/2 (now p >= 2/5) and certify; the 0.69 LH leftovers sit at p ~ 0.386.
+3. HH interior (0.38, 0.45, 0.38) at 0.69: static ~0.69; try M2H (lemN9.py M2H) restricted there, or N-type with hub E2.
+4. Exact-arithmetic closing of a tight static corner (t = 0.70 exactly): needs exact LP solutions at vertices (the GLOP
+   rationalisation can overshoot t by 1e-8). Low value (0.701 already proved).
+
+## Round 8 RESULT: f(k,9) <= 0.71k + O(1) CERTIFIED [round 9: certificate has a gap (non-strict atom rule); see top] (partial.md Theorem L). Beats Javilop's claimed 33/46 = 0.7174.
 cert8.py builds 9 certificate trees (cert8_*.pkl); verify8.py (independent re-encoding of all regions and tests, brute-force
 exact vertex enumeration, coverage of each tree, exact loads) prints OK for all 9. Total: 29 leaves, 434 vertex checks.
 
@@ -89,7 +138,8 @@ Extends: research round-7 Lemmas K1/K2 (now partial.md Theorem K) and the round-
    "P_c (small) + all of P_b + t-b-c of P_a" (K2 with x = p0) and with x = q; check by k2red.py-type scans which index wins.
 3. If both pockets close, certify7.py over B, LL, LH, HH at t = 71/100 gives f(k,9) <= 0.71k + O(1) (< 33/46 = 0.7174).
 
-**PRIORITY FOR THE NEXT ROUND: "Next (round 9)" item 1 (round 8 section at the top). Round-8 items below are DONE.**
+**PRIORITY FOR THE NEXT ROUND: "Next (round 10)" item 1 (top of file). "Next (round 9)" item 1 was DONE in round 9
+(pocket (a) by N2, pocket (b) by M1), giving 0.701.**
 (Old priority: "Next (round 8)" item 1) (lemma K2' in reduced variables, then certify7.py at t = 0.71).
 (Old: "Next (round 7)" item 1, partly done in round 7: Theorem K proved, certifier written, leftover pockets mapped.)
 DONE in round 6: Javilop paper.tex Section 5 read. His chain = our Theorem G at general t plus static six-row certificates
