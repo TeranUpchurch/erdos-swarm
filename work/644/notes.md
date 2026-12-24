@@ -1,5 +1,57 @@
 # Notes, problem 644. Proved results are in partial.md.
 
+## Round 13 (focus, 2026-12-24, third session): SUM RULE + CHAINING THROUGH GAP-RULE "C-BOXES" (work log)
+Extends: research r12 ideas 1-2 (sum rule, rigid request R), notes round-12 Next item 1 (chained replies), Theorem L5 (g12 engine).
+- g13.py = g12 + SUM RULE (both-distant replies missing P3 have T1+T2 >= q+r) + rigid requests R<h><f>_mu_nu + piece 'C' (casesC).
+- Rigid requests at EXACT line points (0.455,.4,.4),(0.465,.38,.38) report WIN with 0 leaves: BOGUS (nu=1 kills Q2 exactly, the g2 range
+  is 0, the polytope is lower-dimensional and fromineqs returns None; the 1/1000 relaxation in groot covers only the case constraints).
+  Just off the line (0.455,0.399,0.398) every R request and F3_2/3, F3_3/4 LOSE with the sum rule too.
+- F3_2/3 at (0.455,0.399,0.398): worst reply state has main-board CP-SAT value 0.6917 AND derived triple (E1,E2,G) = (0.455, 0.456, 0.239)
+  static 0.6917 (both > 0.69 by 0.0017).
+- KEY: the gap rule and Lemma A are GLOBAL (they hold for every pair/triple of the family, p0 fixed), so a derived triple containing the
+  minimal pair (E1,E2) [size exactly p0] with one close and one distant trace may be attacked by a FRESH gap-rule reply ('C' piece:
+  labels by gap rule, light rule for the distant pair; no extremality). At (0.455,0.457,0.239) request TE WINS (8 cases, 1 leaf each).
+  So: certify "C-boxes" {(p0, y, z): y >= p0 close, z <= min(dl,d(p0)) distant} and use them as derived-triple tests in piece B.
+- c13.py certifies C-cells (exact trees, gap rule, casesC) -> clib_69_100.pkl (15 cells at t = 0.69, p in [0.45,0.47], mostly z >= 0.2 by
+  TE/E, some z in [0.11,0.2] by T2/TE4).  g13.py uses them as linear tests 'C<j>a/b@3' on the derived triple (E1,E2,G) in piece B
+  (only for i = 3: that triple contains the minimal pair, so its first size IS p0).  Not yet in verify12 (would need: C-cell trees checked
+  like Lemma U cells with casesC; the test is a linear conjunction in (p, T1, T2), so convex).
+- FAKE experiments (g13.py FAKE=1 FZ=.. FY=..: assume every C triple with z >= FZ and y <= p+FY won): with the SUM RULE, F3_2/3 wins the
+  line point (0.455,0.399,0.398) and F3_3/4 wins (0.465,0.379,0.378) and (0.47,0.37,0.368) if C triples with y in [p, p+0.015] (0.03 at
+  p = 0.47) and z in [0.08 (0.04), d] are won; the small-z states are won by the main board.  With FY = 0.01 they LOSE.  With the max rule
+  (no sum rule) the 'ddc1' case survives.  So the line reduces EXACTLY to the C triples (p0, p0 + [0,0.015], [0.08, 0.16]).
+- C MAP at t = 0.69, p = 0.455 (cmap13.py, xs13.py): static wins z >= 0.25; TE z ~ 0.2; T2 z ~ 0.1-0.13 for y <= p+0.01;
+  LOST: y = p+0.013..0.02 with z in [0.08, 0.15], and all z <= 0.05.  Tried there: every F1/F2/F3_f, D12/D13/D21/D23, TE/TE4/E/T/T2, and a new
+  family X_a_b_c (all of P3 and P1, the rest t-p-z split a:P2, b:Q2, c:Q1, rest Q3), with and without the SUM RULE carried into the C triple
+  (SC = eps: valid when the main profile has q+r >= 2d(p)-eps, because (E1,E2) is the same minimal pair).
+- WHY IT IS CIRCULAR (main finding of this round): in the C triple, any request missing P3 has cases (i) 'cdc': a NEW C triple (E1,E2,G'),
+  and (ii) 'ddc': both traces distant, so by the sum rule T1'+T2' >= 2d-eps, i.e. T1' = T2' = d up to eps: the derived triple (E1,E2,G') is a
+  B profile ON THE LINE again (X_1_0_0 at (0.455,0.47,0.09): state T1' = T2' = 0.4, CP-SAT PROVES the main board > t).  Requests that do not
+  miss P3 lose on the main board.  So B-line -> C -> B-line: one reply + 5 rows, chained, cannot break the line.  The rigid configuration
+  (|E1 cap E2| = p0, every member missing P3 is close to E1 or E2 or meets both in exactly d) reproduces itself.
+- Conclusion: the single-reply method (any chaining depth) is stuck at about 0.69 on this line; a 2-REPLY board (E1,E2,E3,G,G' + 4 rows)
+  or a global argument is needed.  Theorem L5 (0.6925) is unchanged; nothing new is proved this round.
+- Also at t = 0.6915 (between L5 and the line): FAKE (C triples y <= p+0.01, z >= 0.1 assumed won) does NOT win (0.465,0.377,0.376) or
+  (0.47,0.367,0.366), and the needed C points (0.465, 0.47-0.475, 0.1-0.14) are lost.  So no cheap improvement of L5 by C-chaining.
+- Caveat: "circular" is shown for the request families tried (F, D, R, X, T, TE, E, T2), not proved for all requests.
+- Tools added: g13.py (sum rule; C piece; R and X requests; FAKE/FZ/FY; SC), c13.py (C-cell certifier, clib_<t>.pkl), cmap13.py, xs13.py,
+  val13.py (long CP-SAT on one reply state), cl13.py (list clib).
+
+## Next (round 14)
+1. TOP: TWO-REPLY BOARD on the line (research r12 idea 5).  Under the sum rule, request R11_0_1 (all P3; 1-2p of P2; all of Q2 (= t+p-1 on the
+   line); one more point of E1) forces T1 = T2 = d: G contains ALL of P1 and all but p-d of (P2 \ U1) u Q1.  The mirror G' contains all of P2 and
+   most of (P1 \ U2) u Q2.  Then E1,E2,E3,G,G' + 4 rows.  Note P1 x P2 is fully live (P1 in G, P2 in G'), so choose U1, U2 to make G and G' miss
+   complementary parts.  Start with an area score (live area / 4 vs 0.69^2/4 per row), then a CP-SAT probe on the ~28 Venn atoms at the
+   extreme states, then thicken (eps off the line, the sum rule makes everything eps-rigid).
+   PROBE DONE (two13.py, heuristic): the NAIVE MIRROR pair (G contains P1, G' contains P2) is BAD: at the worst state (|P1 n G'| = |P2 n G| = 0.31,
+   |G n G' n Q3| = 0.2) CP-SAT gives 0.80 with 4 rows (0.72 even with 5); at (0.2,0.2,0.1) 0.72 with 4 rows.  Cause: P1 x P2 is entirely live.
+   So G' must be chosen AFTER seeing G and must avoid G's big parts (e.g. all of P1 or of G n P2), not be the mirror of G.  Design that first.
+2. CONSTRUCTION TEST of the rigid line (research r12 idea 9 / main-thread idea A): block family on U = P1..Q3 at p = 0.455 (|U| = 1.745k, so
+   Theorem B allows tau up to 0.698k): members = k-sets whose block profile lies in a set S closed under the rigid replies.  Exact (9,2) test =
+   an LP over intersecting H on [9] per 9-tuple of profiles; restrict H to near-optimal nu_9 patterns to keep it small.  A feasible S with
+   tau > 0.69 would show the three-anchor method cannot go below 0.69 (and, if it scales, test c_9 = 2/3).
+3. DEAD: single-reply chaining through C triples on the line (this round), also with the sum rule carried into the C triple.
+
 **Referee:** Theorem L5 (0.6925k) is CHECKED (REFEREE_L5.md; sample11.py draws reply/member states from the definitions). L4, L3 too.
 **Main thread (24 Dec, research round 12b):** no new outside work. r = 9 alone cannot answer (i) or (ii), but it is the best place for a first exact c_r. Idea A there (test the barrier line as a real construction with an exact MILP) is a cheap check worth one sub-task. Soft Fekete routes to (ii) fail.
 

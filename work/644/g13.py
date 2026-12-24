@@ -16,8 +16,11 @@ def casesC(S):
         if 0 in S['full'] and lab[1] == lab[2] == 'd': continue
         cs = []
         for i in range(3): cs += [sub(T[i], p)] if lab[i] == 'c' else [sub(d, T[i]), sub(dl, T[i])]
+        if SUMC[0] is not None and 2 in S['full'] and lab[0] == lab[1] == 'd':      # sum rule, main profile has q+r >= 2d(p)-eps
+            cs = cs+[sub(add(T[0], T[1]), sub(add(d, d), tuple(SUMC[0]*c for c in S['one'])))]
         out.append((''.join(lab), cs))
     return out
+SUMC = [None]
 def cases(S):
     if PIECE[0] == 'C': return casesC(S)
     if RULE[0] == 'max' or PIECE[0] not in ('B', 'LL'): return OLDC(S)
@@ -31,6 +34,22 @@ def cases(S):
         out.append((''.join(lab), cs))
     return out
 OLDC = g12.cases; g12.cases = cases
+CLIB = []; FAKE = [0]
+def loadC(t):
+    fn = 'clib_%s.pkl' % str(t).replace('/', '_'); CLIB[:] = pickle.load(open(fn, 'rb')) if os.path.exists(fn) else []; return fn
+OLDB = g12.boards
+def boards(S, t, libs):
+    B, lins = OLDB(S, t, libs)
+    if 2 in S['full'] and PIECE[0] == 'B':          # derived triple (E1,E2,G): contains the minimal pair, x = p0
+        x = S['m'][2]; y, z = S['T'][0], S['T'][1]; n = S['n']
+        if FAKE[0]:
+            zl = S['one'] if False else tuple(Fr(FAKE[1])*c for c in S['one']); yh = tuple(Fr(FAKE[2])*c for c in S['one'])
+            lins += [('FAKEa@3', [sub(y, x), sub(S['d'], z), sub(z, zl), sub(add(x, yh), y)]), ('FAKEb@3', [sub(z, x), sub(S['d'], y), sub(y, zl), sub(add(x, yh), z)])]
+        for j, c in enumerate(CLIB):
+            for tag, (yy, zz) in (('a', (y, z)), ('b', (z, y))):
+                lins.append(('C%d%s@3' % (j, tag), [tuple(f[0]*(1 if i == 0 else 0)+f[1]*x[i]+f[2]*yy[i]+f[3]*zz[i] for i in range(n+1)) for f in c['C']]))
+    return B, lins
+g12.boards = boards
 def req7(t):
     R = req6(t); one = FF(1, 0, 0, 0); x = lin((1, one), (-2, M6[2])); y = lin((t-1, one), (1, M6[2]))
     for h in (0, 1):
@@ -39,9 +58,17 @@ def req7(t):
             for nu in (0, Fr(1, 2), 1):
                 A = [Z4]*6; A[2] = M6[2]; A[o] = lin((1-mu, x)); A[3+h] = lin((mu, x)); A[h] = lin((1-nu, y)); A[3+o] = lin((nu, y))
                 for f in (0, 1): R['R%d%d_%s_%s' % (h+1, f, mu, nu)] = (tuple(A), (h,) if f else ())
+    rem = lin((t, one), (-1, M6[2]), (-1, M6[0]))          # X: all of P3 and P1, the rest split a:P2, b:Q2, c:Q1, rest Q3
+    H = [Fr(0), Fr(1, 4), Fr(1, 2), Fr(3, 4), Fr(1)]
+    for a_ in H:
+        for b_ in H:
+            for c_ in (Fr(0), Fr(1, 4), Fr(1, 2)):
+                if a_+b_+c_ > 1: continue
+                A = [Z4]*6; A[2] = M6[2]; A[0] = M6[0]; A[1] = lin((a_, rem)); A[4] = lin((b_, rem)); A[3] = lin((c_, rem)); A[5] = lin((1-a_-b_-c_, rem))
+                R['X_%s_%s_%s' % (a_, b_, c_)] = (tuple(A), ())
     return R
 if __name__ == '__main__':
-    a = sys.argv; O = dict(x.split('=') for x in a if '=' in x); a = [x for x in a if '=' not in x]; t = Fr(a[1]); secs = float(a[2]); tl = float(a[3]); libs = gl(); PIECE[0] = O.get('PC', 'B'); R = req7(t); T0 = time.time(); RULE[0] = O.get('RULE', 'sum')
+    a = sys.argv; O = dict(x.split('=') for x in a if '=' in x); a = [x for x in a if '=' not in x]; t = Fr(a[1]); secs = float(a[2]); tl = float(a[3]); libs = gl(); PIECE[0] = O.get('PC', 'B'); R = req7(t); T0 = time.time(); RULE[0] = O.get('RULE', 'sum'); loadC(t); print('clib', len(CLIB)); FAKE[:] = [int(O.get('FAKE', 0)), O.get('FZ', '0'), O.get('FY', '1')]; SUMC[0] = Fr(O['SC']) if 'SC' in O else None
     ks = O['RQ'].split(',') if 'RQ' in O else ['T', 'D21_0_0', 'T2', 'TE', 'F3_1/2', 'F3_2/3', 'F3_3/4']+[k for k in R if k[0] == 'R' and '1/2' not in k]+['D21_0_1/2', 'E', 'T1']
     for z in a[4:]:
         prof = tuple(Fr(x) for x in z.split(','))
