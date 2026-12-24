@@ -855,3 +855,42 @@ open
 - Theorem L5 and its certificates were not re-verified. Bounds claimed in other repositories were read from README or commit text only.
 - The full GitHub keyword search has 107 hits, and I saw about the 33 most recently updated. JBoss925/erdos-problems, 0thernes and RyGuy108/conjecture-lab were not opened for 644 content.
 - Erdos, Fon-Der-Flaass, Kostochka, Tuza 1992 is still unread; no open copy was found. Left to Solve and the Erdos Ledger were reached only through web search, which returned nothing on 644. erdosproblems.com was not opened, as instructed.
+
+# Research round 12b (main thread, 2026-12-24 ~13:30 PT): sweep of others' work + outside-the-box review
+
+## evidence (sweep)
+- check.py 644: CLEAR. Ledger has 15 reports. Newest: Javilop, 24 Dec, with f(k,9) <= floor(33k/46)+2. Nothing newer. No answer to either question anywhere.
+- GitHub repository search ("erdos 644", "local transversal", others), sorted by update: nothing pushed after Javilop's 24 Dec 14:19 UTC push. lean4human/...C5FA-ErdosFixedLocalSizeTransversalLinearAsymptotic is an empty Lean4Human template that only restates part (ii). There is no claim in it.
+- erdosproblemaday.com/report/644 (their own "working report", not read before): f(12,7) >= 10 from the parity family at m = 3. This is r = 7 small-k only, and Ovidio1988 already has f(12,7) = 10.
+- The Russian-title and journal searches for Erdős–Fon-Der-Flaass–Kostochka–Tuza 1992 found no open copy. Their method for r <= 6 remains unknown to us.
+- Theorem L5 (0.6925k, refereed) is the best r = 9 bound found anywhere.
+
+## strategy (read this first)
+- **Neither question can be answered by r = 9 alone.** (i) is about r = 7. (ii) needs every r >= 3, or a counterexample at one r. Proving c_9 = 2/3 would be the first exact constant for any r >= 7, so a strong partial result toward (ii), but not an answer.
+- Gap between the best known upper bound and the conjectured 1/(nu_r - 1):
+  - r = 9: 0.6925 vs 2/3, gap 0.026 (ours).
+  - r = 10: 0.6733 (Javilop) vs 3/5 (nu_10 = 8/3), gap 0.073.
+  - r = 8: 0.7907 vs 5/7, gap 0.077.
+  - r = 7: 0.8396 vs 3/4, gap 0.089.
+  So r = 9 is the right place to aim for a first exact c_r. r = 10 is NOT a shortcut: its conjectured value is lower, not the same.
+- **Soft routes to (ii) fail; don't spend time on them.** Checked by hand:
+  - Padding each member with a private point gives f(k+1,r) >= f(k,r).
+  - Blowing up each vertex into m copies multiplies k by m but leaves tau unchanged.
+  - Joining two families ({A u B}, disjoint grounds) keeps (r,2) but gives tau = min of the two taus.
+  - The disjoint union of two families sums tau but breaks (r,2), unless each side is r-wise intersecting, which caps tau near k/(r-1).
+  So no Fekete-type argument (sub- or superadditivity) gives existence of the limit. Existence for all r really needs the upper bound 1/(nu_r - 1), or a compactness theorem saying families with few blocks are asymptotically extremal.
+
+## ideas (new; the round 12 list stays the priority for the 0.69 obstacle)
+- A (cheap sanity check, r = 9). **Is the barrier line a real construction?**
+  - Exact test for profile families. Split the vertices into blocks of sizes beta_b k. Members are all k-sets whose block profile lies in a finite set P. By the Observation in partial.md, nine members have no 2-cover iff there is an intersecting family M of nonempty subsets of [9] and, in each block b, a nonnegative distribution x_{b,S} (S in M) of the block's points such that sum over S containing i of x_{b,S} = beta_b - a_{i,b} for each member i.
+  - Checking one 9-tuple of profiles is a small MILP: 511 subsets S, binaries z_S, and z_S + z_T <= 1 for disjoint S, T.
+  - In the limit, tau is a small integer program: take c_b points in block b; this hits everything iff every profile a in P has some b with a_b > beta_b - c_b.
+  - Build P from the rigid line: two pair sizes d and p0, |U| about 1.75k. Search with CEGAR, adding a violated 9-tuple each round.
+  - If (9,2) holds with tau >= 0.68k, then c_9 > 2/3. Stop the upper-bound push and write that up: it refutes the natural conjecture c_r = 1/(nu_r - 1).
+  - If the search finds no such family, the MILP conflict sets name the nine members to use, which is idea 9 of round 12 done exactly.
+- B (the only route that could answer a question outright; long shot). **Disproof search for (i), r = 7.** Use the same exact test with [7] (127 subsets) and arbitrary non-threshold P on 3 to 6 blocks. CEGAR maximises tau/k over (beta, P) subject to (7,2) for every 7-tuple from P. Davis proved that additive-score (threshold) P cannot beat 3/4; non-convex and congruence-type P have not been searched exactly. FKW's parity family gains only +1, which is evidence that 3/4 is right. Run it only as a bounded experiment of 1 to 2 rounds.
+- C. **The light-triple engine for general r.** Theorem C and Corollary C1 already give the exact conjectured value for light families at r = 9 and r = 12. If the L-chain (gap rule, Lemma A, reply lemmas) can be stated with r - 3 rows as a parameter, the same certificates might close r = 12 (conjectured 1/2, nine rows). Two exact constants at different r would make a much stronger partial result for (ii). Try only after r = 9 stalls for good.
+
+## not checked
+- nu_10 = 8/3 comes from the Mills/Füredi table quoted in research round 1, not from nucert.py.
+- Ideas A to C are untested proposals; nothing was run.

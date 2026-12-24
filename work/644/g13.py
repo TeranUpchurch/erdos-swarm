@@ -6,7 +6,20 @@
 import g12
 from g12 import *
 RULE = ['sum']
+LIGHT['C'] = (0,)      # piece C: any triple with empty common part and pairs |E1E2| = p' >= p0 close, |E1E3| = q close, |E2E3| = r distant.  Only when
+#                          p' = p0 exactly is the coordinate p the gap value; see gapC below.
+def casesC(S):
+    """piece C: only the gap rule and the light rule for the distant pair (no extremality)"""
+    out = []; T, p, d, dl = S['T'], S['p'], S['d'], S['dl']
+    for lab in itertools.product('cd', repeat=3):
+        if any(lab[i] == 'c' for i in S['F']): continue
+        if 0 in S['full'] and lab[1] == lab[2] == 'd': continue
+        cs = []
+        for i in range(3): cs += [sub(T[i], p)] if lab[i] == 'c' else [sub(d, T[i]), sub(dl, T[i])]
+        out.append((''.join(lab), cs))
+    return out
 def cases(S):
+    if PIECE[0] == 'C': return casesC(S)
     if RULE[0] == 'max' or PIECE[0] not in ('B', 'LL'): return OLDC(S)
     out = []; T, p, d, dl = S['T'], S['p'], S['d'], S['dl']; s = add(S['m'][0], S['m'][1])
     for lab in itertools.product('cd', repeat=3):
