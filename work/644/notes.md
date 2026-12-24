@@ -1,5 +1,26 @@
 # Notes, problem 644. Proved results are in partial.md.
 
+## Round 12 (focus, 2026-12-24, second session of the day): GAP-RULE REPLIES FOR ARBITRARY REQUESTS (work log)
+Extends: the unfinished round 11 below (c11.py engine, cells11.py, verify11.py) and Theorem L4's gap rule + Lemma A.
+- g12.py: one reply G to ANY request (affine amounts of the six atoms P_i, Q_i, possibly "one more point" forcing |G n E_i| < p0); case split
+  by the gap rule on each trace |G n E_i| (<= min(dl,d(p)) or >= p0); boards = 12-atom main board + derived triples. gc12.py builds piece B
+  cell by cell (centre screening of requests, then a certified tree); asm12.py assembles; verify12.py = independent checker.
+- At t = 0.69 and 0.685 the pieces light, LL, LH, HH are done or nearly done with cells11.py. ONLY piece B near the line q = r = d(p),
+  p in [0.445, 0.47] resists: static CP-SAT (N=1000) is 0.689 at (0.445,0.42,0.42), 0.691 at (0.455,0.4,0.4), 0.693 at (0.465,0.38,0.38), and
+  the replies there are RIGID and reproduce the same profile (derived triple (E1,E3,G) = (0.455,0.4,0.4) again): main boards 0.6937-0.73.
+- RESULT f(k,9) <= 0.6925k + O(1) (partial.md Theorem L5): all certificates built AND verified (verify11, verify12, neg12 all OK); not refereed yet.
+  REFEREE TODO: Lemma U's case list, K1+ proof, Lemma T's enlargement of G to |G| = k inside E1 u E2 u E3. light/LL/LH/HH in seconds; piece B = 188 leaves, 91 gap-reply
+  cells (D21_0_0 41, TE 14, T 12, T1 11, T2 8, D21_0_1/2 5) plus static patterns on fine cells near (0.46,0.385,0.38) (static there is 0.692).
+  RUN: cells11.py 277/400 {light,LL,LH,HH} 0 1 0.045 15 60 3 ; lemma11.py 277 400 25 R_M1 R_M1L R_N1 R_N1L ; gc12.py 277/400 0 1 0.045 40 560 4 8
+  (resumable, repeat) ; corner12.py 277/400 0.045 0.0008 10 240 0 1 ; assemble11.py 277/400 0.045 light LL LH HH ; asm12.py 277/400 0.045 ;
+  CHECK: verify11.py 277 400 P_light P_LL P_LH P_HH R_M1 R_M1L R_N1 R_N1L ; verify12.py 277 400 part nparts (slow) ; neg12.py 277 400.
+- At t = 0.685: M1's root fails truly at (p,q,w,g,n) = (0.4903,0.3345,0,0.36,0.638) (M1 is redundant in B: N1 covers its test region there);
+  R_N1, R_M1L, R_N1L, light, and LL up to a few untested cells are won; HH near (0.438,0.438,0.438) and LH near (0.426,0.435,0.407) are not.
+- CHAINED REPLIES (new, promising): a derived triple with empty common part may be attacked by a FRESH reply, since E's not in it are dropped.
+  So boxes of triple sizes won UNCONDITIONALLY (only |G| <= 1) can be used as extra tests for derived triples (ubox12.py, ulib_<t>.pkl, 'U' tests in g12.py).
+- BUG TO REMEMBER: c11.cut returns None for lower-dimensional faces, so rigid cases look EMPTY. g12.groot now relaxes the case constraints by
+  1/1000 before calling a case empty. (srch11.py still has the bug: its "best request" F3 at (0.455,0.4,0.4) is bogus.)
+
 ## Round 11 (focus, 2026-12-24): THE DOUBLE-CUT REPLY ("LEMMA T"), target t = 0.685 (work log)
 Extends: research r11 (K1+, K2+), Theorem L4 chain, the reply-lemma method of rounds 8-10.
 - K1+ / K2+ (research r11) re-derived by hand and checked by kplus.py (exact, extreme + random states): correct. In map11.Kforms.
@@ -23,7 +44,18 @@ it was replaced by D3 + N2d.
 REFEREE TODO: Lemma A's lex-min argument; Lemma D's live-pair list (r10b.py spec 'D' = verify10 E10); projection check semantics
 (only profile-only root constraints are checked; the mixed ones are lemma-derived, listed with comments in verify10.rep_root).
 
-## Next (round 11)
+## Next (round 13)
+1. TOP (untried): break the RIGID LINE q = r = d(p), p in [0.445,0.47], by CHAINED replies. There a request on (E1,E3) returns G whose triple
+   (E1,E3,G) has the same profile. Use F3_f (avoid all of P3, f(t-p) of P1, (1-f)(t-p) of P2): the derived triple is (p,T1,T2) with
+   T2 <= 1-p-f(t-p), so an uneven f puts it at about (0.455, <=0.47, <=0.24). Such triples are mostly won unconditionally. At t = 0.69 the boxes
+   TE on [.42,.46]x[.38,.46]x[.19,.27] and T2 on [.42,.456]x[.38,.45]x[.09,.2] are built (ulib_69_100.pkl, ubox12.py). Missing: sizes
+   [.455,.48]x[.436,.46]x[.18,.26] (TE fails at the vertex (.48,.46,.21), wins at smaller x) and z < 0.09. Bisect that box, then test F3_2/3 and
+   F3_3/4 with cell12.py. verify12.py must first learn the 'U' tests: boxes are ordered and a box may use only earlier ones.
+2. Iterate: a box of the unconditional region may itself use derived triples in earlier boxes. The set of won triples is the winning set of a game of
+   unbounded depth (E's are dropped, only the last step needs 9 members). Compute it by value iteration on a grid (u12.py is a start).
+3. If 1 works, certify 0.69 then 0.685 (HH/LH corners near (lam,lam,lam) need the same chaining).
+
+## Old Next (round 11)
 1. TOP: t = 0.69 with dl = 0.42. Profile map (r10c.py 69 100 21 50 ... P_B / P_LL): pockets (a) B corner p = b = 0.54, q,r -> 0:
    static 0.72 and K1 fails (2b = 1.08 > 3t-1 = 1.07). Extend N1's root to q >= 0 (now q >= 1/20) or use K2 / lemma D-type request
    there; (b) LL near (lam, 0.355, 0.34) = (0.4367, 0.355, 0.34), static 0.6925: try N2L/N2LL-type and D-type (S3 in P1) at

@@ -578,6 +578,67 @@ Weakest points: (1) Lemma A's lex-min argument (hand proof above; it is the only
 (2) the same O(1)/Hoffman bookkeeping as Theorem L; (3) in Lemma D the bounds w+g1 <= d(p) and w+k+g2 <= d(p) drop the
 weaker "<= dl" (a relaxation, so sound).
 
+## Theorem L5 (round 12). f(k,9) <= 0.6925k + O(1)
+**Statement.** There is an absolute constant C such that every k-uniform family with property (9,2) has tau <= 277k/400 + C.
+(Not yet refereed. Certificate checks: see the end of this section.)
+
+Notation: tau0 = t = 277/400, dl = 21/50, T = ceil(t k) + C0, lam = (2-t)/3, b = 1-2t/3, d(p) = 2-t-2p; lengths in units of k; O(1)
+terms are handled as in Theorem L (pattern rounding, Hoffman's bound, C0 large). The chain (Lemma A, Lemma G', the least window size p = p0,
+the extremal triple with P3 = E1 cap E2 (p), P2 = E1 cap E3 (q), P1 = E2 cap E3 (r), q >= r, pieces light / B / LL / LH / HH) is
+that of Theorem L4, with tau0 replaced by 277/400. Lemmas M1 (LL, LH, HH; M1L in 'light') and N1 (B, LL; N1L in 'light') are used unchanged,
+with new certificates of their reply polytopes. (M1 is allowed in B too: only extremality is used.) What is new is the
+treatment of all remaining profiles: lemmas D, N2, M2 of Theorem L4 are replaced by two general reply lemmas, and K1 by K1+.
+
+**Test K1+.** Index i, x = |P_i|, s = the sum of the other two pair sizes. K1+: x+s <= t, 9x+2s <= 15t-5, 3x+2s <= 6t-2, 3s <= 3t-1.
+It gives tau <= T for a triple with empty common part. (Sketched in research.md round 11.) Proof: Theorem K's proof (units k = 1), same requests; the condition 2x <= 3t-1 was used only in Case A.
+ K1+, Case A (g_1 >= 1-t+s): if g_1 <= 2t-x use the old 2x2 grid ((x+g_1)/2 <= t). If g_1 > 2t-x, split P_1 = A u B with |A| = min(x, t-g_1/2)
+ (t-g_1/2 >= 0 as g_1 <= 1 <= 2t). Two rows: A u (half of G_1), size <= t. Three rows: B u Z_j, where Z_1, Z_2, Z_3 partition G_1 with
+ sizes chosen below, one of them also containing P_2 u P_3 u G_2 u G_3, of size m = s+g_23 <= s+1-g_1. They fit iff |B|+m <= t and 3|B|+g_1+m <= 3t.
+ If B is empty these read m <= t, g_1+m <= 3t; m <= t as g_1 >= 1-t+s, and g_1+m <= 1+s <= 3t. Else |B| = x-t+g_1/2 and 3|B|+g_1+m <=
+ 3x-3t+3g_1/2+1+s <= 3t iff g_1 <= 4t-2x-2(1+s)/3, true because g_1 <= 1-t+x and 9x+2s <= 15t-5. And |B|+m <= x-t-g_1/2+s+1 <= t since
+ g_1 > 2t-x gives |B|+m < 3x/2-2t+s+1 <= t by 3x+2s <= 6t-2. Every pair of P_1 x G_1 lies in a row. Cases D and S are unchanged.
+K2+ (notes.md, kplus.py) is not used by any leaf of the certificate below, so it is not part of the proof.
+
+**Lemma T (unconditional reply).** Let E1, E2, E3 have empty common part, pair sizes as above, and let A_i in [0, |P_i|], A_1+A_2+A_3 = t,
+p+q+r <= 2-t. Let G avoid A_i points of each P_i. Put u_i = |G cap P_i|, g_i = |G cap Q_i|. We may enlarge G cap (E1 u E2 u E3) to a set of exactly
+k points of E1 u E2 u E3 still avoiding the request (possible: |E1 u E2 u E3| - t = 3-(p+q+r)-t >= 1); this only enlarges the set of pairs meeting E1, E2, E3 and G. So u+g sums to 1,
+u_i <= |P_i|-A_i, g_i <= |Q_i|. The 2-covers of E1, E2, E3 are the pairs of P_i x P_j and P_i x Q_i, and such a pair meets G iff one of its points
+lies in G. MAIN BOARD: the 12 atoms P_i cap G, P_i \ G, Q_i cap G, Q_i \ G, with bad pairs (X cap G, Y cap G), (X cap G, Y \ G), (X \ G, Y cap G)
+for each of the six pairs {X,Y} = {P_i,P_j}, {P_i,Q_i}. If five rows of size <= T cover the bad pairs, then E1, E2, E3, G and five members avoiding
+the rows are 9 members with no 2-cover, a contradiction. No structural hypothesis is used. A profile cell is won by Lemma T for one
+affine request if its polytope of states (p,q,r,u,g) is split into leaves, each with one 5-row pattern of the main board, or one
+of the profile tests (static 6-row pattern, K+, M1, N1).
+
+**Lemma U (gap-rule reply; piece B).** Here G avoids A_i points of each of the six atoms P_1,P_2,P_3,Q_1,Q_2,Q_3 (sum of A = t) and possibly,
+for one index h, one more point of E_h, where the points of E_h not in the request number at most p before this point is added; then
+|G cap E_h| <= p0-1. Let T_i = |G cap E_i| = u_j+u_l+g_i, and drop the enlargement of G: only sum u + sum g <= 1 is used. Then:
+ (1) by the choice of p0 and Step 2, each T_i is DISTANT (<= min(dl, d(p))) or CLOSE (>= p); T_h is distant if the extra point was used;
+ (2) if G misses P_1 (resp. P_2), the triple (E2,E3,G) (resp. (E1,E3,G)) has empty common part and its pair P_1 (resp. P_2) is distant in piece B,
+     so by Lemma A its other two pairs T_j, T_l are not both distant;
+ (3) if G misses P_3, extremality gives max(T_1,T_2) >= q; so if both are distant, T_1 >= q or T_2 >= q.
+For every remaining close/distant label of (T_1,T_2,T_3) the states form a polytope; it is split into leaves, each with a 5-row pattern of the main board, or, for an i with
+P_i fully avoided, a static 6-row pattern (or K1+) for the DERIVED triple (E_j,E_l,G), which has empty common part and pair sizes
+(|P_i|, T_j, T_l). Each leaf gives a contradiction as before. (If G equals one of the E's, its trace on it is k and counts as close.)
+Lemma D of Theorem L4 is the case A = (t-1+p, q, 1-p-q, 0,0,0), h = 1, called D21_0_0 in the files. The other requests used:
+T = (t/3,t/3,t/3); T1 = (r, q, t-q-r); T2 = (r, (t-r)/2, (t-r)/2); E = |P_i|-(p+q+r-t)/3; TE = (T+E)/2; D21_0_1/2 = (0, q, 1-p-q, 0, 0, 0) plus
+(t-1+p)/2 of P_1 and of Q_3, h = 1.
+
+**Certificate** (tests with exact rational re-checking; the search code is not trusted):
+ - `python verify11.py 277 400 P_light P_LL P_LH P_HH R_M1 R_M1L R_N1 R_N1L`: light 32 leaves (22 static, 2 K1+, 2 N1L, 6 Lemma T cells), LL 23 (13 static, 1 K1+, 3 N1, 6 Lemma T),
+   LH 7 (3 static, 1 M1, 3 Lemma T), HH 1 static pattern; reply roots R_M1 8 leaves, R_M1L 1, R_N1 4, R_N1L 5: ALL OK.
+ - `python verify12.py 277 400 <part> 2` for part = 0, 1: piece B, 188 leaves (51 static, 1 K1+, 45 N1) including 91 Lemma U cells (requests D21_0_0 41, TE 14, T 12, T1 11, T2 8,
+   D21_0_1/2 5); the checker re-derives every case of (1)-(3) itself, demands a tree for every nonempty case polytope (also for lower-dimensional
+   ones), enumerates vertices by exact double description (tested against linear programming), and checks cross-intersection and exact loads.
+   RESULT: see the line "Status" below.
+ - `python neg12.py 277 400`: tampered certificates are rejected; random profiles of piece B are covered.
+**Status:** all checks passed (24 Dec, round 12). verify11.py: ALL OK. verify12.py on the whole of piece B: 188 leaves, 91 Lemma U cells, 403 case
+polytopes (21 empty), 157,198 vertex checks, 564 main-board and 17 derived-triple patterns, only Lemma N1 used from the old lemmas: OK (14 min in
+one process; use parts to split it). neg12.py: all 16 tampered certificates rejected, 3,000 random profiles of B covered. QED, given the certificate.
+Weakest points: Lemma U's case list (hand proof above); the O(1)/Hoffman bookkeeping as in Theorem L; Lemma A as in Theorem L4.
+
+Why the method stops near 0.69: on the line q = r = d(p), p in [0.45,0.47], the replies are rigid and reproduce the profile; static values
+(CP-SAT, N = 1000, upper bounds) are 0.692 there at t = 0.6925 and 0.691-0.693 at t = 0.69 (see notes.md, round 12).
+
 ## Conjecture (not proved)
 c_r = 1/(nu_r - 1) for every r >= 3. It holds for r <= 6 by the 1992 theorem, and at r = 7 it is Erdős's 3/4.
 
