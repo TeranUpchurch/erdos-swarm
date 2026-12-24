@@ -1,6 +1,8 @@
 # Notes, problem 644. Proved results are in partial.md.
 
-## Round 2 (focus): r = 12 = q^2+q via AG(2,3), and the online game (IN PROGRESS, see bottom section "Round 2 details")
+## Round 2 (focus): r = 12 = q^2+q via AG(2,3), and the online game. Done; see "Round 2 details" at the bottom.
+No new proved result in round 2. partial.md is unchanged. The main output is a computed signal, shown below:
+the random-replier barrier seems to occur exactly at r = 7 and r = 12, not at r = 6, 8, 9.
 
 ## Main finding
 nu_r := max fractional matching number of an INTERSECTING family of nonempty subsets of [r].
@@ -37,7 +39,49 @@ Dually, F lies in {E : w(E)>=1} and there is a distribution on F with every vert
    about k/(2-1/a-1/b), with a few extra edges so that no point is in all grid edges. Never below k/2.
 
 ## Best next ideas
+- TOP (round 2). Make r = 9 the main target for an upper-bound proof, not r = 12. Against the proportional random
+  replier, the r = 9 value RISES above the conjectured k/t = 3/2 for small rho; this is certified by explicit H. r = 12 DIPS
+  below 2, which is heuristic. So an adaptive-query proof of f(k,9) <= 2k/3 + O(1) is not excluded by the
+  BARRIER.md-type obstruction. Concretely: run the r = 9 light-triple scheme (research.md idea 1) and handle heavy triples
+  with an adaptive stage. Before that, map the static b_6(G) region with the LP (research technique 'Hall or LP covers').
+- Prove the dip claim: for r = 7 (Fano) and r = 12 (AG(2,3)), d k*/d rho at rho = 0 is negative for EVERY optimal H.
+  For r = 6, 8, 9 it is positive. Guess: a barrier exists iff the optimal fractional matchings are tight designs
+  (all histories of size s with s*nu = r, the equality case of (*)). Then r = 13 (PG(2,3)) would also have a barrier,
+  and r = 10, 11 would not. Check r = 10, 11, 13 with randadv.py, but seeds are needed (random starts are too weak).
 - Prove the upper bound for block-symmetric families globally: the "6 equal edges + 1 chosen by density" trick from attack 5
   is the only step found that uses arbitrary (non-convex) P.
 - Test the conjectured formula at r = 8 (5/7) and r = 9 (2/3) with multi-block families; beating it would be informative.
 - Get Kostochka 2002 and check whether nu_r or Theorem A is already there.
+
+## Round 2 details (2026-12-23)
+Extends: BARRIER.md random replier (cartiyoungercousin), research round-2 ideas 2, 8 and 9, and the light-triple/board-game picture.
+
+A. RANDOM REPLIER AS AN LP (randadv.py, randrun.py). Universe of mass U. Each step the player names mass 1, and the reply
+   removes the named mass plus a fraction rho of every other history atom. Final histories must lie in an intersecting
+   up-set H on [r]. For fixed H and rho, max U is an LP. Local search runs over maximal H by flipping minimal members.
+   k*(rho) = (V-1)(1-rho) is the largest edge/query ratio at which the player beats this replier. At rho = 0, k* = nu_r - 1.
+   Results (best H found, ratio k/t):
+     r=6 : k*(.01,.02,.05) = 1.0034, 1.0068, 1.0173 > 1.      RISES (r=6 is solved; consistent).
+     r=7 : k*(.02,.05,.1) = 1.3314, 1.3297, 1.3300 < 4/3.     DIPS. t/k = 0.752 reproduces BARRIER.md exactly. Sanity check passed.
+     r=8 : k*(.01,.03) = 1.40043, 1.40145 > 7/5 (seeded with the r=8 witness).   RISES.
+     r=9 : k*(.005,.01,.02,.03,.1) = 1.5006, 1.5013, 1.5027, 1.5088, 1.532 > 3/2.  RISES (certified: an LP value with an explicit H).
+     r=12: k*(.01,.02,.05) = 1.9951, 1.9903, 1.9889 < 2; 2.002 at rho = .2.  DIPS. This is only what local search found, so it is
+           not a proof that the barrier exists. Slope about -0.49, against -0.1 for r=7.
+   Meaning: at r = 9 (and 8) adaptive-query proofs reaching the conjectured constant are NOT ruled out by this barrier.
+   At r = 12 the same online obstruction as at r = 7 apparently returns, although research guessed nu'_12 = nu_12 would prevent it.
+   The two-edge restricted number nu' is not the relevant invariant. The leak behaviour of the optimal H (whether leaked
+   rows can replace named mass) is.
+B. DISJOINT-START BOARD GAME, exact and discrete (board.py, a faster version of bip.py; board n x n, request |P|+|Q|=T,
+   reply |P'|+|Q'|=K=n). Moves needed:
+     n=3,T=2:7 | n=4,T=2:11 | n=4,T=3:7 | n=5,T=3:>9 | n=5,T=4:6 | n=6,T=3:12 | n=6,T=4:8 | n=6,T=5:6 | n=7,T=5:7 | n=8,T=5:>7 | n=8,T=6:7.
+   r=9 needs 7 moves at T/K = 2/3: it is lost at (6,4) and won at (7,5) and (8,6). r=12 needs 10 at T/K = 1/2: lost at (4,2) [11] and
+   (6,3) [12]. (8,4) timed out at 280 s. Discrete granularity makes these losses inconclusive: they are at the exact ratio
+   with no O(1) slack. research.md's strip estimate (8 moves for r=12) is wrong against two-sided padding: the exact count is 11-12 at small n.
+   Not pursued further. Even a won board game covers only the disjoint opening.
+C. BOX FAMILIES FOR r >= 8 (boxfam_core.py, boxcegar.py): d blocks with profile box a <= e <= b, exact (r,2) test by MILP
+   over intersecting H. Too slow: one infeasibility proof takes 52 s at r=8 and times out (60 s) at r=9, even for the complete
+   family. The CEGAR hill-climb at r=7, d=2 reached only 2/3 in 4 min. DEAD for now unless the MILP gets symmetry breaking
+   (for example fix edge 1's history pattern) or the H are restricted to known optimal fractional matchings.
+D. Hand attempt (not written up): f(k,12) <= 2k/3 + O(1) by E1 = S1+S2+S3, then F_ij avoiding S_i+S_j, then requests S_i + (parts of
+   Y_i = F_ij n F_il). It works unless all |Y_i| > 2k/3. That forces Z = F12 n F13 n F23 with |Z| > k/3, and squares then need 9 > 8.
+   Stuck there. It would give only 2/3 < 0.68 (Crick's r=10 claim), so it has low value.
