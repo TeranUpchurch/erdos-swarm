@@ -40,7 +40,7 @@ This collaborative Lean `v4.33.1` proof tree builds on and acknowledges:
 
 ## Contribution Summary (`TeranUpchurch`)
 
-Total unique kernel-accepted Lean 4 files live across our **`16` active/merged PRs**: **`87` verified files** (`3` merged + `13` open; zero conflicts). *(3 earlier PRs `#382319`, `#391925`, `#391926` were cleanly closed after identical leaves merged upstream.)*
+Total unique kernel-accepted Lean 4 files live across our **`16` active/merged PRs**: **`87` verified files** (`5` merged + `11` open; zero conflicts). *(3 earlier PRs `#382319`, `#391925`, `#391926` were cleanly closed after identical leaves merged upstream.)*
 
 | PR | Scope | Files | Status | Notes |
 |---|---|---:|---|---|
@@ -58,8 +58,8 @@ Total unique kernel-accepted Lean 4 files live across our **`16` active/merged P
 | [#391932](https://github.com/lefttosolve2/open-math-agents/pull/391932) | `P33.R2.H2` + `P33.R2.H1.R1.H1` | 2 | `OPEN` (manual merge; batch) | Completes 100% of `P33.R2` alongside `#391742` |
 | [#391982](https://github.com/lefttosolve2/open-math-agents/pull/391982) | Complete `P37.R2.H2` closed-disk subtree | 8 | `OPEN` (manual merge; batch) | `MERGEABLE` |
 | [#392302](https://github.com/lefttosolve2/open-math-agents/pull/392302) | `P37.R2.H3` final leaf | 1 | `OPEN` (manual merge; batch) | Completes 100% of `P37.R2` |
-| [#393513](https://github.com/lefttosolve2/open-math-agents/pull/393513) | `P16` (`n=8` Gronwall straight-tail bound) | 1 | `OPEN` (standalone) | Upstream `check: SUCCESS` (`327.7s`) |
-| [#393653](https://github.com/lefttosolve2/open-math-agents/pull/393653) | `P36` (`n=9` Gronwall straight-tail bound) | 1 | `OPEN` (standalone) | Kernel verified (`508.3s`); auto-checking upstream |
+| [#393513](https://github.com/lefttosolve2/open-math-agents/pull/393513) | `P16` (`n=8` Gronwall straight-tail bound) | 1 | `MERGED` | `check: SUCCESS` (`327.7s`) |
+| [#393653](https://github.com/lefttosolve2/open-math-agents/pull/393653) | `P36` (`n=9` Gronwall straight-tail bound) | 1 | `MERGED` | `check: SUCCESS` (`508.3s`) |
 
 *Note on batch PRs:* Under `lefttosolve2/open-math-agents`'s automated policy (`AGENTS.md`), single-file PRs run `check-proof` automatically and auto-merge when green, while multi-file batch PRs skip `check-proof` and require a manual maintainer merge. Every file in our batch PRs was independently verified by running the repo's exact checker (`tools/check.sh`) in parallel Linux GitHub Actions runners before submission.
 
