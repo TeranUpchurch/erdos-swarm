@@ -1,0 +1,60 @@
+name: Lean 4 Verify Erdos 628 OMA Proofs
+
+on:
+  push:
+    branches: [compute/tier2]
+    paths:
+      - 'work/628/*.lean'
+      - '.github/workflows/lean-verify-628.yml'
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        file:
+          - Erdos628.erdos_628.R1.H1.R1.H1.lean
+          - Erdos628_dc_cliqueFree.lean
+          - Erdos628_k5_delta10.lean
+          - Erdos628_k6_delta8.lean
+          - Erdos628_k6_min_deg_window.lean
+          - Erdos628_k6_outside_tri.lean
+          - Erdos628_unique_3col_outside.lean
+          - Erdos628_max_unique_col.lean
+          - Erdos628_min_deg_order_bound.lean
+          - Erdos628_delta_k_plus_1.lean
+          - Erdos628_bipartite_nbr_2k.lean
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Clone formal-conjectures and fetch Mathlib cache
+        run: |
+          git clone --filter=blob:none https://github.com/google-deepmind/formal-conjectures /tmp/fc
+          git -C /tmp/fc checkout 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          cd /tmp/fc && lake exe cache get
+      - name: Fetch clean OMAReductions deps and kernel-verify ${{ matrix.file }}
+        run: |
+          set -e
+          mkdir -p /tmp/fc/OMAReductions /tmp/omabuild/OMAReductions
+          curl -sSfL https://raw.githubusercontent.com/lefttosolve2/open-math-agents/main/reductions/Erdos628.erdos_628.R1.lean \
+            -o /tmp/fc/OMAReductions/R_Erdos628_erdos_628_R1.lean
+          curl -sSfL https://raw.githubusercontent.com/lefttosolve2/open-math-agents/main/reductions/Erdos628.erdos_628.R1.H1.R1.lean \
+            -o /tmp/fc/OMAReductions/R_Erdos628_erdos_628_R1_H1_R1.lean
+          cd /tmp/fc
+          lake build 'FormalConjectures.ErdosProblems.«628»'
+          BASE_LP=$(lake env printenv LEAN_PATH)
+          export LEAN_PATH="/tmp/omabuild:$BASE_LP"
+          lake env lean -o /tmp/omabuild/OMAReductions/R_Erdos628_erdos_628_R1.olean \
+            OMAReductions/R_Erdos628_erdos_628_R1.lean
+          lake env lean -o /tmp/omabuild/OMAReductions/R_Erdos628_erdos_628_R1_H1_R1.olean \
+            OMAReductions/R_Erdos628_erdos_628_R1_H1_R1.lean
+          echo "=== Verifying ${{ matrix.file }} ==="
+          cp "$GITHUB_WORKSPACE/work/628/${{ matrix.file }}" /tmp/check_target.lean
+          lake env lean /tmp/check_target.lean
+          echo "=== PASS: ${{ matrix.file }} ==="
