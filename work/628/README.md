@@ -1,6 +1,6 @@
 # Erdős Problem #628 (Erdős–Lovász Tihany & Double-Critical Graph Conjecture)
 
-This directory contains **79 Lean 4 proof files** (**78 published & CircleCI kernel-verified on `main`**; File #79 locally verified & running on CircleCI — zero `sorry`, zero `native_decide`, standard Lean 4 axioms only, verified against pinned `google-deepmind/formal-conjectures` commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`) and **reproducible C++20 exhaustive / all-`n` verification & counterexample-search certificates** for Erdős Problem #628, focused on the **general-`k` / general-`(a, b)` / all-`n` structural grand proof** of the open **`k ≥ 6` Double-Critical Graph Conjecture** (`Erdos628.erdos_628.R1.H1.R1.H3`) and **general `(a, b)` Erdős–Lovász Tihany** (`R1.H2`).
+This directory contains **80 Lean 4 proof files** (**78 published & CircleCI kernel-verified on `main`**; Files #79–#80 locally verified `EXIT=0` & queued for CircleCI — zero `sorry`, zero `native_decide`, standard Lean 4 axioms only, verified against pinned `google-deepmind/formal-conjectures` commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`) and **reproducible C++20 exhaustive / all-`n` verification & counterexample-search certificates** for Erdős Problem #628, focused on the **general-`k` / general-`(a, b)` / all-`n` structural grand proof** of the open **`k ≥ 6` Double-Critical Graph Conjecture** (`Erdos628.erdos_628.R1.H1.R1.H3`) and **general `(a, b)` Erdős–Lovász Tihany** (`R1.H2`).
 
 See [`HANDOFF.md`](./HANDOFF.md) for exact local paths, 15-second local Lean 4 verification commands, CircleCI batch workflow, and open research angles for seamless multi-agent collaboration.
 
@@ -17,7 +17,7 @@ See [`HANDOFF.md`](./HANDOFF.md) for exact local paths, 15-second local Lean 4 v
 - **All-`k` Master Color-Class Sandwich & `k = 8` Claw-Free Unconditional No-Apex (`deg ∈ {9, 10}`):** `Erdos628_dc_master_color_class_sandwich.lean` (`|A| + 7 ≤ k` at `deg = k + 1`), `Erdos628_dc_k8_claw_free_no_apex_complete.lean` (CircleCI `a6e536a` ✅), and `Erdos628_tihany_bisimplicial_and_claw_free_outside_clique.lean` (bisimplicial splitting + claw-free outside-clique + true-twin `C_4` obstruction).
 - **`(3, 5)` Frontier:** 4 of 5 clique numbers (`ω ∈ {2, 3, 5, 6}`) are **100% CLOSED** for all `(3, b)` (`b ≥ 3`). Only `ω = 4` remains, where we proved: 4-petal flower (`|F(Q)| ≥ 16`), `χ(G - F(Q)) ∈ {3, 4}`, **`n ≥ 19`**, `deg(v) ≥ 12` for every triangle vertex, unique `4`-coloring of `F(Q)` outside any odd cycle, `b`-critical & `(b + 1)`-critical complement tightness (triangle-free edges in `G - H`), petal containment in `H`, and no bisimplicial vertex of degree `≥ 7`.
 
-## 1. Kernel-Verified Lean 4 Theorems (78 Published GREEN on `main`, #79 Running on CircleCI)
+## 1. Kernel-Verified Lean 4 Theorems (78 Published GREEN on `main`, #79–#80 Locally Verified)
 
 ### A. Complete Tihany Theorems & General-`(a, b)` (`R1.H2`)
 | File | Scope | Main Theorems Proved |
@@ -45,6 +45,7 @@ See [`HANDOFF.md`](./HANDOFF.md) for exact local paths, 15-second local Lean 4 v
 | `Erdos628_tihany_bp1_critical_dc_edge_and_split_extension.lean` | **All `a, b ≥ 2`, all `n`** | Universal triangle-criticality for `(3, b)`, `(b + 1)`-critical double-critical edge forcing, tight `(a, b - 1)` split extension `χ(B ∪ Hᶜ) = b - 1`, and `K_4 - v` `(b - 1)`-colorability. |
 | `Erdos628_tihany_3_b_odd_cycle_all_colors_and_kempe.lean` | **All `(3, b)`, `b ≥ 3`, all `n`** | For ANY `3`-critical set `C` (odd cycle / triangle) & `(b - 1)`-coloring of `G - C`: every `x ∈ C` hits ALL `b - 1` colors in `G - C` and has a `(col₁, col₂)`-Kempe chain in `G - C` for every color pair! |
 | `Erdos628_tihany_3_5_omega4_flower_odd_cycle_dichotomy.lean` | **`(3, 5)` at `ω = 4`, all `n`** | For any `K_4` flower `F(Q)` & `3`-critical `C ⊆ Fᶜ`: `|N(x) ∩ (Fᶜ \ C)| ≥ #(petals missed by x)` — forcing either `Fᶜ \ C ≠ ∅` (`n ≥ 20`) or every `x ∈ C` hitting all 4 petals! |
+| `Erdos628_tihany_C4_free_bisimplicial_chain_and_deg.lean` *(local ✅)* | **All `k`, `(3, b)`, `C_4`-free** | No simplicial vertex in `k`-critical `K_k`-free graphs; `C_4`-free bisimplicial chain-graph nesting & anticomplete witness (Song 2026 core); exact `deg(v) = b + 1` for bisimplicial vertices in `(3, b)` (`b ∈ {3, 4, 5}`). |
 | `Erdos628_tihany_ba_plus_1.lean` | **All `3 ≤ a ≤ b`, all `n`** | Closes OMA `R1.H2.R1.H1` for `3 ≤ a ≤ b ≤ a + 1`; `N(K_a)` is `K_{b-a}`-free. |
 | `Erdos628_tihany_subcritical_split.lean` | **All `a + b ≤ k`, all `n`** | `sub_tihany_split` for all `a + b ≤ k` (including `six_chromatic_splits_3_3`). |
 | `Erdos628_tihany_chromatic_partition.lean` | **All `k ≥ 2`, all `n`** | Color-class subset chromaticity, universal critical Kempe-chain connectivity, and `{v} ∪ V_I` chromaticity. |
