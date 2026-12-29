@@ -626,4 +626,194 @@ theorem S_card_eq_two_removable_adj_unique_in_class {n k : ℕ} (hk : 2 ≤ k) (
   · exact hxne ▸ hsx
   · exact absurd hsx (hno_other x hxne hxcol)
 
+/-- **Theorem 12 (`S_card_eq_two_peel_forces_adj_S`)**:
+For ALL `k ≥ 2` and ALL `n ∈ ℕ`, if `H` is uniquely `(k - 2)`-colorable with `S(H) = {s₁, s₂}`
+(`s₁ ≠ s₂`), and `h₁, h₂ ∈ H` are adjacent vertices (`G.Adj h₁ h₂`) such that `H₁ = H.erase h₁`
+and `H₂ = H₁.erase h₂` are BOTH uniquely `(k - 2)`-colorable under `colH` (e.g. consecutive
+removable vertices at the end of a Stiebitz chain), then `h₁` MUST be adjacent to BOTH `s₁` and `s₂`! -/
+theorem S_card_eq_two_peel_forces_adj_S {n k : ℕ} (hk : 2 ≤ k) (G : SimpleGraph (Fin n))
+    (hnot : ¬ G.Colorable (k - 1))
+    (hdbl : ∀ {a b : Fin n}, G.Adj a b → (G.induce ({a, b} : Set (Fin n))ᶜ).Colorable (k - 2))
+    {H : Finset (Fin n)} {colH : H → Fin (k - 2)}
+    (huniq : UniqueMColorable G H colH)
+    {s₁ s₂ : Fin n} (hne : s₁ ≠ s₂)
+    (hS : rainbowOutside G H colH = {s₁, s₂})
+    {h₁ h₂ : Fin n} (hh₁ : h₁ ∈ H) (hh₂ : h₂ ∈ H.erase h₁) (h12 : G.Adj h₁ h₂)
+    (hrem₁ : UniqueMColorable G (H.erase h₁) (fun x => colH ⟨x.1, Finset.mem_of_mem_erase x.2⟩))
+    (hrem₂ : UniqueMColorable G ((H.erase h₁).erase h₂)
+      (fun x => colH ⟨x.1, Finset.mem_of_mem_erase (Finset.mem_of_mem_erase x.2)⟩)) :
+    G.Adj s₁ h₁ ∧ G.Adj s₂ h₁ := by
+  have hs1_adj : G.Adj s₁ h₁ := by
+    by_contra hns1
+    have hns2 : ¬ G.Adj s₂ h₁ := by
+      intro hs2
+      have hS_swap : rainbowOutside G H colH = {s₂, s₁} := by rw [hS, Finset.pair_comm]
+      exact hns1 (S_card_eq_two_removable_adj_unique_in_class hk G hnot hdbl huniq hne.symm hS_swap hh₁ hrem₁ hs2).1
+    let H₁ := H.erase h₁
+    let col₁ : H₁ → Fin (k - 2) := fun x => colH ⟨x.1, Finset.mem_of_mem_erase x.2⟩
+    have hs₁_spec := (Finset.mem_filter.mp (by rw [hS]; simp : s₁ ∈ rainbowOutside G H colH)).2
+    have hs₂_spec := (Finset.mem_filter.mp (by rw [hS]; simp : s₂ ∈ rainbowOutside G H colH)).2
+    have hs₁_in_S1 : s₁ ∈ rainbowOutside G H₁ col₁ := by
+      refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun h => hs₁_spec.1 (Finset.mem_of_mem_erase h), ?_⟩
+      intro i
+      obtain ⟨x, hxcol, hsx⟩ := hs₁_spec.2 i
+      have hxne : x.1 ≠ h₁ := fun heq => hns1 (heq ▸ hsx)
+      exact ⟨⟨x.1, Finset.mem_erase.mpr ⟨hxne, x.2⟩⟩, hxcol, hsx⟩
+    have hs₂_in_S1 : s₂ ∈ rainbowOutside G H₁ col₁ := by
+      refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun h => hs₂_spec.1 (Finset.mem_of_mem_erase h), ?_⟩
+      intro i
+      obtain ⟨x, hxcol, hsx⟩ := hs₂_spec.2 i
+      have hxne : x.1 ≠ h₁ := fun heq => hns2 (heq ▸ hsx)
+      exact ⟨⟨x.1, Finset.mem_erase.mpr ⟨hxne, x.2⟩⟩, hxcol, hsx⟩
+    have hsub : ({s₁, s₂} : Finset (Fin n)) ⊆ rainbowOutside G H₁ col₁ := by
+      intro z hz
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+      rcases hz with rfl | rfl
+      · exact hs₁_in_S1
+      · exact hs₂_in_S1
+    have hle2 := S_card_le_two hk G hnot hdbl hrem₁
+    have hS1_eq : rainbowOutside G H₁ col₁ = {s₁, s₂} :=
+      (Finset.eq_of_subset_of_card_le hsub (by rw [Finset.card_pair hne]; exact hle2)).symm
+    have hh1_ne_s1 : h₁ ≠ s₁ := fun heq => hs₁_spec.1 (heq ▸ hh₁)
+    have hh1_ne_s2 : h₁ ≠ s₂ := fun heq => hs₂_spec.1 (heq ▸ hh₁)
+    exact S_card_eq_two_no_O_nbr_of_removable hk G hnot hdbl hrem₁ hne hS1_eq hh₂ hrem₂
+      (Finset.notMem_erase h₁ H) hh1_ne_s1 hh1_ne_s2 h12
+  exact ⟨hs1_adj, (S_card_eq_two_removable_adj_unique_in_class hk G hnot hdbl huniq hne hS hh₁ hrem₁ hs1_adj).1⟩
+
+/-- **Theorem 13 (`S_card_eq_two_isolated_triangle_outside`)**:
+For ALL `k ≥ 2` and ALL `n ∈ ℕ`, if `H` is uniquely `(k - 2)`-colorable with `S(H) = {s₁, s₂}`
+(`s₁ ≠ s₂`) and `h ∈ H` is removable (`H' = H.erase h` is still uniquely `(k - 2)`-colorable)
+with `G.Adj s₁ h`, then peeling `h` yields `H' = H.erase h` such that:
+  1. `{h, s₁, s₂}` is a triangle outside `H'` (`G.Adj s₁ s₂ ∧ G.Adj s₁ h ∧ G.Adj s₂ h`),
+  2. `rainbowOutside G H' colH' = ∅` (`S(H') = ∅`), and
+  3. EVERY edge in `G - H'` lies inside `{h, s₁, s₂}` (so `V \ (H' ∪ {h, s₁, s₂})` is an
+     independent set with ZERO edges to `{h, s₁, s₂}`)! -/
+theorem S_card_eq_two_isolated_triangle_outside {n k : ℕ} (hk : 2 ≤ k) (G : SimpleGraph (Fin n))
+    (hnot : ¬ G.Colorable (k - 1))
+    (hdbl : ∀ {a b : Fin n}, G.Adj a b → (G.induce ({a, b} : Set (Fin n))ᶜ).Colorable (k - 2))
+    {H : Finset (Fin n)} {colH : H → Fin (k - 2)}
+    (huniq : UniqueMColorable G H colH)
+    {s₁ s₂ : Fin n} (hne : s₁ ≠ s₂)
+    (hS : rainbowOutside G H colH = {s₁, s₂})
+    {h : Fin n} (hhH : h ∈ H)
+    (hrem : UniqueMColorable G (H.erase h) (fun x => colH ⟨x.1, Finset.mem_of_mem_erase x.2⟩))
+    (hs1h : G.Adj s₁ h) :
+    G.Adj s₁ s₂ ∧ G.Adj s₁ h ∧ G.Adj s₂ h ∧
+    rainbowOutside G (H.erase h) (fun x => colH ⟨x.1, Finset.mem_of_mem_erase x.2⟩) = ∅ ∧
+    ∀ x y : Fin n, x ∉ H.erase h → y ∉ H.erase h → G.Adj x y →
+      x ∈ ({h, s₁, s₂} : Finset (Fin n)) ∧ y ∈ ({h, s₁, s₂} : Finset (Fin n)) := by
+  have ⟨hs12, hall⟩ := S_card_eq_two_unique_edge hk G hnot hdbl huniq hne hS
+  have ⟨hs2h, _⟩ := S_card_eq_two_removable_adj_unique_in_class hk G hnot hdbl huniq hne hS hhH hrem hs1h
+  have hs₁H : s₁ ∉ H := (Finset.mem_filter.mp (by rw [hS]; simp : s₁ ∈ rainbowOutside G H colH)).2.1
+  have hs₂H : s₂ ∉ H := (Finset.mem_filter.mp (by rw [hS]; simp : s₂ ∈ rainbowOutside G H colH)).2.1
+  have hs₁H' : s₁ ∉ H.erase h := fun hm => hs₁H (Finset.mem_of_mem_erase hm)
+  have hs₂H' : s₂ ∉ H.erase h := fun hm => hs₂H (Finset.mem_of_mem_erase hm)
+  have hhH' : h ∉ H.erase h := Finset.notMem_erase h H
+  have hS'_empty : rainbowOutside G (H.erase h) (fun x => colH ⟨x.1, Finset.mem_of_mem_erase x.2⟩) = ∅ := by
+    rw [Finset.eq_empty_iff_forall_notMem]
+    intro z hz
+    have h1 := S_subset_every_outside_edge G hdbl hrem hs₁H' hs₂H' hs12 hz
+    have h2 := S_subset_every_outside_edge G hdbl hrem hs₁H' hhH' hs1h hz
+    have h3 := S_subset_every_outside_edge G hdbl hrem hs₂H' hhH' hs2h hz
+    simp only [Finset.mem_insert, Finset.mem_singleton] at h1 h2 h3
+    rcases h1 with rfl | rfl
+    · rcases h3 with h12 | h1h
+      · exact hne h12
+      · exact hs₁H (h1h ▸ hhH)
+    · rcases h2 with h21 | h2h
+      · exact hne h21.symm
+      · exact hs₂H (h2h ▸ hhH)
+  refine ⟨hs12, hs1h, hs2h, hS'_empty, ?_⟩
+  intro x y hxH' hyH' hxy
+  by_cases hxh : x = h
+  · by_cases hyh : y = h
+    · exact absurd (hxh.trans hyh.symm) hxy.ne
+    · have hyH : y ∉ H := fun hm => hyH' (Finset.mem_erase.mpr ⟨hyh, hm⟩)
+      have hy_s : y = s₁ ∨ y = s₂ := by
+        by_contra hneither
+        push Not at hneither
+        exact S_card_eq_two_no_O_nbr_of_removable hk G hnot hdbl huniq hne hS hhH hrem hyH hneither.1 hneither.2 (hxh ▸ hxy).symm
+      rcases hy_s with rfl | rfl <;> simp [hxh]
+  · have hxH : x ∉ H := fun hm => hxH' (Finset.mem_erase.mpr ⟨hxh, hm⟩)
+    by_cases hyh : y = h
+    · have hx_s : x = s₁ ∨ x = s₂ := by
+        by_contra hneither
+        push Not at hneither
+        exact S_card_eq_two_no_O_nbr_of_removable hk G hnot hdbl huniq hne hS hhH hrem hxH hneither.1 hneither.2 (hyh ▸ hxy)
+      rcases hx_s with rfl | rfl <;> simp [hyh]
+    · have hyH : y ∉ H := fun hm => hyH' (Finset.mem_erase.mpr ⟨hyh, hm⟩)
+      rcases hall x y hxH hyH hxy with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> simp
+
+/-- **Theorem 14 (`triangle_outside_no_removable_edge_touching_missed`)**:
+For ALL `k ≥ 4` and ALL `n ∈ ℕ`, if `H'` is uniquely `(k - 2)`-colorable under `colH'` and
+`{t₁, t₂, t₃}` is a triangle outside `H'` whose 3 vertices all hit every color `m ≠ c₀` in `H'`
+(the exact output of Theorem 13!), then NO edge `u v` inside `H'` with `colH' u = c₀` can be
+removed while keeping `(H'.erase u).erase v` uniquely `(k - 2)`-colorable!
+(In `G - {u, v}`, all 3 vertices of the triangle `{t₁, t₂, t₃}` would be squeezed into the 2 colors
+`{π c₀, π (colH' v)}`!) -/
+theorem triangle_outside_no_removable_edge_touching_missed {n k : ℕ} (hk : 4 ≤ k)
+    (G : SimpleGraph (Fin n))
+    (hdbl : ∀ {a b : Fin n}, G.Adj a b → (G.induce ({a, b} : Set (Fin n))ᶜ).Colorable (k - 2))
+    {H' : Finset (Fin n)} {colH' : H' → Fin (k - 2)} {c₀ : Fin (k - 2)}
+    {t₁ t₂ t₃ : Fin n}
+    (ht₁ : t₁ ∉ H') (ht₂ : t₂ ∉ H') (ht₃ : t₃ ∉ H')
+    (h12 : G.Adj t₁ t₂) (h13 : G.Adj t₁ t₃) (h23 : G.Adj t₂ t₃)
+    (hhit₁ : ∀ m : Fin (k - 2), m ≠ c₀ → ∃ x : H', colH' x = m ∧ G.Adj t₁ x.1)
+    (hhit₂ : ∀ m : Fin (k - 2), m ≠ c₀ → ∃ x : H', colH' x = m ∧ G.Adj t₂ x.1)
+    (hhit₃ : ∀ m : Fin (k - 2), m ≠ c₀ → ∃ x : H', colH' x = m ∧ G.Adj t₃ x.1)
+    {u v : Fin n} (hu : u ∈ H') (hv : v ∈ H') (huv : G.Adj u v)
+    (hcol_u : colH' ⟨u, hu⟩ = c₀)
+    (hrem : UniqueMColorable G ((H'.erase u).erase v)
+      (fun x => colH' ⟨x.1, Finset.mem_of_mem_erase (Finset.mem_of_mem_erase x.2)⟩)) :
+    False := by
+  have _ := hk
+  obtain ⟨c⟩ := hdbl huv
+  let H'' := (H'.erase u).erase v
+  have hH''_in : ∀ x : H'', x.1 ∈ ({u, v} : Set (Fin n))ᶜ := by
+    intro x hx
+    rcases hx with hxu | hxv
+    · exact (Finset.mem_erase.mp (Finset.mem_erase.mp x.2).2).1 hxu
+    · exact (Finset.mem_erase.mp x.2).1 hxv
+  have ht₁_in : t₁ ∈ ({u, v} : Set (Fin n))ᶜ := by
+    intro h; rcases h with rfl | rfl; exact ht₁ hu; exact ht₁ hv
+  have ht₂_in : t₂ ∈ ({u, v} : Set (Fin n))ᶜ := by
+    intro h; rcases h with rfl | rfl; exact ht₂ hu; exact ht₂ hv
+  have ht₃_in : t₃ ∈ ({u, v} : Set (Fin n))ᶜ := by
+    intro h; rcases h with rfl | rfl; exact ht₃ hu; exact ht₃ hv
+  let cH'' : (G.induce (H'' : Set (Fin n))).Coloring (Fin (k - 2)) :=
+    Coloring.mk (fun x => c ⟨x.1, hH''_in x⟩)
+      (fun {a b} hab => c.valid (show (G.induce ({u, v} : Set (Fin n))ᶜ).Adj ⟨a.1, hH''_in a⟩ ⟨b.1, hH''_in b⟩ from hab))
+  obtain ⟨π, hπ_inj, hπ_eq⟩ := hrem.2 cH''
+  have hπ_surj : Function.Surjective π := Finite.injective_iff_surjective.mp hπ_inj
+  let c₁ : Fin (k - 2) := colH' ⟨v, hv⟩
+  have htwo : ∀ (t : Fin n) (ht_in : t ∈ ({u, v} : Set (Fin n))ᶜ),
+      (∀ m : Fin (k - 2), m ≠ c₀ → ∃ x : H', colH' x = m ∧ G.Adj t x.1) →
+      c ⟨t, ht_in⟩ = π c₀ ∨ c ⟨t, ht_in⟩ = π c₁ := by
+    intro t ht_in hhit
+    obtain ⟨m, hm⟩ := hπ_surj (c ⟨t, ht_in⟩)
+    by_cases hm0 : m = c₀
+    · exact Or.inl (hm.symm.trans (congrArg π hm0))
+    · by_cases hm1 : m = c₁
+      · exact Or.inr (hm.symm.trans (congrArg π hm1))
+      · exfalso
+        obtain ⟨x, hxcol, htx⟩ := hhit m hm0
+        have hxu : x.1 ≠ u := fun heq => hm0 (by
+          have : x = ⟨u, hu⟩ := Subtype.ext heq; rw [← hxcol, this, hcol_u])
+        have hxv : x.1 ≠ v := fun heq => hm1 (by
+          have : x = ⟨v, hv⟩ := Subtype.ext heq; rw [← hxcol, this])
+        have hxH'' : x.1 ∈ H'' := Finset.mem_erase.mpr ⟨hxv, Finset.mem_erase.mpr ⟨hxu, x.2⟩⟩
+        have h1 : c ⟨x.1, hH''_in ⟨x.1, hxH''⟩⟩ = π (colH' x) := hπ_eq ⟨x.1, hxH''⟩
+        rw [hxcol, hm] at h1
+        exact c.valid (show (G.induce ({u, v} : Set (Fin n))ᶜ).Adj ⟨t, ht_in⟩ ⟨x.1, hH''_in ⟨x.1, hxH''⟩⟩ from htx) h1.symm
+  have c12 : c ⟨t₁, ht₁_in⟩ ≠ c ⟨t₂, ht₂_in⟩ :=
+    c.valid (show (G.induce ({u, v} : Set (Fin n))ᶜ).Adj ⟨t₁, ht₁_in⟩ ⟨t₂, ht₂_in⟩ from h12)
+  have c13 : c ⟨t₁, ht₁_in⟩ ≠ c ⟨t₃, ht₃_in⟩ :=
+    c.valid (show (G.induce ({u, v} : Set (Fin n))ᶜ).Adj ⟨t₁, ht₁_in⟩ ⟨t₃, ht₃_in⟩ from h13)
+  have c23 : c ⟨t₂, ht₂_in⟩ ≠ c ⟨t₃, ht₃_in⟩ :=
+    c.valid (show (G.induce ({u, v} : Set (Fin n))ᶜ).Adj ⟨t₂, ht₂_in⟩ ⟨t₃, ht₃_in⟩ from h23)
+  rcases htwo t₁ ht₁_in hhit₁ with h1 | h1 <;>
+  rcases htwo t₂ ht₂_in hhit₂ with h2 | h2 <;>
+  rcases htwo t₃ ht₃_in hhit₃ with h3 | h3 <;>
+  exact absurd (by simp_all) (by tauto)
+
 end Erdos628MaxUniqueCol
