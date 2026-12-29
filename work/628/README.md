@@ -1,8 +1,8 @@
 # Erdős Problem #628 (Erdős–Lovász Tihany & Double-Critical Graph Conjecture)
 
-This directory contains **11 kernel-verified Lean 4 proof files** (zero `sorry`, zero `native_decide`, standard Lean 4 axioms only, verified against pinned `google-deepmind/formal-conjectures` commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`) and **reproducible C++20 exhaustive / all-`n` verification certificates** for Erdős Problem #628, focused on the **general-`k` / all-`n` structural grand proof** of the open **`k ≥ 6` Double-Critical Graph Conjecture** (`Erdos628.erdos_628.R1.H1.R1.H3`).
+This directory contains **13 kernel-verified Lean 4 proof files** (zero `sorry`, zero `native_decide`, standard Lean 4 axioms only, verified against pinned `google-deepmind/formal-conjectures` commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`) and **reproducible C++20 exhaustive / all-`n` verification certificates** for Erdős Problem #628, focused on the **general-`k` / all-`n` structural grand proof** of the open **`k ≥ 6` Double-Critical Graph Conjecture** (`Erdos628.erdos_628.R1.H1.R1.H3`).
 
-## 1. Kernel-Verified Lean 4 Theorems (11/11 Green — GHA Run `52451985328`)
+## 1. Kernel-Verified Lean 4 Theorems (13/13 Green — GHA Run `52453750394`)
 
 | File | Scope | Main Theorems Proved |
 |---|---|---|
@@ -11,6 +11,8 @@ This directory contains **11 kernel-verified Lean 4 proof files** (zero `sorry`,
 | `Erdos628_min_deg_order_bound.lean` | **All `k ≥ 4`, all `n`** | General `antiRank_of_non_apex` and **`n ≥ δ + ⌈δ / (k - 3)⌉ + 2`** for every non-apex `k`-chromatic double-critical graph (strictly strengthens the `k = 6` bound and immediately rules out `n = 17, δ = 12`). |
 | `Erdos628_delta_k_plus_1.lean` | **All `k ≥ 4`, all `n`** | Complete complement classification at `deg(u) = k + 1`: `Δ(H̄) ≤ 2`, **no degree-1 vertices**, **no `C_3`**, **no `C_4`** (forcing every component of `H̄` to be `K_1` or `C_r` with `r ≥ 5` and `∑ ⌊r/2⌋ ≥ 4`, unifying `δ ≥ k + 2` for `k ≤ 6` and `H ≅ K_8 - C_8` uniqueness at `k = 7`), plus **`no_outside_hits_cycle_arc`** (ruling out adjacent degree-`(k+1)` cycle-complement vertices for all `k ≥ 7`). |
 | `Erdos628_bipartite_nbr_2k.lean` | **All `k ≥ 4`, all `n`** | **`deg(o) ≥ 2k`** for ANY vertex `o` with a nonempty bipartite neighborhood `G[N(o)]` (simultaneously generalizes `k = 5 ⇒ δ ≥ 10` and forces `deg(o) ≥ 12` for every `o ∈ O` in the `|S| = 2` branch at `k = 6`). |
+| `Erdos628_clique_common_nbr.lean` | **All `k ≥ 4`, all `n`** | Unified **clique common-neighborhood theorem**: for any `r`-clique `K` (`1 ≤ r ≤ k - 2`), `⋂_{w ∈ K} N(w)` is `(k - 2 - r)`-colorable (unifying `antiRank`, bipartite edge common neighborhoods at `k = 6`, independent first-layer absorption classes around any `K_{k-2}` in `H1`, and `K_{k-1}`-freeness). |
+| `Erdos628_unique_col_outside_general_k.lean` | **All `k ≥ 5`, all `n`** | General-`k` lift of `Erdos628_unique_3col_outside.lean`: whenever `G[N(u)]` is uniquely `(k - 3)`-colorable with `δ(G[B]) ≥ 3` and `|B| ≥ 5`, `S` is an independent set, `B_i` is triangle-free, and **`O ≠ ∅`** (`∃ o ∈ B` missing ≥ 2 color classes of `N(u)`). |
 | `Erdos628_max_unique_col.lean` | **All `k ≥ 5`, all `n`** | General-`k` maximal uniquely `(k - 2)`-colorable subgraph decomposition (targeting OMA `H1`: `ω(G) = k - 2`): `exists_maximal_unique_col`, **`|S| ∈ {0, 2}`**, if `|S| = 2` then `s₁ s₂` is the **unique** edge in `G - H`, `O` is independent with no edges to `{s₁, s₂}`, and `s₁, s₂` share a common neighbor in every color class of `H`; if **`S = ∅`** then **`G[O]` is not bipartite (`χ(G[O]) ≥ 3`)** and every edge in `O` lies in a triangle inside `O` per missed color. |
 | `Erdos628_k6_outside_tri.lean` | **All `k ≥ 3`** | Every edge in `B = V \ N[u]` lies in a triangle inside `B`, and **`δ(G[B]) ≥ 2`** at any minimum-degree vertex `u`. |
 | `Erdos628_k5_delta10.lean` | `k = 5` | General `antiRank` and **`δ(G) ≥ 10`** for any non-complete `5`-chromatic double-critical graph. |
