@@ -1,30 +1,43 @@
 # Erdős Problem #628 (Erdős–Lovász Tihany & Double-Critical Graph Conjecture)
 
-This directory contains **40 kernel-verified Lean 4 proof files** (zero `sorry`, zero `native_decide`, standard Lean 4 axioms only, verified against pinned `google-deepmind/formal-conjectures` commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`) and **reproducible C++20 exhaustive / all-`n` verification certificates** for Erdős Problem #628, focused on the **general-`k` / all-`n` structural grand proof** of the open **`k ≥ 6` Double-Critical Graph Conjecture** (`Erdos628.erdos_628.R1.H1.R1.H3`) and **general `(a, b)` Erdős–Lovász Tihany** (`R1.H2`).
+This directory contains **62 Lean 4 proof files** (**58 published & CircleCI kernel-verified on `main`**; Files #59–#61 running on CircleCI `f4cf2f3`; File #62 locally verified — zero `sorry`, zero `native_decide`, standard Lean 4 axioms only, verified against pinned `google-deepmind/formal-conjectures` commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`) and **reproducible C++20 exhaustive / all-`n` verification certificates** for Erdős Problem #628, focused on the **general-`k` / general-`(a, b)` / all-`n` structural grand proof** of the open **`k ≥ 6` Double-Critical Graph Conjecture** (`Erdos628.erdos_628.R1.H1.R1.H3`) and **general `(a, b)` Erdős–Lovász Tihany** (`R1.H2`).
 
-## Highlights
-- **Complete, Unconditional Lean 4 Proofs of `(3, 3)` (Brown–Jung 1969) & `(3, 4)` (Mozhan / Stiebitz 1987) for ALL `n ∈ ℕ`:** `Erdos628_tihany_3_3_and_3_4_complete.lean` (`erdos_lovasz_tihany_3_3` and `erdos_lovasz_tihany_3_4`), verified on CircleCI (`3368637`).
-- **Complete `K_3`-free Proof for ALL `(3, b)` (`b ≥ 3`, all `n ∈ ℕ`):** `Erdos628_tihany_3_b_triangle_free.lean` — closing `ω(G) ∈ {2, 3, b, b + 1}` simultaneously for every `(3, b)` (`b ≥ 3`) and closing 4 of 5 clique numbers for `(3, 5)` (leaving only `ω = 4`, where `Erdos628_tihany_omega_ap1_flower.lean` proves `n ≥ 16` and the 4-petal flower decomposition).
-- **General `(a, b)` (`a, b ≥ 2`, all `n ∈ ℕ`) Tihany Toolkit:** `ω(G) ∈ {a, b}` closed (`Erdos628_tihany_general_ab_omega_a_b.lean`), local maximal-clique extension (`every_Ka_extends_to_Kap1`, `every_Kb_extends_to_Kbp1`), `|N(K_a)| ≥ b - 1` + Kempe-chain connectivity (`Erdos628_tihany_clique_common_nbr_kempe.lean`), Dirac's `k`-critical reduction & clique-cutset theorem (`Erdos628_critical_reduction.lean`, `Erdos628_critical_no_clique_cutset.lean`), and `sub_tihany_split` for all `a + b ≤ k`.
-- **General-`k` (`k ≥ 4`, all `n ∈ ℕ`) Double-Critical Grand-Proof Library:** `ω(G) ≤ k - 2`, `δ(G) ≥ k + 1`, `n ≥ δ + ⌈δ/(k-3)⌉ + 2 ≥ k + 5`, `κ(G) ≥ 3` & `|T| ≥ ω(T) + 2` unconditionally, `δ(G[B(u)]) ≥ 2`, `k`-edge-criticality & color-class lift, tight-edge Kempe-chain bijection, `(r - 1)·deg(o) ≥ r·(k - 1)` for `r`-colorable neighborhoods, `α(G) ≥ 3` for `k ≤ 6`, `ω = k - 2` complement diamond structure (`Erdos628_dc_max_clique_complement.lean`), maximal uniquely `(k - 2)`-colorable decomposition (`|S| ∈ {0, 2}`, 14 theorems), and general-`k` Stiebitz chain.
+See [`HANDOFF.md`](./HANDOFF.md) for exact local paths, 15-second local Lean 4 verification commands, CircleCI batch workflow, and open research angles for seamless multi-agent collaboration.
 
-## 1. Kernel-Verified Lean 4 Theorems (40/40 Green — CircleCI & Local Lean 4 v4.33.1)
+## Landmark Published Theorems (All Unconditional, All `n ∈ ℕ`)
+- **Balogh–Kostochka–Prince–Stiebitz (2009) — Complete `α(G) ≤ 2` Erdős–Lovász Tihany Conjecture (ALL `a, b ≥ 2`, ALL `n ∈ ℕ`):** `Erdos628_tihany_alpha_le_2_complete.lean` (`erdos_lovasz_tihany_alpha_le_2`), via a self-contained involution-orbit proof of Gallai's Lemma (1963), CircleCI `59f36c8` ✅.
+- **Brown–Jung (1969) `(3, 3)` & Mozhan / Stiebitz (1987) `(3, 4)` Complete Proofs (ALL `n ∈ ℕ`):** `Erdos628_tihany_3_3_and_3_4_complete.lean` (`erdos_lovasz_tihany_3_3`, `erdos_lovasz_tihany_3_4`), CircleCI `3368637` ✅.
+- **Huang–Yu (2016) `k = 6` & Rolek–Song (2017) `k = 7` Complete Claw-Free Double-Critical Proofs (ALL `n ∈ ℕ`):** `Erdos628_dc_claw_free_k5_k6_k7.lean` & `Erdos628_dc_k7_claw_free_complete.lean` (`dc_k6_claw_free_impossible`, `dc_k7_claw_free_impossible`, plus every non-apex vertex is a claw center for `k ∈ {5, 6}`), CircleCI `59f36c8` ✅.
+- **All-`k` (`k ≥ 3`), All-`n` `α(G) ≥ 3` for Double-Critical Graphs:** `Erdos628_dc_alpha_ge_3_all_k.lean` (`dc_alpha_ge_3_all_k` + Gallai's Lemma), CircleCI `5f01086` ✅.
+- **All-`k` (`k ≥ 5`), All-`n` `K_4`-Free Double-Critical `δ(G) ≥ 2k - 2` & `n ≥ 2k + 2`:** `Erdos628_dc_K4_free_delta_2k_sub_2.lean` & `Erdos628_dc_K4_free_no_apex_and_order.lean` (`δ ≥ 10, n ≥ 14` at `k = 6`; `δ ≥ 12, n ≥ 16` at `k = 7`), CircleCI `5f01086` & `f675a06` ✅.
+- **Line-Graph Erdős–Lovász Tihany Split (ALL `a, b ≥ 2`, `5 ≤ a + b`, ALL `n ∈ ℕ`):** `Erdos628_tihany_line_graph_complete.lean`, CircleCI `f675a06` ✅.
+- **Unique `K_8 - C_8` Neighborhood & `no_adj_deg8` at `k = 7` (ALL `n ∈ ℕ`):** `Erdos628_two_regular_girth5_is_C8.lean` & `Erdos628_dc_k7_deg8_is_K8_minus_C8_complete.lean` (`dc_k7_deg8_nbr_is_K8_minus_C8`, `dc_k7_no_adj_deg8`), CircleCI `2de2a22` ✅.
+- **`(3, 5)` Frontier:** 4 of 5 clique numbers (`ω ∈ {2, 3, 5, 6}`) are **100% CLOSED** for all `(3, b)` (`b ≥ 3`). Only `ω = 4` remains, where we proved: 4-petal flower (`|F(Q)| ≥ 16`), `χ(G - F(Q)) ∈ {3, 4}`, **`n ≥ 19`**, `deg(v) ≥ 12` for every triangle vertex, unique `4`-coloring of `F(Q)` outside any odd cycle, `b`-critical complement tightness, and petal containment in `H`.
+
+## 1. Kernel-Verified Lean 4 Theorems (58 Published GREEN on `main`, #59–#62 In Pipeline)
 
 ### A. Complete Tihany Theorems & General-`(a, b)` (`R1.H2`)
 | File | Scope | Main Theorems Proved |
 |---|---|---|
+| `Erdos628_tihany_alpha_le_2_complete.lean` | **All `a, b ≥ 2`, all `n`** | **COMPLETE BKPS (2009) proof** of Erdős–Lovász Tihany for all graphs with `α(G) ≤ 2` (via Gallai's Lemma). |
 | `Erdos628_tihany_3_3_and_3_4_complete.lean` | **`(3, 3)` & `(3, 4)`, all `n`** | **COMPLETE unconditional proofs** of `erdos_lovasz_tihany_3_3` (Brown–Jung 1969) and `erdos_lovasz_tihany_3_4` (Mozhan / Stiebitz 1987). |
+| `Erdos628_tihany_line_graph_complete.lean` | **All `a, b ≥ 2`, `5 ≤ a+b`** | Disjoint `K_a, K_b` star split for line graphs `L(H)` with two vertices of degree `≥ a + b - 2`. |
 | `Erdos628_tihany_3_b_triangle_free.lean` | **All `(3, b)`, `b ≥ 3`, all `n`** | Complete `K_3`-free (`ω ≤ 2`) Tihany split for ALL `b ≥ 3` via shortest closed odd walks. |
 | `Erdos628_tihany_3_3_triangle_free.lean` | `(3, 3)`, all `n` | Standalone `K_3`-free `5`-chromatic `(3, 3)` split proof. |
 | `Erdos628_tihany_3_b_clique.lean` | **All `(3, b)`, `b ≥ 3`, all `n`** | Closes the entire top-clique case `ω(G) = b + 1` for ALL `b ≥ 3`. |
 | `Erdos628_tihany_3_b_diamond.lean` | **All `(3, b)`, `b ≥ 3`, all `n`** | Closes `K_{b+1}^-` (diamond) for ALL `b ≥ 3`. |
 | `Erdos628_tihany_3_b_Kb.lean` | **All `(3, b)`, `b ≥ 2`, all `n`** | Closes `ω(G) = b` (`K_{b+1}`-free with a `K_b`) for ALL `b ≥ 2`. |
 | `Erdos628_tihany_general_ab_omega_a_b.lean` | **All `a, b ≥ 2`, all `n`** | Closes BOTH `ω(G) = a` AND `ω(G) = b` simultaneously for ALL `a, b ≥ 2`. |
-| `Erdos628_tihany_top_clique_general_ab.lean` | **All `a, b ≥ 2`, all `n`** | Near-complete outside vertices around a `K_{a+b-2}` form an independent set all missing the same vertex (else disjoint `K_a, K_b`). |
+| `Erdos628_tihany_top_clique_general_ab.lean` | **All `a, b ≥ 2`, all `n`** | Near-complete outside vertices around `K_{a+b-2}` form an independent set all missing the same vertex. |
 | `Erdos628_tihany_maximal_clique_obstruction.lean` | **All `a, b ≥ 2`, all `n`** | Every `K_a` extends to `K_{a+1}`, every `K_b` extends to `K_{b+1}`, and `G - (T ∪ S_T)` is not `(b - 2)`-colorable. |
-| `Erdos628_tihany_clique_common_nbr_kempe.lean` | **All `a, b ≥ 2`, all `n`** | Every color appears on `N(K_a)` in every `(b - 1)`-coloring of `G - K_a`, **`|N(K_a)| ≥ b - 1`**, `|N(K_b)| ≥ a - 1`, and Kempe-chain connectivity on `N(K_a)`. |
-| `Erdos628_tihany_omega_ap1_flower.lean` | **All `a ≥ 2, b ≥ 3`, all `n`** | `(a + 1)`-petal flower decomposition at `ω = a + 1` (pairwise disjoint independent petals of size `≥ b - 2`) and **`n ≥ (a + 1)·(b - 1)`** (`n ≥ 16` for `(3, 5)` at `ω = 4`). |
-| `Erdos628_tihany_ba_plus_1.lean` | **All `3 ≤ a ≤ b`, all `n`** | Closes OMA `R1.H2.R1.H1` for all `3 ≤ a ≤ b ≤ a + 1` and proves `N(K_a)` is `K_{b-a}`-free. |
+| `Erdos628_tihany_clique_common_nbr_kempe.lean` | **All `a, b ≥ 2`, all `n`** | Every color appears on `N(K_a)`, **`|N(K_a)| ≥ b - 1`**, `|N(K_b)| ≥ a - 1`, and Kempe-chain connectivity on `N(K_a)`. |
+| `Erdos628_tihany_omega_ap1_flower.lean` | **All `a ≥ 2, b ≥ 3`, all `n`** | `(a + 1)`-petal flower decomposition at `ω = a + 1` and `n ≥ (a + 1)·(b - 1)`. |
+| `Erdos628_tihany_omega_ap1_degree.lean` | **All `a ≥ 2, b ≥ 3`, all `n`** | **`deg(v) ≥ a·(b - 1)`** for every vertex in any `K_a` at `ω = a + 1` (`deg(v) ≥ 12` for `(3, 5)` at `ω = 4`). |
+| `Erdos628_tihany_omega_ap1_outside_chi.lean` | **All `a ≥ 2, b ≥ 3`, all `n`** | `χ(G - F(Q)) ≥ b - 2` and **`n ≥ (a + 1)·(b - 1) + (b - 2)`** (`n ≥ 19` for `(3, 5)` at `ω = 4`). |
+| `Erdos628_tihany_omega_ap1_flower_uniquely_colored.lean` | **All `(a, a+2)`, all `n`** | Unique `(a + 1)`-coloring of `F(Q)`, universal-hit leaves `G - (F(Q) ∪ {z})` `(a - 1)`-colorable, outside deg `≥ a - 1`. |
+| `Erdos628_tihany_b_critical_complement_tight.lean` *(CI `f4cf2f3`)* | **All `a, b ≥ 2`, all `n`** | Existence of `b`-critical `H ⊆ G`, exact `χ(G - H) = a - 1`, `χ(H ∪ C_j) = b + 1`, every clique hits `H`. |
+| `Erdos628_tihany_flower_petal_containment_in_H.lean` *(CI `f4cf2f3`)* | **All `a, b ≥ 2`, all `n`** | Every `a`- and `b`-chromatic subgraph intersect, `|Q ∩ H| ≥ r - (a - 1)`, tight `K_{a+1}` petals lie inside `H`. |
+| `Erdos628_tihany_ba_plus_1.lean` | **All `3 ≤ a ≤ b`, all `n`** | Closes OMA `R1.H2.R1.H1` for `3 ≤ a ≤ b ≤ a + 1`; `N(K_a)` is `K_{b-a}`-free. |
 | `Erdos628_tihany_subcritical_split.lean` | **All `a + b ≤ k`, all `n`** | `sub_tihany_split` for all `a + b ≤ k` (including `six_chromatic_splits_3_3`). |
 | `Erdos628_tihany_chromatic_partition.lean` | **All `k ≥ 2`, all `n`** | Color-class subset chromaticity, universal critical Kempe-chain connectivity, and `{v} ∪ V_I` chromaticity. |
 | `Erdos628_critical_reduction.lean` | **All `k ≥ 2`, all `n`** | `exists_k_critical_subset`, `δ(H) ≥ k - 1`, `no_dominated_vertex`, and `tihany_reduces_to_critical`. |
@@ -34,27 +47,42 @@ This directory contains **40 kernel-verified Lean 4 proof files** (zero `sorry`,
 | File | Scope | Main Theorems Proved |
 |---|---|---|
 | `Erdos628.erdos_628.R1.H1.R1.H1.lean` | `k = 4` (`(2, 3)`) | Complete proof of OMA step `R1.H1.R1.H1`. |
+| `Erdos628_dc_alpha_ge_3_all_k.lean` | **All `k ≥ 3`, all `n`** | **Gallai's Lemma (1963)** + **`α(G) ≥ 3`** for EVERY non-complete `k`-chromatic double-critical graph. |
+| `Erdos628_dc_claw_free_k5_k6_k7.lean` | **`k = 5, 6, 7`, all `n`** | **Huang–Yu (2016)** (`k = 6` claw-free impossible), every non-apex vertex is a claw center (`k ∈ {5, 6}`), `k = 7` non-claw-center `⇒ deg = 8`. |
+| `Erdos628_dc_k7_claw_free_complete.lean` | **`k = 7`, all `n`** | **Rolek–Song (2017)** (`k = 7` claw-free impossible, unconditional apex + non-apex). |
+| `Erdos628_dc_K4_free_delta_2k_sub_2.lean` | **All `k ≥ 5`, all `n`** | **`δ(G) ≥ 2k - 2`** for EVERY `K_4`-free `k`-chromatic double-critical graph (`δ ≥ 10` at `k = 6`, `δ ≥ 12` at `k = 7`). |
+| `Erdos628_dc_K4_free_no_apex_and_order.lean` | **All `k ≥ 5`, all `n`** | No apex vertex in any `K_4`-free double-critical graph, and **`n ≥ 2k + 2`** (`n ≥ 14` at `k = 6`, `n ≥ 16` at `k = 7`). |
+| `Erdos628_dc_unified_delta_bound.lean` | **All `k ≥ 5`, all `n`** | Master inequality **`(k - 4)·deg(u) ≥ (k - 3)·(k - 1)`** (`δ ≥ k + 1` for all `k ≥ 5`, unconditional **`δ ≥ 8` at `k = 6`**). |
+| `Erdos628_dc_outside_miss_and_degree_bound.lean` | **All `k ≥ 4`, all `n`** | `|N(u) \ N(b)| ≥ 2`, `δ(G[B(u)]) ≥ 2`, no edge in `B(u)` misses same pair, **`deg(b) + 4 ≤ n`** (`Δ ≤ n - 4`). |
+| `Erdos628_dc_outside_edge_triangle_all_k.lean` *(CI `f4cf2f3`)* | **All `k ≥ 4`, all `n`** | Every edge `b₁ b₂` with `b₁ ∈ B(u), b₂ ≠ u` has a common neighbor in `B(u)`; `B(u)` contains a `K_3`; `|B(u)| = 3` common nbrs in `N(u)`. |
+| `Erdos628_dc_local_apex_master_bound.lean` *(local check)* | **All `k ≥ 5`, all `n`** | **`(k - 4)·(k - 1) ≤ (k - 5)·deg(u) + 1`** for any local apex (`k = 5` never, `k = 6, 7` `deg = 8` never); `|N(w) ∩ B(u)| ≠ 1` & `≥ 2` at `δ`. |
+| `Erdos628_dc_outside_chromatic_ge_3.lean` | **All `k ≥ 4`, all `n`** | `G[N(u)]` is `(k - 3)`-colorable, `χ(G[B(u)]) ≥ 3`, diameter `≥ 3 ⇒ n ≥ 2δ + 2`. |
+| `Erdos628_dc_max_clique_complement.lean` | **All `k ≥ 4`, all `n`** | At `ω = k - 2`: `G - Q` non-bipartite, every edge in `G - Q` has `≤ k - 4` common nbrs in `Q` and `≥ 2` in `G - Q` (diamond `K_4^-`). |
+| `Erdos628_dc_max_clique_complement_delta.lean` | **All `k ≥ 5`, all `n`** | At `ω = k - 2`: **`δ(G - Q) ≥ 4`**, `|V \ Q| ≥ 5` (`n ≥ k + 3`); at `k = 6`: **`δ(G - Q) ≥ 5`**, `|V \ Q| ≥ 7` (`n ≥ 11`). |
+| `Erdos628_dc_k7_deg8_equitable.lean` | **`k = 7`, all `n`** | At `k = 7, deg(u) = 8`, every `4`-coloring of `G[N(u)]` is equitable (`|C_i| = 2`), no local apex. |
+| `Erdos628_two_regular_girth5_is_C8.lean` | `Fin 8` | Every `2`-regular graph on `Fin 8` with girth `≥ 5` is isomorphic to `C_8`. |
+| `Erdos628_dc_k7_deg8_is_K8_minus_C8_complete.lean` | **`k = 7`, all `n`** | **Master Theorem:** `G[N(u)] ≅ K_8 - C_8` uniquely at `deg = 8` AND **`dc_k7_no_adj_deg8`** (no two deg-8 vertices adjacent, all `n`). |
+| `Erdos628_dc_k7_order_ge_13.lean` | **`k = 7`, all `n`** | `|B(u)| ≥ 4` at `deg(u) = 8` and **`n ≥ 13`** unconditionally for `k = 7`. |
 | `Erdos628_dc_cliqueFree.lean` | **All `k ≥ 4`** | Every non-complete `k`-chromatic double-critical graph is `K_{k-1}`-free (`ω(G) ≤ k - 2`). |
-| `Erdos628_delta_ge_k_plus_1.lean` | **All `k ≥ 4`, all `n`** | Kawarabayashi–Pedersen–Toft (2010): **`δ(G) ≥ k + 1`** for every non-apex double-critical graph. |
-| `Erdos628_min_deg_order_bound.lean` | **All `k ≥ 4`, all `n`** | `antiRank_of_non_apex` and **`n ≥ δ + ⌈δ / (k - 3)⌉ + 2`**. |
-| `Erdos628_order_ge_k_add_5.lean` | **All `k ≥ 4`, all `n`** | **`n ≥ (k + 1) + ⌈(k + 1) / (k - 3)⌉ + 2`** and **`n ≥ k + 5`** unconditionally. |
-| `Erdos628_cutset_structure.lean` | **All `k ≥ 2`, all `n`** | Every vertex cut separating edge-containing sides satisfies **`|T| ≥ ω(T) + 2`** (`3`-connected, independent `3`-cuts). |
-| `Erdos628_unconditional_connectivity.lean` | **All `k ≥ 3`, all `n`** | `no_dominated_vertex`, `outside_every_vertex_in_triangle` (`δ(G[B(u)]) ≥ 2` unconditionally), and `cutset_side_has_edge_of_delta`. |
-| `Erdos628_dc_edge_critical_and_lift.lean` | **All `k ≥ 2`, all `n`** | Every double-critical graph is vertex-critical and **`k`-edge-critical**; `{u, v} ∪ V_I` is not `(|I| + 1)`-colorable. |
-| `Erdos628_dc_max_clique_complement.lean` | **All `k ≥ 4`, all `n`** | Targets OMA `R1.H1.R1.H3.R1.H1` (`ω = k - 2`): `G - Q` is non-bipartite, every edge in `G - Q` has `≤ k - 4` common nbrs in `Q` and `≥ 2` in `G - Q` (diamond `K_4^-` inside `G - Q`, `deg_{G-Q} ≥ 3`). |
-| `Erdos628_dc_independence_number.lean` | **All `k ≥ 4`, all `n`** | `α(G) ≤ 2 ⇒ n ≤ 2k - 2` & `B(u)` is a clique; unconditionally **`α(G) ≥ 3` for all `k ∈ {4, 5, 6}`**. |
-| `Erdos628_delta_k_plus_1.lean` | **All `k ≥ 4`, all `n`** | Full complement classification at `deg(u) = k + 1` (`Δ(H̄) ≤ 2`, no deg-1, no `C_3`, no `C_4`) + `no_outside_hits_cycle_arc`. |
-| `Erdos628_bipartite_nbr_2k.lean` | **All `k ≥ 4`, all `n`** | **`deg(o) ≥ 2k`** for any vertex `o` with a nonempty bipartite neighborhood. |
-| `Erdos628_rcol_nbr_deg_bound.lean` | **All `k ≥ 4, r ≥ 2`, all `n`** | **`(r - 1)·deg(o) ≥ r·(k - 1)`** for any vertex `o` (`deg(o) ≥ k`) with an `r`-colorable neighborhood (`deg(o) ≥ k + 2` for `k ∈ {6, 7, 8}` in `|S| = 2`). |
-| `Erdos628_clique_common_nbr.lean` | **All `k ≥ 4`, all `n`** | Unified clique common-neighborhood theorem (`⋂_{w ∈ K} N(w)` is `(k - 2 - |K|)`-colorable). |
+| `Erdos628_delta_ge_k_plus_1.lean` | **All `k ≥ 4`, all `n`** | Kawarabayashi–Pedersen–Toft (2010): `δ(G) ≥ k + 1`. |
+| `Erdos628_min_deg_order_bound.lean` | **All `k ≥ 4`, all `n`** | `antiRank_of_non_apex` and `n ≥ δ + ⌈δ / (k - 3)⌉ + 2`. |
+| `Erdos628_order_ge_k_add_5.lean` | **All `k ≥ 4`, all `n`** | `n ≥ (k + 1) + ⌈(k + 1) / (k - 3)⌉ + 2` and `n ≥ k + 5`. |
+| `Erdos628_cutset_structure.lean` | **All `k ≥ 2`, all `n`** | `|T| ≥ ω(T) + 2` (`3`-connected, independent `3`-cuts). |
+| `Erdos628_unconditional_connectivity.lean` | **All `k ≥ 3`, all `n`** | `no_dominated_vertex`, `outside_every_vertex_in_triangle` (`δ(G[B(u)]) ≥ 2`), `cutset_side_has_edge_of_delta`. |
+| `Erdos628_dc_edge_critical_and_lift.lean` | **All `k ≥ 2`, all `n`** | Double-critical ⇒ vertex-critical & `k`-edge-critical; `{u, v} ∪ V_I` is not `(|I| + 1)`-colorable. |
+| `Erdos628_dc_independence_number.lean` | **All `k ≥ 4`, all `n`** | `α(G) ≤ 2 ⇒ n ≤ 2k - 2` & `B(u)` is a clique; `α(G) ≥ 3` for `k ∈ {4, 5, 6}`. |
+| `Erdos628_delta_k_plus_1.lean` | **All `k ≥ 4`, all `n`** | Complement classification at `deg(u) = k + 1` + `no_outside_hits_cycle_arc`. |
+| `Erdos628_bipartite_nbr_2k.lean` | **All `k ≥ 4`, all `n`** | `deg(o) ≥ 2k` for any vertex `o` with a nonempty bipartite neighborhood. |
+| `Erdos628_rcol_nbr_deg_bound.lean` | **All `k ≥ 4, r ≥ 2`, all `n`** | `(r - 1)·deg(o) ≥ r·(k - 1)` for `r`-colorable neighborhoods. |
+| `Erdos628_clique_common_nbr.lean` | **All `k ≥ 4`, all `n`** | Unified clique common-neighborhood theorem. |
 | `Erdos628_kempe_chains.lean` | **All `k ≥ 4`, all `n`** | General-`k` Kempe-chain connectivity for unique-color common neighbors. |
-| `Erdos628_kempe_tight_edge.lean` | **All `k ≥ 4`, all `n`** | Tight-edge (`|N(a) ∩ N(b)| = k - 2`) color bijection, all-pairs Kempe connectivity, and external Kempe neighbor for non-adjacent pairs. |
-| `Erdos628_max_unique_col.lean` | **All `k ≥ 5`, all `n`** | 14 theorems on maximal uniquely `(k - 2)`-colorable subgraphs `H` (`|S| ∈ {0, 2}`, peeling obstruction, `S = ∅` triangle-per-color structure). |
+| `Erdos628_kempe_tight_edge.lean` | **All `k ≥ 4`, all `n`** | Tight-edge color bijection, all-pairs Kempe connectivity, external Kempe neighbor. |
+| `Erdos628_max_unique_col.lean` | **All `k ≥ 5`, all `n`** | 14 theorems on maximal uniquely `(k - 2)`-colorable subgraphs (`|S| ∈ {0, 2}`). |
 | `Erdos628_unique_col_outside_general_k.lean` | **All `k ≥ 5`, all `n`** | General-`k` lift of `O_nonempty_of_unique_col`. |
 | `Erdos628_stiebitz_chain_general_k.lean` | **All `k ≥ 4`, all `n`** | General-`k` Stiebitz chain `BuiltK` + `exists_two_obstructed_extensions`. |
 | `Erdos628_k6_outside_tri.lean` | **All `k ≥ 3`** | Every edge in `B = V \ N[u]` lies in a triangle inside `B`, `δ(G[B]) ≥ 2`. |
 | `Erdos628_k5_delta10.lean` | `k = 5` | `antiRank` and `δ(G) ≥ 10`. |
-| `Erdos628_k6_delta8.lean` | **`k = 6`, all `n`** | **`δ(G) ≥ 8`** (improving KPT 2010's `δ ≥ 7`). |
+| `Erdos628_k6_delta8.lean` | **`k = 6`, all `n`** | `δ(G) ≥ 8` (improving KPT 2010's `δ ≥ 7`). |
 | `Erdos628_k6_min_deg_window.lean` | **`k = 6`, all `n`** | `δ + 3 ≤ n ∧ δ + (δ + 2) / 3 < n`. |
 | `Erdos628_unique_3col_outside.lean` | **`k = 6`, all `n`** | Uniquely `3`-colorable `G[N(u)]` ⇒ `S` independent, `B_i` triangle-free, `O ≠ ∅`. |
 
