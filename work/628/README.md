@@ -1,6 +1,6 @@
 # Erdős Problem #628 (Erdős–Lovász Tihany & Double-Critical Graph Conjecture)
 
-This directory contains **73 Lean 4 proof files** (**72 published & CircleCI kernel-verified on `main`**; File #73 locally verified & queued for CircleCI — zero `sorry`, zero `native_decide`, standard Lean 4 axioms only, verified against pinned `google-deepmind/formal-conjectures` commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`) and **reproducible C++20 exhaustive / all-`n` verification & counterexample-search certificates** for Erdős Problem #628, focused on the **general-`k` / general-`(a, b)` / all-`n` structural grand proof** of the open **`k ≥ 6` Double-Critical Graph Conjecture** (`Erdos628.erdos_628.R1.H1.R1.H3`) and **general `(a, b)` Erdős–Lovász Tihany** (`R1.H2`).
+This directory contains **74 Lean 4 proof files** (**73 published & CircleCI kernel-verified on `main`**; File #74 locally verified & queued for CircleCI — zero `sorry`, zero `native_decide`, standard Lean 4 axioms only, verified against pinned `google-deepmind/formal-conjectures` commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`) and **reproducible C++20 exhaustive / all-`n` verification & counterexample-search certificates** for Erdős Problem #628, focused on the **general-`k` / general-`(a, b)` / all-`n` structural grand proof** of the open **`k ≥ 6` Double-Critical Graph Conjecture** (`Erdos628.erdos_628.R1.H1.R1.H3`) and **general `(a, b)` Erdős–Lovász Tihany** (`R1.H2`).
 
 See [`HANDOFF.md`](./HANDOFF.md) for exact local paths, 15-second local Lean 4 verification commands, CircleCI batch workflow, and open research angles for seamless multi-agent collaboration.
 
@@ -17,7 +17,7 @@ See [`HANDOFF.md`](./HANDOFF.md) for exact local paths, 15-second local Lean 4 v
 - **All-`k` Master Color-Class Sandwich & `k = 8` Claw-Free Unconditional No-Apex (`deg ∈ {9, 10}`):** `Erdos628_dc_master_color_class_sandwich.lean` (`|A| + 7 ≤ k` at `deg = k + 1`), `Erdos628_dc_k8_claw_free_no_apex_complete.lean` (CircleCI `a6e536a` ✅), and `Erdos628_tihany_bisimplicial_and_claw_free_outside_clique.lean` (bisimplicial splitting + claw-free outside-clique + true-twin `C_4` obstruction).
 - **`(3, 5)` Frontier:** 4 of 5 clique numbers (`ω ∈ {2, 3, 5, 6}`) are **100% CLOSED** for all `(3, b)` (`b ≥ 3`). Only `ω = 4` remains, where we proved: 4-petal flower (`|F(Q)| ≥ 16`), `χ(G - F(Q)) ∈ {3, 4}`, **`n ≥ 19`**, `deg(v) ≥ 12` for every triangle vertex, unique `4`-coloring of `F(Q)` outside any odd cycle, `b`-critical & `(b + 1)`-critical complement tightness (triangle-free edges in `G - H`), petal containment in `H`, and no bisimplicial vertex of degree `≥ 7`.
 
-## 1. Kernel-Verified Lean 4 Theorems (72 Published GREEN on `main`, #73 Queued for CircleCI)
+## 1. Kernel-Verified Lean 4 Theorems (73 Published GREEN on `main`, #74 Queued for CircleCI)
 
 ### A. Complete Tihany Theorems & General-`(a, b)` (`R1.H2`)
 | File | Scope | Main Theorems Proved |
@@ -69,7 +69,8 @@ See [`HANDOFF.md`](./HANDOFF.md) for exact local paths, 15-second local Lean 4 v
 | `Erdos628_dc_k8_deg9_nbr_is_K9_C9_or_apex_K8_C8.lean` | **`k = 8`, all `n`** | Unconditional `k = 8, deg = 9` classification: `G[N(u)] ≅ K_9 - C_9` or `K_1 + (K_8 - C_8)`, plus `dc_k8_no_adj_K9_minus_C9`. |
 | `Erdos628_dc_K4_free_AES_and_alpha_ge_k_sub_2.lean` | **All `k ≥ 4`, all `n`** | Andrásfai–Erdős–Sós Theorem (1974), `α(G) ≥ k - 2` for all `K_4`-free DC graphs, `δ(G) ≥ 13, 15, 18, 2k` (`k = 7, 8, 9, ≥ 10`). |
 | `Erdos628_dc_K4_free_no_C5_blowup_delta_2k.lean` | **All `k ≥ 6`, all `n`** | AES equality stability (`C_5[r]` has false twins), **`δ(G) ≥ 11` at `k = 6`** (`K_4`-free), and **`δ(G) ≥ 2k` for ALL `k ≥ 8`** (`K_4`-free)! |
-| `Erdos628_dc_all_k_no_adj_deg_kp1.lean` *(local ✅)* | **All `k ≥ 4`, all `n`** | Pure-algebraic all-`k` proof (no claw-free needed!): no two adjacent degree-`(k + 1)` non-apex vertices exist! |
+| `Erdos628_dc_all_k_no_adj_deg_kp1.lean` | **All `k ≥ 4`, all `n`** | Pure-algebraic all-`k` proof (no claw-free needed!): no two adjacent degree-`(k + 1)` non-apex vertices exist! |
+| `Erdos628_dc_k8_claw_free_deg10_and_omega_5_6.lean` *(local ✅)* | **All `k`, `k = 8` claw-free** | Ramsey `R(3, 3) = 6` & `R(3, 4) = 9`, `ω(G) ∈ {5, 6}` for `k = 8` claw-free, all-`k` claw-free order bound `3δ + 6 ≤ 2n` (`n ≥ 17` at `k = 8`), and equitable `5`-colorings / no local apex at `deg = 10`. |
 | `Erdos628_dc_outside_chromatic_ge_3.lean` | **All `k ≥ 4`, all `n`** | `G[N(u)]` is `(k - 3)`-colorable, `χ(G[B(u)]) ≥ 3`, diameter `≥ 3 ⇒ n ≥ 2δ + 2`. |
 | `Erdos628_dc_max_clique_complement.lean` | **All `k ≥ 4`, all `n`** | At `ω = k - 2`: `G - Q` non-bipartite, every edge in `G - Q` has `≤ k - 4` common nbrs in `Q` and `≥ 2` in `G - Q` (diamond `K_4^-`). |
 | `Erdos628_dc_max_clique_complement_delta.lean` | **All `k ≥ 5`, all `n`** | At `ω = k - 2`: **`δ(G - Q) ≥ 4`**, `|V \ Q| ≥ 5` (`n ≥ k + 3`); at `k = 6`: **`δ(G - Q) ≥ 5`**, `|V \ Q| ≥ 7` (`n ≥ 11`). |
