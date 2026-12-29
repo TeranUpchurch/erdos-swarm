@@ -37,21 +37,21 @@
 4. **Publish to `main`:** Once CircleCI returns `success`, checkout `main`, `git checkout compute/tier2 -- work/628/<files>`, commit, push `main`, and return to `compute/tier2`.
 
 ## 3. Current Status Snapshot
-- **58/58 Lean 4 files published & CircleCI-verified on `main`** (`faec6d0`).
-- **Files #59–#61 running on CircleCI (`f4cf2f3`):**
-  - `work/628/Erdos628_tihany_b_critical_complement_tight.lean`
-  - `work/628/Erdos628_tihany_flower_petal_containment_in_H.lean`
-  - `work/628/Erdos628_dc_outside_edge_triangle_all_k.lean`
-- **File #62 (`work/628/Erdos628_dc_local_apex_master_bound.lean`):** Local check running / ready for next CircleCI batch.
+- **66/66 Lean 4 files published & CircleCI-verified on `main`** (`94feb6e`).
+- **Files #67–#70 locally verified & queued for CircleCI batch:**
+  - `work/628/Erdos628_two_regular_girth5_is_cycle.lean`
+  - `work/628/Erdos628_dc_k8_deg9_nbr_is_K9_C9_or_apex_K8_C8.lean`
+  - `work/628/Erdos628_tihany_bisimplicial_and_claw_free_outside_clique.lean`
+  - `work/628/Erdos628_tihany_bp1_critical_dc_edge_and_split_extension.lean`
 - **Scope Rules:** Do NOT touch Claude Code's problems (`#901`, `#195`, `#64`, `#810`, `#848`, `#468`, `#1146`). Do NOT submit duplicate OMA PRs (`k = 4` and `k = 5` double-critical are already merged upstream).
 
 ## 4. Open High-Value Research Angles (Grand-Proof Roadmap)
 1. **Close `(3, 5)` Completely (`ω = 4` is the ONLY remaining case!):**
    - Already closed: `ω ∈ {2, 3, 5, 6}` for all `(3, b)`.
-   - At `ω = 4`: we have `|F(Q)| ≥ 16` (4-petal flower), `χ(G - F(Q)) ∈ {3, 4}`, `n ≥ 19`, `deg(v) ≥ 12` on triangles, unique `4`-coloring of `F(Q)` outside any odd cycle, `b`-critical complement tightness (`G - H` bipartite, `χ(H ∪ A) = χ(H ∪ B) = 6`), and tight `K_4` petals contained in `H`.
+   - At `ω = 4`: we have `|F(Q)| ≥ 16` (4-petal flower), `χ(G - F(Q)) ∈ {3, 4}`, `n ≥ 19`, `deg(v) ≥ 12` on triangles, unique `4`-coloring of `F(Q)` outside any odd cycle, `b`-critical & `(b + 1)`-critical complement tightness (triangle-free edges in `G - H`), petal containment in `H`, and no bisimplicial vertex of degree `≥ 7`.
    - Closing `ω = 4` completes **all 6 known cases** of Erdős–Lovász Tihany (`(2,2), (2,3), (2,4), (3,3), (3,4), (3,5)`) in Lean 4.
-2. **Extend Claw-Free Double-Critical to `k = 8` (Rolek–Song 2017):**
-   - `k = 5, 6, 7` are 100% closed (`main`). At `k = 8`, claw-free forces `9 ≤ deg(u) ≤ 10` for all vertices (with `G[N(u)]` `5`-colorable and `α(G[N(u)]) ≤ 2`).
+2. **Close `k = 8` Claw-Free Double-Critical (Rolek–Song 2017):**
+   - `k = 5, 6, 7` are 100% closed (`main`). At `k = 8`, we proved unconditionally NO apex vertex, `deg(u) ∈ {9, 10}` for all `u`, `deg(u) = 9 ⇒ G[N(u)] ≅ K_9 - C_9` or `K_1 + (K_8 - C_8)`, no two adjacent `K_9 - C_9` vertices, `N(w) ∩ B(u)` is a clique of size `0` or `≥ 2`, and true-twin `K_1 + (K_8 - C_8)` neighbors have `deg(w) = 10` (induced `C_4` in complement). Next: eliminate the remaining `deg = 9` / `10`-regular claw-free configurations to close `k = 8` claw-free completely!
 3. **General-`k` Double-Critical (`k ≥ 6`, `R1.H1.R1.H3`):**
    - `K_4`-free branch (`ω = 3`): we proved `δ(G) ≥ 2k - 2` and `n ≥ 2k + 2` (`δ ≥ 10, n ≥ 14` at `k = 6`). Next: push Andrásfai–Erdős–Sós / neighborhood chromatic gap to eliminate `ω = 3` at `k = 6` (`ω(G) ≥ 4` unconditionally).
    - `ω = k - 2` branch (`R1.H1.R1.H3.R1.H1`): we proved `δ(G - Q) ≥ 4`, diamond `K_4^-` in `G - Q`, and at `k = 6`, `δ(G - Q) ≥ 5` & `n ≥ 11`. Next: push `G - Q` chromaticity (`χ(G - Q) ≥ 4`?) and Kempe-chain interaction with `Q`.
