@@ -37,10 +37,9 @@
 4. **Publish to `main`:** Once CircleCI returns `success`, checkout `main`, `git checkout compute/tier2 -- work/628/<files>`, commit, push `main`, and return to `compute/tier2`.
 
 ## 3. Current Status Snapshot
-- **70/70 Lean 4 files published & CircleCI-verified on `main`** (`d09a575`, CI `3809d8e` ✅).
-- **Files #71–#72 locally verified & queued for CircleCI batch:**
-  - `work/628/Erdos628_dc_K4_free_AES_and_alpha_ge_k_sub_2.lean`
-  - `work/628/Erdos628_dc_K4_free_no_C5_blowup_delta_2k.lean`
+- **72/72 Lean 4 files published & CircleCI-verified on `main`** (`e2c4c33`, CI `2b02b5b` ✅).
+- **File #73 locally verified & queued for CircleCI:**
+  - `work/628/Erdos628_dc_all_k_no_adj_deg_kp1.lean` (`dc_all_k_no_adj_deg_kp1_non_apex`, all `k ≥ 4`, all `n`, no claw-free needed!)
 - **Counterexample Hunters:** `scripts/erdos628_counterexample_hunter.cpp` & `v2` tested 49,362 non-circulant Cayley graphs (`Z_a × Z_b`, `D_m`) + Paley/Schläfli/Kneser/strong-product + SA (`k = 6` DC, `(4, 4)`, `(3, 6)`): 0 counterexamples.
 - **Scope Rules:** Do NOT touch Claude Code's problems (`#901`, `#195`, `#64`, `#810`, `#848`, `#468`, `#1146`). Do NOT submit duplicate OMA PRs (`k = 4` and `k = 5` double-critical are already merged upstream).
 
