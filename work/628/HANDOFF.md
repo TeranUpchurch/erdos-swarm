@@ -37,10 +37,10 @@
 4. **Publish to `main`:** Once CircleCI returns `success`, checkout `main`, `git checkout compute/tier2 -- work/628/<files>`, commit, push `main`, and return to `compute/tier2`.
 
 ## 3. Current Status Snapshot
-- **73/73 Lean 4 files published & CircleCI-verified on `main`** (`f1bd2be`, CI `ede77b6` ✅).
-- **File #74 locally verified & queued for CircleCI:**
-  - `work/628/Erdos628_dc_k8_claw_free_deg10_and_omega_5_6.lean` (`R(3, 4) = 9`, `ω ∈ {5, 6}`, `3δ + 6 ≤ 2n`, `deg = 10` equitable/no-apex)
-- **Counterexample Hunters:** `scripts/erdos628_counterexample_hunter.cpp` & `v2` tested 49,362 non-circulant Cayley graphs (`Z_a × Z_b`, `D_m`) + Paley/Schläfli/Kneser/strong-product + SA (`k = 6` DC, `(4, 4)`, `(3, 6)`): 0 counterexamples.
+- **76/76 Lean 4 files published & CircleCI-verified on `main`** (CI `451c7b0` ✅).
+- **File #77 locally verified & running on CircleCI:**
+  - `work/628/Erdos628_tihany_3_5_omega4_flower_odd_cycle_dichotomy.lean` (`(3, 5)` at `ω = 4` flower + odd-cycle dichotomy: `n ≥ 20` or universal-hit cycle)
+- **Counterexample Hunters:** `scripts/erdos628_counterexample_hunter.cpp`, `v2`, and `erdos628_critical_hunter.cpp` tested 49,362 non-circulant Cayley graphs (`Z_a × Z_b`, `D_m`) + Paley/Schläfli/Kneser/strong-product + 403 genuine `6,7,8`-edge-critical `K_r`-free graphs (`k = 6` DC, `(4, 4)`, `(3, 6)`): 0 counterexamples.
 - **Scope Rules:** Do NOT touch Claude Code's problems (`#901`, `#195`, `#64`, `#810`, `#848`, `#468`, `#1146`). Do NOT submit duplicate OMA PRs (`k = 4` and `k = 5` double-critical are already merged upstream).
 
 ## 4. Open High-Value Research Angles (Grand-Proof Roadmap)
