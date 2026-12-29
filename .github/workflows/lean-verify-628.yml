@@ -29,6 +29,8 @@ jobs:
           - Erdos628_bipartite_nbr_2k.lean
           - Erdos628_unique_col_outside_general_k.lean
           - Erdos628_clique_common_nbr.lean
+          - Erdos628_stiebitz_chain_general_k.lean
+          - Erdos628_tihany_ba_plus_1.lean
     steps:
       - uses: actions/checkout@v4
       - name: Install elan

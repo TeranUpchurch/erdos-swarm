@@ -505,4 +505,125 @@ theorem outside_edge_common_nbr_misses_same_color {n k : ℕ} (hk : 2 ≤ k) (G 
   exact c.valid (show (G.induce ({o₁, o₂} : Set (Fin n))ᶜ).Adj ⟨z, hz_in⟩ ⟨h.1, hH_in h⟩ from hzh)
     (hcz.trans h1.symm)
 
+/-- **Theorem 10 (`S_card_eq_two_no_O_nbr_of_removable`)**:
+For ALL `k ≥ 2` and ALL `n ∈ ℕ`, if `H` is uniquely `(k - 2)`-colorable with `S = {s₁, s₂}`
+(`s₁ ≠ s₂`), and `h ∈ H` is a "removable" vertex (meaning `H.erase h` is STILL uniquely
+`(k - 2)`-colorable under `colH`), then `h` CANNOT be adjacent to ANY vertex `o ∈ O`
+(`o ∉ H, o ≠ s₁, o ≠ s₂`)!
+(Proof: in a `(k - 2)`-coloring of `G - {o, h}`, both `s₁` and `s₂` hit all other `k - 3` color
+classes of `H.erase h`, forcing `c(s₁) = π(colH h) = c(s₂)` — contradicting `G.Adj s₁ s₂`!) -/
+theorem S_card_eq_two_no_O_nbr_of_removable {n k : ℕ} (hk : 2 ≤ k) (G : SimpleGraph (Fin n))
+    (hnot : ¬ G.Colorable (k - 1))
+    (hdbl : ∀ {a b : Fin n}, G.Adj a b → (G.induce ({a, b} : Set (Fin n))ᶜ).Colorable (k - 2))
+    {H : Finset (Fin n)} {colH : H → Fin (k - 2)}
+    (huniq : UniqueMColorable G H colH)
+    {s₁ s₂ : Fin n} (hne : s₁ ≠ s₂)
+    (hS : rainbowOutside G H colH = {s₁, s₂})
+    {h : Fin n} (hhH : h ∈ H)
+    (hrem : UniqueMColorable G (H.erase h) (fun x => colH ⟨x.1, Finset.mem_of_mem_erase x.2⟩))
+    {o : Fin n} (hoH : o ∉ H) (hos₁ : o ≠ s₁) (hos₂ : o ≠ s₂) :
+    ¬ G.Adj o h := by
+  intro hoh
+  have ⟨hs12, _⟩ := S_card_eq_two_unique_edge hk G hnot hdbl huniq hne hS
+  have hs₁_spec := (Finset.mem_filter.mp (by rw [hS]; simp : s₁ ∈ rainbowOutside G H colH)).2
+  have hs₂_spec := (Finset.mem_filter.mp (by rw [hS]; simp : s₂ ∈ rainbowOutside G H colH)).2
+  obtain ⟨c⟩ := hdbl hoh
+  have hH'_in : ∀ x : H.erase h, x.1 ∈ ({o, h} : Set (Fin n))ᶜ := by
+    intro x hx
+    rcases hx with hxo | hxh
+    · exact hoH (hxo ▸ Finset.mem_of_mem_erase x.2)
+    · exact (Finset.mem_erase.mp x.2).1 hxh
+  have hs₁_in : s₁ ∈ ({o, h} : Set (Fin n))ᶜ := by
+    simp [hos₁.symm, show s₁ ≠ h from fun heq => hs₁_spec.1 (heq ▸ hhH)]
+  have hs₂_in : s₂ ∈ ({o, h} : Set (Fin n))ᶜ := by
+    simp [hos₂.symm, show s₂ ≠ h from fun heq => hs₂_spec.1 (heq ▸ hhH)]
+  let cH' : (G.induce ((H.erase h : Finset (Fin n)) : Set (Fin n))).Coloring (Fin (k - 2)) :=
+    Coloring.mk (fun x => c ⟨x.1, hH'_in x⟩)
+      (fun {a b} hab => c.valid (show (G.induce ({o, h} : Set (Fin n))ᶜ).Adj ⟨a.1, hH'_in a⟩ ⟨b.1, hH'_in b⟩ from hab))
+  obtain ⟨π, hπ_inj, hπ_eq⟩ := hrem.2 cH'
+  have hπ_surj : Function.Surjective π := Finite.injective_iff_surjective.mp hπ_inj
+  -- Any `s ∈ {s₁, s₂}` hits all colors `j ≠ colH h` inside `H.erase h`, forcing `c s = π (colH h)`.
+  have hforce : ∀ (s : Fin n) (hs_in : s ∈ ({o, h} : Set (Fin n))ᶜ),
+      (∀ i : Fin (k - 2), ∃ x : H, colH x = i ∧ G.Adj s x.1) →
+      c ⟨s, hs_in⟩ = π (colH ⟨h, hhH⟩) := by
+    intro s hs_in hrb
+    obtain ⟨j, hj⟩ := hπ_surj (c ⟨s, hs_in⟩)
+    have hjeq : j = colH ⟨h, hhH⟩ := by
+      by_contra hjne
+      obtain ⟨x, hxcol, hsx⟩ := hrb j
+      have hxne : x.1 ≠ h := fun heq => hjne (by
+        have hx_eq : x = ⟨h, hhH⟩ := Subtype.ext heq
+        rw [← hxcol, hx_eq])
+      have hx_er : x.1 ∈ H.erase h := Finset.mem_erase.mpr ⟨hxne, x.2⟩
+      have h1 : c ⟨x.1, hH'_in ⟨x.1, hx_er⟩⟩ = π (colH x) := hπ_eq ⟨x.1, hx_er⟩
+      rw [hxcol, hj] at h1
+      exact c.valid (show (G.induce ({o, h} : Set (Fin n))ᶜ).Adj ⟨s, hs_in⟩ ⟨x.1, hH'_in ⟨x.1, hx_er⟩⟩ from hsx) h1.symm
+    exact hj.symm.trans (congrArg π hjeq)
+  have hc1 := hforce s₁ hs₁_in hs₁_spec.2
+  have hc2 := hforce s₂ hs₂_in hs₂_spec.2
+  exact c.valid (show (G.induce ({o, h} : Set (Fin n))ᶜ).Adj ⟨s₁, hs₁_in⟩ ⟨s₂, hs₂_in⟩ from hs12)
+    (hc1.trans hc2.symm)
+
+/-- **Theorem 11 (`S_card_eq_two_removable_adj_unique_in_class`)**:
+For ALL `k ≥ 2` and ALL `n ∈ ℕ`, if `H` is uniquely `(k - 2)`-colorable with `S = {s₁, s₂}`
+(`s₁ ≠ s₂`) and `h ∈ H` is removable (`H.erase h` is still uniquely `(k - 2)`-colorable under `colH`),
+then if `G.Adj s₁ h`, `h` MUST be the **unique** neighbor of `s₂` in color class `colH h`
+(i.e. `G.Adj s₂ h`, and `s₂` has NO other neighbor `x ∈ H \ {h}` of color `colH h`)!
+Symmetrically, `G.Adj s₁ h ↔ G.Adj s₂ h`, and at most `k - 2` removable vertices of `H` can be
+adjacent to `{s₁, s₂}` (at most one per color class)! -/
+theorem S_card_eq_two_removable_adj_unique_in_class {n k : ℕ} (hk : 2 ≤ k) (G : SimpleGraph (Fin n))
+    (hnot : ¬ G.Colorable (k - 1))
+    (hdbl : ∀ {a b : Fin n}, G.Adj a b → (G.induce ({a, b} : Set (Fin n))ᶜ).Colorable (k - 2))
+    {H : Finset (Fin n)} {colH : H → Fin (k - 2)}
+    (huniq : UniqueMColorable G H colH)
+    {s₁ s₂ : Fin n} (hne : s₁ ≠ s₂)
+    (hS : rainbowOutside G H colH = {s₁, s₂})
+    {h : Fin n} (hhH : h ∈ H)
+    (hrem : UniqueMColorable G (H.erase h) (fun x => colH ⟨x.1, Finset.mem_of_mem_erase x.2⟩))
+    (hs1h : G.Adj s₁ h) :
+    G.Adj s₂ h ∧ ∀ x : H, x.1 ≠ h → colH x = colH ⟨h, hhH⟩ → ¬ G.Adj s₂ x.1 := by
+  have hs₁_spec := (Finset.mem_filter.mp (by rw [hS]; simp : s₁ ∈ rainbowOutside G H colH)).2
+  have hs₂_spec := (Finset.mem_filter.mp (by rw [hS]; simp : s₂ ∈ rainbowOutside G H colH)).2
+  obtain ⟨c⟩ := hdbl hs1h
+  have hH'_in : ∀ x : H.erase h, x.1 ∈ ({s₁, h} : Set (Fin n))ᶜ := by
+    intro x hx
+    rcases hx with hxs | hxh
+    · exact hs₁_spec.1 (hxs ▸ Finset.mem_of_mem_erase x.2)
+    · exact (Finset.mem_erase.mp x.2).1 hxh
+  have hs₂_in : s₂ ∈ ({s₁, h} : Set (Fin n))ᶜ := by
+    simp [hne.symm, show s₂ ≠ h from fun heq => hs₂_spec.1 (heq ▸ hhH)]
+  let cH' : (G.induce ((H.erase h : Finset (Fin n)) : Set (Fin n))).Coloring (Fin (k - 2)) :=
+    Coloring.mk (fun x => c ⟨x.1, hH'_in x⟩)
+      (fun {a b} hab => c.valid (show (G.induce ({s₁, h} : Set (Fin n))ᶜ).Adj ⟨a.1, hH'_in a⟩ ⟨b.1, hH'_in b⟩ from hab))
+  obtain ⟨π, hπ_inj, hπ_eq⟩ := hrem.2 cH'
+  have hπ_surj : Function.Surjective π := Finite.injective_iff_surjective.mp hπ_inj
+  -- `s₂` hits every color `j ≠ colH h` inside `H.erase h`, forcing `c s₂ = π (colH h)`.
+  have hc2 : c ⟨s₂, hs₂_in⟩ = π (colH ⟨h, hhH⟩) := by
+    obtain ⟨j, hj⟩ := hπ_surj (c ⟨s₂, hs₂_in⟩)
+    have hjeq : j = colH ⟨h, hhH⟩ := by
+      by_contra hjne
+      obtain ⟨x, hxcol, hsx⟩ := hs₂_spec.2 j
+      have hxne : x.1 ≠ h := fun heq => hjne (by
+        have hx_eq : x = ⟨h, hhH⟩ := Subtype.ext heq
+        rw [← hxcol, hx_eq])
+      have hx_er : x.1 ∈ H.erase h := Finset.mem_erase.mpr ⟨hxne, x.2⟩
+      have h1 : c ⟨x.1, hH'_in ⟨x.1, hx_er⟩⟩ = π (colH x) := hπ_eq ⟨x.1, hx_er⟩
+      rw [hxcol, hj] at h1
+      exact c.valid (show (G.induce ({s₁, h} : Set (Fin n))ᶜ).Adj ⟨s₂, hs₂_in⟩ ⟨x.1, hH'_in ⟨x.1, hx_er⟩⟩ from hsx) h1.symm
+    exact hj.symm.trans (congrArg π hjeq)
+  -- Therefore `s₂` has NO neighbor `x ∈ H \ {h}` of color `colH h`.
+  have hno_other : ∀ x : H, x.1 ≠ h → colH x = colH ⟨h, hhH⟩ → ¬ G.Adj s₂ x.1 := by
+    intro x hxne hxcol hsx
+    have hx_er : x.1 ∈ H.erase h := Finset.mem_erase.mpr ⟨hxne, x.2⟩
+    have h1 : c ⟨x.1, hH'_in ⟨x.1, hx_er⟩⟩ = π (colH x) := hπ_eq ⟨x.1, hx_er⟩
+    rw [hxcol] at h1
+    exact c.valid (show (G.induce ({s₁, h} : Set (Fin n))ᶜ).Adj ⟨s₂, hs₂_in⟩ ⟨x.1, hH'_in ⟨x.1, hx_er⟩⟩ from hsx)
+      (hc2.trans h1.symm)
+  -- Since `s₂` hits color `colH h` in `H`, `s₂` MUST be adjacent to `h`!
+  refine ⟨?_, hno_other⟩
+  obtain ⟨x, hxcol, hsx⟩ := hs₂_spec.2 (colH ⟨h, hhH⟩)
+  by_cases hxne : x.1 = h
+  · exact hxne ▸ hsx
+  · exact absurd hsx (hno_other x hxne hxcol)
+
 end Erdos628MaxUniqueCol
