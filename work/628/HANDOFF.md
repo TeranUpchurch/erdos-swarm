@@ -42,7 +42,8 @@
 4. **Publish to `main`:** Once CircleCI returns `success`, checkout `main`, `git checkout compute/tier2 -- work/628/<files>`, commit, push `main`, and return to `compute/tier2`.
 
 ## 3. Current Status Snapshot
-- **89/89 Lean 4 files published & cloud kernel-verified GREEN on `main`** (latest CI: GHA `52695883317` ✅ for #85, #87, #88, #89; #90 locally `EXIT=0` and running on GHA):
+- **90/90 Lean 4 files published & cloud kernel-verified GREEN on `main`** (latest CI: GHA `52696952520` ✅ for #90; GHA `52695883317` ✅ for #85, #87, #88, #89):
+  - #90 `Erdos628_tihany_even_hole_free_omega_ap1_and_3_5_complete.lean` (even-hole-free Tihany `ω = a + 1` & complete `(3, 5)`)
   - #85 `Erdos628_tihany_3_5_omega4_order_ge_21.lean` (`(3, 5)` `ω = 4`, **`n ≥ 21`**)
   - #87 `Erdos628_dc_K4_free_k6_deg11_is_4regular_and_n18.lean` (11-vertex triangle-free `δ ≥ 4` non-bipartite `3`-col no-dom ⇒ `4`-regular)
   - #88 `Erdos628_tf11_delta4_3col_and_k6_n20.lean` (11-vertex TF `δ ≥ 4` `3`-colorable; `K_4`-free `k = 6` **`n ≥ 20`**)
@@ -54,7 +55,7 @@
 ## 4. Open High-Value Research Angles (Grand-Proof Roadmap)
 1. **Close `(3, 5)` Completely (`ω = 4` is the ONLY remaining case!):**
    - Already closed: `ω ∈ {2, 3, 5, 6}` for all `(3, b)`.
-   - At `ω = 4`: we have `|F(Q)| ≥ 16`, `χ(G - F(Q)) ∈ {3, 4}`, **`n ≥ 21`**, `deg(v) ≥ 12` on triangles, unique `4`-coloring of `F(Q)`, `b`-critical & `(b + 1)`-critical complement tightness (triangle-free edges in `G - H`, double-critical edges in `H`), odd-cycle color saturation & Kempe chains, flower + odd-cycle dichotomy, `G - F(Q) ∉ {K_3, C_5, K_4, diamond, paw, K_3 ⊔ {w}}`, and **100% closed for even-hole-free graphs** (File #90, pending GHA).
+   - At `ω = 4`: we have `|F(Q)| ≥ 16`, `χ(G - F(Q)) ∈ {3, 4}`, **`n ≥ 21`**, `deg(v) ≥ 12` on triangles, unique `4`-coloring of `F(Q)`, `b`-critical & `(b + 1)`-critical complement tightness (triangle-free edges in `G - H`, double-critical edges in `H`), odd-cycle color saturation & Kempe chains, flower + odd-cycle dichotomy, `G - F(Q) ∉ {K_3, C_5, K_4, diamond, paw, K_3 ⊔ {w}}`, and **100% closed for even-hole-free graphs** (File #90, GHA `52696952520` ✅).
    - Closing `ω = 4` completes **all 6 known cases** of Erdős–Lovász Tihany (`(2,2), (2,3), (2,4), (3,3), (3,4), (3,5)`) in Lean 4.
 2. **Close `k = 8` Claw-Free Double-Critical (Rolek–Song 2017):**
    - `k = 5, 6, 7` are 100% closed (`main`). At `k = 8`, we proved unconditionally NO apex vertex, `deg(u) ∈ {9, 10}`, `ω(G) ∈ {5, 6}` (via `R(3, 4) = 9`), `n ≥ 17` (`3δ + 6 ≤ 2n`), `deg = 9 ⇒ K_9 - C_9` or `K_1 + (K_8 - C_8)`, no two adjacent degree-`(k+1)` non-apex vertices (all `k ≥ 4`), `deg = 10` equitable `5`-coloring & no local apex (`non_deg ∈ {2, 3}`), `N(w) ∩ B(u)` is a clique, and true-twin `K_1 + (K_8 - C_8)` neighbors have `deg(w) = 10`.
