@@ -1,6 +1,6 @@
 # Erdős Problem #628 — Multi-Agent Handoff & Engineering Guide
 
-*Last updated: 2026-12-29*
+*Last updated: 2026-12-30*
 
 ## 1. Repository & Local Environment Paths
 - **GitHub Repo:** `TeranUpchurch/erdos-swarm` (`main` = CircleCI-verified published proofs; `compute/tier2` = active development branch; `circleci-project-setup` = CircleCI trigger branch).
@@ -42,24 +42,24 @@
 4. **Publish to `main`:** Once CircleCI returns `success`, checkout `main`, `git checkout compute/tier2 -- work/628/<files>`, commit, push `main`, and return to `compute/tier2`.
 
 ## 3. Current Status Snapshot
-- **85/85 Lean 4 files published & cloud kernel-verified GREEN on `main`** (latest CI: GHA `52690219888` ✅ for #81–#84 & #86; #85 & #87 locally `EXIT=0` and running on GHA `52693345369`):
-  - #81 `Erdos628_dc_all_k_true_twin_and_local_apex_col.lean`
-  - #82 `Erdos628_dc_even_hole_free_all_k_complete.lean` (complete all-`k` even-hole-free DC proof modulo bisimplicial existence)
-  - #83 `Erdos628_tihany_3_5_omega4_petal_hit_and_triangle_outside.lean` (`(3, 5)` `ω = 4`, `n ≥ 20`)
-  - #84 `Erdos628_tihany_3_5_omega4_outside_not_C5.lean` (`(3, 5)` `ω = 4`, `G - F(Q) ≠ C_5`)
-  - #86 `Erdos628_dc_all_k_true_twin_no_deg_kp1_nbr.lean` (`k = 8` claw-free `deg = 9` non-twin nbrs all have `deg = 10`)
+- **89/89 Lean 4 files published & cloud kernel-verified GREEN on `main`** (latest CI: GHA `52695883317` ✅ for #85, #87, #88, #89; #90 locally `EXIT=0` and running on GHA):
+  - #85 `Erdos628_tihany_3_5_omega4_order_ge_21.lean` (`(3, 5)` `ω = 4`, **`n ≥ 21`**)
+  - #87 `Erdos628_dc_K4_free_k6_deg11_is_4regular_and_n18.lean` (11-vertex triangle-free `δ ≥ 4` non-bipartite `3`-col no-dom ⇒ `4`-regular)
+  - #88 `Erdos628_tf11_delta4_3col_and_k6_n20.lean` (11-vertex TF `δ ≥ 4` `3`-colorable; `K_4`-free `k = 6` **`n ≥ 20`**)
+  - #89 `Erdos628_dc_K4_free_all_k_n_ge_3delta_div_2_add_2.lean` (`K_4`-free **`n ≥ ⌊3δ/2⌋ + 2`**; `k = 7`: `n ≥ 21`; `k = 8`: `n ≥ 26`; **all `k ≥ 8`: `n ≥ 3k + 2`**)
+  - Previously GREEN on GHA `52690219888`: #81–#84 & #86.
 - **Counterexample Hunters:** `scripts/erdos628_counterexample_hunter.cpp`, `v2`, and `erdos628_critical_hunter.cpp` tested 49,362 non-circulant Cayley graphs (`Z_a × Z_b`, `D_m`) + Paley/Schläfli/Kneser/strong-product + 403 genuine `6,7,8`-edge-critical `K_r`-free graphs (`k = 6` DC, `(4, 4)`, `(3, 6)`): 0 counterexamples.
 - **Scope Rules:** Do NOT touch Claude Code's problems (`#901`, `#195`, `#64`, `#810`, `#848`, `#468`, `#1146`). Do NOT submit duplicate OMA PRs (`k = 4` and `k = 5` double-critical are already merged upstream).
 
 ## 4. Open High-Value Research Angles (Grand-Proof Roadmap)
 1. **Close `(3, 5)` Completely (`ω = 4` is the ONLY remaining case!):**
    - Already closed: `ω ∈ {2, 3, 5, 6}` for all `(3, b)`.
-   - At `ω = 4`: we have `|F(Q)| ≥ 16`, `χ(G - F(Q)) ∈ {3, 4}`, `n ≥ 19`, `deg(v) ≥ 12` on triangles, unique `4`-coloring of `F(Q)`, `b`-critical & `(b + 1)`-critical complement tightness (triangle-free edges in `G - H`, double-critical edges in `H`), odd-cycle color saturation & Kempe chains, flower + odd-cycle dichotomy (`n ≥ 20` or every vertex of `C` hits all 4 petals), and exact `deg(v) = 6` for bisimplicial vertices.
+   - At `ω = 4`: we have `|F(Q)| ≥ 16`, `χ(G - F(Q)) ∈ {3, 4}`, **`n ≥ 21`**, `deg(v) ≥ 12` on triangles, unique `4`-coloring of `F(Q)`, `b`-critical & `(b + 1)`-critical complement tightness (triangle-free edges in `G - H`, double-critical edges in `H`), odd-cycle color saturation & Kempe chains, flower + odd-cycle dichotomy, `G - F(Q) ∉ {K_3, C_5, K_4, diamond, paw, K_3 ⊔ {w}}`, and **100% closed for even-hole-free graphs** (File #90, pending GHA).
    - Closing `ω = 4` completes **all 6 known cases** of Erdős–Lovász Tihany (`(2,2), (2,3), (2,4), (3,3), (3,4), (3,5)`) in Lean 4.
 2. **Close `k = 8` Claw-Free Double-Critical (Rolek–Song 2017):**
    - `k = 5, 6, 7` are 100% closed (`main`). At `k = 8`, we proved unconditionally NO apex vertex, `deg(u) ∈ {9, 10}`, `ω(G) ∈ {5, 6}` (via `R(3, 4) = 9`), `n ≥ 17` (`3δ + 6 ≤ 2n`), `deg = 9 ⇒ K_9 - C_9` or `K_1 + (K_8 - C_8)`, no two adjacent degree-`(k+1)` non-apex vertices (all `k ≥ 4`), `deg = 10` equitable `5`-coloring & no local apex (`non_deg ∈ {2, 3}`), `N(w) ∩ B(u)` is a clique, and true-twin `K_1 + (K_8 - C_8)` neighbors have `deg(w) = 10`.
    - Next: prove Rolek–Song's `deg(u) = t + 1` not adjacent to `t + 2` (eliminating `deg = 9` completely) and rule out `10`-regular claw-free `8`-chromatic double-critical graphs.
 3. **General-`k` Double-Critical (`k ≥ 6`, `R1.H1.R1.H3`):**
-   - `K_4`-free branch (`ω = 3`): we proved Andrásfai–Erdős–Sós (1974), `α(G) ≥ k - 2` (all `k ≥ 4`), AES equality stability (`C_5[r]` has false twins), **`δ(G) ≥ 11` at `k = 6`** (`And(4)` is the tight `m = 11` local neighborhood), **`δ(G) ≥ 13` at `k = 7`**, and **`δ(G) ≥ 2k` for ALL `k ≥ 8`**.
+   - `K_4`-free branch (`ω = 3`): we proved Andrásfai–Erdős–Sós (1974), `α(G) ≥ k - 2` (all `k ≥ 4`), AES equality stability (`C_5[r]` has false twins), **`δ(G) ≥ 11` & `n ≥ 20` at `k = 6`** (`n ≥ 21` at `deg = 11`), **`δ(G) ≥ 13` & `n ≥ 21` at `k = 7`**, **`δ(G) ≥ 2k` & `n ≥ 3k + 2` for ALL `k ≥ 8`** (`n ≥ 26` at `k = 8`), via general **`n ≥ ⌊3δ/2⌋ + 2`** for all `δ ≥ 12`.
    - `ω = k - 2` branch (`R1.H1.R1.H3.R1.H1`): we proved `δ(G - Q) ≥ 4` (`≥ 5` at `k = 6`), `|N(q₁) ∩ N(q₂) ∩ Qᶜ| ≥ 2`, `2(k - 2)(k - 3) ≤ ∑_{z ∉ Q} d_Q(z)(d_Q(z) - 1) ≤ (k - 4) e(Q, Qᶜ)`, unique `(k - 3)`-coloring of `Q`-petals inside `N(q₀)`, and no neighbor of `q₀` hits all `k - 3` petals.
    - `k = 6, δ = 8` branch: `non_deg ∈ {2, 3}`, no local apex, unique `(3, 3, 2)` color profile, `|N(w) ∩ B(u)| ≥ non_deg_{N(u)}(w) ≥ 2`. Next: formalize `no_adj_8_8` purely algebraically in Lean 4.
