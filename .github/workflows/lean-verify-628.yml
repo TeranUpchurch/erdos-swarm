@@ -1,36 +1,12 @@
 name: Lean 4 Verify Erdos 628 OMA Proofs
 
 on:
-  push:
-    branches: [compute/tier2]
-    paths:
-      - 'work/628/*.lean'
-      - '.github/workflows/lean-verify-628.yml'
   workflow_dispatch:
 
 jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    strategy:
-      fail-fast: false
-      matrix:
-        file:
-          - Erdos628.erdos_628.R1.H1.R1.H1.lean
-          - Erdos628_dc_cliqueFree.lean
-          - Erdos628_k5_delta10.lean
-          - Erdos628_k6_delta8.lean
-          - Erdos628_k6_min_deg_window.lean
-          - Erdos628_k6_outside_tri.lean
-          - Erdos628_unique_3col_outside.lean
-          - Erdos628_max_unique_col.lean
-          - Erdos628_min_deg_order_bound.lean
-          - Erdos628_delta_k_plus_1.lean
-          - Erdos628_bipartite_nbr_2k.lean
-          - Erdos628_unique_col_outside_general_k.lean
-          - Erdos628_clique_common_nbr.lean
-          - Erdos628_stiebitz_chain_general_k.lean
-          - Erdos628_tihany_ba_plus_1.lean
     steps:
       - uses: actions/checkout@v4
       - name: Install elan
@@ -42,7 +18,7 @@ jobs:
           git clone --filter=blob:none https://github.com/google-deepmind/formal-conjectures /tmp/fc
           git -C /tmp/fc checkout 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           cd /tmp/fc && lake exe cache get
-      - name: Fetch clean OMAReductions deps and kernel-verify ${{ matrix.file }}
+      - name: Fetch clean OMAReductions deps and kernel-verify all 15 Erdos 628 Lean 4 files
         run: |
           set -e
           mkdir -p /tmp/fc/OMAReductions /tmp/omabuild/OMAReductions
@@ -58,7 +34,43 @@ jobs:
             OMAReductions/R_Erdos628_erdos_628_R1.lean
           lake env lean -o /tmp/omabuild/OMAReductions/R_Erdos628_erdos_628_R1_H1_R1.olean \
             OMAReductions/R_Erdos628_erdos_628_R1_H1_R1.lean
-          echo "=== Verifying ${{ matrix.file }} ==="
-          cp "$GITHUB_WORKSPACE/work/628/${{ matrix.file }}" /tmp/check_target.lean
-          lake env lean /tmp/check_target.lean
-          echo "=== PASS: ${{ matrix.file }} ==="
+
+          FILES=(
+            Erdos628.erdos_628.R1.H1.R1.H1.lean
+            Erdos628_dc_cliqueFree.lean
+            Erdos628_k5_delta10.lean
+            Erdos628_k6_delta8.lean
+            Erdos628_k6_min_deg_window.lean
+            Erdos628_k6_outside_tri.lean
+            Erdos628_unique_3col_outside.lean
+            Erdos628_max_unique_col.lean
+            Erdos628_min_deg_order_bound.lean
+            Erdos628_delta_k_plus_1.lean
+            Erdos628_bipartite_nbr_2k.lean
+            Erdos628_unique_col_outside_general_k.lean
+            Erdos628_clique_common_nbr.lean
+            Erdos628_stiebitz_chain_general_k.lean
+            Erdos628_tihany_ba_plus_1.lean
+            Erdos628_cutset_structure.lean
+            Erdos628_kempe_chains.lean
+          )
+          PASS=0
+          FAIL=0
+          for f in "${FILES[@]}"; do
+            echo "=== Verifying $f ==="
+            if grep -qE '\bsorry\b|\bnative_decide\b|\badmit\b' "$GITHUB_WORKSPACE/work/628/$f"; then
+              echo "FAIL: forbidden tactic (sorry/native_decide/admit) in $f"
+              FAIL=$((FAIL + 1))
+              continue
+            fi
+            cp "$GITHUB_WORKSPACE/work/628/$f" /tmp/check_target.lean
+            if lake env lean /tmp/check_target.lean; then
+              PASS=$((PASS + 1))
+              echo "=== PASS ($PASS/${#FILES[@]}): $f ==="
+            else
+              FAIL=$((FAIL + 1))
+              echo "=== FAIL: $f ==="
+            fi
+          done
+          echo "=== SUMMARY: PASS=$PASS FAIL=$FAIL TOTAL=${#FILES[@]} ==="
+          [ "$FAIL" -eq 0 ]

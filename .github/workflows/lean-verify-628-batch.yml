@@ -1,0 +1,57 @@
+name: Lean 4 Verify Erdos 628 Batch
+
+on:
+  workflow_dispatch:
+    inputs:
+      files:
+        description: 'Space-separated filenames inside work/628/'
+        required: true
+        type: string
+
+jobs:
+  verify-batch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Forbidden-word pre-check
+        env:
+          FILES: ${{ inputs.files }}
+        run: |
+          set -euo pipefail
+          for f in $FILES; do
+            if grep -qE '\bsorry\b|\bnative_decide\b|\badmit\b' "$GITHUB_WORKSPACE/work/628/$f"; then
+              echo "FAIL: forbidden tactic in $f"
+              exit 1
+            fi
+          done
+      - name: Install elan
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Clone formal-conjectures and fetch Mathlib cache
+        run: |
+          git clone --filter=blob:none https://github.com/google-deepmind/formal-conjectures /tmp/fc
+          git -C /tmp/fc checkout 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          cd /tmp/fc && lake exe cache get
+      - name: Kernel-verify requested files
+        env:
+          FILES: ${{ inputs.files }}
+        run: |
+          set -euo pipefail
+          cd /tmp/fc
+          PASS=0
+          FAIL=0
+          for f in $FILES; do
+            echo "=== Checking $f ==="
+            cp "$GITHUB_WORKSPACE/work/628/$f" /tmp/check_target.lean
+            if lake env lean /tmp/check_target.lean; then
+              PASS=$((PASS + 1))
+              echo "=== PASS: $f ==="
+            else
+              FAIL=$((FAIL + 1))
+              echo "=== FAIL: $f ==="
+            fi
+          done
+          echo "=== SUMMARY: PASS=$PASS FAIL=$FAIL ==="
+          [ "$FAIL" -eq 0 ]
