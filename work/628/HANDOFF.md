@@ -42,7 +42,8 @@
 4. **Publish to `main`:** Once GHA returns `PASS` for every file, checkout `main`, `git checkout compute/tier2 -- work/628/<files> work/628/README.md work/628/HANDOFF.md`, commit, push `main`, and return to `compute/tier2`.
 
 ## 3. Current Status Snapshot
-- **92/92 Lean 4 files published & cloud kernel-verified GREEN on `main`** (latest CI: GHA `52699477576` ✅ for #91, #92; GHA `52696952520` ✅ for #90; GHA `52695883317` ✅ for #85, #87–#89; GHA `52690219888` ✅ for #81–#84 & #86):
+- **93/93 Lean 4 files published & cloud kernel-verified GREEN on `main`** (latest CI: GHA `52702274839` ✅ for #93; GHA `52699477576` ✅ for #91, #92; GHA `52696952520` ✅ for #90; GHA `52695883317` ✅ for #85, #87–#89; GHA `52690219888` ✅ for #81–#84 & #86):
+  - #93 `Erdos628_dc_K4_free_C5_clone_7n_ge_24k.lean` — self-contained (no `hAES`): `N(u)` bipartite / contains `C_5` (clone `3`-colouring) / odd girth `≥ 7`, giving `12δ ≤ 7n ∨ 9δ + 3k ≤ 6n + 16 ∨ δ + 3k ≤ n + 12` for ANY `K_4`-free `G` with `χ ≥ k`; **`24k ≤ 7n + 14`** for all `k ≥ 8` with `δ ≥ 2k`.
   - #91 `Erdos628_dc_K4_free_all_k_5n_ge_16k.lean` — self-contained `R(3, 3) ≤ 6`, `R(3, 4) ≤ 9`, `K_4`-free `χ ≤ (m + 7) / 3`, `8δ ≤ 5n ∨ δ + 3k - 12 ≤ n`, **`16k ≤ 5n`** for all `k ≥ 8, δ ≥ 2k`, and `k = 7, δ ≥ 14 ⇒ n ≥ 23`.
   - #92 `Erdos628_tihany_even_hole_free_general_ab_omega_bounds.lean` — closes all `2ω < a + b` for even-hole-free `(a, b)` Tihany, plus exact `(a, a)` structure at `ω = a + 1`.
   - #90 `Erdos628_tihany_even_hole_free_omega_ap1_and_3_5_complete.lean` (even-hole-free Tihany `ω = a + 1` & complete `(3, 5)`).
@@ -60,6 +61,6 @@
    - Next: prove Rolek–Song's `deg(u) = t + 1` not adjacent to `t + 2` (eliminating `deg = 9` completely) and rule out `10`-regular claw-free `8`-chromatic double-critical graphs.
 3. **General-`k` Double-Critical (`k ≥ 6`, `R1.H1.R1.H3`):**
    - `K_4`-free branch (`ω = 3`): we proved Andrásfai–Erdős–Sós (1974), `α(G) ≥ k - 2` (all `k ≥ 4`), AES equality stability (`C_5[r]` has false twins), **`δ(G) ≥ 11` & `n ≥ 20` at `k = 6`** (`n ≥ 21` at `deg = 11`), **`δ(G) ≥ 13` & `n ≥ 21` at `k = 7`**, **`δ(G) ≥ 2k` & `n ≥ 3k + 2` for ALL `k ≥ 8`** (`n ≥ 26` at `k = 8`), via general **`n ≥ ⌊3δ/2⌋ + 2`** for all `δ ≥ 12`. File #91 (GHA `52699477576` ✅) lifts this to **`5n ≥ 16k` (`n ≥ ⌈16k/5⌉`) for ALL `k ≥ 8`** (no `δ` cap) and `n ≥ 23` for `k = 7, δ ≥ 14`.
-   - Next high-leverage target: formalize Häggkvist (1982) (`δ(H) > 3m/8 ⇒ 3`-colorable) to push `K_4`-free `5n ≥ 16k` to `8n ≥ 13δ ≥ 26k` (`n ≥ ⌈3.25k⌉`), or finish Rolek–Song (2017) `no_adj_(k+1, k+2)` / `k = 8` claw-free `deg = 9` elimination.
+   - DONE (#93): `24k ≤ 7n + 14` (`≈ 3.43k`) without Häggkvist. Next `K_4`-free steps: a `C_7`-clone case (odd girth exactly `7`) lifts the bottleneck `12δ ≤ 7n` to `13δ + 3k ≤ 8n + 16`, making the `C_5` branch (`≈ 3.5k`) binding; then `R(4, 4) ≤ 18` (`χ ≤ (m + c)/4`) improves the `C_5` branch.
    - `ω = k - 2` branch (`R1.H1.R1.H3.R1.H1`): we proved `δ(G - Q) ≥ 4` (`≥ 5` at `k = 6`), `|N(q₁) ∩ N(q₂) ∩ Qᶜ| ≥ 2`, `2(k - 2)(k - 3) ≤ ∑_{z ∉ Q} d_Q(z)(d_Q(z) - 1) ≤ (k - 4) e(Q, Qᶜ)`, unique `(k - 3)`-coloring of `Q`-petals inside `N(q₀)`, and no neighbor of `q₀` hits all `k - 3` petals.
    - `k = 6, δ = 8` branch: `non_deg ∈ {2, 3}`, no local apex, unique `(3, 3, 2)` color profile, `|N(w) ∩ B(u)| ≥ non_deg_{N(u)}(w) ≥ 2`. Next: formalize `no_adj_8_8` purely algebraically in Lean 4.
