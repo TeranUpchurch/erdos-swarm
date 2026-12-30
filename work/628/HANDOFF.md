@@ -9,9 +9,14 @@
   `C:\Users\teran\.gemini\antigravity\brain\b31096d3-a6bf-4714-a327-c9cbdc2d3b9d\scratch\fc_verify`
 - **CircleCI Project:** `circleci/S2gXhMJN6LcVoUaHLs19iK/erdos` (uses `resource_class: large`, ~4.5 min per 3–6 file batch).
 
-## 2. Verification Workflow (15-Second Local + CircleCI Full `import Mathlib`)
-1. **Local ~15-second verification (Windows MAX_PATH workaround):**
-   Full `import Mathlib` hits Windows MAX_PATH on `Mathlib\FieldTheory\PurelyInseparable\Basic.ir`. Keep `import Mathlib` in the actual `work/628/*.lean` file (for CircleCI Linux verification) and test locally by replacing `^import Mathlib$` with targeted `Mathlib.*` imports in `fc_verify\tmp_check2.lean` (UTF-8 without BOM):
+## 2. Cloud-First Verification Workflow (GitHub Actions / CircleCI + Local Fallback)
+1. **Primary (Cloud, full `import Mathlib`):**
+   - **GitHub Actions on-demand verifier** (`.github/workflows/lean-verify-628-batch.yml`, registered on `main`):
+     `gh workflow run -R TeranUpchurch/erdos-swarm lean-verify-628-batch.yml --ref compute/tier2 -f "files=<space-separated filenames>"`
+     (Note: old `.github/workflows/lean-verify-628.yml` is now `workflow_dispatch`-only so it does not waste minutes on pushes. Also note GitHub Free shares 20 concurrent runner slots across all repos on the account — e.g. `TeranUpchurch/cnf-bench` matrix runs can briefly queue jobs.)
+   - **CircleCI** (`circleci/S2gXhMJN6LcVoUaHLs19iK/erdos`, `circleci-project-setup`, `resource_class: large`, must be UTF-8 without BOM + LF-only).
+2. **Local targeted-import fallback (Windows MAX_PATH workaround):**
+   Only when cloud runners are unavailable or for rapid error fixing. Full `import Mathlib` hits Windows MAX_PATH on `Mathlib\FieldTheory\PurelyInseparable\Basic.ir`. Keep `import Mathlib` in the actual `work/628/*.lean` file and test locally by replacing `^import Mathlib$` with targeted `Mathlib.*` imports in `fc_verify\tmp_check2.lean` (UTF-8 without BOM):
    ```powershell
    $imports = @"
    import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
@@ -37,9 +42,12 @@
 4. **Publish to `main`:** Once CircleCI returns `success`, checkout `main`, `git checkout compute/tier2 -- work/628/<files>`, commit, push `main`, and return to `compute/tier2`.
 
 ## 3. Current Status Snapshot
-- **80/80 Lean 4 files published & CircleCI-verified GREEN on `main`** (latest CI `1b44612` ✅):
-  - #79 `work/628/Erdos628_dc_all_k_deg_kp2_structure.lean` (all-`k` `deg(u) = k + 2` structure: `non_deg ∈ {0, 2, 3}`, `2|A| + 11 ≤ 2k`, `non_deg ≤ |N(v) ∩ B(u)|`)
-  - #80 `work/628/Erdos628_tihany_C4_free_bisimplicial_chain_and_deg.lean` (`C_4`-free bisimplicial chain nesting, anticomplete witness, no simplicial vertex, exact `deg(v) = b + 1` for `(3, b)` `b ∈ {3, 4, 5}`)
+- **85/85 Lean 4 files published & cloud kernel-verified GREEN on `main`** (latest CI: GHA `52690219888` ✅ for #81–#84 & #86; #85 & #87 locally `EXIT=0` and running on GHA `52693345369`):
+  - #81 `Erdos628_dc_all_k_true_twin_and_local_apex_col.lean`
+  - #82 `Erdos628_dc_even_hole_free_all_k_complete.lean` (complete all-`k` even-hole-free DC proof modulo bisimplicial existence)
+  - #83 `Erdos628_tihany_3_5_omega4_petal_hit_and_triangle_outside.lean` (`(3, 5)` `ω = 4`, `n ≥ 20`)
+  - #84 `Erdos628_tihany_3_5_omega4_outside_not_C5.lean` (`(3, 5)` `ω = 4`, `G - F(Q) ≠ C_5`)
+  - #86 `Erdos628_dc_all_k_true_twin_no_deg_kp1_nbr.lean` (`k = 8` claw-free `deg = 9` non-twin nbrs all have `deg = 10`)
 - **Counterexample Hunters:** `scripts/erdos628_counterexample_hunter.cpp`, `v2`, and `erdos628_critical_hunter.cpp` tested 49,362 non-circulant Cayley graphs (`Z_a × Z_b`, `D_m`) + Paley/Schläfli/Kneser/strong-product + 403 genuine `6,7,8`-edge-critical `K_r`-free graphs (`k = 6` DC, `(4, 4)`, `(3, 6)`): 0 counterexamples.
 - **Scope Rules:** Do NOT touch Claude Code's problems (`#901`, `#195`, `#64`, `#810`, `#848`, `#468`, `#1146`). Do NOT submit duplicate OMA PRs (`k = 4` and `k = 5` double-critical are already merged upstream).
 
