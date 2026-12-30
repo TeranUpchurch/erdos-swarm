@@ -37,10 +37,9 @@
 4. **Publish to `main`:** Once CircleCI returns `success`, checkout `main`, `git checkout compute/tier2 -- work/628/<files>`, commit, push `main`, and return to `compute/tier2`.
 
 ## 3. Current Status Snapshot
-- **78/78 Lean 4 files published & CircleCI-verified on `main`** (`04eec9e`, CI `d022097` ✅).
-- **Files #79–#80 locally verified `EXIT=0` & queued for next CircleCI batch** (note: CircleCI `91b9601` for #79 failed and should be re-checked/re-run together with #80):
-  - `work/628/Erdos628_dc_all_k_deg_kp2_structure.lean` (all-`k` `deg(u) = k + 2` structure: `non_deg ∈ {0, 2, 3}`, `2|A| + 11 ≤ 2k`, `non_deg ≤ |N(v) ∩ B(u)|`)
-  - `work/628/Erdos628_tihany_C4_free_bisimplicial_chain_and_deg.lean` (`C_4`-free bisimplicial chain nesting, anticomplete witness, no simplicial vertex, exact `deg(v) = b + 1` for `(3, b)` `b ∈ {3, 4, 5}`)
+- **80/80 Lean 4 files published & CircleCI-verified GREEN on `main`** (latest CI `1b44612` ✅):
+  - #79 `work/628/Erdos628_dc_all_k_deg_kp2_structure.lean` (all-`k` `deg(u) = k + 2` structure: `non_deg ∈ {0, 2, 3}`, `2|A| + 11 ≤ 2k`, `non_deg ≤ |N(v) ∩ B(u)|`)
+  - #80 `work/628/Erdos628_tihany_C4_free_bisimplicial_chain_and_deg.lean` (`C_4`-free bisimplicial chain nesting, anticomplete witness, no simplicial vertex, exact `deg(v) = b + 1` for `(3, b)` `b ∈ {3, 4, 5}`)
 - **Counterexample Hunters:** `scripts/erdos628_counterexample_hunter.cpp`, `v2`, and `erdos628_critical_hunter.cpp` tested 49,362 non-circulant Cayley graphs (`Z_a × Z_b`, `D_m`) + Paley/Schläfli/Kneser/strong-product + 403 genuine `6,7,8`-edge-critical `K_r`-free graphs (`k = 6` DC, `(4, 4)`, `(3, 6)`): 0 counterexamples.
 - **Scope Rules:** Do NOT touch Claude Code's problems (`#901`, `#195`, `#64`, `#810`, `#848`, `#468`, `#1146`). Do NOT submit duplicate OMA PRs (`k = 4` and `k = 5` double-critical are already merged upstream).
 
