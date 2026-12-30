@@ -4,7 +4,7 @@
 
 ## 1. Repository & Local Environment Paths
 - **GitHub Repo:** `TeranUpchurch/erdos-swarm` (`main` = CircleCI-verified published proofs; `compute/tier2` = active development branch; `circleci-project-setup` = CircleCI trigger branch).
-- **Local Repo Working Copy:** `C:\Users\teran\.gemini\antigravity\brain\b31096d3-a6bf-4714-a327-c9cbdc2d3b9d\scratch\erdos-swarm`
+- **Local Repo Working Copy:** `C:\Users\teran\erdos-swarm-628` (Claude Code clone of `compute/tier2`; older Gemini copy: `C:\Users\teran\.gemini\antigravity\brain\b31096d3-a6bf-4714-a327-c9cbdc2d3b9d\scratch\erdos-swarm`)
 - **Local Lean 4 Verification Sandbox (`formal-conjectures` pinned commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`):**
   `C:\Users\teran\.gemini\antigravity\brain\b31096d3-a6bf-4714-a327-c9cbdc2d3b9d\scratch\fc_verify`
 - **CircleCI Project:** `circleci/S2gXhMJN6LcVoUaHLs19iK/erdos` (uses `resource_class: large`, ~4.5 min per 3–6 file batch).
@@ -37,18 +37,16 @@
    [System.IO.File]::WriteAllText("$fc\tmp_check2.lean", $body, (New-Object System.Text.UTF8Encoding $false))
    cd $fc; lake env lean tmp_check2.lean
    ```
-2. **Forbidden-word pre-check:** Ensure zero occurrences of `\b(sorry|native_decide|admit)\b` even in comments (CircleCI enforces this via `grep`).
-3. **CircleCI batch verification:** Commit locally-verified files on `compute/tier2`, checkout `circleci-project-setup`, copy the files + update `.circleci/config.yml` (1 single `large` job looping over the batch), push `circleci-project-setup`, switch back to `compute/tier2`, and monitor via `gh api repos/TeranUpchurch/erdos-swarm/commits/<SHA>/status --jq '.state'`.
-4. **Publish to `main`:** Once CircleCI returns `success`, checkout `main`, `git checkout compute/tier2 -- work/628/<files>`, commit, push `main`, and return to `compute/tier2`.
+2. **Forbidden-word pre-check:** Ensure zero occurrences of `\b(sorry|native_decide|admit)\b` even in comments (GHA/CircleCI enforces this via `grep`).
+3. **Cloud batch verification:** Commit files on `compute/tier2`, push `origin/compute/tier2`, and dispatch `lean-verify-628-batch.yml` (pass basenames only — no `work/628/` prefix — in `files`). Note CircleCI `ad4ab35` is currently silent externally (check billing/credits at app.circleci.com).
+4. **Publish to `main`:** Once GHA returns `PASS` for every file, checkout `main`, `git checkout compute/tier2 -- work/628/<files> work/628/README.md work/628/HANDOFF.md`, commit, push `main`, and return to `compute/tier2`.
 
 ## 3. Current Status Snapshot
-- **90/90 Lean 4 files published & cloud kernel-verified GREEN on `main`** (latest CI: GHA `52696952520` ✅ for #90; GHA `52695883317` ✅ for #85, #87, #88, #89):
-  - #90 `Erdos628_tihany_even_hole_free_omega_ap1_and_3_5_complete.lean` (even-hole-free Tihany `ω = a + 1` & complete `(3, 5)`)
-  - #85 `Erdos628_tihany_3_5_omega4_order_ge_21.lean` (`(3, 5)` `ω = 4`, **`n ≥ 21`**)
-  - #87 `Erdos628_dc_K4_free_k6_deg11_is_4regular_and_n18.lean` (11-vertex triangle-free `δ ≥ 4` non-bipartite `3`-col no-dom ⇒ `4`-regular)
-  - #88 `Erdos628_tf11_delta4_3col_and_k6_n20.lean` (11-vertex TF `δ ≥ 4` `3`-colorable; `K_4`-free `k = 6` **`n ≥ 20`**)
-  - #89 `Erdos628_dc_K4_free_all_k_n_ge_3delta_div_2_add_2.lean` (`K_4`-free **`n ≥ ⌊3δ/2⌋ + 2`**; `k = 7`: `n ≥ 21`; `k = 8`: `n ≥ 26`; **all `k ≥ 8`: `n ≥ 3k + 2`**)
-  - Previously GREEN on GHA `52690219888`: #81–#84 & #86.
+- **92/92 Lean 4 files published & cloud kernel-verified GREEN on `main`** (latest CI: GHA `52699477576` ✅ for #91, #92; GHA `52696952520` ✅ for #90; GHA `52695883317` ✅ for #85, #87–#89; GHA `52690219888` ✅ for #81–#84 & #86):
+  - #91 `Erdos628_dc_K4_free_all_k_5n_ge_16k.lean` — self-contained `R(3, 3) ≤ 6`, `R(3, 4) ≤ 9`, `K_4`-free `χ ≤ (m + 7) / 3`, `8δ ≤ 5n ∨ δ + 3k - 12 ≤ n`, **`16k ≤ 5n`** for all `k ≥ 8, δ ≥ 2k`, and `k = 7, δ ≥ 14 ⇒ n ≥ 23`.
+  - #92 `Erdos628_tihany_even_hole_free_general_ab_omega_bounds.lean` — closes all `2ω < a + b` for even-hole-free `(a, b)` Tihany, plus exact `(a, a)` structure at `ω = a + 1`.
+  - #90 `Erdos628_tihany_even_hole_free_omega_ap1_and_3_5_complete.lean` (even-hole-free Tihany `ω = a + 1` & complete `(3, 5)`).
+- **WIP on `compute/tier2` only:** none yet (see §4 for the next targets).
 - **Counterexample Hunters:** `scripts/erdos628_counterexample_hunter.cpp`, `v2`, and `erdos628_critical_hunter.cpp` tested 49,362 non-circulant Cayley graphs (`Z_a × Z_b`, `D_m`) + Paley/Schläfli/Kneser/strong-product + 403 genuine `6,7,8`-edge-critical `K_r`-free graphs (`k = 6` DC, `(4, 4)`, `(3, 6)`): 0 counterexamples.
 - **Scope Rules:** Do NOT touch Claude Code's problems (`#901`, `#195`, `#64`, `#810`, `#848`, `#468`, `#1146`). Do NOT submit duplicate OMA PRs (`k = 4` and `k = 5` double-critical are already merged upstream).
 
@@ -61,6 +59,7 @@
    - `k = 5, 6, 7` are 100% closed (`main`). At `k = 8`, we proved unconditionally NO apex vertex, `deg(u) ∈ {9, 10}`, `ω(G) ∈ {5, 6}` (via `R(3, 4) = 9`), `n ≥ 17` (`3δ + 6 ≤ 2n`), `deg = 9 ⇒ K_9 - C_9` or `K_1 + (K_8 - C_8)`, no two adjacent degree-`(k+1)` non-apex vertices (all `k ≥ 4`), `deg = 10` equitable `5`-coloring & no local apex (`non_deg ∈ {2, 3}`), `N(w) ∩ B(u)` is a clique, and true-twin `K_1 + (K_8 - C_8)` neighbors have `deg(w) = 10`.
    - Next: prove Rolek–Song's `deg(u) = t + 1` not adjacent to `t + 2` (eliminating `deg = 9` completely) and rule out `10`-regular claw-free `8`-chromatic double-critical graphs.
 3. **General-`k` Double-Critical (`k ≥ 6`, `R1.H1.R1.H3`):**
-   - `K_4`-free branch (`ω = 3`): we proved Andrásfai–Erdős–Sós (1974), `α(G) ≥ k - 2` (all `k ≥ 4`), AES equality stability (`C_5[r]` has false twins), **`δ(G) ≥ 11` & `n ≥ 20` at `k = 6`** (`n ≥ 21` at `deg = 11`), **`δ(G) ≥ 13` & `n ≥ 21` at `k = 7`**, **`δ(G) ≥ 2k` & `n ≥ 3k + 2` for ALL `k ≥ 8`** (`n ≥ 26` at `k = 8`), via general **`n ≥ ⌊3δ/2⌋ + 2`** for all `δ ≥ 12`.
+   - `K_4`-free branch (`ω = 3`): we proved Andrásfai–Erdős–Sós (1974), `α(G) ≥ k - 2` (all `k ≥ 4`), AES equality stability (`C_5[r]` has false twins), **`δ(G) ≥ 11` & `n ≥ 20` at `k = 6`** (`n ≥ 21` at `deg = 11`), **`δ(G) ≥ 13` & `n ≥ 21` at `k = 7`**, **`δ(G) ≥ 2k` & `n ≥ 3k + 2` for ALL `k ≥ 8`** (`n ≥ 26` at `k = 8`), via general **`n ≥ ⌊3δ/2⌋ + 2`** for all `δ ≥ 12`. File #91 (GHA `52699477576` ✅) lifts this to **`5n ≥ 16k` (`n ≥ ⌈16k/5⌉`) for ALL `k ≥ 8`** (no `δ` cap) and `n ≥ 23` for `k = 7, δ ≥ 14`.
+   - Next high-leverage target: formalize Häggkvist (1982) (`δ(H) > 3m/8 ⇒ 3`-colorable) to push `K_4`-free `5n ≥ 16k` to `8n ≥ 13δ ≥ 26k` (`n ≥ ⌈3.25k⌉`), or finish Rolek–Song (2017) `no_adj_(k+1, k+2)` / `k = 8` claw-free `deg = 9` elimination.
    - `ω = k - 2` branch (`R1.H1.R1.H3.R1.H1`): we proved `δ(G - Q) ≥ 4` (`≥ 5` at `k = 6`), `|N(q₁) ∩ N(q₂) ∩ Qᶜ| ≥ 2`, `2(k - 2)(k - 3) ≤ ∑_{z ∉ Q} d_Q(z)(d_Q(z) - 1) ≤ (k - 4) e(Q, Qᶜ)`, unique `(k - 3)`-coloring of `Q`-petals inside `N(q₀)`, and no neighbor of `q₀` hits all `k - 3` petals.
    - `k = 6, δ = 8` branch: `non_deg ∈ {2, 3}`, no local apex, unique `(3, 3, 2)` color profile, `|N(w) ∩ B(u)| ≥ non_deg_{N(u)}(w) ≥ 2`. Next: formalize `no_adj_8_8` purely algebraically in Lean 4.
