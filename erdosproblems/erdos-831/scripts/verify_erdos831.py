@@ -15,6 +15,8 @@ Verifies:
    log-spiral circumradius formula.
 8. Exact 2D triple-difference identity |D(K)| = 3|K||K-K| - 3|K|^2 (Steiner
    integral for B_2^2 and deterministic Simpson polygon checks).
+9. General #831 ceilings (S=D^beta, m=2/3/4, E=8+3q), thin-annulus &
+   circle-thru-0 identities, and modular-parabola E_1^(0) sanity check.
 
 Uses only the Python standard library.
 """
@@ -607,6 +609,67 @@ def check_log_spiral_and_planar_D() -> None:
     print(f"[PASS] Log-spiral formula & exact 2D |D(K)| = 3|K||K-K| - 3|K|^2 (B_2^2={b22_ratio:.12f})")
 
 
+def check_general_831_calculations() -> None:
+    er, ew = Fraction(4, 9), Fraction(17, 18)
+    exp_H = 7 * (1 - ew) - er  # -1/18
+    # S = D^beta table for SZ 2017
+    for beta, exp_d, exp_h in [
+        (Fraction(0), Fraction(11, 34), Fraction(35, 34)),
+        (Fraction(1, 3), Fraction(66, 205), Fraction(212, 205)),
+        (Fraction(1), Fraction(22, 69), Fraction(24, 23)),
+    ]:
+        d = (er + 4 * ew - 3) / (4 * ew - exp_H * beta)
+        assert d == exp_d and 2 - 3 * d == exp_h
+    assert 6 - Fraction(169, 34) == Fraction(35, 34)
+    # Hypothetical m=3, m=2 pair-partition ceilings with SZ 2017 (beta=0)
+    d_m3 = Fraction(11, 9) / (3 * ew)
+    d_m2 = Fraction(11, 9) / (2 * ew)
+    assert 2 - 2 * d_m3 == Fraction(58, 51) and 2 - d_m2 == Fraction(23, 17)
+    # J-jet ceiling E = 8 + 3q approaches 5/4
+    for q, exp_check in [(2, Fraction(14, 14)), (3, Fraction(17, 17)), (4, Fraction(20, 20))]:
+        E = 8 + 3 * q
+        er_q, ew_q = Fraction(8, E), Fraction(E - 1, E)
+        d_q = (er_q + 4 * ew_q - 3) / (4 * ew_q - (7 * (1 - ew_q) - er_q) / 3)
+        if q == 4:
+            assert 2 - 3 * d_q == Fraction(242, 229)
+    # q=101: h exponent > 1.238
+    E101 = 8 + 3 * 101
+    er101, ew101 = Fraction(8, E101), Fraction(E101 - 1, E101)
+    d101 = (er101 + 4 * ew101 - 3) / (4 * ew101 - (7 * (1 - ew101) - er101) / 3)
+    assert 1.238 < float(2 - 3 * d101) < 1.25
+
+    # Exact identity u_j = cos(theta_j): u1^2 + u2^2 - 2 u1 u2 cos(alpha) = sin^2(alpha)
+    for th, al in [(0.3, 0.7), (1.1, 2.2), (-0.4, 0.9)]:
+        u1, u2 = math.cos(th), math.cos(th + al)
+        assert abs(u1 * u1 + u2 * u2 - 2 * u1 * u2 * math.cos(al) - math.sin(al) ** 2) < 1e-12
+
+    # Thin-annulus expansion d(0, q1 q2) = cos(Delta) * (1 + eps*(s1+s2)/2) + O(eps^2)
+    eps, s1, s2, Delta = 1e-5, 0.7, -1.3, 0.6
+    q1 = ((1 + eps * s1) * math.cos(Delta), -(1 + eps * s1) * math.sin(Delta))
+    q2 = ((1 + eps * s2) * math.cos(Delta), (1 + eps * s2) * math.sin(Delta))
+    d_exact = math.sqrt(line_dist_origin_sq(q1, q2))
+    d_pred = math.cos(Delta) * (1 + eps * (s1 + s2) / 2.0)
+    assert abs(d_exact - d_pred) < 1e-8
+
+    # Modular parabola (x, x^2 mod 17) single-anchor energy E_1^(0) sanity check
+    p = 17
+    pts = [(x, (x * x) % p) for x in range(1, p)]
+    seen = {}
+    for i in range(len(pts)):
+        x1, y1 = pts[i]
+        for j in range(i + 1, len(pts)):
+            x2, y2 = pts[j]
+            cr = x1 * y2 - y1 * x2
+            if cr == 0:
+                continue
+            num, den = cr * cr, (x2 - x1) ** 2 + (y2 - y1) ** 2
+            g = math.gcd(num, den)
+            key = (num // g, den // g)
+            seen[key] = seen.get(key, 0) + 1
+    assert len(seen) == 118 and sum(v * v for v in seen.values()) == 124
+    print("[PASS] General #831 ceilings (m=2/3/4, S=D^beta, E=8+3q), thin-annulus, & mod-17 E_1^(0)")
+
+
 def main() -> None:
     check_inversion_and_isotropic()
     check_rigidity_identities()
@@ -617,6 +680,7 @@ def main() -> None:
     check_small_finite_experiments()
     check_sharir_zahl_exponents()
     check_log_spiral_and_planar_D()
+    check_general_831_calculations()
     print("\nALL CHECKS PASSED.")
 
 

@@ -8,8 +8,8 @@
     "device": "desktop"
   },
   "claimed_at_utc": "2026-12-31T05:49:31Z",
-  "updated_at_utc": "2026-12-31T06:45:55Z",
+  "updated_at_utc": "2026-12-31T07:09:51Z",
   "scope": "Estimate h(n), the minimum number of distinct circumradii determined by n points in the plane in general position (no three collinear, no four concyclic); exploring unconventional geometric, algebraic, and analytic constructions and bounds.",
   "handoff": "erdosproblems/erdos-831/checkpoint.md",
-  "note": "Checked 2026-12-31: #831 CLEAR in check.py, open on Ledger (9 reports), formal-conjectures, and PR #261603. Completed AI audit of partial.md (0 fatal errors, 4 minor clarifications) and novelty check vs srfahd/erdos-831 and Yi Yu Zenodo preprints (0 overlap). Added Part 3 analysis: Sharir-Zahl (2017) 212/205 substitution (still conditional on unreviewed nested.md/incidences.md), h_GP*(m) & upper-bound B_2^d tests, and exact 2D |D(K)| = 3|K||K-K| - 3|K|^2 proof. scripts/verify_erdos831.py passes."
+  "note": "Checked 2026-12-31: #831 active (CLEAR in check.py, open on Ledger). Completed partial.md audit & novelty check, exact 2D |D(K)| = 3|K||K-K| - 3|K|^2 proof, and general #831 push: corrected srfahd/erdos-827 nested.md (212/205) & incidences.md (35/34) attribution, checked Solymosi arXiv:2612.46499v1 & Erdos #104, proved d(0,ab) != G(u(a)+v(b)) locally, analyzed single-anchor energy E_1^(0)(Q) and srfahd's n^{5/4} ceiling. scripts/verify_erdos831.py passes."
 }
