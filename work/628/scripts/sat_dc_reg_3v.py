@@ -287,6 +287,55 @@ if 'nocol' not in opts:
     colouring(X, Y, NX, NY, [Z] + Qy)
     if 'onecol' not in opts: colouring(X, Z, NX, NZ, [Y] + Qz)
 
+def colouring_partial(c, u, tag):
+    """(k-2)-colouring of G - c - u for an edge cu with c in {x, y, z}: proper on the model, every
+    colour on N(c) & N(u), and exact neighbour counts for the centres still present (their whole
+    neighbourhood is in the model; claw-free gives <= 2 per colour class, degree D = 2(K-1))."""
+    R = [v for v in V if v not in (c, u)]
+    Cc = {(v, i): pool.id(('CP', tag, v, i)) for v in R for i in range(K)}
+    for v in R:
+        cl.append([Cc[(v, i)] for i in range(K)])
+        for i, j in itertools.combinations(range(K), 2): cl.append([-Cc[(v, i)], -Cc[(v, j)]])
+    for a_, b_ in itertools.combinations(R, 2):
+        for i in range(K): cl.append([-adj(a_, b_), -Cc[(a_, i)], -Cc[(b_, i)]])
+    Nc = {X: NX, Y: NY, Z: NZ}[c]
+    Wl = [w for w in Nc if w != u]
+    for i in range(K):   # colour i on a common neighbour of c and u
+        cc = []
+        for w in Wl:
+            t_ = pool.id(('CW', tag, w, i)); cc.append(t_)
+            cl.append([-t_, adj(u, w)]); cl.append([-t_, Cc[(w, i)]])
+        cl.append(cc)
+    for v in (X, Y, Z):
+        if v in (c, u): continue
+        nb = [w for w in R if w != v]
+        Ds = []
+        for i in range(K):
+            d1 = pool.id(('CD1', tag, v, i)); d2 = pool.id(('CD2', tag, v, i))
+            cl.append([-d2, d1]); cl.append([-Cc[(v, i)], -d1])
+            ms = []
+            for w in nb:
+                m_ = pool.id(('CM', tag, v, w, i)); ms.append(m_)
+                cl.extend([[-m_, adj(v, w)], [-m_, Cc[(w, i)]], [m_, -adj(v, w), -Cc[(w, i)]]])
+            # d1 <-> at least one, d2 <-> at least two, and at most two (claw-free, implied)
+            cl.append([-d1] + ms)
+            for m_ in ms: cl.append([d1, -m_])
+            for m1, m2 in itertools.combinations(ms, 2): cl.append([d2, -m1, -m2])
+            for m1, m2 in itertools.combinations(ms, 2):
+                pass
+            # d2 -> at least two
+            for w in ms:
+                cl.append([-d2] + [m_ for m_ in ms if m_ != w])
+            Ds += [d1, d2]
+        # sum of D1 + D2 equals deg(v) minus adjacency to c and u
+        eq(Ds + [adj(v, c), adj(v, u)], DD)
+if 'allcol' in opts:
+    for c in (X, Y, Z):
+        Nc = {X: NX, Y: NY, Z: NZ}[c]
+        for u in Nc:
+            if (c, u) in ((X, Y), (X, Z)) or (u, c) in ((X, Y), (X, Z)): continue
+            if u in (X, Y, Z) and u < c: continue
+            colouring_partial(c, u, (c, u))
 if 'dump' in opts:
     nv = max(abs(l) for c_ in cl for l in c_)
     allc = [[TRUE]]
