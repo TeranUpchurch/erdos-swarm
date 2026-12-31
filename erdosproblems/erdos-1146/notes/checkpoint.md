@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2026-12-31, desktop Codex. [Common labels](common-labels.md) strengthens the paired test to many distinct witnesses simultaneously avoiding all small multiples. Exact steering and orbit checks passed (60,200 cases and 130 tests). Earlier Actions run 52928351172 succeeded, excluding these new checks. Bounded relations alone give insufficient counting. Next study joint predecessor strips and shared numerator orbits. Unreviewed, no full proof.
+
 2026-12-31, desktop Codex. [Paired witnesses](isolated-labels.md#avoiding-all-small-denominators-at-once) uses a factorial multiplier to avoid every small denominator on one label and a nearby doubling to obtain constant detection. Analytic draft only. Next check whether the paired tests can enforce a common witness or constrain simultaneous rational approximations across many frequencies. Cloud run 52928351172 was still queued at the last check. No full solution.
 
 2026-12-31, desktop Codex. [Isolated labels](isolated-labels.md) retains individual shift information. A hypothetical counterexample requires many frequencies with separate interior witness families and exponentially small cross phases. [Exact reconstruction](../scripts/check_isolated_labels.py) passed 51,282 phase grids. Packing alone is insufficient. Next test whether a witness can avoid near-rational phases of small denominator by repeating the edge argument for odd multiples of the same frequency. No full proof.
