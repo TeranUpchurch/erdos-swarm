@@ -28,14 +28,26 @@ def check(n, steps):
             slack = y-sum(g(a, t) for t in p)/l
             for order in (steps, steps[::-1]):
                 union = u
+                output = v
+                pieces = []
                 total = F(0)
                 for step in order:
                     if step % l:
                         continue
                     add = shift(u, step, n)
+                    extra = shift(v, step, n)
+                    pieces.append((shift(add & ~union, n-step, n),
+                                   shift(extra & ~output, n-step, n)))
+                    output |= extra
                     total += y-sum(g(a, t) for t in profile(union & add))/l
                     union |= add
                 assert total >= g(mu, F(union.bit_count(), n))-y
+                for j in range(1, len(pieces)+1):
+                    def layer(side):
+                        return sum(1 << i for i in range(n)
+                                   if sum(pair[side] >> i & 1 for pair in pieces) >= j)
+                    for t, w, A, B in zip(p, profile(v), profile(layer(0)), profile(layer(1))):
+                        assert B <= w-g(a, t-A)
             for h in range(n):
                 r = profile(u & shift(u, h, n))
                 d = [t-w for t, w in zip(p, r)]

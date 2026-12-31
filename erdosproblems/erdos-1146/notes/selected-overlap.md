@@ -73,3 +73,34 @@ $$
 for $a\le1$, by replacing every $d_i$ in a denominator by $d$.
 This relaxation forgets whether multiple insertions actually split
 the gains. The unsimplified inequality charges slack for every step.
+
+## Combining the charges by multiplicity
+
+In a single coset translate every newly gained piece back by the
+shift that inserted it, on both sides. These pieces now lie in the
+original input and output respectively. Let $f$ and $w$ count the
+numbers of returned pieces containing each point on the two sides.
+Write $A_j,B_j$ for the fractions of the whole coset with $f\ge j$
+and $w\ge j$ respectively, for $1\le j<|H|$.
+
+For $u$ in the original input and $v=u+s$, $s\in S\cap D$, we
+have $w(v)\le f(u)$. Indeed if $u+h_i$ was covered earlier,
+$v+h_i$ was covered earlier as well. Thus every layer satisfies
+$$
+ B_j\le q-g_a(p-A_j).
+$$
+Writing $\eta=q-g_a(p)$ and $K=(1+a)/((1+ap)(1+a(p-d)))$
+when $d\le p$, we obtain
+$$
+ \sum_j B_j\le Kd+\sum_j\min(\eta,B_j).
+$$
+Here $A_j\le\sum_j A_j=d$ and one may use $K=(1+a)/(1+ap)$
+if $d>p$. The left side is the total gain on the output.
+For a finite coset the extra cost is exactly the integral of $w$
+on its largest $\eta$ fraction, interpolating the last atom:
+sum the tail indicators over that same top fraction. Thus disjoint
+returned output pieces pay once. More generally Cauchy-Schwarz
+bounds the charge by $\sqrt{\eta\,\mathbb E_{\rm coset} w^2}$.
+The second moment is the output gain plus twice the sum of pairwise
+returned overlaps. Controlling concentration in these overlaps
+would avoid the length factor. No uniform control is assumed.
