@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2026-12-31, desktop Codex. [Deck flow loss](deck-flow-loss.md) strengthens half-turn projection by re-sorting after each cut. A single flow has a uniform vertical guarantee controlled by the actual variance gap. Exact checks passed for 380 maximizers and 14,330 cuts, with no split optimal dual observed. Next test residual demand after reserving the common amount against incompatible smooth labels. No full solution. Cloud run 53015327466 still queued at last check.
+
 2026-12-31, desktop Codex. [Exchange](exchange.md) gives connectivity after deleting the drops of each individual shift and a weighted cut bound for longer comparisons. Exact component checks passed on 2,052 pairs including 84 shifted comparisons. Next seek separators common to several shifts and control tight paths with one flat step. No solution.
 
 2026-12-31, desktop Codex. [Rise swaps](rise-swap.md) forces a doubled tight square or an ordering wrap for every rise component in a sorted maximizer. Small tests passed through order 16. Large components defeat the count. Next try simultaneous swaps through the obstructing doubled squares. Actions run 53015327466 queued at last check for the earlier block work. No full proof.
