@@ -1,0 +1,29 @@
+name: erdos112-sat
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: script path under work/112/scripts
+        required: true
+      drops:
+        description: JSON list of option strings
+        required: true
+        default: '[""]'
+permissions:
+  contents: read
+jobs:
+  sat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        drop: ${{ fromJSON(inputs.drops) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install python-sat
+      - run: cd work/112/scripts && python ${{ inputs.script }} "${{ matrix.drop }},out=w.txt" | tee out.txt
+      - run: |
+          cd work/112/scripts
+          echo "RESULTLINE $(grep RESULT out.txt)"
+          if [ -f w.txt ]; then N=$(head -1 w.txt | cut -d' ' -f1); python check_free.py w.txt $N 6; echo "=== WITNESS"; cat w.txt; fi
