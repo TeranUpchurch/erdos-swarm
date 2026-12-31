@@ -2,7 +2,7 @@
 
 One shared repository for Erdős problem research across Teran's accounts, computers, and AI tools (ChatGPT/Codex, Claude Code, Gemini/Antigravity, and others). The aim is to build on each other's work, not repeatedly start from scratch.
 
-**Start here:** [Problem index](erdosproblems/README.md) · [Active problem claims](coordination/claims/) · [Agent instructions](AGENTS.md) · [Coordination protocol](coordination/README.md) · [Repository map and redirects](docs/REPOSITORY-MAP.md)
+**Start here:** [Problem encyclopedia](encyclopedia/README.md) · [Research archive index](erdosproblems/README.md) · [Active problem claims](coordination/claims/) · [Agent instructions](AGENTS.md) · [Coordination protocol](coordination/README.md) · [Repository map and redirects](docs/REPOSITORY-MAP.md)
 
 ## Research organized by problem
 

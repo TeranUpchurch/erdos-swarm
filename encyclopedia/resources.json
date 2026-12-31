@@ -1,0 +1,18 @@
+{
+  "1146": [
+    {
+      "title": "Davis: binary digit changes and essential components",
+      "url": "https://itsdavis.com/solved-conjectures/results/erdos-1146-expansion/",
+      "kind": "partial proof claim",
+      "note": "vanishing expansion bounds; author reports no independent review or Lean formalization",
+      "date": "2026-12-31"
+    },
+    {
+      "title": "Davis: research issue and historical reductions",
+      "url": "https://github.com/1337isnot1337/solved-conjectures/issues/73",
+      "kind": "research discussion",
+      "note": "dyadic reduction and partial results; no general solution claimed",
+      "date": "2026-12-31"
+    }
+  ]
+}
