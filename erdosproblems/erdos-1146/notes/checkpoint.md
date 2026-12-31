@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2026-12-31, desktop Codex. [Stack variation](stack-variation.md) bounds all starting points for odd smooth progression steps. [Checker](../scripts/check_stack_variation.py) passed 52,352 start comparisons. The loss still grows with the stack height. Next test whether averaging over the rank of a changing column can replace the worst-case factor R. [Cloud run 52889322536](https://github.com/TeranUpchurch/erdos-swarm/actions/runs/52889322536) verified the earlier closed-pair computation and prior checks. No full proof.
+
 2026-12-31, desktop Codex. [Closed pairs](closed-pairs.md) reproduces the previous smaller-side constants and gives 25/27 at order 64 by enumeration. The witness uses X minus S, so the ordinary forward input is the reflection of X. Next use the smaller missing side to bound any drop between consecutive groups by the overlap of translates. The general problem remains open.
 
 [Boundary recurrence](boundary-lift.md), [direct check](check_boundary_lift.py) and [mask scan](boundary_scan.py) passed on [Actions 52852481765](https://github.com/TeranUpchurch/erdos-swarm/actions/runs/52852481765) at 1cf0584. At order 32 the smaller-side constant is 12/13 for smooth labels (442,347 masks) and 5/8 for binary (426,987). Independently checked the smooth witness X=G minus the negatives of the 13 labels, whose output omits zero only. Next examine small c where a near-tight majority P and its deletion P minus A must straddle half and have nearly matched boundary growth. No complete proof.
