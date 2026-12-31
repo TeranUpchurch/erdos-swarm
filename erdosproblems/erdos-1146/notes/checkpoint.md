@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2026-12-31, desktop Codex. [Height flux](height-flux.md) realizes all sorted vertical budgets using any one smooth step per valuation, with exact demand summed by height. Joint pointwise demand passed rational certificate checks for the smooth maximizing samples through order 16, but fails for labels 0 through 5 at order eight. Next test doubling closure and larger smooth examples. No full proof. Run 53015327466 was still queued at last check.
+
 2026-12-31, desktop Codex. [Rank transport](rank-transport.md) lifts whole tight words from every sorted rank of any quotient, preserving their weights and mixing endpoint demands inside tied groups. Exact single-edge comparisons passed 282,822 cases. The obstruction is antisymmetric residual demand on equal pairs. Next try bounding it by a cumulative cost across levels. No full proof.
 
 2026-12-31, desktop Codex. [Deck flow loss](deck-flow-loss.md) strengthens half-turn projection by re-sorting after each cut. A single flow has a uniform vertical guarantee controlled by the actual variance gap. Exact checks passed for 380 maximizers and 14,330 cuts, with no split optimal dual observed. Next test residual demand after reserving the common amount against incompatible smooth labels. No full solution. Cloud run 53015327466 still queued at last check.
