@@ -1,0 +1,15 @@
+{
+  "problem": 835,
+  "status": "active",
+  "owner_team": "dot-archive-maintenance-835",
+  "source": {
+    "tool": "ChatGPT Dot",
+    "account": "primary",
+    "device": "desktop separate checkout"
+  },
+  "claimed_at_utc": "2026-12-31T00:58:18Z",
+  "updated_at_utc": "2026-12-31T00:58:18Z",
+  "scope": "Short archive maintenance only: de-duplicate verified byte-identical archived scripts; no mathematical research or compute changes.",
+  "handoff": "erdosproblems/erdos-835/checkpoint.md",
+  "note": "No active claim or #835 remote compute branch found; latest archived checkpoint reported no active CI. Maintenance claim will be released immediately after scoped cleanup."
+}
