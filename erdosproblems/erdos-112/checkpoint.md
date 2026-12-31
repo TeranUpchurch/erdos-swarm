@@ -23,7 +23,7 @@
   - Cubes are the N⁺→N⁻ arc matrices B, up to row/column permutations and transposition, with |B| ≤ 17. That bound is sound: e(I(0)) = 50 + |B|, and Lemma 2 gives |B| ≤ 17.
   - **Hall's condition.** N⁺ and N⁻ are independent, so for any set Y ⊆ N⁻, (N⁺ − N_B(Y)) ∪ Y is independent. α ≤ 5 then forces |N_B(Y)| ≥ |Y| for every Y, so **B contains a perfect matching**. This leaves **1620 cubes** (`cubesB_f.txt`, |B| = 5…17). Every cube that fails Hall is refuted instantly by a single α clause, which explains the instant UNSATs seen in testing.
   - `lexI`: the 19 non-neighbours of 0 are interchangeable, so they are sorted lexicographically by their arcs to and from N⁺ ∪ N⁻. This is sound symmetry breaking.
-  - Real cubes are hard: one ran more than 20 minutes locally without finishing. (An earlier note here saying "> 5 minutes" came from a run that had crashed on Windows path parsing, now fixed.) Gauge run `52911419038` measures cloud times.
+  - Real cubes are hard: one ran more than 20 minutes locally without finishing. (An earlier note here saying "> 5 minutes" came from a run that had crashed on Windows path parsing, now fixed.) **Full run `52922810032`:** all 1620 cubes with `tmin,lexI`, 7 per job (232 jobs). Collect results with `work/112/scripts/collect_cubes.sh 52922810032 work/112/scripts/cubesB_f.txt`, which lists unfinished cubes in `todo.txt` for resubmission. These runs write no DRAT; UNSAT cubes need certified reruns before publication.
   - *Bug caught before any use:* an earlier totalizer encoding of `tmin` gave instant false UNSATs. It is replaced by an exact cardinality constraint; do not reuse old outputs.
 
 **Plan:**
