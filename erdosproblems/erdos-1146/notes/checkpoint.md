@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2026-12-31, desktop Codex. [Order 64](flux64.md) has maximum variance 1543/4096 and a single symmetry class. Exact joint flow on 74 positive edges verified against all equations. Local checker passed. Next study dual cut prices across several valuation classes and test whether the pointwise guarantee follows from maximality. No general solution.
+
 2026-12-31, desktop Codex. [Unsupported sites](site-obstruction.md) gives a sharp size threshold for failure of all eligible incoming steps at one site. The sharp smooth order-32 example is below maximum variance. Next use maximality for larger level sets and test multi-site obstructions by the joint flow dual. No full proof. Local checks and earlier handoffs are saved. Last observed Actions status for 53015327466 was queued.
 
 2026-12-31, desktop Codex. [Order 32](height-flux.md#exhaustion-at-order-32) exhausted smooth maximizers up to translation and reflected negation. All 23 normalized lists at maximum variance 3/8 passed joint rational flow certificates. No general proof. Resume by checking whether doubling closure prevents the forbidden budget at an individual site, then test joint cuts with several valuations. Run 53015327466 was queued at last check and covers only the earlier arithmetic workflow.
