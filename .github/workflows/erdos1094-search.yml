@@ -1,0 +1,30 @@
+name: Erdos 1094 Kummer-Carry Deep Search
+
+on:
+  push:
+    branches: [compute/tier2]
+    paths:
+      - 'scripts/erdos1094_search.cpp'
+      - '.github/workflows/erdos1094-search.yml'
+  workflow_dispatch:
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile C++20 (-O3)
+        run: g++ -O3 -std=c++20 -march=native scripts/erdos1094_search.cpp -o erdos1094_search
+      - name: Run Erdos 1094 Exhaustive Binomial-Divisor Search (shard ${{ matrix.shard }})
+        run: ./erdos1094_search ${{ matrix.shard }} 20 66 | tee shard_${{ matrix.shard }}.log
+      - name: Upload Log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: erdos1094-shard-${{ matrix.shard }}
+          path: shard_${{ matrix.shard }}.log

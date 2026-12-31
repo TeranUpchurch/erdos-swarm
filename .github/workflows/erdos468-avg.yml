@@ -1,0 +1,23 @@
+name: Erdos 468 average of new-sum counts
+on:
+  workflow_dispatch:
+  push:
+    branches: [compute/erdos468]
+    paths: ['scripts/erdos468/**', '.github/workflows/erdos468-avg.yml']
+jobs:
+  avg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        x: [1000000000, 10000000000]
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -O3 -march=native -o avg scripts/erdos468/avg.cpp && ./avg 1000000 | tail -2
+      - run: free -g; ./avg ${{ matrix.x }} | tee out.txt
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: erdos468-avg-${{ matrix.x }}
+          path: out.txt

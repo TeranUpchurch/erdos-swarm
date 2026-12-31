@@ -1,0 +1,30 @@
+name: Erdos 628 (3,6) Triple-Critical Triangle-Split Hunter (Run 6)
+
+on:
+  push:
+    branches: [compute/tier2]
+    paths:
+      - 'scripts/erdos628_r36_triplecrit.cpp'
+      - '.github/workflows/erdos628-r36.yml'
+  workflow_dispatch:
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile C++20 (-O3)
+        run: g++ -O3 -std=c++20 -march=native scripts/erdos628_r36_triplecrit.cpp -o erdos628_r36_triplecrit
+      - name: Run Erdos 628 (3,6) Triple-Critical Search (shard ${{ matrix.shard }})
+        run: ./erdos628_r36_triplecrit ${{ matrix.shard }} 1100 | tee r36_shard_${{ matrix.shard }}.log
+      - name: Upload Log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: erdos628-r36-shard-${{ matrix.shard }}
+          path: r36_shard_${{ matrix.shard }}.log

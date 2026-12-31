@@ -1,0 +1,37 @@
+name: Lean 4 Verify Erdos 686 Proofs
+
+on:
+  push:
+    branches: [compute/tier2]
+    paths:
+      - 'work/686/*.lean'
+      - 'work/1094/*.lean'
+      - '.github/workflows/lean-verify-686.yml'
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        file: [work/686/Erdos686_k6.lean, work/686/Erdos686_k12.lean, work/686/Erdos686_k14_bound.lean, work/1094/Erdos1094_k7_32.lean]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Clone formal-conjectures and fetch Mathlib cache
+        run: |
+          git clone --filter=blob:none https://github.com/google-deepmind/formal-conjectures /tmp/fc
+          git -C /tmp/fc checkout 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          cd /tmp/fc
+          lake exe cache get
+      - name: Kernel-verify ${{ matrix.file }}
+        run: |
+          cd /tmp/fc
+          echo "=== VERIFYING ${{ matrix.file }} ==="
+          time lake env lean "$GITHUB_WORKSPACE/${{ matrix.file }}"
+          echo "=== PASS: ${{ matrix.file }} ==="

@@ -1,0 +1,37 @@
+name: lean-verify-901
+on:
+  push:
+    branches: [compute/erdos901-lean]
+    paths:
+      - 'work/901/*.lean'
+      - '.github/workflows/lean-verify-901.yml'
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Clone formal-conjectures and fetch Mathlib cache
+        run: |
+          git clone --filter=blob:none https://github.com/google-deepmind/formal-conjectures /tmp/fc
+          git -C /tmp/fc checkout 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          cd /tmp/fc
+          lake exe cache get
+      - name: Kernel-verify
+        run: |
+          set -o pipefail
+          FILE="$GITHUB_WORKSPACE/work/901/Erdos901_m5_le_51.lean"
+          ! grep -nwE "sorry|native_decide|axiom" "$FILE"
+          cd /tmp/fc
+          cat lean-toolchain
+          rc=0
+          /usr/bin/time -v -o /tmp/time.txt lake env lean "$FILE" 2>&1 | tee /tmp/out.txt || rc=$?
+          grep -E "Elapsed|Maximum resident" /tmp/time.txt || true
+          test "$rc" -eq 0
+          if grep -nE "error|sorry|declaration uses" /tmp/out.txt; then exit 1; fi
+          grep -F "depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/out.txt

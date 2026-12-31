@@ -1,0 +1,72 @@
+name: Erdos 901 m(5) exact-table local search
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [compute/erdos901]
+    paths: ['scripts/erdos901/xsearch.cfg']
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build + self-test
+        run: |
+          g++ -O3 -std=c++20 -march=native scripts/erdos901/selftest.cpp -o selftest && ./selftest | tail -1
+          g++ -O3 -std=c++20 -march=native scripts/erdos901/xsearch.cpp -o xsearch
+      - name: Search shard ${{ matrix.shard }} (4 workers)
+        run: |
+          source scripts/erdos901/xsearch.cfg   # MIN, VL, ES, TAG
+          worker() {
+            local W=$1; read -ra VS <<< "$VL"; local SH=$(( ${{ matrix.shard }}*4 + W )); local END=$(( $(date +%s) + 335*60 )); local r=0
+            while [ $(( $(date +%s) + MIN*60 )) -lt $END ]; do
+              local v=${VS[$(( (SH + r) % ${#VS[@]} ))]}; local init=rand; [ $(( r % 3 )) -eq 2 ] && init=ahp
+              local seed=$(( TAG*100000 + SH*1000 + r ))
+              ./xsearch 5 $v $ES $seed $(( MIN*60 )) $init > run_$W.log || true
+              grep -E '^(START|FOUND|END|ERROR)' run_$W.log | sed "s/^/[w$W v=$v seed=$seed init=$init] /" | cut -c1-200
+              cat run_$W.log >> shard_${{ matrix.shard }}_$W.log; r=$((r+1))
+            done
+          }
+          for W in 0 1 2 3; do worker $W & done; wait
+          cat shard_${{ matrix.shard }}_*.log > shard_${{ matrix.shard }}.log
+          echo "=== m<=50 hits ==="; grep -A1 -E '^FOUND n=5 v=[0-9]+ m=([1-4][0-9]|50) ' shard_${{ matrix.shard }}.log || echo none
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: erdos901-xs-shard-${{ matrix.shard }}
+          path: shard_${{ matrix.shard }}.log
+
+  summary:
+    needs: search
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: erdos901-xs-shard-*
+          merge-multiple: true
+      - name: Summarise
+        run: |
+          cat shard_*.log > all.log
+          {
+            echo '## Erdos 901 xsearch'
+            echo '```'
+            echo "runs: $(grep -c '^START' all.log)"
+            echo '--- smallest m found per v ---'
+            grep '^FOUND' all.log | sed -E 's/.* v=([0-9]+) m=([0-9]+).*/\1 \2/' | sort -n -k1,1 -k2,2 | awk '!s[$1]++'
+            echo '--- best uncovered at the end (E, best) per v ---'
+            grep '^END' all.log | sed -E 's/.* v=([0-9]+) E=([0-9]+).*best=([0-9]+)/\1 \2 \3/' | sort -n -k1,1 -k2,2 -k3,3 | awk '!s[$1]++'
+            echo '--- m<=50 ---'
+            grep -A1 -E '^FOUND n=5 v=[0-9]+ m=([1-4][0-9]|50) ' all.log | head -20 || true
+            echo '```'
+          } >> $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: erdos901-xs-all
+          path: all.log

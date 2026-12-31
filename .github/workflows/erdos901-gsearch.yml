@@ -1,0 +1,45 @@
+name: Erdos 901 m(5) symmetric local search
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [compute/erdos901]
+    paths: ['scripts/erdos901/gsearch.cfg']
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build + self-test
+        run: |
+          g++ -O3 -std=c++20 -march=native scripts/erdos901/selftest.cpp -o selftest && ./selftest | tail -1
+          g++ -O3 -std=c++20 -march=native scripts/erdos901/gsearch.cpp -o gsearch
+      - name: Search shard ${{ matrix.shard }} (4 workers)
+        run: |
+          source scripts/erdos901/gsearch.cfg   # VMIN VMAX MIN ES TAG
+          python3 scripts/erdos901/gen_types.py $VMIN $VMAX > types.txt
+          worker() {
+            local W=$1; local SH=$(( ${{ matrix.shard }}*4 + W )); local T
+            mapfile -t T < <(awk -v s=$SH 'NR%80==s' types.txt)
+            local END=$(( $(date +%s) + 335*60 )); local r=0
+            while [ $(( $(date +%s) + MIN*60 )) -lt $END ] && [ ${#T[@]} -gt 0 ]; do
+              local g=${T[$(( r % ${#T[@]} ))]}; local seed=$(( TAG*100000 + SH*1000 + r ))
+              ./gsearch 5 $ES $g $seed $(( MIN*60 )) > run_$W.log || true
+              grep -E '^(START|FOUND|END|ERROR|SKIP)' run_$W.log | sed "s/^/[w$W] /" | cut -c1-220
+              cat run_$W.log >> shard_$W.log; r=$((r+1))
+            done
+          }
+          for W in 0 1 2 3; do worker $W & done; wait
+          cat shard_*.log > shard.log
+          echo "=== m<=50 hits ==="; grep -A1 -E '^FOUND n=5 .* m=([1-4][0-9]|50) ' shard.log || echo none
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: erdos901-gs-shard-${{ matrix.shard }}
+          path: shard.log

@@ -1,5 +1,7 @@
 # Hand-off: start on a second Erdős problem (besides #644)
 
+**Current assignment.** Continue the fixed-pattern monotonicity question in section 3 and save verified advances in the Erdős swarm repo with scoped local commits. That section supersedes the older ranking below for this assignment.
+
 Written 2026-12-24 from the swarm's records (`state/attempts.jsonl`, `work/<n>/`). The swarm has tried 122 problems.
 Results: 9 partial, 74 no progress, 28 blocked (already claimed or answered), 10 with prior art, and #568 put aside.
 The leads below are the only ones with real proved progress. None is close to a full answer; ranked by how much there is to build on.
@@ -44,14 +46,16 @@ The leads below are the only ones with real proved progress. None is close to a 
 It's closely related to #568, so the same agent could carry ideas between them.
 
 ## 3. #766: Turán numbers min ex(n;G) over graphs G with k vertices and l edges
-**Question.** For fixed k and large n, is f(n;k,l) strictly increasing in l? Also: give good estimates for k < l ≤ k²/4.
 
-**Done:**
-- (A) Bounds for l = k−2+t.
-- (B) A strict step f(n;k,l) = o(f(n;k,l+1)) whenever t | k−2 and l+1 ≤ k²/4.
-- (C) Strict monotonicity for some ranges.
+**Goal.** Prove or disprove strict increase of \(f(n;k,\ell)=\min_F\operatorname{ex}(n;F)\) over \(k<\ell\le\lfloor k^2/4\rfloor\), where \(F\) ranges over fixed \(k\)-vertex, \(\ell\)-edge graphs and \(n\) is sufficiently large for each fixed \(k\). A disproof needs exact equality at one fixed adjacent pair for unboundedly many \(n\). The general question remains open in the sources checked. See [statement](work/766/statement.md) and [prior art](work/766/prior_art.md).
 
-**Why it's open-ended.** The monotonicity question is yes/no. A full yes needs every step. A counterexample would need one step where the two functions agree up to a constant.
+**Verified status.** Every step for \(k\le7\) is settled. For \(k=8\), only \(14\to15\) remains. The \(K_{3,5}\) candidate at fifteen edges is already separated by deleting one edge. With \(J=K_{4,4}-e\), \(F=K_{4,4}-M_2\) (two disjoint deletions), and \(F'=K_{4,4}-S_2\) (two incident deletions), it suffices to show \(\operatorname{ex}(n;F)<\operatorname{ex}(n;J)\) or \(\operatorname{ex}(n;F')<\operatorname{ex}(n;J)\) for each sufficiently large \(n\). Failure of the step requires both deletion types to tie \(J\). For larger \(k\), the top step and several sparse ranges and individual comparisons are proved. The full list is at the start of [partial.md](work/766/partial.md).
+
+**Resume here.** Read the domino cut-limit bound, Theorems Q and X, and the sections on dense linear triple systems and pair-codegree concentration in [partial.md](work/766/partial.md). The unconditional upper constant for \(F\) is below \(0.545258\), and the lower constant for \(J\) is \(1/2\). Forbidding both deletion types yields the upper constant \(1/2\). The exact comparison needs an argument for an individual deletion type or a stronger lower construction. Single-edge augmentation is obstructed by dense \(F'\)-free \(J\)-saturated examples and by sparse \(F\)-free \(J\)-saturated examples. An augmentation proof must use additional extremal structure or allow an exchange of edges.
+
+**Construction work saved.** The matching deletion has exact local maximality on the full elliptic cone. After \(r\) sufficiently limited deletions, there are only \(O(r/q)\) possible new edges whose endpoints each lose at most a small fixed fraction of their old neighbors. A single new vertex preserving \(F\)-avoidance has at most \(q^2-1\) neighbors, attained by a secant-plane section. For \(J\)-avoidance that vertex can be universal. The recursive cone construction is \(F'\)-free and \(J\)-saturated at unbounded orders with coefficient \(1/2+o(1)\). A \(J\)-free bounded-size quotient can identify only \(O(q^2)\) old vertices. Quintero's \(0.5170643\ldots\) result concerns \(K_{4,4}\), and dense restrictions of its second system still contain \(J\) after \(o(q^5)\) edge deletions. No unrestricted extremizer has been identified. The counterexample route via exact equality for a core and its sparse attachments still requires proving that a specific lower-edge pattern attains the minimum.
+
+**Secondary lead.** The \(k=10\), \(11\to12\) exploration is unfinished. The rank-three analysis identifies the hexagon-containing, \(C_4\)-free twelve-edge cases to check. The upper-bound idea for two hexagons sharing one edge requires controlling four-cycle and degree effects in arbitrary hosts. See [notes.md](work/766/notes.md) for the checkpoint. Resume the unrestricted \(k=8\) comparison first.
 
 ## 4. #761: cochromatic and dichromatic number (hard)
 **Question.** Must a graph with large chromatic number have large dichromatic number? (This is the Erdős–Neumann-Lara question, a well-known hard one.)

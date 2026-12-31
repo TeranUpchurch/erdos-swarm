@@ -1,0 +1,41 @@
+name: Erdos 213 Mode B Search (Rational Tangents)
+
+on:
+  push:
+    branches: [compute/tier2]
+    paths:
+      - 'scripts/erdos213_modeB.cpp'
+      - '.github/workflows/erdos213-modeB.yml'
+  workflow_dispatch:
+    inputs:
+      u_max:
+        description: "Max numerator u"
+        default: "10"
+      v_max:
+        description: "Max denominator v"
+        default: "450"
+      q_max:
+        description: "Max reduced denominator Q"
+        default: "600000"
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        D: [2002, 210, 330, 390, 462, 510, 546, 570, 690, 714, 770, 798, 858, 910, 930, 966, 1001, 1155, 1365, 2310]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile Mode B C++20 (-O3)
+        run: g++ -O3 -std=c++20 -march=native scripts/erdos213_modeB.cpp -o erdos213_modeB
+      - name: Run Mode B Search (D=${{ matrix.D }})
+        run: |
+          ./erdos213_modeB ${{ matrix.D }} ${{ inputs.u_max || 10 }} ${{ inputs.v_max || 450 }} ${{ inputs.q_max || 600000 }} 40000 | tee modeB_D${{ matrix.D }}.log
+      - name: Upload Log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: erdos213-modeB-D${{ matrix.D }}
+          path: modeB_D${{ matrix.D }}.log

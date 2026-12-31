@@ -1,0 +1,32 @@
+name: erdos686-search
+
+on:
+  push:
+    branches: [compute/tier2]
+    paths: ['scripts/erdos686_search.cpp', '.github/workflows/erdos686-search.yml']
+  workflow_dispatch:
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install GMP and compile C++20
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libgmp-dev
+          g++ -O3 -std=c++20 -march=native scripts/erdos686_search.cpp -lgmp -o erdos686_search
+      - name: Run shard ${{ matrix.shard }}
+        run: |
+          mkdir -p out
+          ./erdos686_search ${{ matrix.shard }} 20 | tee out/shard_${{ matrix.shard }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: erdos686-shard-${{ matrix.shard }}
+          path: out/

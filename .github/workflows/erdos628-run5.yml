@@ -1,0 +1,30 @@
+name: Erdos 628 Large Cayley, Multi-Block & DC Polish Search (Run 5)
+
+on:
+  push:
+    branches: [compute/tier2]
+    paths:
+      - 'scripts/erdos628_run5.cpp'
+      - '.github/workflows/erdos628-run5.yml'
+  workflow_dispatch:
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile C++20 (-O3)
+        run: g++ -O3 -std=c++20 -march=native scripts/erdos628_run5.cpp -o erdos628_run5
+      - name: Run Erdos 628 Run 5 Search (shard ${{ matrix.shard }})
+        run: ./erdos628_run5 ${{ matrix.shard }} 1100 | tee run5_shard_${{ matrix.shard }}.log
+      - name: Upload Log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: erdos628-run5-shard-${{ matrix.shard }}
+          path: run5_shard_${{ matrix.shard }}.log

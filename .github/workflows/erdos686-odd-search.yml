@@ -1,0 +1,40 @@
+name: Erdos 686 Prime-Gap Deep Search (m up to 2e9)
+
+on:
+  push:
+    branches: [compute/tier2]
+    paths:
+      - 'scripts/erdos686_odd_search.cpp'
+      - '.github/workflows/erdos686-odd-search.yml'
+  workflow_dispatch:
+    inputs:
+      span:
+        description: "Range width per shard"
+        default: "100000000"
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install GMP and compile C++20 (-O3)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libgmp-dev
+          g++ -O3 -std=c++20 -march=native scripts/erdos686_odd_search.cpp -lgmp -lm -o erdos686_odd_search
+      - name: Run Prime-Gap Search (shard ${{ matrix.shard }})
+        run: |
+          SPAN=${{ inputs.span || 100000000 }}
+          L=$(( ${{ matrix.shard }} * SPAN ))
+          R=$(( (${{ matrix.shard }} + 1) * SPAN ))
+          ./erdos686_odd_search "$L" "$R" 200 | tee shard_${{ matrix.shard }}.log
+      - name: Upload Log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: erdos686-odd-shard-${{ matrix.shard }}
+          path: shard_${{ matrix.shard }}.log

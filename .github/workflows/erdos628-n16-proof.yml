@@ -1,0 +1,40 @@
+name: Erdos 628 DC(2,5) n=16 EXHAUSTIVE Proof + All-n Theorems
+
+on:
+  push:
+    branches: [compute/tier2]
+    paths:
+      - 'scripts/erdos628_dc6_n16_*.cpp'
+      - 'scripts/erdos628_no_adj_*.cpp'
+      - 'scripts/erdos628_k6_rb4_analysis.cpp'
+      - '.github/workflows/erdos628-n16-proof.yml'
+  workflow_dispatch:
+
+jobs:
+  verify-n16-and-all-n:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and run all-n theorems + complete n=16 (deg 9, 10, 11) exhaustive proof
+        run: |
+          set -eo pipefail
+          for s in \
+            erdos628_no_adj_8_8 \
+            erdos628_no_adj_8_9 \
+            erdos628_k6_rb4_analysis \
+            erdos628_dc6_n15_deg10 \
+            erdos628_dc6_n16_deg9 \
+            erdos628_dc6_n16_deg10 \
+            erdos628_dc6_n16_deg11; do
+            echo "=== $s ===" | tee -a n16_all_n_proof.log
+            g++ -O3 -std=c++20 -march=native -Wall -Wextra -Wshadow "scripts/${s}.cpp" -o "/tmp/${s}"
+            "/tmp/${s}" | tee -a n16_all_n_proof.log
+          done
+          grep -q "dc_hits=0" n16_all_n_proof.log
+      - name: Upload Proof Log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: erdos628-n16-and-all-n-proof
+          path: n16_all_n_proof.log

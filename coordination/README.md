@@ -39,7 +39,7 @@ Check your own claim, read relevant changed handoffs, and investigate other team
 ## During research and handoff
 
 - The team may include parent agent + delegated subagents. The coordinator owns the claim, assigns non-overlapping tasks, reviews and integrates results. Delegates share the team ID, never create competing problem claims. A different conversation/account is independent unless the coordinator explicitly delegates it.
-- Use separate clean clones/worktrees or scoped branches; never modify another running agent's checkout. Record a dated checkpoint in the problem folder and update your claim's `updated_at_utc`/`handoff` after useful milestones. Keep the claim active when waiting on quota, computation, or device availability.
+- Use separate clean clones/worktrees of `main` (all work is pushed to `main`); never modify another running agent's checkout. Record a dated checkpoint in the problem folder and update your claim's `updated_at_utc`/`handoff` after useful milestones. Keep the claim active when waiting on quota, computation, or device availability.
 - To finish, pause indefinitely, or transfer ownership intentionally: publish the actual research and handoff first, then set the claim `released` (or transfer explicitly with coordination and a fresh commit). Verify the claim change on remote. Leave the file for provenance/history; do not delete it.
 - Reserved items may be adopted by the existing owner/team after coordination; independent workers must not assume the reservation is free. For a disputed claim, resume only after Teran chooses ownership.
 

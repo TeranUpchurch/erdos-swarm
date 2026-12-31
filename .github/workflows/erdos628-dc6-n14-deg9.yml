@@ -1,0 +1,30 @@
+name: Erdos 628 DC(2,5) n=14 deg(0)=9 EXHAUSTIVE Proof Run
+
+on:
+  push:
+    branches: [compute/tier2]
+    paths:
+      - 'scripts/erdos628_dc6_n14_deg9.cpp'
+      - '.github/workflows/erdos628-dc6-n14-deg9.yml'
+  workflow_dispatch:
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile C++20 (-O3)
+        run: g++ -O3 -std=c++20 -march=native scripts/erdos628_dc6_n14_deg9.cpp -o erdos628_dc6_n14_deg9
+      - name: Run Erdos 628 n=14 deg(0)=9 EXHAUSTIVE (shard ${{ matrix.shard }})
+        run: ./erdos628_dc6_n14_deg9 ${{ matrix.shard }} | tee dc6_n14_deg9_shard_${{ matrix.shard }}.log
+      - name: Upload Log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: erdos628-dc6-n14-deg9-shard-${{ matrix.shard }}
+          path: dc6_n14_deg9_shard_${{ matrix.shard }}.log

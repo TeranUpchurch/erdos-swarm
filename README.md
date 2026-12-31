@@ -30,13 +30,19 @@ erdos-swarm/
 └── swarm.py / check.py        # Automated research and status checks
 ```
 
-Do not rename or move active working or CI directories just to match this layout. The organized archive is the shared handoff point; the existing swarm, compute branches and pipelines can continue operating in their current locations. Keep useful failed approaches and exact proof statements, not private chat exports or raw agent logs.
+Do not rename or move active working or CI directories just to match this layout. The organized archive is the shared handoff point; the existing swarm and pipelines keep operating in their current locations. Keep useful failed approaches and exact proof statements, not private chat exports or raw agent logs.
+
+## Everything is on `main`
+
+All work lives on the `main` branch. Commit to `main` and push to `main`; don't create long-lived remote branches. On December 30, 2026 the contents of the old branches (`compute/tier2`, `compute/erdos901`, `compute/erdos901-lean`, `compute/erdos468`, `compute/195-affine-20261229`, `compute/1146-*`, `research/1146` and `circleci-project-setup`) were brought onto `main` at their original paths (`scripts/`, `.github/workflows/`, `work/<number>/`, `erdosproblems/`). Where a file differed, `main` already had the newer version. The old CircleCI batch config is kept in [`erdosproblems/erdos-628/ci/`](erdosproblems/erdos-628/ci/) instead of `.circleci/`, so it doesn't run on every push.
+
+The search and Lean workflows that came from those branches only start automatically on pushes to their old branch, so on `main` run them by hand: `gh workflow run <file>.yml --ref main` (or the Actions tab). The old branches still exist only so that running jobs aren't cut off; don't push to them, and they can be deleted once nothing uses them.
 
 ## Working together without duplicating research
 
-1. Read [AGENTS.md](AGENTS.md), the problem index, the latest problem notes and its checkpoint. Fetch the current remote branch before making changes.
-2. Consult [shared problem claims](coordination/claims/) and existing research/compute branches. Claim an available problem by publishing its claim to `main` **before** independent research starts. A local file is not a cross-device lock. See the [claim protocol](coordination/README.md).
-3. Once a claim is confirmed on the remote, work in your own checkout or scoped branch. A coordinating agent and its explicitly delegated subagents may collaborate under one claim; independent accounts/agents should choose different problems.
+1. Read [AGENTS.md](AGENTS.md), the problem index, the latest problem notes and its checkpoint. Fetch `origin/main` before making changes.
+2. Consult [shared problem claims](coordination/claims/) and the problem's folders. Claim an available problem by publishing its claim to `main` **before** independent research starts. A local file is not a cross-device lock. See the [claim protocol](coordination/README.md).
+3. Once a claim is confirmed on the remote, work in your own clean checkout of `main`. A coordinating agent and its explicitly delegated subagents may collaborate under one claim; independent accounts/agents should choose different problems.
 4. [Periodically check shared claims and relevant commits](coordination/README.md#quick-check-while-working) while researching (about every 30 minutes of active work, at substantial checkpoints, on resume, and before costly new runs or commits). Pause and coordinate if new work overlaps; avoid noisy polling or touching active jobs.
 5. Make small, scoped commits and push only authorized research artifacts. If another worker pushes first, fetch and reconcile; no force pushes or overwriting someone else's work.
 6. Record a dated handoff, what was genuinely proved or checked, what failed, and the next promising approach. Update the problem index and release the claim only when handing off or ending the assignment. Keep claims active when merely waiting for quota.

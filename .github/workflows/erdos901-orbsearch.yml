@@ -1,0 +1,100 @@
+name: Erdos 901 m(5) orbit-union search
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [compute/erdos901]
+    paths: ['scripts/erdos901/orbsearch.cfg']
+
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build + self-test
+        run: |
+          g++ -O3 -std=c++20 -march=native scripts/erdos901/selftest.cpp -o selftest
+          ./selftest | grep -v '^AH51'
+      - name: Install GAP
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gap gap-transgrp || sudo apt-get install -y -qq gap
+      - name: Generate configs
+        run: |
+          cd scripts/erdos901
+          python3 gen_configs.py 5 50 50 > /tmp/hand5.txt
+          python3 gen_configs.py 4 23 23 > /tmp/hand4.txt
+          source orbsearch.cfg   # TD, F, SECS
+          for spec in "5 50 $TD" "4 23 [7..23]"; do
+            set -- $spec
+            printf 'N:=%s;; NE:=%s;; DLIST:=%s;;\n' "$1" "$2" "$3" > /tmp/pre.g
+            sed 's/for d in \[DMIN..DMAX\] do/for d in DLIST do/' transitive.g > /tmp/t.g
+            (cd /tmp && gap -q -b pre.g t.g < /dev/null) || echo "GAP failed for $spec"
+            [ -f /tmp/transitive_configs.txt ] && mv /tmp/transitive_configs.txt /tmp/trans$1.txt
+          done
+          FILES=""; [ "$F" != trans ] && FILES="$FILES /tmp/hand5.txt /tmp/hand4.txt"; [ "$F" != hand ] && FILES="$FILES /tmp/trans5.txt /tmp/trans4.txt"
+          cat $FILES 2>/dev/null | shuf --random-source=<(yes 901) > /tmp/configs.txt
+          wc -l /tmp/hand5.txt /tmp/hand4.txt /tmp/trans5.txt /tmp/trans4.txt /tmp/configs.txt || true
+          cp /tmp/configs.txt configs.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: configs
+          path: scripts/erdos901/configs.txt
+
+  search:
+    needs: gen
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: configs
+      - name: Build + self-test
+        run: |
+          g++ -O3 -std=c++20 -march=native scripts/erdos901/selftest.cpp -o selftest && ./selftest | tail -1
+          g++ -O3 -std=c++20 -march=native scripts/erdos901/orbsearch.cpp -o orbsearch
+      - name: Search shard ${{ matrix.shard }}
+        run: |
+          source scripts/erdos901/orbsearch.cfg; S=$SECS
+          for W in 0 1 2 3; do timeout 345m ./orbsearch configs.txt $(( ${{ matrix.shard }}*4 + W )) 80 $S > shard_${{ matrix.shard }}_$W.log & done; wait
+          cat shard_${{ matrix.shard }}_*.log > shard_${{ matrix.shard }}.log
+          grep -c '^RESULT' shard_${{ matrix.shard }}.log || true
+          grep -E '^(RESULT FOUND|VERIFY|FOUND)' shard_${{ matrix.shard }}.log | head -50 || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: erdos901-orb-shard-${{ matrix.shard }}
+          path: shard_${{ matrix.shard }}.log
+
+  summary:
+    needs: search
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: erdos901-orb-shard-*
+          merge-multiple: true
+      - name: Summarise
+        run: |
+          cat shard_*.log > all.log
+          {
+            echo '## Erdos 901 orbit search'
+            echo '```'
+            grep '^RESULT' all.log | awk '{print $2, $3}' | sort | uniq -c
+            echo '--- best found per n (smallest m) ---'
+            grep '^RESULT' all.log | grep -v 'best=-1' | sed -E 's/.* n=([0-9]+) .*best=([0-9]+).*/\1 \2/' | sort -n -k1,1 -k2,2 | awk '!s[$1]++'
+            echo '--- n=5 found with m<=50 ---'
+            grep '^RESULT' all.log | grep ' n=5 ' | grep -v 'best=-1' | awk '{for(i=1;i<=NF;i++) if($i ~ /^best=/){split($i,a,"="); if (a[2]+0<=50) print}}' | head -20
+            echo '```'
+          } >> $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: erdos901-orb-all
+          path: all.log
