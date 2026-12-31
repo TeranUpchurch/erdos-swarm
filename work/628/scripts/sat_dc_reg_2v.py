@@ -82,6 +82,10 @@ for v in NX:
     ge([adj(v, u) for u in NX if u != v], kk - 2)
 for v in NY:
     ge([adj(v, u) for u in NY if u != v], kk - 2)
+# ymax: y is chosen as a vertex of C of largest degree in the non-adjacency graph of N(x)
+if 'odd' in opts and 'ymax' in opts:
+    for c_ in Ccyc[1:]:
+        le([-adj(c_, u) for u in NX if u != c_], d)
 # K9-free in the model
 if 'noK9' not in opts:
     for S in itertools.combinations(V, kk):

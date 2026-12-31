@@ -123,6 +123,11 @@ def pm_and_deg1(N, tag):
                 cl.append([adj(u, v)] + [-adj(u, w) for w in N if w not in (u, v)])
 for N, tg in ((NX, 'x'), (NY, 'y'), (NZ, 'z')):
     if N in CENTRES: pm_and_deg1(N, tg)
+# ymax: y is a vertex of the 5-cycle of largest non-adjacency degree in N(x), z its cycle
+# neighbour of larger degree (so dz <= dy, and the other neighbour q2 has degree <= dz)
+if 'ymax' in opts:
+    for v_, cap_ in ((q0, dy), (q1, dy), (q2, dz)):
+        le([-adj(v_, u) for u in NX if u != v_], cap_)
 # H-degree cap from common neighbours
 for N in CENTRES:
     for v in N:
