@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2026-12-31, desktop Codex, usage-stop handoff. [Stopped digit blocks](block-stop.md) bounds the odds from below by 1/(4 sqrt(m)) for m blocks covering every signed difference. Checked projected signed coverage for each remaining exponent 1 through 4096 with the stated width rule. This verifies coverage only. The argument is an unreviewed draft and the lower bound decays. Next try bounding the conditional product loss directly on longer blocks with incomplete signed coverage. Test whether the missing pairs can be charged to the change in conditional boundary density across the block so those charges telescope. Scalar iteration alone permits the balanced obstruction below. No complete proof or submission.
+
 2026-12-31, desktop Codex. [Balanced layers](balanced-layers.md) gives a uniform profile with a one-third limiting relative drop satisfying scalar layer growth and whole-layer union inequalities in both directions at all times. [Checker](../scripts/check_balanced_layers.py) passed 3,072 comparisons. Next leave scalar growth and use collisions between actual smooth steps at a subgroup cut. No full proof.
 
 2026-12-31, desktop Codex. [Fiber skew](fiber-skew.md) combines both global trims into a moment condition with positive slack. An asymmetric uniform profile passes both original constraints and fails this one. [Numerical check](../scripts/check_fiber_skew.py) reproduced both signs at two resolutions. Next tackle symmetric profiles at density one half where the skew test vanishes. No full proof.
