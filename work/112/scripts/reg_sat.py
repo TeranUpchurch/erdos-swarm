@@ -7,6 +7,7 @@ Every triangle is a directed 3-cycle (no transitive triangle), and e(N+(v), N-(v
 t(v) of triangles through v.  In the regular case e(I(0)) = 50 + t(0), and MOAI Lemma 2 (IRW 3.3)
 gives t(0) <= 17.  Options:
   tmin       vertex 0 has the fewest triangles: t(0) <= t(u) for every u (regular case only).
+  arctri     every arc lies in a directed triangle (implied in the regular case).
   aux        add implied counting constraints (Lemma 2 cuts and e(I) = 50 + |B|).
   lexI       order the 19 non-neighbours of 0 lexicographically by their arcs to/from N+ u N-.
   mixed      degrees in {9, 10} with at least one 9 (Schubr's other case); vertex 0 has degree 10.
@@ -83,18 +84,25 @@ else:
         for c_ in CardEnc.atmost([l for l in dg if l not in (TRUE, -TRUE)], 9 - sum(1 for l in dg if l == TRUE), vpool=pool, encoding=EncType.seqcounter).clauses:
             cl.append([-z] + c_)
     cl.append(d9)
+def tri(u, x, y):
+    """literal for the directed triangle u -> x -> y -> u (shared with tri_lits)."""
+    l1, l2, l3 = a(u, x), a(x, y), a(y, u)
+    if -TRUE in (l1, l2, l3): return -TRUE
+    nz = [l for l in (l1, l2, l3) if l != TRUE]
+    if not nz: return TRUE
+    key = ('tr', u, x, y)
+    new = key not in pool.obj2id
+    t = pool.id(key)
+    if new:
+        for l in nz: add([-t, l])
+        add([t] + [-l for l in nz])
+    return t
 def tri_lits(u):
     """literals tr(u,x,y) <-> u -> x -> y -> u, one per ordered pair (x, y)."""
     out = []
     for x, y in itertools.permutations([w for w in range(N) if w != u], 2):
-        l1, l2, l3 = a(u, x), a(x, y), a(y, u)
-        if -TRUE in (l1, l2, l3): continue
-        nz = [l for l in (l1, l2, l3) if l != TRUE]
-        if not nz: out.append(TRUE); continue
-        t = pool.id(('tr', u, x, y))
-        for l in nz: add([-t, l])
-        add([t] + [-l for l in nz])
-        out.append(t)
+        t = tri(u, x, y)
+        if t != -TRUE: out.append(t)
     return out
 if 'tmin' in opts:
     assert 'mixed' not in opts, 'tmin is only valid in the regular case'
@@ -138,6 +146,13 @@ if 'aux' in opts:
     eI = [e(x, y) for x, y in itertools.combinations(I, 2)]
     # sum(eI) - sum(B) = 50  <=>  sum(eI) + sum(not B) = 75
     card(eI + [-l for l in Bl], 75, 75)
+if 'arctri' in opts:
+    # regular case: every arc u -> w lies in a directed triangle u -> w -> z -> u
+    # (u has a neighbour z in the independent 5-set N+(w); u -> z would give a transitive triangle)
+    assert 'mixed' not in opts
+    for u, w in itertools.permutations(range(N), 2):
+        if a(u, w) == -TRUE: continue
+        add([-a(u, w)] + [tri(u, w, z) for z in range(N) if z not in (u, w)])
 def b_assumptions(code):
     bits = int(code, 16); asm = []
     for i, x in enumerate(P):
