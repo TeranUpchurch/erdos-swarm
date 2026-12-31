@@ -72,6 +72,13 @@ $$
 $$
 Take $H=1/(10\sqrt C)$.
 
-The remaining issue is whether long blocks selected using the
-observed profiles can have bounded mean cost. Using only the worst
-expansion of the whole group on a single block would be circular.
+## Limitation of optimizing widths alone
+
+For $xz>0$ put $\mu=\epsilon/(xz)$ for this particular input.
+With observed threshold gains the unsplit cost is
+$\max(1,(x(1-x)/\epsilon)^2)=\max(1,(x+1/\mu)^2)$.
+The estimate above bounds any adaptive cost below by
+$\max(1,1/(19\mu)^2)$. Consequently the optimal choice changes
+the cost by at most an absolute factor. A uniform cost bound is
+equivalent to the original target. One must exploit extra information
+about the labels, not just optimize the partition.
