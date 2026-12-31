@@ -1,0 +1,66 @@
+name: erdos112-h30-lrat
+# Certify H30 (no vertex of degree 7 or 8 in a 30-vertex free(6) graph): every instance of work/112/desktop/glue.py
+# on Schubr's catalogues (Zenodo 10.5281/zenodo.24784731, CC BY 4.0) is solved by CaDiCaL with an LRAT proof and
+# the proof is checked by lrat-check (drat-trim). Data are fetched at run time and checked against the package SHA256SUMS.
+on:
+  workflow_dispatch:
+    inputs:
+      shards:
+        description: number of shards
+        default: '24'
+      limit:
+        description: instances per shard (0 = all)
+        default: '0'
+permissions:
+  contents: read
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    outputs:
+      shardlist: ${{ steps.s.outputs.list }}
+    steps:
+      - id: s
+        run: echo "list=$(python3 -c "import json;print(json.dumps(list(range(int('${{ inputs.shards }}')))))")" >> $GITHUB_OUTPUT
+      - name: fetch Schubr package
+        run: |
+          for t in 1 2 3 4 5 6; do
+            curl -sSfL -m 300 -o pkg.zip "https://zenodo.org/records/24784731/files/Schubr_k63_thirty_vertex_degrees_package.zip?download=1" && unzip -tq pkg.zip && break
+            sleep $((t*30))
+          done
+          unzip -q pkg.zip -d pkg
+          cd pkg && grep -E 'data/F5_2(1|1_convreps|2)\.txt' SHA256SUMS.txt | sha256sum -c - && cd ..
+          mkdir data && cp pkg/data/F5_21.txt pkg/data/F5_21_convreps.txt pkg/data/F5_22.txt data/ && wc -l data/*
+      - name: build cadical and lrat-check
+        run: |
+          git clone -q --depth 1 --branch rel-3.1.1 https://github.com/arminbiere/cadical
+          (cd cadical && ./configure >/dev/null && make -j4 >/dev/null) && cp cadical/build/cadical data/
+          git clone -q --depth 1 https://github.com/marijnheule/drat-trim
+          (cd drat-trim && gcc -O2 -o lrat-check lrat-check.c) && cp drat-trim/lrat-check data/
+          ./data/cadical --version
+      - uses: actions/upload-artifact@v4
+        with: { name: h30-data, path: data }
+  shard:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        k: ${{ fromJSON(needs.prep.outputs.shardlist) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: h30-data, path: data }
+      - run: chmod +x data/cadical data/lrat-check && pip install -q python-sat
+      - name: checker self-test (a truncated proof must be rejected)
+        run: |
+          python work/112/desktop/glue.py "$(cat data/F5_22.txt)" 5 2 7 t.cnf
+          ./data/cadical -q --lrat --no-binary t.cnf t.lrat; test $? -eq 20
+          ./data/lrat-check t.cnf t.lrat | tail -2
+          head -n $(( $(wc -l < t.lrat) / 2 )) t.lrat > bad.lrat
+          if ./data/lrat-check t.cnf bad.lrat | grep -qi '^s VERIFIED\|^c VERIFIED'; then echo "checker accepted a truncated proof"; exit 1; fi
+      - run: python work/112/desktop/lrat_shard.py data ${{ matrix.k }} ${{ inputs.shards }} ${{ inputs.limit }} ./data/cadical ./data/lrat-check | tee shard.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'h30-shard-${{ matrix.k }}', path: shard.log }
