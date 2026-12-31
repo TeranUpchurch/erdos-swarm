@@ -36,6 +36,8 @@
 
 **Cloud cube run switched to 4 processes per runner (run `52964886918`, `erdos112-cubes.yml`).** It covers cube indices 40–1183 at 8 cubes per job (143 jobs). The 1-process run `52940569565` was cancelled once this was found. Laptop solve time roughly doubles per unit drop in |B| (mean 7 s at |B| = 17, about 100–200 s at 16–15, 600–1200 s at 14–13).
 
+**Hard cubes.** Extrapolating the doubling, cubes with |B| ≤ 9 exceed the 335-min runner limit. `splitk=CODE:K:i:m` refines a cube by the I-attachment of x₁…x_K. Under lexI each x_k only chooses block sizes, so the refinement is complete. Subcube counts: K = 2 gives 32 (718fb9) and 155 (111110); K = 3 gives 30,696 and 1,258,242, too many. `erdos112-multi.yml` runs 4 option strings per runner. Run `52981272365` splits 111110 at K = 2 over 16 processes (queued).
+
 **Plan:**
 1. Finish the symmetry sweep: any graph with a nontrivial automorphism has one of prime order, so lowering the fixed-point counts eventually covers every symmetric graph.
 2. The 10-regular case: fix v with N⁺(v) = {1..5}, N⁻(v) = {6..10}. Then e(I(v)) = 50 + e(N⁺, N⁻) ≤ 67. Run cube-and-conquer with DRAT.
