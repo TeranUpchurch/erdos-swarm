@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2026-12-31, desktop Codex. [Rank transport](rank-transport.md) lifts whole tight words from every sorted rank of any quotient, preserving their weights and mixing endpoint demands inside tied groups. Exact single-edge comparisons passed 282,822 cases. The obstruction is antisymmetric residual demand on equal pairs. Next try bounding it by a cumulative cost across levels. No full proof.
+
 2026-12-31, desktop Codex. [Deck flow loss](deck-flow-loss.md) strengthens half-turn projection by re-sorting after each cut. A single flow has a uniform vertical guarantee controlled by the actual variance gap. Exact checks passed for 380 maximizers and 14,330 cuts, with no split optimal dual observed. Next test residual demand after reserving the common amount against incompatible smooth labels. No full solution. Cloud run 53015327466 still queued at last check.
 
 2026-12-31, desktop Codex. [Exchange](exchange.md) gives connectivity after deleting the drops of each individual shift and a weighted cut bound for longer comparisons. Exact component checks passed on 2,052 pairs including 84 shifted comparisons. Next seek separators common to several shifts and control tight paths with one flat step. No solution.
