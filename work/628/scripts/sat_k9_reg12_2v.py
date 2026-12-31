@@ -157,6 +157,13 @@ for i in range(K): cl.append([C[(w, i)] for w in W])
 if 'pat' not in opts: cl.append([C[(W[0], 0)]])
 def eq(lits, k):
     le(lits, k); ge(lits, k)
+# colour symmetry breaking for pattern Z (fully colour-symmetric): A is a clique, so its colours
+# are distinct and may be taken as 0..d-1; colours >= d are then relabelled in order of first
+# appearance along B, so b_j uses a colour <= d + j.
+if opts.get('pat') == 'Z' and 'nosym' not in opts:
+    for i_, a_ in enumerate(A): cl.append([C[(a_, i_)]])
+    for j_, b_ in enumerate(B):
+        for c_ in range(d + j_ + 1, K): cl.append([-C[(b_, c_)]])
 if 'pat' in opts:
     pat = opts['pat']
     NXy = W + A; NYx = W + B
