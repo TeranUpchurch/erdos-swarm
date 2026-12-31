@@ -28,6 +28,14 @@ Orden's conditional bound and the laptop's {9, 10} degree restriction rest on H3
 - So the mixed case (a degree-9 vertex v) is covered by gluing onto s20 only when e(I(v)) ≤ 70. Here e(I(v)) = (119 + n9(N(v)) − n9(I(v)) + 2t(v))/2, where n9 counts degree-9 vertices, so this does not hold automatically.
 - In MOAI's 2716 free(6) graphs on 29 vertices (a population sample, not a catalogue), t(v) always lies in 8..15 and arc counts lie in 137..143.
 
+## Lower bounds on |B| (regular case): what is known and what was tried (2026-12-31)
+
+- **Trivial bounds.** Hall gives |B| ≥ 5. Since e(I) = 50 + |B| and I is free(5) on 19 vertices, |B| ≥ m19 − 50, where m19 is the minimum arc count of a free(5) graph on 19 vertices. A 57-arc example exists, so this route gives at most |B| ≥ 7, and m19 has no proven lower bound yet.
+- **Covering conditions.** For an independent J ⊆ I, α(B − N(J)) ≤ 5 − |J|. In particular, each w ∈ I meets every maximum independent set of B, which gives ν(B − N(w)) ≥ d_I(w) − 4, and so d_I(w) ≤ 8. A free(4) argument on I(v) ∩ I(w) gives d_PM(w) ≤ 6. Goodman-type counting with the free(4) catalogue minima (26, 33 and 42 arcs on 12, 13 and 14 vertices) is satisfied by 55-arc parameters, so it does not raise the bound.
+- **Catalogue lemma (proved, valid in every cube).** For X ⊆ P ∪ M, e(I ∪ X) = 50 + |B| + Σ_{x∈X} (9 − d_B(x)) + e_B(X). The minimum arc counts of free(5) graphs are 68 on 20 vertices (MOAI Lemma 3(c)), 77 on 21 (Schubr's F5_21), 88 on 22 (Z22 is the only one), and there are none on 23. When e(I ∪ X) is below that minimum, I ∪ X contains an independent 5-set meeting X. For |B| ≤ 9 this means every x ∈ P ∪ M is non-adjacent to some independent 4-set of I.
+- **The lemma as clauses does not help the solver.** `work/112/desktop/reg_ext.py` (`ext=K`, needs `B=`) adds these existence clauses for |X| ≤ K. On cube 111318 (|B| = 7), ext=3 adds 175 lemmas and 87,210 auxiliary variables, and the run was UNSAT in about 340 s. The control run with the same `B=` and ext=0 was UNSAT in about 160 s. Both ran with all 6 cores loaded, so the timing is rough, but the lemma is not a speed-up.
+- **Next route, not built yet: glue over a sparse 19-vertex catalogue.** All cubes with |B| ≤ 9 have e(I) ≤ 59. A free(5) graph on 19 vertices with at most 59 arcs has minimum degree 4, 5 or 6, so it can be built from the free(4) catalogues on 14, 13 and 12 vertices, as MOAI did on 20 vertices. Each such I would then be glued to a 30-vertex regular graph in one SAT call, as in H30. This covers every |B| ≤ 9 cube at once. Its cost depends on the catalogue's size, which is unknown.
+
 ## Cubes run on the desktop
 
 Cube lines 2–6 of `work/112/scripts/cubesB_f.txt` (111308, 111318, 113098, 113284, 130b08) run here with `tmin,lexI,solver=cadical195`, with no time limit. Results are reported in `checkpoint.md` by the laptop session.
