@@ -3709,3 +3709,38 @@ The same claim therefore applies to these deletions. It is local to each added n
  \tfrac12 q^5+\tfrac12q^4+o(q^4)
 \]
 edges, with arbitrary edges into and among the replacements. In fact if \(r\) old vertices are deleted, the old edge count is at most \(e(U_0)-rq^2+O(q^3)\) by the cone spectral bound. There are \(t=q^2-q+1+r=O(q^2)\) replacement or extra vertices. The cross count is at most \(t(1+o(1))q^2\), since for each trimmed neighborhood the deleted old incidences cost \(o(q^4)\). The edges among these \(t\) vertices number \(O(t^{5/3})=o(q^4)\) by the unrestricted matching-deletion upper bound. Substitution gives the assertion. The tangent construction attains this second-order estimate within the specified class. It does not decide the strict inequality for this enlarged class.
+
+## Strict comparison for arbitrary independent additions to the full cone
+
+Over the odd fields of the tangent construction, retain the full old elliptic cone and add an independent set \(D\) of \(t=q^2-q+1\) vertices with arbitrary old neighborhoods. Among these graphs, every \(F=K_{4,4}-M_2\)-free graph is strictly sparser than the antipodal tangent \(J=K_{4,4}-e\)-free graph at the same order \(q^3\), for sufficiently large \(q\). This holds over the indicated fields with \(-3\) square. The same comparison permits any \(o(q^3)\) edges on \(D\). The proof uses an exact second-moment identity to show that old degree above the tangent value would require many large intersections with old scalar fibres.
+
+Let \(S\) be the old neighborhood of one added vertex, write \(s=|S|\), and let \(s_u\) count its points in old scalar fibre \(u\). Write \(t_x=|N_A(x)\cap S|\), with \(A\) the original cone adjacency. The one-vertex argument above gives \(t_x\le q+1\) for every old root \(x\), whether or not other added vertices are present, since it uses only \(S\) and old edges.
+
+For the cone adjacency, the subspace of vectors constant on scalar fibres acts by the complete graph on \(q^2+1\) directions. Its constant eigenvalue is \(q^2\), with eigenvalue \(-1\) off the constants. On the orthogonal complement of the fibre-constant subspace, every singular value is exactly \(q\). This follows from the multiplicative-character calculation above: on the affine chart, all nonconstant additive Fourier modes have Gauss sum of absolute value \(q\), and its constant mode and the infinity direction form a two-dimensional block with both singular values \(q\). In particular, writing \(N_0=(q^2+1)(q-1)\),
+\[
+ \begin{aligned}
+ \sum_x t_x^2
+ &=q^2\left(s-\frac{\sum_u s_u^2}{q-1}\right)
+   +\frac{\sum_u s_u^2}{q-1}
+   +(q^4-1)\frac{s^2}{N_0}\\
+ &=q^2s+(q+1)\left(s^2-\sum_u s_u^2\right).
+ \end{aligned}
+\]
+Since \(\sum_x t_x=q^2s\) and \(0\le t_x\le q+1\), it follows that
+\[
+ \sum_u s_u^2\ge s\left(s-\frac{q^3}{q+1}\right).
+\tag{S.1}
+\]
+
+Index these quantities now by \(d\in D\). Put \(k_d=(|S_d|-q^3/(q+1))_+\). If \(k_d>0\), then \(|S_d|=\Omega(q^2)\), and Hölder applied to (S.1) gives
+\[
+ \sum_u s_{d,u}^4\ \ge\
+ \frac{(\sum_u s_{d,u}^2)^3}{|S_d|^2}
+ \ \ge\ |S_d|k_d^3.
+\]
+For each scalar fibre \(u\), any four of its vertices have at most three common neighbors in \(D\), since four give \(K_{4,4}\). Thus \(\sum_d\binom{s_{d,u}}4\le3\binom{q-1}4\). Summing the resulting fourth-power estimates over the \(q^2+1\) fibres gives \(\sum_{d,u}s_{d,u}^4=O(q^6)\), including \(O(q^4)\) from the linear binomial errors. Therefore \(\sum_d k_d^3=O(q^4)\) and \(\sum_d k_d=O(q^{8/3})\). The cross edge count is at most
+\[
+ t\frac{q^3}{q+1}+O(q^{8/3})
+   = t(q^2-q)+O(q^{8/3}).
+\]
+The old edge count plus \(t(q^2-q)\) is precisely the undecorated tangent count. The antipodal construction adds \(N_0/2\) at the same order. Since \(q^{8/3}=o(q^3)\), this gives the strict comparison, even with \(o(q^3)\) internal edges among the added labels. There is still no reduction of unrestricted extremizers to this class.
