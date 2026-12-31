@@ -8,8 +8,8 @@
     "device": "desktop"
   },
   "claimed_at_utc": "2026-12-31T00:50:26Z",
-  "updated_at_utc": "2026-12-31T04:56:03Z",
+  "updated_at_utc": "2026-12-31T05:09:20Z",
   "scope": "Fixed-pattern extremal-number monotonicity; current assignment includes the remaining k=8, 14 to 15 comparison and general conjecture.",
   "handoff": "erdosproblems/erdos-766/checkpoint.md",
-  "note": "Existing verified ongoing assignment. Ten-vertex lower bound and bounded-codegree theta estimate recorded. Coordinated collaborators may share this claim."
+  "note": "Existing verified ongoing assignment. Cubic norm and variable-radius obstructions recorded. Coordinated collaborators may share this claim."
 }

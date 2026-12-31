@@ -2437,3 +2437,107 @@ Label the core vertices \(0,1,2,3\), with length-one edges \(01,23\), length-two
 | \(023\) | \(27,46\) | \(02,36\) | \(07,34\) |
 
 Combining the first two rows without two distinct required pairs sharing a vertex leaves only \(\{14,28,05,36\}\) and \(\{08,49,16,57\}\). Both conflict with every option in the third row. Hence the remaining target is also avoided. The [independent finite check](scripts/check_ten_vertex_theta_targets.py) enumerates the three bipartite types and verifies that none of their quotients with fibres of size at most two is a tree. \(\square\)
+
+
+## Cubic norm distance graphs contain the fifteen-edge pattern
+
+For all sufficiently large odd prime powers \(q\) and each \(c\in\mathbb F_q^*\), the graph on \(\mathbb F_{q^3}\) with edges \(xy\) at \(\operatorname{N}_{q^3/q}(x-y)\in\{c,-c\}\) contains \(J=K_{4,4}-e\). The full graph has degree \(2(q^2+q+1)\), so this rules out a full-field template with a nominal edge coefficient of \(1\). It also rules out any union of nonempty sign-paired nonzero norm levels. The argument uses the [function-field Chebotarev theorem](https://liorbarysoroker.wordpress.com/2012/11/27/hardy-littlewood-tuple-conjecture-over-large-finite-fields/) for two cubics over one parameter, including characteristic three.
+
+**Simultaneous cubics.** Write \(f_h(t)=t^3-t-h(t^2-t-1)\), where \(h\) is an indeterminate. We show that some \(h\in\mathbb F_q\setminus\{0,1,2\}\) makes \(f_h,f_{-h}\) both irreducible. Over \(\overline{\mathbb F}_q(h)\) each cubic is irreducible, since its root defines the inverse of the rational map \(t\mapsto (t^3-t)/(t^2-t-1)\), of degree three and separable. The numerator and denominator have no common root, and the derivative at zero is nonzero. For \(f_h\) the discriminant is
+\[
+ D(h)=5h^4-24h^3+4h^2-12h+4.
+\]
+It is nonsquare over \(\overline{\mathbb F}_q(h)\). In characteristic five it has odd degree. Otherwise, a square would have the form \((Ah^2+Bh+2)^2\); the \(h\)-coefficient gives \(B=-3\). Outside characteristic three the cubic coefficient forces \(A=4\), and the \(h^4\) and \(h^2\) coefficients would then require the characteristic to divide both \(11\) and \(21\). In characteristic three the \(h^2\) coefficient gives \(A=1\), which conflicts with \(A^2=5\). The same argument holds after \(h\mapsto-h\). Consequently each splitting field has geometric Galois group \(S_3\).
+
+The geometric group of the compositum surjects onto each \(S_3\). A subdirect product of these groups is either the full product, the group of pairs of equal sign, or the graph of an automorphism. This follows by taking the normal subgroups given by the kernels of the two projections into each factor. In the third case its normalizer in \(S_3\times S_3\) is itself, since the center of \(S_3\) is trivial. The arithmetic group normalizes the geometric group, so they agree in that case and trivially in the full product case. In the equal-sign case \(D(h)/D(-h)\) is a square over \(\overline{\mathbb F}_q(h)\), hence a constant times a square over \(\mathbb F_q(h)\) by unique factorization. Its value at zero is one, making that constant a square. Thus the arithmetic group also has equal signs and equals the geometric group.
+
+Each of the three possible groups contains an element that is a three-cycle in both projections. By Chebotarev in this regular compositum, the corresponding Frobenius conjugacy class occurs at a positive proportion of unramified degree-one parameters as \(q\) tends to infinity. The error constant can be taken uniformly here. The splitting curve is the normalization of a component of the locus of six roots of these cubics over the \(h\)-line, restricted to ordered distinct roots for each cubic. Its degree is bounded by Bézout using the six equations of bounded degree, and its genus is bounded by the degree via generic plane projection. We can therefore exclude the three specified values of \(h\) and still find a parameter making both cubics irreducible.
+
+**Embedding.** Every root \(w\) of either specialized cubic is in \(\mathbb F_{q^3}\setminus\mathbb F_q\), with \(f_{\pm h}(t)=\operatorname{N}_{q^3/q}(t-w)\) for \(t\in\mathbb F_q\). Choose \(u\ne0\) with norm \(c/h\), which is possible by surjectivity. Use the four rows \(tu\) with
+\[
+ t\in\{0,1,-1,h-1\}.
+\]
+The four parameters are distinct. The three roots of \(f_h\) give three columns \(wu\) adjacent to all rows, because the values at the four parameters are \(h,h,-h,h\); the fourth value uses \(f_h(t)-h=t(t-1)(t+1-h)\). A root of \(f_{-h}\) gives a fourth distinct column, adjacent to the first three rows. The row and column sets are disjoint by irreducibility and the two cubics are distinct. These are the fifteen required edges.
+
+Translations and multiplications by elements of norm \(1\) or \(-1\) act transitively on the host edges. Averaging images of one such copy shows that any \(J\)-free spanning subgraph deletes at least a \(1/15\) fraction of the original edges. This does not bound an arbitrary thinning below Brown's coefficient. Also, for a fixed subgroup of norm-one scalar multiplications whose order is \(o(q^3)\), some translate of the copy projects injectively to its orbit quotient: for each pair of distinct labels and each nonidentity scalar, there is at most one translating vector making the pair lie in the same orbit. This rules out the full orbit-quotient graph at those subgroup sizes. \(\square\)
+
+
+## Variable-radius extensions of quadratic distance graphs
+
+Let \(Q\) be a nondegenerate ternary quadratic form over an odd field \(\mathbb F_q\), and let \(s\ne0\). Keep all old vertices \(a\in\mathbb F_q^3\) and their edges at distance \(Q(a-b)=s\). Adjoin a set of new vertices, at most one at each label \(x\in\mathbb F_q^3\), with an arbitrary radius \(r_x\in\mathbb F_q\). Keep every old-to-new edge \(ax\) with \(Q(a-x)=r_x\). If the result avoids \(K_{4,4}-e\), then there are \(O(q^{8/3})\) new vertices. This rules out improving the leading coefficient \(1/2\) by this extension with variable radii and fully retained incidence classes. It permits arbitrary edges among the new vertices. It does not cover arbitrary deletions of old or cross edges.
+
+**Sphere pairs.** For two distinct new labels \(x,y\), put \(w=Q(y-x)\), \(r=r_x\) and \(z=r_y\). If \(w\ne0\), their common old neighbors lie in the affine plane perpendicular to \(y-x\), on the binary level of radius
+\[
+ R=r-\frac{(w+r-z)^2}{4w}.
+\]
+This follows by subtracting the two sphere equations and projecting onto the perpendicular plane. Put
+\[
+ D_r(w,z)=(w+r-z)^2+4w(s-r)=4w(s-R).
+\]
+If \(R\ne0\) and \(D_r(w,z)\) is a nonzero square, take a vector \(d_0\) parallel to \(y-x\) with \(Q(d_0)=4(s-R)\). The two old centers at displacements \(\pm d_0/2\) from the circle center have the entire circle as neighbors, since \(R+Q(d_0)/4=s\). They are distinct and lie off its plane. The binary level is nondegenerate and nonzero and has \(q\pm1\) points. For \(q\ge5\) these give four old rows adjacent to the two old centers and the two new vertices, a \(K_{4,4}\). In particular every eligible new pair with \(w,R\ne0\) must have \(D_r(w,z)\) nonsquare or zero. With \(r=z=s\) we have \(D_r(w,z)=w^2\) and \(R=s-w/4\). Hence there can be only \(O(q^2)\) labels of radius \(s\), by fixing one such label and counting the other labels at distances \(0\) and \(4s\). We discard these labels below.
+
+**Common squared-distance coordinates.** Fix distinct centers \(x,x'\), and write \(d=Q(x'-x)\). For a variable old center \(y\), let \(w=Q(y-x)\), \(w'=Q(y-x')\). Denote the number of \(y\) at prescribed coordinates by \(L(w,w')\). It is always \(O(q)\). If \(d\ne0\), fixing \(w-w'\) fixes the plane perpendicular to \(x'-x\); on this plane the binary form is nondegenerate. Thus \(L(w,w')=q+O(1)\) off the curve
+\[
+ (w,w')=(dt^2,d(t-1)^2),\qquad t\in\mathbb F_q,
+\]
+on which the binary radius is zero and the estimate is \(O(q)\). If \(d=0\), fixing \(w-w'\) fixes the pairing with the isotropic direction \(x'-x\). Off the line \(w=w'\), \(Q\) is affine linear with nonzero slope along this direction so \(L=q\). On that line the quadratic restriction has rank one after taking the quotient by the isotropic direction, and \(L=O(q)\).
+
+**Zero pairs.** Let \(U\) comprise the remaining \(M\) new labels. For each center \(x\in U\), view \(D_{r_x}(Q(y-x),z)=0\) as a condition on all \(q^4\) pairs \((y,z)\). Each row has at most \(2q^3\) ones. Two distinct rows have \(O(q^2)\) common ones: for each \(w\), there are at most two roots \(z\), and for each \(z\) the condition in \(w'\) is monic quadratic, with \(L(w,w')=O(q)\) for each choice. Exactly the same reasoning applies to zero radii \(R=0\) at \(w\ne0\) by using \((w+r_x-z)^2-4wr_x=0\). Sum these row indicators and apply Cauchy–Schwarz over the \(M\) selected column labels \((y,r_y)\). The number of ordered pairs of either type is consequently
+\[
+ O\bigl(Mq^{3/2}+M^{3/2}q\bigr).
+\]
+Pairs with \(w=0\) contribute \(O(Mq^2)\), using only the coordinate labels.
+
+**Quadratic character correlation.** Let \(\chi\) be the quadratic character with \(\chi(0)=0\). For \(x\in U\) and all \((y,z)\) put \(A_x(y,z)=\chi(D_{r_x}(Q(y-x),z))\), with the entry set to zero when \(z=s\) or \(Q(y-x)=0\). For distinct centers \(x,x'\) the correlation is
+\[
+ \sum_{y,z}A_x(y,z)A_{x'}(y,z)=
+ \begin{cases}
+ O(q^{5/2}),&d\ne 0\ \text{and }D_{r_x}(d,r_{x'})\ne0,\\
+ O(q^3),&\text{otherwise}.
+ \end{cases}
+\]
+To prove it, write the sum over \(w,w'\ne0,z\ne s\) with multiplicity \(L(w,w')\). The main contribution with constant multiplicity \(q\) is \(O(q^2)\): for each \(z\ne s\), the quadratic in \(w\) has leading coefficient one and discriminant \(16(s-r_x)(s-z)\ne0\), so its character sum over \(w\ne0\) has absolute value at most two. For the error, for each \(w,w'\ne0\) both quadratics in \(z\) are squarefree since \(r_x,r_{x'}\ne s\). For all but \(O(q)\) coordinate pairs the quadratics have no common root in the algebraic closure. In fact for any fixed \(w\), each of the at most two roots \(z\) gives at most two values of \(w'\). The character sum in \(z\) is \(O(\sqrt q)\) off those exceptions by the [Weil bound for multiplicative characters](https://page.mi.fu-berlin.de/szabo/PDF/SubgraphsPNG.pdf#page=35), and at most \(q\) otherwise. This controls the \(O(1)\) multiplicity error by \(O(q^{5/2})\). The eventual \(O(q)\) error on the isotropic line contributes at most \(O(q^3)\).
+
+On the exceptional parabola for \(d\ne0\), take \(A^2=d(r_x-s)\), \(B^2=d(r_{x'}-s)\) in the algebraic closure. Its two sets of roots in \(z\) are
+\[
+ dt^2+r_x\pm2At,\qquad d(t-1)^2+r_{x'}\pm 2B(t-1).
+\]
+For each sign pair their difference is linear in \(t\). If this difference vanishes identically, comparing coefficients gives \(d+\epsilon A-\epsilon'B=0\) and \(r_x-r_{x'}-d+2\epsilon'B=0\), hence \((d+r_x-r_{x'})^2=4d(r_x-s)\). This is precisely \(D_{r_x}(d,r_{x'})=0\). In the other case there are at most four exceptional \(t\), so the \(O(q)\) multiplicity error on the parabola is \(O(q^{5/2})\). Even when the difference vanishes identically the bound \(O(q^3)\) holds. This proves the correlation estimate.
+
+**Conclusion.** There are \(O(Mq^2)\) isotropic center pairs, and the earlier zero count bounds the pairs with \(D_{r_x}(d,r_{x'})=0\). The diagonal correlations are at most \(q^4\). Therefore
+\[
+ \sum_{y,z}\left(\sum_{x\in U}A_x(y,z)\right)^2
+ \ll Mq^5+M^2q^{5/2}+M^{3/2}q^4.
+\]
+Restricting the columns to \((y,r_y)\) with \(y\in U\) by Cauchy–Schwarz bounds the absolute signed sum on \(U\times U\) by
+\[
+ O\bigl(Mq^{5/2}+M^{3/2}q^{5/4}+M^{5/4}q^2\bigr).
+\]
+If \(M/q^{8/3}\) is arbitrarily large, then the signed sum and all discarded, zero, and isotropic pairs are \(o(M^2)\). Hence a positive fraction of pairs have \(\chi(D_{r_x}(w,r_y))=1\) and \(w,R\ne0\), contradicting the sphere-pair obstruction. This establishes \(M=O(q^{8/3})\). The added cross edges are \(O(Mq^2)=o(q^5)\). Even allowing new-to-new edges adds only \(O(M^{7/4})=o(q^5)\), by the \(K_{4,4}\) upper bound. \(\square\)
+
+
+### Stability under edge deletions with a positive proportion of new centers
+
+In the variable-radius model, for every fixed \(\epsilon>0\) there is \(\delta_\epsilon>0\) such that, if there are at least \(\epsilon q^3\) new centers, then every \(K_{4,4}-e\)-free spanning subgraph deletes at least \(\delta_\epsilon q^5\) old or cross edges for all sufficiently large \(q\). The initial new-to-new edges may be arbitrary. This extends the full-incidence obstruction to sparse edge deletions.
+
+**Compatible pairs and cross degrees.** Take either the radius-\(s\) subset of the new labels or its complement, whichever has size \(M\ge\epsilon q^3/2\). In the first case all pairs with \(w\notin\{0,4s\}\) meet the preceding sphere-pair obstruction. In the second case the character estimate and the zero and isotropic bounds give \(\Omega_\epsilon(q^6)\) unordered pairs with \(w,R\ne0\) and \(D_{r_x}(w,r_y)\) a nonzero square. Call these pairs compatible. Each compatible pair determines a nonzero-radius circle \(C\), contained in its two initial cross neighborhoods, and a unique unordered pair of old centers whose distance-\(s\) neighborhoods contain \(C\).
+
+For an old row \(a\), let \(d_0(a)\) be its cross degree before deletions, to the selected new labels. We claim
+\[
+ \sum_a d_0(a)^3=O(q^9).
+\]
+Indeed three new centers with independent difference vectors and nondegenerate difference span have at most two common old neighbors. The two radical planes cut out an affine line in a nonisotropic direction, so the remaining quadratic equation has at most two solutions. Three collinear centers number \(O(q^7)\), and have \(O(q)\) common old neighbors, by the two-sphere intersection bound. For three noncollinear centers with degenerate difference span there are \(O(q^8)\) triples and at most \(q\) common neighbors. To count these triples, fix the first center. If the first nonzero difference vector is isotropic there are \(O(q^2)\) choices for it, and then at most \(q^3\) choices for the second. Otherwise vanishing of the \(2\times2\) Gram determinant is one nonzero quadratic condition on the second difference vector, giving \(O(q^2)\) choices. Counting common neighbors of triples and using \(d^3=O(1+\binom d3)\) proves the bound.
+
+Suppose along a sequence that only \(o(q^5)\) old and cross edges are deleted. For any fixed \(K>0\),
+\[
+ \sum_{a:d_0(a)>Kq^2}d_0(a)^2=O(q^7/K),
+ \qquad
+ \sum_{a:d_0(a)>Kq^2}d_0(a)=O(q^5/K^2).
+\]
+In particular, summing \(d_0(a)\) over deleted cross edges incident to old rows \(a\) gives \(o(q^7)\), by splitting at \(Kq^2\) and then taking \(K\) arbitrarily large. The same bound holds when summing over deleted oriented old edges \((a,o)\), with weight \(d_0(a)\). For the high-degree part in this second sum use the original old degree \(O(q^2)\) and the second tail estimate.
+
+**Deleting incidences from the circles.** For a given circle \(C\), call a new vertex good for \(C\) if its original sphere contains all of \(C\) and fewer than \(|C|/10\) of its edges to \(C\) were deleted. If four distinct new vertices are good for \(C\), they have more than \(3|C|/5\) common retained neighbors there, giving \(K_{4,4}\). Thus there are at most three good new vertices per circle.
+
+A compatible pair with a bad new vertex for its circle needs \(\Omega(q)\) deleted incidences to that vertex on the circle. For a fixed deleted cross edge \((a,x)\) there are at most \(d_0(a)\) pairs to which it can contribute: each other new center must originally see \(a\), and for a given pair the circle is fixed. The weighted deletion bound shows that only \(o(q^6)\) compatible pairs are bad for this reason. There remain \(\Omega_\epsilon(q^6)\) compatible pairs with two good new vertices.
+
+For each such pair, at least one of its two old centers has lost at least \(|C|/10\) old edges into \(C\). Otherwise all four columns together retain more than \(3|C|/5\) common old neighbors, again giving \(K_{4,4}\). A fixed oriented deleted old edge \((a,o)\) can be charged by \(O(d_0(a))\) of these pairs. To see this, choose one of the two new centers \(x\) different in coordinate from \(o\); there is at least one. It belongs to the original \(d_0(a)\) neighbors of \(a\). The line from \(o\) to \(x\) must be perpendicular to the circle plane: any sphere containing the circle has center on this normal line, by subtracting sphere equations and using that the circle spans its plane. Since the plane contains \(a\), the line direction determines the plane, and its intersection with the sphere of radius \(s\) at \(o\) determines \(C\). There are at most two other good new centers for that circle. Thus all these pairs would require \(\Omega_\epsilon(q^7)\) weighted charges from old deletions, a contradiction. The sequence argument gives the asserted positive deletion fraction. \(\square\)

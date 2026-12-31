@@ -1,5 +1,11 @@
 # Notes, attempt 1 (Problem 766, fixed-graph function)
 
+## December 31 continuation
+
+- The ten-vertex twelve-edge lower bound now holds for all three square-free bipartite types with a uniform two-fold blow-up of a generalized quadrangle. The same small-tree quotient obstruction also covers the exceptional \((1,2,3)\) subdivision. The eleven-edge theta upper coefficient \(1/2\) proved in this continuation requires bounded pair codegrees, so it does not settle this step.
+- The new cubic norm Cayley graph test supplies an odd-characteristic obstruction via simultaneous irreducibility. Small primes \(5,7,11,13,17\) already contain the forbidden pattern by direct search. The discriminant and the [variable-radius sphere witness](scripts/check_distance_constructions.py) were independently checked by symbolic expansion and a seeded enumeration of 1,157 nonisotropic sphere pairs, including 408 complete biclique certificates.
+- The variable-radius quadratic extension has a robust obstruction. When a positive proportion of new centers is retained, a positive fraction of the initial edges must be deleted. Heavy concentration on one circle cannot bypass the count because four new spheres retaining almost all of that circle already force the biclique. The unrestricted \(14\to15\) comparison remains open.
+
 ## Resumed proof search
 
 - Quintero's new [two-system construction](https://github.com/king-tero/separating-k33-k44-turan) improves the \(K_{4,4}\)-free lower coefficient to \(0.5170643\ldots\). Its mixed columns contain \(K_{4,4}-e\) at all sufficiently large field orders. With all trace edges kept, a fifteen-edge-free restriction has only \(O(q^{11/4})\) norm columns. More generally, retaining a positive proportion of norm columns forces the fifteen-edge pattern even after \(o(q^5)\) deletions. This uses a circle graph of incompatible norm labels and a count of the resulting certificates. In \(\mathbb F_4=\mathbb F_2[\theta]/(\theta^2+\theta+1)\), write \(2=\theta,3=1+\theta\) and use \(\delta=2\) in the coordinate proof. Rows \((3,1,0,3),(0,1,0,0),(0,0,2,0),(2,2,1,2)\), trace columns \((0,3,2,3),(2,3,0,1)\), and norm columns \((0,1,0,3),(3,2,3,1)\) give a fifteen-edge copy with only the last row to the last norm column missing. See [partial.md](partial.md#fifteen-edge-copies-in-quinteros-full-two-system-matrix).
