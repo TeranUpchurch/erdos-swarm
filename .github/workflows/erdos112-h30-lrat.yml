@@ -56,7 +56,7 @@ jobs:
       - name: checker self-test (a truncated proof must be rejected)
         run: |
           python work/112/desktop/glue.py "$(cat data/F5_22.txt)" 5 2 7 t.cnf
-          ./data/cadical -q --lrat --no-binary t.cnf t.lrat; test $? -eq 20
+          ./data/cadical -q --lrat=true --binary=false t.cnf t.lrat; test $? -eq 20
           ./data/lrat-check t.cnf t.lrat | tail -2
           head -n $(( $(wc -l < t.lrat) / 2 )) t.lrat > bad.lrat
           if ./data/lrat-check t.cnf bad.lrat | grep -qi '^s VERIFIED\|^c VERIFIED'; then echo "checker accepted a truncated proof"; exit 1; fi
