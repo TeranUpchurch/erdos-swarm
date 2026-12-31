@@ -71,3 +71,41 @@ On the other hand $Y'+S$ has density at least $g_\mu(y-\mathbb E u)$.
 Use $g_\mu'\le2$ and $\mathbb E u\le3\sigma/\tau$ to obtain total
 error $\tau\epsilon+3\sigma+12\sigma/\tau$. Take
 $\tau=\sqrt{\sigma/\epsilon}$, or pass to zero if $\sigma=0$.
+
+## Excluding a clipped profile when the subgroup constant is small
+
+When $\sigma=0$, write
+$$
+ A=\mathbb E\frac{p(1-p)}{1+ap},\qquad
+ B=\mathbb E\frac{p(1-p)(1-2p)}{(1+ap)^2}.
+$$
+Then $e=a p(1-p)/(1+ap)$, $\epsilon=aA$ and
+$K=1+a(1-2p)/(1+ap)$ by substitution. Also
+$g_\mu(y)-y=\epsilon(1+\mu(1-2y)/(1+\mu y))$ since $y=g_\mu(x)$.
+The trimmed bound therefore requires
+$$
+ B-\frac{A^2(1-2y)}{x(1-x)+\epsilon^2}\ge0.
+$$
+Here $\mu/(1+\mu y)=\epsilon/(x(1-x)+\epsilon^2)$.
+
+For $x\le1/2$, put $U=\mathbb E p^2$, $W=\mathbb E p^3$.
+The left side equals
+$$
+ x-3U+2W-\frac{(x-U)^2(1-2x)}{x(1-x)}+O(aU).
+$$
+Indeed the errors in $A,B$ at $a=0$ are at most $aU,2aU$,
+respectively. Replacing $y$ by $x$ and dropping $\epsilon^2$
+costs $O(ax^2)$ since $A\le x$, $\epsilon\le ax$ and $x^2\le U$.
+
+Use the corrected [clipped input](power-unions.md#sharpness-for-the-averaged-two-translate-test)
+with $h=c^{3/2}/2$, and take $a=o(\sqrt c)$ positive in place
+of the fixed parameter there. Then $x\sim c$, $U=h+c^2+o(c^2)$
+and $W=h/2+o(c^2)$. For the last estimate integrate $3t^2P(t)$,
+replacing the denominator of the unclipped tail by $t$ at cost
+$O(h^2)$, then clip at cost at most $c^3$. The expression becomes
+$$
+ 2W-U+x^2-U^2/x+o(c^2)=-c^2/4+o(c^2).
+$$
+Thus the clipped profile fails this necessary test in that regime.
+The test does not exclude other tails, nor does it treat positive
+slack of unrestricted size. In particular it gives no full proof.

@@ -59,7 +59,28 @@ def check(n, steps):
     return count, trimmed
 
 
+def clipped_test():
+    from decimal import Decimal as D, localcontext
+    from check_boolean_profiles import moments
+    with localcontext() as ctx:
+        ctx.prec = 120
+        for exponent in (12, 16, 20):
+            c = D(10)**(-exponent)
+            a = c
+            h = c*c.sqrt()/2
+            x = moments(h, c, 2)[1]
+            _, y, V = moments((1+a)*h, g(a, c), 2)
+            eps = y-x
+            mu = eps/(x*(1-y))
+            # K = 1+a-a*(2+a)*q/(1+a), E[pq]=x-eps/a.
+            cost = (1+a)*eps-a*(2+a)/(1+a)*(V-x+eps/a)
+            ratio = (cost-(g(mu, y)-y))/(a*a*c*c)
+            print("clipped residual", exponent, float(ratio))
+            assert abs(ratio+D(".25")) < D(".001")
+
+
 if __name__ == "__main__":
+    clipped_test()
     cases = [check(8, tuple(h for h in range(1, 8) if mask >> h & 1))
              for mask in range(2, 256, 2)]
     cases.extend(check(16, s) for s in ((1, 2, 4, 8), (1, 2, 3, 4, 6, 8, 9, 12)))
