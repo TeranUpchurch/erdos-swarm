@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2026-12-31, desktop Codex. [Increment spectrum](increment-spectrum.md) gives two possibilities. Unbounded limit variances would produce a counterexample to the Furstenberg measure conjecture. Bounded variances give an exact potential invariant under grouping, possible for independent fair bits. Next test whether the finite potential can be subtracted simultaneously across smooth rays without destroying the directed bounds. No full proof.
+
 2026-12-31, desktop Codex. [Increment limit](increment-limit.md) obtains a nonzero measure of stationary integer increments invariant off zero under grouping by two and three. [Checker](../scripts/check_increment_limit.py) covers frequencies through exponent 16 and finite drop bounds. The limit could come from bounded potentials. Next test whether removing bounded oscillations before normalization preserves long-range growth. No full proof.
 
 2026-12-31, desktop Codex. The [unsplit comparison](long-block-stop.md#limitation-of-optimizing-widths-alone) shows width optimization by itself changes cost only by an absolute factor for every size. This supersedes the need to test large examples for asymptotic savings. Next use relations across actual powers rather than optimizing widths. No full proof.
