@@ -8,6 +8,7 @@ t(v) of triangles through v.  In the regular case e(I(0)) = 50 + t(0), and MOAI 
 gives t(0) <= 17.  Options:
   tmin       vertex 0 has the fewest triangles: t(0) <= t(u) for every u (regular case only).
   split2=F:S:C  like cubes=, but refine each cube by the I-attachment of x1 and x2 (needs lexI).
+  stabt      per-cube symmetry breaking: t(x_i) <= t(x_j) for B-stabilizer swaps (guarded, any mode).
   splitk=CODE:K:i:m  solve the K-level refinement subcubes of cube CODE with index = i (mod m).
   solver=X   pysat solver name (default cadical153; e.g. cadical195, kissat404, glucose4).
   arctri     every arc lies in a directed triangle (implied in the regular case).
@@ -182,12 +183,49 @@ if 'arctri' in opts:
     for u, w in itertools.permutations(range(N), 2):
         if a(u, w) == -TRUE: continue
         add([-a(u, w)] + [tri(u, w, z) for z in range(N) if z not in (u, w)])
-def b_assumptions(code):
+_PERMS = list(itertools.permutations(range(5)))
+def stab_swaps(code):
+    """Swaps usable for symmetry breaking in cube `code`: pairs (i, j), i < j, such that some stabilizer
+    element (pi, rho) of B (B[pi i][rho j] = B[i][j]) has pi = (i j), giving t(x_i) <= t(x_j); and pairs
+    with pi = id, rho = (i j), giving t(y_i) <= t(y_j). Sound as a partial lex-leader on the vector
+    (t(1..5), t(6..10)): t is invariant under relabelling, tmin is unaffected, and lexI is restored by re-sorting I."""
+    c = int(code, 16)
+    Bm = [[(c >> (5 * i + j)) & 1 for j in range(5)] for i in range(5)]
+    tp, tm = set(), set()
+    for pi in _PERMS:
+        for rho in _PERMS:
+            if all(Bm[pi[i]][rho[j]] == Bm[i][j] for i in range(5) for j in range(5)):
+                mv = [i for i in range(5) if pi[i] != i]
+                if len(mv) == 2: tp.add(tuple(mv))
+                if not mv:
+                    mr = [j for j in range(5) if rho[j] != j]
+                    if len(mr) == 2: tm.add(tuple(mr))
+    return [(P[i], P[j]) for i, j in sorted(tp)] + [(M[i], M[j]) for i, j in sorted(tm)]
+_stab_guard = {}
+def stab_guard(code):
+    """literal g such that g -> t(u) <= t(w) for every usable swap (u, w) of the cube (clauses added once)."""
+    if code in _stab_guard: return _stab_guard[code]
+    g = pool.id(('stabg', code)); _stab_guard[code] = g
+    for u, w in stab_swaps(code):
+        tu = tri_lits(u); tw = tri_lits(w)
+        lits = [l for l in tw + [-l for l in tu] if l != -TRUE]
+        k = len(tu) - sum(1 for l in lits if l == TRUE); lits = [l for l in lits if l != TRUE]
+        if k > 0:
+            for c_ in CardEnc.atleast(lits, k, vpool=pool, encoding=EncType.seqcounter).clauses:
+                cl.append([-g] + c_)
+    return g
+def b_assumptions0(code):
     bits = int(code, 16); asm = []
     for i, x in enumerate(P):
         for j, y in enumerate(M):
             l = a(x, y); asm.append(l if (bits >> (5 * i + j)) & 1 else -l)
     return asm
+def b_assumptions(code):
+    out = b_assumptions0(code)
+    if 'stabt' in opts:
+        assert 'mixed' not in opts or 'tmin10' in opts
+        out = out + [stab_guard(code)]
+    return out
 if 'B' in opts:
     for l in b_assumptions(opts['B']): cl.append([l])
 print('vars', pool.top, 'clauses', len(cl), flush=True)
@@ -309,9 +347,10 @@ if 'split2' in opts:
     assert 'lexI' in opts and 'mixed' not in opts, 'split2 relies on lexI and the regular case'
     fn, st, cnt = opts['split2'].rsplit(':', 2); st = int(st); cnt = int(cnt)
     codes = [l.strip() for l in open(fn) if l.strip()][st:st + cnt]
+    SUBS2 = {c: split2(c) for c in codes}   # before the solver: stabt adds clauses to cl
     with Solver(name=SOLVER, bootstrap_with=cl) as s:
         for c in codes:
-            subs = split2(c); t0_ = time.time(); res = 'UNSAT'
+            subs = SUBS2[c]; t0_ = time.time(); res = 'UNSAT'
             for k, asm in enumerate(subs):
                 t1_ = time.time(); r = s.solve(assumptions=asm)
                 print('SUB', c, k, len(subs), 'SAT' if r else 'UNSAT', '%.1fs' % (time.time() - t1_), flush=True)
@@ -323,9 +362,10 @@ if 'split2' in opts:
 if 'cubes' in opts:
     fn, st, cnt = opts['cubes'].rsplit(':', 2); st = int(st); cnt = int(cnt)
     codes = [l.strip() for l in open(fn) if l.strip()][st:st + cnt]
+    ASM = {c: b_assumptions(c) for c in codes}   # before the solver: stabt adds clauses to cl
     with Solver(name=SOLVER, bootstrap_with=cl) as s:
         for c in codes:
-            t0_ = time.time(); r = s.solve(assumptions=b_assumptions(c))
+            t0_ = time.time(); r = s.solve(assumptions=ASM[c])
             print('CUBE', c, 'SAT' if r else 'UNSAT', '%.1fs' % (time.time() - t0_), flush=True)
             if r:
                 write_witness(set(l for l in s.get_model() if l > 0)); break
