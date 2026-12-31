@@ -138,15 +138,17 @@ def per_vertex(N, skip):
             cl.append([adj(yy, a), -Sx[a]])
             for b in Rr:
                 if b != a: cl.append([adj(yy, a), adj(yy, b), -Mv(a, b)])
-        Bb = {u: pool.id(('pvB', N[0], yy, u)) for u in Rr}
-        for s_ in Rr:
-            for c_ in Rr:
-                if c_ == s_: continue
-                cl.append([-Sx[s_], -Sx[c_], adj(s_, c_), Bb[s_]])
-                for a in Rr:
-                    if a in (s_, c_): continue
-                    cl.append([adj(yy, a), -Mv(a, s_), -Sx[c_], adj(s_, c_), Bb[s_]])
-        le([Bb[u] for u in Rr] + [adj(yy, u) for u in Rr], 11)
+        if 'nobad' not in opts:
+            Bb = {u: pool.id(('pvB', N[0], yy, u)) for u in Rr}
+            for s_ in Rr:
+                for c_ in Rr:
+                    if c_ == s_: continue
+                    cl.append([-Sx[s_], -Sx[c_], adj(s_, c_), Bb[s_]])
+                    for a in Rr:
+                        if a in (s_, c_): continue
+                        cl.append([adj(yy, a), -Mv(a, s_), -Sx[c_], adj(s_, c_), Bb[s_]])
+            le([Bb[u] for u in Rr] + [adj(yy, u) for u in Rr], 11)
+        if 'nopartner' in opts: continue
         for a in Rr:
             for p in Rr:
                 if p == a: continue
