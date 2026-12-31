@@ -130,3 +130,5 @@ Obstacles:
   9->10: every 10-edge bipartite graph on 7 vertices contains K_{2,3}; a 9-edge graph with constant < 0.7071 would do
   (Q_3 minus a vertex is the candidate; not attempted).
 - Guess, not proved: the true constant for the domino is 1/2 (polarity graph).
+
+On \(q=8\), the [13-block check](scripts/check_baer_odd_dependency.py) shows that perfect odd parity is already impossible on the \(q+1\) directions of the standard Baer subline. The calculation is an odd dependency of block incidences, not a test of full graph avoidance. A bounded search over compatibility blockers for the entire direction set returned unknown.

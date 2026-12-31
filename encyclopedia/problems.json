@@ -22776,6 +22776,13 @@
           "kind": "construction reference",
           "note": "published characteristic-two cap family for odd extension degree; the swarm notes give a separate edge-deletion obstruction to using its full height lift",
           "date": "2026-12-31"
+        },
+        {
+          "title": "Quintero: Zarankiewicz exponents for graphs definable over finite fields",
+          "url": "https://hexagonmath.org/pdf/2612.10246v1",
+          "kind": "related preprint",
+          "note": "fixed-family obstruction and packing at the larger field-size-four Zarankiewicz scale; the swarm notes apply its finite étale certificate lemma to a different height-thinning problem",
+          "date": "2026-12-31"
         }
       ],
       "ledger_detail": {
