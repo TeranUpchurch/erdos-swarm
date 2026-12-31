@@ -16330,7 +16330,29 @@
       ],
       "plasma_page": "https://github.com/plasma-ai/erdos/blob/14395a4a7365b2a9884b34bd8436f879cf6b9974/wiki/problems/extremal_graph_theory/E0766/_index.md",
       "plasma_claims": [],
-      "resources": []
+      "resources": [
+        {
+          "title": "Lopez: two missing edges in a complete bipartite graph",
+          "url": "https://github.com/Javilop/erdos-766-edge-links/blob/d6dd051/paper.tex",
+          "kind": "partial proof",
+          "note": "fixed-pattern upper bounds with two independent deletions; written link proof reviewed in part and Lean covers selected inequalities",
+          "date": "2026-12-31"
+        },
+        {
+          "title": "Lopez: five strict comparisons for minimum Turán numbers",
+          "url": "https://github.com/Javilop/erdos-766-five-comparisons/blob/9d89c7f/paper.tex",
+          "kind": "partial proof",
+          "note": "fixed-pattern steps at k=9, 10 and 11; the k=9 small-pattern census was independently reproduced, and Lean covers the equal-even-arm upper bound",
+          "date": "2026-12-31"
+        },
+        {
+          "title": "Martini: minimum extremal numbers",
+          "url": "https://github.com/rolottr/erdos-766-extremal-graph-min/tree/6c1d9da",
+          "kind": "partial formalization",
+          "note": "upper endpoint and conditional criteria for other steps; source read and kernel replay not repeated here",
+          "date": "2026-12-31"
+        }
+      ]
     },
     {
       "number": 767,
