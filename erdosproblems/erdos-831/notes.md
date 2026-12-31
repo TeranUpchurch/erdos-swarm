@@ -74,9 +74,62 @@ Re-verified in `scripts/verify_erdos831.py` — distinct squared distances `d(0,
 
 *(Preliminary extended runs not re-run in the script: `k = 12 → 1780 / 10152`, `k = 14 → 3251 / 18917`, `k = 16 → 5453 / 32352`, `log|D|/log m = 1.552` and rising — consistent with a true exponent `> 4/3`, possibly `2` up to logs! Also preliminary `[1, L]²` full circumradii gave `L=5 → 48`, `L=10 → 988`, `L=15 → 5831`, `L=20 → 20246` (`0.1265 n²`).)*
 
-## 5. Next weird/creative directions
+## 5. General lower-bound explorations (Part 3A, 2026-12-31)
 
-1. **Formalize or referee-check [partial.md](partial.md)** — the Rigidity Theorem is short enough (~3 pages) to check line-by-line by a human or formalize the algebraic core (`(*)`, `(F)`, `(P1)–(P3)`, `(E1)`, Case I/II eliminations) in Lean 4.
-2. **Non-algebraic curves / `C^∞` or convex position:** Can the Rigidity Theorem extend to **convex curves** using Blaschke–Bol / Elekes–Rónyai analogues, or to **conics beyond `n^{4/3}`** using the `∏(1 + (a+b)²)` / `∏ cosh(x_i + x_j)` structure?
-3. **Multi-anchor / Guth–Katz analog:** Since `R(0, p₁, p₂) = 1 / (2 d(0, \overline{p₁* p₂*}))`, varying the anchor `a ∈ P` gives `n` families of `C(n-1, 2)` lines, each family having `Ω(1)`-incidence-like structure in `(a, p, q)`. Wait: `R(a, p, q)` equals the distance from `a` to the line `ℓ`? No, the circumcenter `O_{apq}` lies on the intersection of perpendicular bisectors `b_{ap}, b_{aq}, b_{pq}` — giving a 3D incidence problem in `(O, R)` space (spheres of radius `R` centered at `O`, i.e., paraboloid lifting `z = x² + y²` where circumcircles become **plane sections**!).
-4. **Upper bound via non-translation or non-linear embeddings:** Pure translations are trapped at `Ω(n²)`. Could an algebraic variety (like a high-dimensional sphere intersection or a low-degree multiplicative-additive group action) produce a set `S ⊂ ℝ^d` with `|D(S)|` still `n² exp(c √log n)` but a strictly smaller `c < 3.9085`?
+1. **Replacing `srfahd`'s unreviewed incidence theorems with published Sharir–Zahl (2017):**
+   In `srfahd/erdos-827/thresholds.md` (commit `24fa5f07db7bd5513108485e98fcbe7063153bac`), setting `D = ⌈n^d⌉`, `W = n^{4 - 4d}`, `S = D^{1/3}`, `u₀ = n^{4d - 1}`, and substituting **Sharir–Zahl (2017)** Theorem 1.3 (`arXiv:1604.07877`, *J. Combin. Theory Ser. A* 150:1–35) for `s = 8`:
+   $$I(r, w) = O_\varepsilon\bigl(r^{4/9} w^{17/18 + \varepsilon} + r^{2/3} w^{2/3} + r + w\bigr)$$
+   into the `H^7`-label Hölder bound `H^7 (n/H)^{4/9} (WE/H^7)^{17/18} = n^{4/9} W^{17/18} H^{-1/18} E^{17/18}` (with `H = P' 2^{-u}, E = 2^{-u/2}(P'/S)^{1/6}`) yields exponents `+11/108` on `P'/S` and `-5/12` on `2^u`, so the worst case is `H = S, E = 1`. Solving `4/9 + (17/18)(4 - 4d) - d/54 = 3` gives (re-verified in `scripts/verify_erdos831.py`):
+   $$d = \frac{66}{205} \approx 0.32195, \quad W = n^{556/205}, \quad u_0 = n^{59/205}, \quad h(n) \gtrsim n^{2 - 3d} = n^{212/205} \approx n^{1.03415}$$
+   (and `∑ m_R^2 ≲ n^{1018/205}`). All auxiliary terms are strictly below `3`: `H = 1, P' = 1` gives `33089/11070 ≈ 2.98907`; `r^{2/3} w^{2/3}` gives `544/205 ≈ 2.65366`; `r` gives `337/205 ≈ 1.64390`; `w` gives `556/205 ≈ 2.71220`; horizontal overlap `W/D` gives `997/369 ≈ 2.70190`; and lower-degree components `(s, j) = (7, 0), (6, 1), (5, 2)` give `1159/410 ≈ 2.82683`, `581/205 ≈ 2.83415`, `233/82 ≈ 2.84146` using `SZ(s)` (or `601/246`, `522/205`, `3259/1230` using `srfahd`'s `I`).
+   - **Important caveat:** This eliminates the dependency on `srfahd`'s unreviewed incidence/cutting/comparison notes (`neighbors.md`, `cutting.md`, `triples.md`, `comparison.md`, `incidence.md`), **but still depends on** `nested.md` (grouping, separator count, motion chambers, failure estimate `N (6)` at `S = D^{1/3}`) and `incidences.md` §2 (factor classification `(s, j) = (7,0), (6,1), (5,2)`), which remain unreviewed. Also, the full PDF of `arXiv:1604.07877` should be checked to confirm its exact `$s$-dimensional family` hypotheses match the comparison-sextic families.
+
+2. **Generalized `J`-jet / `k`-point cascade & polynomial-graph barrier (negative findings):**
+   - A `J`-jet cascade parameter check reproduced `srfahd` at `J = 3, k = 6` (`E = 20, d = 72/229, h(n) ≥ n^{242/229}`). At `J = 4, k = 8`, the naive table printed `E = 20.255` (`1.05932`), **rejected** because it assumed `p ≥ M₃` instead of the valid 3-uniform hypergraph bound `p ≥ √M₃`.
+   - Testing degree-`d` polynomial graphs on `[1, L] × [1, L^α]` (`d = 1..6`, `w ≥ r^{4/3}`) gave worst-case `E_max = (7 - d)α + 8 + d(d+1)/2`: `d = 1 → 30`, `d = 2 → 24` (`α_min = 2.6, w = r^{4/3}`), `d = 3 → 26`, `d = 4 → 30`, `d = 5 → 33`, `d = 6 → 35` (re-verified in `scripts/verify_erdos831.py`), so `I ≲ r^{8/E} w^{(E-1)/E}` fails on general families for `E > 24`.
+
+3. **Single-anchor general-position quantity `h_GP*(m)` (heuristic / preliminary):**
+   Define `h_GP*(m) := min |{d(0, \overline{uv}) : u, v ∈ Q}|` over `m`-point sets `Q` with `{0} ∪ Q` in general position (`h(n) ≥ h_GP*(n - 1)`). Each radius `R` corresponds to a circle centered at `0` tangent to `≤ 2` incident lines per point (`arccos(R/r_u) ± arccos(R/r_v) = θ_v - θ_u (mod 2π)`).
+   - Exact log-spiral formula (`r = e^{cθ}`, re-verified in `scripts/verify_erdos831.py`): `4 R(0, p(θ₁), p(θ₂))² = 2 e^{c(θ₁ + θ₂)} (cosh(cΔ) - cos Δ) / sin² Δ` (`Δ = θ₂ - θ₁`).
+   - Across 12 general-position curves/spirals (`m = 16, 30`: parabola AP, hyperbola `2^i`, line `x = 1`, log/Archimedean/Fermat/hyperbolic spirals, phyllotaxis, `e^x`, `sin x`, `x^{1.5}`), `log|D| / log m` ranged from `1.189` (`x = 1, y = √(2^i - 1)`, `57/435` at `m = 30`) to `1.786` (`435/435`); only a non-GP circle dropped below `1` (`15/435`, `0.796`).
+   - Unconstrained simulated annealing collapsed directly onto circles (`m = 6: 6/15, min_conc = 0.0000`; `m = 8: 8/28, min_conc = 0.0000`; `m = 10: 20/45, min_conc = 0.0001`). With strict-GP penalties (2% cluster tolerance — **heuristic only, not exact collisions**), SA found `8/15` (`m = 6`) and `16/28` (`m = 8`).
+
+4. **Other rejected lower-bound leads:**
+   - Sharing one vertex (`A = C`) gives degree-4 curves `γ_{b,d} : |x - d|²(x × b)² = |x - b|²(x × d)²`, but fixing `A` restricts `r_R(x) ≤ 2`, defeating naive Cauchy–Schwarz.
+   - Convex-hull vertex tangent bound `h(n) ≥ n - 2` fails: both tangents from `v₀` can enter the same half-plane, and acute/obtuse triangles on the same hull edge can share a radius.
+   - Paraboloid lifting `p ↦ (x, y, x² + y²)` reformulates `R(p, q, r) = R` as the plane through the 3 lifted points being tangent to `Π_R : z = x² + y² - R²` (noted for future exploration).
+
+## 6. Additional upper-bound tests and exact 2D convex-body theorem (Part 3B, 2026-12-31)
+
+1. **Asymmetric, truncated, non-convex, and 2D-lens bodies (preliminary numerical checks):**
+   Testing `M(ψ)` on a discretized 1D grid (sanity check `B₂ [-4, 4]`: `2.59781` vs exact `2.59808`), every tested alternative was strictly worse than `B₂`: `cosh(x) - 1` (`2.63181`), `x² + 0.5x⁴` (`2.64348`), asymmetric quadratic `c = 4` (`2.74353`) and `c = 0.25` (`2.75151`), `exp(x) - 1` (`3.32922`), `x²/(1 + 0.2x²)` (`3.34472`), `log(1 + x²)` (`3.69977`), `ℓ_{0.5}` (`4.91873`), `x² + x` on `[0, 4]` (`5.14666`), half `ℓ_p` (`3.68355` at `p = 4` up to `11.01466` at `p = 0.5`). (Truncated `B₂ [-0.5, 0.5]` showed `3.17446 > 3.00` due to coarse discretization.) A 2D lens family `K_L = {∑ ||v_j||_L² ≤ k}` increased monotonically from `a = 0` (`2.5832`, MC) to `a = 2.0` (`2.6172`). Sparse random subsampling `S ⊂ Λ ∩ B₂^d(R)` also still minimizes at `β = 0` (`srfahd`), and typical triangles (`s = 2/3, √3`) fail to beat `s = 1` (`3√3/2`) because `n(1 - s)^{d/2} ≫ 1` at `s = 0.99`.
+
+2. **Exact planar triple-difference identity (draft proof, self-contained):**
+   **Proposition.** *For every compact convex set `K ⊂ ℝ²`, letting `D(K) = {(y - x, z - x) : x, y, z ∈ K}`,*
+   $$|D(K)| = 3 |K|\, |K - K| - 3 |K|^2.$$
+   *Consequently, `|D(K)| / |K|² = 9` for **every** centrally symmetric convex body `K ⊂ ℝ²` (`|K - K| = 4|K|`), and `9 ≤ |D(K)| / |K|² ≤ 15` for all planar convex bodies (Brunn–Minkowski and Rogers–Shephard, attained by centrally symmetric bodies and triangles).*
+
+   *Proof (convex polygons; general `K` by Hausdorff continuity).* Let `K` have edges `e_j` of length `ℓ_j` and outward unit normals `n_j`. Then `∑_j ℓ_j n_j = 0`, `∑_j ℓ_j h_K(n_j) = 2|K|`, so `∑_j ℓ_j (h_K(n_j) - ⟨x, n_j⟩) = 2|K|` for all `x ∈ K`. Also `|K - K| = 2|K| + 2V(K, -K)` with `2V(K, -K) = ∑_j ℓ_j h_{-K}(n_j)`, and `H_i := h_K(n_i) + h_{-K}(n_i)` satisfies `∑_i ℓ_i H_i = |K - K|`.
+
+   For `u ∈ K - K`, write `L_u = K ∩ (K - u)`. Then `(u, v) ∈ D(K) ⟺ v ∈ K - L_u`, so by Fubini and mixed areas:
+   $$|D(K)| = \int_{K-K} \bigl(|K| + |L_u| + 2V(K, -L_u)\bigr)\, du = |K||K - K| + |K|^2 + \int_{K-K} 2V(K, -L_u)\, du.$$
+   Write `2V(K, -L_u) = ∑_i ℓ_i h_{-L_u}(n_i)` and note `h_K(n_i) + h_{-L_u}(n_i) = max_{x ∈ L_u} (h_K(n_i) - ⟨x, n_i⟩) ∈ [0, H_i]`. Letting `K_{i,t} := K ∩ {⟨x, n_i⟩ ≤ h_K(n_i) - t}`, the layer-cake identity gives:
+   $$\int_{K-K} 2V(K, -L_u)\, du = \sum_i \ell_i \int_0^{H_i} |K - K_{i,t}|\, dt - 2|K||K - K|.$$
+   Expand `|K - K_{i,t}| = |K| + |K_{i,t}| + 2V(K_{i,t}, -K)`:
+   - `∑_i ℓ_i ∫_0^{H_i} |K| dt = |K| ∑_i ℓ_i H_i = |K||K - K|`.
+   - `∑_i ℓ_i ∫_0^{H_i} |K_{i,t}| dt = ∫_K ∑_i ℓ_i (h_K(n_i) - ⟨x, n_i⟩) dx = 2|K|^2`.
+   - For a.e. `t ∈ (0, H_i)`, `∂K_{i,t}` consists of the cutting chord `c_{i,t}` (normal `n_i`, length `w_i(t)`) and the segments `e_j ∩ K_{i,t}` (normal `n_j`, length `ℓ_{j,i}(t)`), so `2V(K_{i,t}, -K) = w_i(t) h_{-K}(n_i) + ∑_j ℓ_{j,i}(t) h_{-K}(n_j)`. Integrating and summing over `i` gives:
+     - chord term: `∑_i ℓ_i h_{-K}(n_i) ∫_0^{H_i} w_i(t) dt = |K| · 2V(K, -K)`;
+     - edge term (Fubini along `e_j`): `∑_j h_{-K}(n_j) ∫_{e_j} ∑_i ℓ_i (h_K(n_i) - ⟨x, n_i⟩) ds = 2|K| · 2V(K, -K)`.
+     Total: `6|K| V(K, -K) = 3|K|(|K - K| - 2|K|)`.
+
+   Adding all three pieces yields `∑_i ℓ_i ∫_0^{H_i} |K - K_{i,t}| dt = 4|K||K - K| - 4|K|^2`, so `∫_{K-K} 2V(K, -L_u) du = 2|K||K - K| - 4|K|^2`, and therefore `|D(K)| = 3|K||K - K| - 3|K|^2`. ∎
+
+   Re-verified deterministically via Simpson quadrature on square, triangle, trapezoid, and asymmetric quad in `scripts/verify_erdos831.py` (plus exact Steiner integral `|D(B₂²)| / π² = (4/π) ∫_0^{π/2} sin 2θ (6θ - sin 2θ + π) dθ = 9.000000000000`), and by MC on Reuleaux triangle (`10.3765` vs `10.3728`), regular pentagon (`10.4138` exact-Fubini vs `10.4164`), house pentagon (`10.7221` vs `10.7143`), and irregular 7-gon (`11.0516` vs `11.0472`). **Scope note:** This constancy is strictly 2D — MC on higher-dimensional balls gives `B₂³: 26.50 < 27` and `B₂⁴: 77.19 < 81` — so it does **not** affect the asymptotic upper bound `M₂ = 3√3/2`.
+
+## 7. Next weird/creative directions
+
+1. **Human referee check or Lean 4 formalization of [partial.md](partial.md)** (and the 6-line 2D `|D(K)|` proposition above).
+2. **Confirm `arXiv:1604.07877` (SZ 2017) full PDF hypotheses** and check whether `srfahd`'s `nested.md` and `incidences.md` §2 can be independently verified or replaced to make `h(n) ≳ n^{212/205}` rely solely on published incidence bounds.
+3. **Non-algebraic curves / conics beyond `n^{4/3}`:** Extend Rigidity Theorem 1 to convex curves, or exploit `∏(1 + (a+b)²)` / `∏ cosh(x_i + x_j)` via convexity / sum-product / Elekes–Rónyai techniques.
+4. **Upper bound via non-translation or non-linear embeddings:** Pure translations are trapped at `Ω(n²)` and `B₂^d` resists every tested asymmetric/non-convex/lens perturbation. Only genuinely non-translational constructions (or breakthroughs on Behrend-like no-3-in-line subsets of `[0, L-1]^d`) could beat `4√b ≈ 3.9085`.

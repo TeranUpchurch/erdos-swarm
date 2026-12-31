@@ -11,6 +11,10 @@ Verifies:
 5. Difference-body optimization constants M = lim (|D(K)|/|K|^2)^{1/d}
    for cube, simplex, cross-polytope, and l_p balls, plus Behrend constants.
 6. Small finite experiments on grids and hyperbola points.
+7. Sharir-Zahl (2017) exponent arithmetic, polynomial-graph E_max, and
+   log-spiral circumradius formula.
+8. Exact 2D triple-difference identity |D(K)| = 3|K||K-K| - 3|K|^2 (Steiner
+   integral for B_2^2 and deterministic Simpson polygon checks).
 
 Uses only the Python standard library.
 """
@@ -457,6 +461,152 @@ def check_small_finite_experiments() -> None:
           f"+-2^i (n=12, concyclic={concyclic}): {len(rads)}/{math.comb(12,3)} distinct")
 
 
+def check_sharir_zahl_exponents() -> None:
+    s = 8
+    er = Fraction(2 * s, 5 * s - 4)       # 4/9
+    ew = Fraction(5 * s - 6, 5 * s - 4)   # 17/18
+    assert er == Fraction(4, 9) and ew == Fraction(17, 18)
+    exp_H = 7 * (1 - ew) - er
+    assert exp_H == Fraction(-1, 18)
+    assert exp_H + ew / 6 == Fraction(11, 108)
+    assert -exp_H - ew / 2 == Fraction(-5, 12)
+
+    d = (er + 4 * ew - 3) / (4 * ew - exp_H / 3)
+    W = 4 - 4 * d
+    u0 = 3 - W
+    h_exp = 2 - 3 * d
+    assert d == Fraction(66, 205) and W == Fraction(556, 205) and u0 == Fraction(59, 205)
+    assert h_exp == Fraction(212, 205) and 6 - h_exp == Fraction(1018, 205)
+    assert er + ew * (W - d / 18) == Fraction(33089, 11070) < 3
+    assert er + ew * W + exp_H * (d / 3) == 3
+    assert Fraction(2, 3) + Fraction(2, 3) * W + Fraction(5, 3) * (d / 3) == Fraction(544, 205) < 3
+    assert 1 + 2 * d == Fraction(337, 205) < 3
+    assert er + ew * (W - d) == Fraction(997, 369) < 3
+
+    for (ss, jj), expected_sz, expected_I in [
+        ((7, 0), Fraction(1159, 410), Fraction(601, 246)),
+        ((6, 1), Fraction(581, 205), Fraction(522, 205)),
+        ((5, 2), Fraction(233, 82), Fraction(3259, 1230)),
+    ]:
+        e_sz = ss - (Fraction(5 * ss - 4, 2) - 1 - jj) * u0
+        e_I = ss - (Fraction(17 * ss - 18, 6) - 1 - jj) * u0
+        e_sg = 2 - (3 - 1 - jj) * u0
+        assert e_sz == expected_sz and e_sz < 3 and e_I == expected_I and e_I < 3 and e_sg <= 2
+
+    # Polynomial-graph E_max = (7-d)*alpha + 8 + d*(d+1)/2 for w >= r^{4/3}
+    # Require w = r^{alpha*(d+1)/2} >= r^{4/3} and w >= r^{...}: alpha_min = max(8/(3*(d+1)), ...)
+    # Check recorded values at d=1..6 from 2D curve-family barrier check
+    for deg, alpha_min, e_expected in [(1, 3.5, 30.0), (2, 2.6, 24.0), (3, 3.0, 26.0), (4, 4.0, 30.0), (5, 5.0, 33.0), (6, 6.0, 35.0)]:
+        e_max = (7 - deg) * alpha_min + 8 + deg * (deg + 1) / 2
+        assert abs(e_max - e_expected) < 1e-12
+    print(f"[PASS] Sharir-Zahl (2017) exponents (d={d}, h>={h_exp}={float(h_exp):.5f}) & polynomial-graph E_max")
+
+
+def check_log_spiral_and_planar_D() -> None:
+    # Log spiral r = exp(c * theta): 4 R(0, p1, p2)^2 = 2 exp(c(t1+t2)) (cosh(c d) - cos d) / sin^2 d
+    c = 0.23
+    t1, t2 = 0.4, 1.7
+    p1 = (math.exp(c * t1) * math.cos(t1), math.exp(c * t1) * math.sin(t1))
+    p2 = (math.exp(c * t2) * math.cos(t2), math.exp(c * t2) * math.sin(t2))
+    delta = t2 - t1
+    pred = 2.0 * math.exp(c * (t1 + t2)) * (math.cosh(c * delta) - math.cos(delta)) / (math.sin(delta) ** 2)
+    assert abs(4.0 * circumradius_sq((0.0, 0.0), p1, p2) - pred) < 1e-10
+
+    # Exact Steiner integral for |D(B_2^2)| / |B_2^2|^2:
+    # (4/pi) * int_0^{pi/2} sin(2t) * (6t - sin(2t) + pi) dt == 9
+    N = 1000
+    dt = (math.pi / 2.0) / N
+    tot = 0.0
+    for i in range(N + 1):
+        t = i * dt
+        w = 1.0 if (i == 0 or i == N) else (4.0 if i % 2 == 1 else 2.0)
+        tot += w * math.sin(2.0 * t) * (6.0 * t - math.sin(2.0 * t) + math.pi)
+    b22_ratio = (4.0 / math.pi) * (tot * dt / 3.0)
+    assert abs(b22_ratio - 9.0) < 1e-10
+
+    # Deterministic Simpson check of the polygon identity |D(K)| = 3|K||K-K| - 3|K|^2
+    def poly_area(verts) -> float:
+        n = len(verts)
+        return 0.5 * abs(sum(verts[i][0] * verts[(i + 1) % n][1] - verts[(i + 1) % n][0] * verts[i][1] for i in range(n)))
+
+    def mink_diff_area(v1, v2) -> float:
+        edges = []
+        for verts, sgn in ((v1, 1.0), (v2, -1.0)):
+            n = len(verts)
+            for i in range(n):
+                dx = sgn * (verts[(i + 1) % n][0] - verts[i][0])
+                dy = sgn * (verts[(i + 1) % n][1] - verts[i][1])
+                if dx * dx + dy * dy > 1e-24:
+                    edges.append((math.atan2(dy, dx), dx, dy))
+        edges.sort(key=lambda e: e[0])
+        x = y = 0.0
+        pts = []
+        for _, dx, dy in edges:
+            x += dx
+            y += dy
+            pts.append((x, y))
+        return poly_area(pts)
+
+    def clip_halfplane(verts, nx: float, ny: float, b: float):
+        out = []
+        n = len(verts)
+        for i in range(n):
+            p1, p2 = verts[i], verts[(i + 1) % n]
+            d1 = nx * p1[0] + ny * p1[1] - b
+            d2 = nx * p2[0] + ny * p2[1] - b
+            in1, in2 = d1 <= 1e-12, d2 <= 1e-12
+            if in1 and in2:
+                out.append(p2)
+            elif in1 and not in2:
+                t = d1 / (d1 - d2)
+                out.append((p1[0] + t * (p2[0] - p1[0]), p1[1] + t * (p2[1] - p1[1])))
+            elif not in1 and in2:
+                t = d1 / (d1 - d2)
+                out.append((p1[0] + t * (p2[0] - p1[0]), p1[1] + t * (p2[1] - p1[1])))
+                out.append(p2)
+        return out
+
+    for name, verts in [
+        ("Square", [(0, 0), (1, 0), (1, 1), (0, 1)]),
+        ("Triangle", [(0, 0), (1, 0), (0, 1)]),
+        ("Trapezoid", [(0, 0), (4, 0), (2.5, 1), (0.5, 1)]),
+        ("AsymQuad", [(0, 0), (2, 0), (1.7, 0.3), (0.2, 1.5)]),
+    ]:
+        AK = poly_area(verts)
+        AKK = mink_diff_area(verts, verts)
+        S_K = S_Kt = S_2V = 0.0
+        n = len(verts)
+        for i in range(n):
+            p1, p2 = verts[i], verts[(i + 1) % n]
+            ell = math.hypot(p2[0] - p1[0], p2[1] - p1[1])
+            nx, ny = (p2[1] - p1[1]) / ell, -(p2[0] - p1[0]) / ell
+            hmax = nx * p1[0] + ny * p1[1]
+            H = hmax - min(nx * v[0] + ny * v[1] for v in verts)
+            M = 120
+            dh = H / M
+            a_kt = a_2v = 0.0
+            for m in range(M + 1):
+                w = 1.0 if (m == 0 or m == M) else (4.0 if m % 2 == 1 else 2.0)
+                Kt = clip_halfplane(verts, nx, ny, hmax - m * dh)
+                if len(Kt) >= 3:
+                    AKt = poly_area(Kt)
+                    Am = mink_diff_area(verts, Kt)
+                else:
+                    AKt = 0.0
+                    Am = AK
+                a_kt += w * AKt
+                a_2v += w * (Am - AK - AKt)
+            S_K += ell * H * AK
+            S_Kt += ell * a_kt * dh / 3.0
+            S_2V += ell * a_2v * dh / 3.0
+        assert abs(S_K - AK * AKK) < 1e-10, name
+        assert abs(S_Kt - 2.0 * AK * AK) < 1e-3, (name, S_Kt, 2.0 * AK * AK)
+        assert abs(S_2V - 3.0 * AK * (AKK - 2.0 * AK)) < 1e-3, (name, S_2V)
+        DK = AK * AKK + AK * AK + (S_K + S_Kt + S_2V - 2.0 * AK * AKK)
+        assert abs(DK - (3.0 * AK * AKK - 3.0 * AK * AK)) < 1e-3, (name, DK)
+    print(f"[PASS] Log-spiral formula & exact 2D |D(K)| = 3|K||K-K| - 3|K|^2 (B_2^2={b22_ratio:.12f})")
+
+
 def main() -> None:
     check_inversion_and_isotropic()
     check_rigidity_identities()
@@ -465,6 +615,8 @@ def main() -> None:
     check_conic_formulas()
     check_constants_and_bounds()
     check_small_finite_experiments()
+    check_sharir_zahl_exponents()
+    check_log_spiral_and_planar_D()
     print("\nALL CHECKS PASSED.")
 
 
