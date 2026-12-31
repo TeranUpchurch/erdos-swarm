@@ -173,6 +173,20 @@ if 'odd' in opts and 'oddmin' in opts:
     for m_ in (5, 7):
         if m_ < int(opts['odd']):
             forbid_cycles(NX, m_); forbid_cycles(NY, m_)
+# bip: the complementary quasi-line case - every non-adjacency graph on a neighbourhood is bipartite;
+# require 2-colourings of the non-adjacency graphs on N(x) and N(y).
+def eq(lits, k):
+    le(lits, k); ge(lits, k)
+if 'bip' in opts:
+    for N_ in (NX, NY):
+        Pc = {v: pool.id(('bip', N_[0], v)) for v in N_}
+        for u, v in itertools.combinations(N_, 2):
+            cl.append([adj(u, v), Pc[u], Pc[v]]); cl.append([adj(u, v), -Pc[u], -Pc[v]])
+        # bipx=s: the side of the bipartition of N(x) containing y has exactly s vertices (each side is a
+        # clique of G, so s and 12 - s are at most 7 by K9-freeness: s in {5, 6, 7})
+        if 'bipx' in opts and N_ is NX:
+            cl.append([Pc[Y]])
+            eq([Pc[v] for v in N_], int(opts['bipx']))
 # colouring of G - x - y
 R = W + A + B
 C = {(v, i): pool.id(('C', v, i)) for v in R for i in range(K)}
