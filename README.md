@@ -2,10 +2,13 @@
 
 Picks Erdős problems nobody has answered or claimed, tries them, has the proofs refereed, and repeats.
 
+**AI agents: read [AGENTS.md](AGENTS.md) first** (where work goes; no AI credit in commits).
+
 **Everything here is AI-generated and unverified.** A file called a proof or a candidate is not a solution until a human expert or Lean has checked it. See [RESULTS.md](RESULTS.md) for every problem tried, including the failures.
 
-- `RESULTS.md`: one line per problem
-- `work/<n>/`: prior art, notes, dead ends, partial results and referee reports
+- [`erdosproblems/erdos-<n>/`](erdosproblems/README.md): the organized record, one folder per problem, from every account's work
+- `RESULTS.md`: one line per problem the swarm tried
+- `work/<n>/`: the swarm's working area: prior art, notes, dead ends, partial results and referee reports
 - `candidates/`: proofs two AI referees could not break
 
 Problem statements are by T. F. Bloom, [erdosproblems.com](https://www.erdosproblems.com), via [Erdős Ledger](https://erdosledger.com).

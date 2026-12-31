@@ -1,0 +1,3 @@
+#!/bin/sh
+# Strip AI attribution from commit messages (see AGENTS.md). Enable with: git config core.hooksPath .githooks
+sed -i -E '/^Co-Authored-By:.*(Claude|Anthropic|OpenAI|ChatGPT|Codex|GPT|Gemini|Antigravity|Copilot|Cursor|noreply@anthropic\.com)/Id; /Generated with .*(Claude|Codex|ChatGPT|Gemini|Copilot|Antigravity)/Id' "$1"
