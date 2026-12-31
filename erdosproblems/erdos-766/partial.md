@@ -2749,3 +2749,99 @@ For \(U_0\), the direction count gives \(\Omega_\epsilon(q^4)\) rich lines, each
 Every plane contains \(O(q)\) labels of \(U_0\): lines in the plane through any one of its labels have at most two other labels each. Fix a lifted edge and its roles in a proposed witness. If its two bases are in the two line triples, there are \(O(q^3)\) choices of perpendicular directions, the lines are determined, and the two extra labels have \(O(q^2)\) choices altogether. If one of its bases is an extra label, the line through the other base is specified by its direction. The perpendicular direction for the remaining line has \(O(q)\) choices and the line must lie in the plane through the fixed extra label with normal given by the first direction. There are \(O(q)\) parallel lines in that plane, and the other extra label has \(O(q)\) choices. In either case the given height fixes the height parameter once the base pattern is chosen. An edge between the two extras is never required. Thus each deleted edge hits only \(O(q^5)\) witnesses. Deleting \(o(q^5)\) edges cannot hit the \(\Omega_\epsilon(q^{10})\) witnesses, proving the asserted positive deletion fraction.
 
 For the full lift, the earlier \(q^2+O(q^{3/2})\) bound itself extends to even characteristic. In the four-collinear case choose the four column bases disjoint from the row bases by pigeonhole. In the perpendicular-direction case set the rich-line threshold to \(q+4\). Choose the first line and extra label as before. In selecting the second rich line exclude those meeting the four row labels and those whose plane contains no extra label outside those four and that line. These exclusions remove at most four lines and one further line per parallel plane. This ensures disjoint bases, without affecting the \(O(q^{3/2})\) bound. \(\square\)
+
+
+## Counting mixed triples improves the bound under pair-codegree concentration
+
+Suppose \(G\) is \(F=K_{4,4}-M_2\)-free, with average degree \((x+o(1))n^{2/3}\), and its pair codegrees satisfy the average concentration hypothesis (1) above. Then the edge coefficient is less than \(0.514297\) in the limit. This replaces \(0.517010212\) under the same extra hypothesis. It supplies no unconditional comparison at \(k=8\).
+
+Write \(q=n^{1/3}\), \(y=x^3-1\), and assume \(y>0\). Use the trimming in *Concentration in average suffices*. We continue to write \(n\) for the remaining order. The trimmed degrees are \(\Theta(q^2)\), the degree variance is \(o(nq^4)\), the pair-codegree squared error is \(o(n^2q^2)\), and all triple codegrees are \(O(q)\).
+
+**Rich triples and their third moment.** Fix \(\delta>0\). Call \(A\) rich if \(s_A=|N(A)|\ge\delta q\) and set \(M_3=\sum_{A\text{ rich}}s_A^3\). For any pair \(P\), the sets \(N(A)\) for triples \(A\supset P\) of codegree at least five intersect in at most one vertex. Otherwise take two points of intersection and one additional point from each neighborhood to complete \(F\) with the four vertices of the union of the triples. The additional points can avoid the row vertices and each other because the neighborhoods have at least five points. Summing \(\binom{s_A}{2}\) through the three pairs of \(A\) shows that
+\(\sum_{A:s_A\ge5}s_A^2=O(q^8)\) using the fourth moment bound of Theorem M.
+
+The identity
+\[
+ \sum_A s_A(s_A-2)
+ =\sum_{u\ne v}\binom{c(\{u,v\})}{3}-\sum_v\binom{d(v)}{3}
+ \ \ge\ \left(\frac{x^6-x^3}{6}-o(1)\right)q^9
+\]
+uses degree concentration with the degree cap in the last term, and convexity in the first. The contribution of \(s_A\ge5\) to the left is \(O(q^8)\). A triple of codegree four can form a \(K_{3,3}\) only with an opposite triple of codegree at most four, because every triple inside a common neighborhood of size at least five has exactly the three original vertices as common neighbors. These low-codegree copies number \(O(q^8)\) by Theorem Q. For \(s_A=3\), the triple \(A\) determines a unique \(K_{3,3}\). The number of those whose other side has codegree below \(\delta q\) is \(O(\delta q^9+q^8)\) by the same theorem. Those with a rich other side number exactly \(\sum_{A\text{ rich}}\binom{s_A}{3}\). Dropping negative terms gives
+\[
+ M_3/q^9\ \ge\ x^3 y/3-O(\delta)-o(1). \tag{MT.1}
+\]
+
+**Choosing the representative rich triples.** For fixed \(\delta\), discard \(o(n^2)\) rich triples so that all their root pairs have codegree \((x^2+o(1))q\), with uniform error for the retained triples. Indeed the number of rich triples touching a bad pair \(P\) is \(O_\delta(c(P)^2/q^2)\) by the disjoint pair packing just proved. The squared codegree error implies that the sum of these bounds on bad pairs is \(o(n^2)\), with the relative tolerance tending to zero sufficiently slowly. Each pair is in only \(O_\delta(1)\) retained triples. As in the representative-triple argument following (1), we can discard another \(o(n^2)\) triples so that the requisite degree errors and pair-codegree deficits on \(S=N(A)\) and the three remaining pair neighborhoods \(T_i\) are \(o(q^3)\), uniformly for retained triples. In detail a vertex belongs to \(O_\delta(d(v)^2)\) such neighborhoods in total, and a pair in the \(S,S\) or \(S,T_i\) sums belongs to \(O_\delta(c(P)^2)\) of them. For the latter count only codegree deficits are relevant, so the multiplicity is \(O_\delta(q^2)\). Averaging gives the claimed exceptional set.
+
+The deterministic packing inequality in *The three pair neighborhoods counted separately* gives, for each such \(A\) and \(\mu_A=xs_A/q\),
+\[
+ 4y(1+y)\le (1+y-\mu_A)^2+o(1).
+\]
+Here \(\mathbb E[XY]\ge3\mu_A(1+y-\mu_A)-o(1)\) and \(\Pr(X=1)\le\mu_A-\mu_A^2+o(1)\) are enough for its left side, and \(\mu_A\ge x\delta\). Thus uniformly
+\[
+ s_A/(x^2q)\ \le\ R(y)+o(1),\qquad
+ R(y)=1-2\sqrt{y/(1+y)}. \tag{MT.2}
+\]
+Deleting the exceptional triples from the sum in (MT.1) changes it by \(o(q^9)\), since their codegrees are \(O(q)\).
+
+**Counting triples of codegree two.** Fix a pair \(P=\{a,b\}\) that belongs to a retained rich triple, and put \(U=N(P)\) with \(c=|U|\). The retained rich triples \(P\cup\{z_i\}\) have neighborhoods \(S_i\subset U\), of sizes \(s_i\), with pairwise intersections of size at most one. There are \(O_\delta(1)\) of them. Delete the intersection labels and the labels \(z_i\) from the count on \(U\), costing \(O_\delta(q^2)\) possible triples. This makes the \(S_i\) disjoint for the purpose of counting.
+
+Consider triples in \(U\) meeting at least one selected \(S_i\) but not contained in any of them. We claim that, after subtracting triples contained in omitted rich neighborhoods at \(P\), all but \(O(\delta q^3)+O_\delta(q^2)\) have exactly the two common neighbors \(a,b\). Here the \(O(\delta q^3)\) constant is independent of \(\delta\).
+
+First, \(\sum_{w\in U}d_{G[U]}(w)^2=O(c^2)\). Two vertices of \(U\) of degree at least five inside \(U\) cannot share two neighbors there. Otherwise they and \(a,b\) are four rows, and the shared neighbors together with one additional distinct neighbor of each of the two vertices are four columns giving \(F\). Count the pairs of neighbors of high-degree vertices in \(U\); the other vertices contribute \(O(c)\). For an additional witness \(w\in U\setminus(P\cup\{z_i\})\) of a triple meeting \(S_i\), \(w\) has at most two neighbors in \(S_i\). Thus the triples with such a witness number \(O(c^2)\) per selected \(S_i\). The root \(z_i\) itself never sees any point of \(U\setminus S_i\).
+
+If an additional witness \(w\) outside \(U\) and outside \(P\cup\{z_i\}\) sees two points of \(S_i\), it cannot see any point of \(U\setminus(S_i\cup\{z_i\})\); this is the earlier \(X=2,Y=0\) exclusion. Now fix \(p\in S_i\) and look at additional outside witnesses seeing \(p\) and two vertices of \(U\setminus S_i\). Such a witness is either another rich root at \(P\) or has fewer than \(\delta q\) neighbors in \(U\). The rich witnesses were excluded by omitting triples inside a rich neighborhood. Among the small witnesses, their sets of at least two neighbors in \(U\setminus S_i\) are disjoint except for repeats of the same two-set. If two such sets share a point and admit distinct additional points, these three points and \(p\) are columns, and the witnesses together with \(a,b\) are rows of \(F\). There are no row-column coincidences because the two witnesses are outside \(U\). Consequently the number of distinct pairs in these sets is \(O(\delta q\,c+c)\) per \(p\). Summing over the disjoint \(S_i\) proves the claim.
+
+The number of triples contained in omitted rich neighborhoods summed over \(P\) is \(o(q^9)\), since there are only \(o(n^2)\) omitted rich triples, each participates at three pairs and has \(O(q^3)\) triples in its neighborhood. Every resulting triple of codegree exactly two identifies its unique pair \(P\), so can now be counted without duplication between different \(P\).
+
+For numbers \(a_i=s_i/c\) up to the \(O_\delta(1)\) deletions, write \(t=\sum_i a_i\le1\). At \(P\) the count before the errors is
+\[
+ \frac{c^3}{6}\left(1-(1-t)^3-\sum_i a_i^3\right)+O_\delta(q^2).
+\]
+For \(0<r\le1\), put \(W(r)=k r^3+(1-kr)^3\) with \(k=\lfloor1/r\rfloor\). If all \(a_i\le r\), then
+\[
+ \sum_i a_i^3\le W(r)(1-(1-t)^3).
+\]
+Indeed for a fixed \(t\) the largest cube sum fills entries of size \(r\) first. On \(kr\le t\le(k+1)r\), its ratio to \(1-(1-t)^3\) has maximum at an endpoint. To check this, put \(h=t-kr\), \(v=1-t\), \(L=1-v^3\), \(Z=k r^3+h^3\). The sign of its derivative is the sign of \(h^2 L-v^2Z\), whose derivative is \(2hL+2vZ\ge0\). The ratios at positive endpoints \(kr\) increase with \(k\). If \(t=kr\) is the last such endpoint before 1, then \(Z/(1-v^3)\le Z+v^3\), since \(Z+v^3\le1\). This proves the stated bound, including the interval starting at zero by continuity. The function \(W\) is nondecreasing because it is the maximum cube sum with sum one and cap \(r\).
+
+Choose any \(r>R(y)\) and use (MT.2). Summing over \(P\) bounds the number \(N_2\) of triples with codegree exactly two from below by
+\[
+ N_2\ \ge\ \tfrac12(W(r)^{-1}-1)M_3-O(\delta q^9)-o_\delta(q^9).
+\]
+The factor \(1/2\) results from \(1/6\) times three pairs per retained rich triple. Also the number \(N_3\) of triples of codegree exactly three is at least \(M_3/6-o_\delta(q^9)\), since each triple contained in \(S_A\) has exactly the roots \(A\) as common neighbors and therefore identifies \(A\). Counting incidences with all common neighbors gives
+\[
+ (x^3/6+o(1))q^9\ge 2N_2+3N_3
+ \ge (W(r)^{-1}-1/2)M_3-O(\delta q^9)-o_\delta(q^9).
+\]
+Send \(n\to\infty\), then \(\delta\to0\) in (MT.1), then \(r\downarrow R(y)\). This yields
+\[
+ \frac{2y}{1+y}\le W\bigl(1-2\sqrt{y/(1+y)}\bigr).
+\]
+The left side strictly increases in \(y\), while the right side is nonincreasing. The [rational arithmetic check](scripts/check_mixed_triple_coefficient.py) rules out \(y\ge0.088257\), giving the stated coefficient. \(\square\)
+
+
+## Minimum degree controls both degree and pair-codegree scales
+
+Let \(F=K_{4,4}-M_2\). If an \(F\)-free graph on \(n\) vertices has minimum degree at least \(c n^{2/3}\), for a fixed \(c>0\), then its maximum degree is \(O_c(n^{2/3})\) and its maximum pair codegree is \(O_c(n^{1/3})\). Thus in an asymptotic upper-bound proof one can obtain both caps from minimum-degree pruning, without separately discarding high-degree vertices or large-codegree pairs. This does not make the codegrees concentrate about a single value.
+
+**Maximum degree.** Fix a vertex \(v\) and write \(B=N(v)\), \(b=|B|\), and \(d_B(x)=|N(x)\cap B|\) for \(x\ne v\). Write \(L=\sum_{x\ne v}d_B(x)\). Each four vertices of \(B\) have at most two common neighbors other than \(v\), since otherwise they form a \(K_{4,4}\) with \(v\). Hence
+\[
+ \sum_{x\ne v}\binom{d_B(x)}4\le2\binom b4,\qquad
+ \sum_{x\ne v}d_B(x)^2=O(b^2\sqrt n+n).
+\]
+The second estimate follows by bounding the fourth powers by a constant times \(1+\binom{d_B(x)}4\) and applying Cauchy–Schwarz.
+
+Fix \(x\ne v\) and put \(S=N(x)\cap B\). Two distinct vertices \(u,w\notin\{v,x\}\) each seeing at least five vertices of \(S\) cannot share two neighbors in \(S\). Otherwise \(v,x,u,w\) are the rows of \(F\) and the two shared neighbors together with one extra neighbor of \(u\) and a distinct extra neighbor of \(w\) are columns. The threshold five allows us to avoid \(u,w\) as column vertices even when they lie in \(S\). Counting pairs in \(S\) through the high-degree vertices, and bounding the contribution from the vertices with at most four neighbors there, gives
+\[
+ \sum_{u\notin\{v,x\}} |N(x)\cap N(u)\cap B|^2
+ =O(d_B(x)^2+n).
+\]
+Summing over \(x\), the upper bound is \(O(b^2\sqrt n+n^2)\). On the other hand, the sum of these ordered codegrees without the square is at least \(L^2/b-L\), by counting through vertices of \(B\) using their degrees away from \(v\). If \(L\le 2b\), the desired degree bound follows at once from \(L\ge b(c n^{2/3}-1)\) for sufficiently large \(n\). Otherwise Cauchy–Schwarz bounds the squared sum below by \(L^4/(4b^2 n^2)\). Consequently
+\[
+ L=O(n\sqrt b+n^{5/8}b).
+\]
+Since \(L\ge b(cn^{2/3}-1)\) and \(5/8<2/3\), this gives \(b=O_c(n^{2/3})\).
+
+**Maximum pair codegree.** Fix a pair \(\{a,b\}\) and put \(S=N(a)\cap N(b)\), with \(s=|S|\). The same four-row argument with \(a,b\) in place of \(v,x\) shows that each pair in \(S\) can belong to the \(S\)-neighborhood of at most one vertex outside \(a,b\) with at least five neighbors in \(S\). Hence the sum of squared \(S\)-degrees outside \(a,b\) is \(O(s^2+n)\). Adding the two roots and using Cauchy–Schwarz bounds the sum of the degrees of vertices in \(S\) by \(O(s\sqrt n+n)\). It is at least \(s c n^{2/3}\), so \(s=O_c(n^{1/3})\).
+
+For use in coefficient bounds, when \(\operatorname{ex}(n,F)\) exceeds \(a n^{5/3}\) by a positive proportion along some sequence, pass to an induced subgraph maximizing \(e(H)-a|V(H)|^{5/3}\). Its order tends to infinity and deleting any one vertex cannot increase the objective. Hence its minimum degree is at least \(a (N^{5/3}-(N-1)^{5/3})\), of order \(N^{2/3}\). Both caps then apply. \(\square\)
