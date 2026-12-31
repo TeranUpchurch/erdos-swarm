@@ -3559,3 +3559,42 @@ There is also a strict exchange on three independent vertices. Suppose \(X=\{x,y
 Let \(G\) be any bipartite \(J\)-free graph. On each part independently add a graph of maximum degree two and without a four-cycle. The resulting graph is still \(J\)-free. To see this, examine the numbers in each side of a putative \(J\) from either one of the original parts. If that part has vertices on both sides of \(J\), its internal required edges form a complete bipartite graph with at most one missing entry. The positive sizes cannot include a four, by the degree cap. They cannot include two and three, or both be at least three, since those possibilities contain a four-cycle even after one deletion. If one original part occurs on both sides then so does the other, since a full side of four from one part would already violate the degree cap. Of the remaining possibilities only sizes \((2,2)\) for both parts or \((1,3)\) and \((3,1)\) can sum to four on both sides. Each part would need a missing entry in either scenario. This contradicts the single available missing edge. Therefore the copy uses only the original crossing edges, which was excluded.
 
 Taking a cycle on each part of size at least five, and a path on each smaller nonempty part, adds at least \(n-2\) edges. Thus an extremizer for either deletion type that can be made bipartite by deleting fewer than \(n-2\) edges would give a strict comparison at its order. This hypothesis is additional to forbidden-pattern avoidance and is not established for unrestricted extremizers.
+
+### Comparison with more old labels removed
+
+Keep the old and cross edges given by \(B=1\), and allow arbitrary edges within the nonisotropic set \(D\). At order \(q^3\) there is an absolute constant \(c>0\) for which the antipodal \(J\)-free construction is denser than every such \(F\)-free host in either of the following ranges, over the same odd fields with \(-3\) square and sufficiently large \(q\).
+
+1. The deletion size \(r=|R|\) satisfies \(r\le (3/2)q^2\) or \(4q^{5/2}\le r\le c q^3\).
+2. The deletion size is any \(r\le c q^3\) and \(D\) lies in one affine hyperplane, or is covered by two affine hyperplanes parallel to tangent planes of the cone.
+
+We use a local version of the preceding two certificates. Call \(d\in D\) bad if \(|N_0(d)\cap R|\ge \epsilon q^2\) for a sufficiently small absolute \(\epsilon>0\), and let \(b\) count bad labels. Any extra edge between two labels which are not bad is a reciprocal-norm pair. For \(B(d,e)\ne1\), the robust domino proof uses only old vertices in \(N_0(d)\cup N_0(e)\), so apply it to the deletion set restricted to that union. For \(B(d,e)=1\), the same restriction applies: the secant endpoints through \(d\) lie in \(N_0(e)\), and the old points on their dual conics lie in \(N_0(d)\), with the reverse roles for the other family.
+
+Write \(t=|D|=D_0+r\). The edges on \(D\) are thus bounded by
+\[
+ e(D)\le \tfrac12t+O(b t^{3/4}+t).
+\tag{C.1}
+\]
+For the edges meeting bad labels, count them in the bipartite graph from the \(t\) labels to the \(b\) bad labels. A \(K_{4,4}\) there would use distinct labels even across the two parts, since no vertex is adjacent to itself. It would give \(F\). Counting four-subsets of the bad neighborhood of each label gives \(\sum_{v\in D}\binom{d_{\rm bad}(v)}4\le3\binom b4\), which proves the error bound in (C.1). The other edges form a matching.
+
+The ambient pairing-one matrix on the \(q^4-1\) nonzero vectors, including its possible diagonal entries, has row sum \(q^3\) and off-constant spectral norm at most \(q^{3/2}\). Its square has diagonal \(q^3\), entries zero between distinct proportional labels, and entries \(q^2\) between independent labels. Equivalently the square is \(q^2{\bf1}{\bf1}^{\mathsf T}+q^3I-q^2C\), where \(C\) is the positive semidefinite matrix of belonging to the same scalar fibre. Put \(p=q^3/(q^4-1)\). If \(r\le c q^3\), the mean \(pr\) of the lost-neighbor count is below \(\epsilon q^2/2\) by choosing \(c\) sufficiently small. Its total squared deviation is at most \(q^3 r\). Hence \(b=O(r/q)\). Also
+\[
+ e(R,D)\ge prt-q^{3/2}\sqrt{rt}.
+\tag{C.2}
+\]
+
+The exact edge difference from the undecorated tangent count is \(-qr+e(R)-e(R,D)+e(D)\). For \(r\le(3/2)q^2\) we have \(e(R,D)\ge\epsilon bq^2\), absorbing \(O(b t^{3/4})\) in (C.1), since \(t=O(q^2)\). The cone spectral inequality gives \(e(R)\le q^2r^2/(2|U_0|)+qr/2\). Maximizing the resulting quadratic over \(0\le r/q^2\le3/2\) bounds the edge excess by \((3/8+o(1))q^3\), below the antipodal gain \(|U_0|/2\). If \(r\ge4q^{5/2}\), (C.2) gives \(e(R,D)\ge(3/4-o(1))r^2/q\), using \(t=(1+o(1))r\). Also \(e(R)\le(1/2+o(1))r^2/q\), and (C.1) with \(b=O(r/q)\) gives \(e(D)=o(r^2/q)\). This proves the first range.
+
+For the second range, let \(H=h+W\) be one of the affine hyperplanes. Each old label \(x\notin W^\perp\) prescribes an affine plane in \(H\) by \(B(x,-)=1\). There are at most \(q-1\) exceptional old labels in \(W^\perp\). Their conditions on \(H\) hold either everywhere or nowhere. Every affine plane occurs at most twice among the other old labels. Indeed proportional restrictions to \(W\) mean the projective directions of the old labels lie on one projective line through the point of \(W^\perp\), and a projective line meets the elliptic quadric in at most two points. For each resulting old direction, different nonzero scalars give different affine planes in \(H\). If \(W\) is a linear tangent plane, its orthogonal point already lies on the elliptic quadric, so the multiplicity off \(W^\perp\) is at most one.
+
+The affine point-plane incidence matrix in \(H\) has off-constant singular value \(q\). For its point Gram matrix, each point lies on \(q^2+q+1\) planes and two distinct points lie on \(q+1\) planes. Centering plane rows by their point mean \(1/q\) therefore gives operator norm \(q\). The multiplicity result bounds the squared norm of the weighted plane deletions by \(2r\), or \(r\) in the tangent case. The lost-neighbor counts on \(H\) have mean at most \(r/q+q\), including the uniform contribution of the exceptional labels, and their sum of squared deviations from this mean is \(O(q^2r)\). Thus \(b=O(r/q^2)\) when \(D\) is contained in \(H\), or when it is partitioned between the two stated tangent-parallel hyperplanes.
+
+In one general hyperplane the deviation in incidence with \(D\) is at most \(\sqrt2 q\sqrt{rt}\). In two tangent-parallel hyperplanes the separate bounds sum to at most the same quantity, by Cauchy-Schwarz on the two sizes of the partition of \(D\). Ignoring exceptional rows costs at most \(O(t)\) in the mean term. In either case,
+\[
+ e(R,D)\ge rt/q-\sqrt2 q\sqrt{rt}-O(t).
+\tag{C.3}
+\]
+If \(r/q^2\to\infty\), the error in (C.3) and the bound (C.1) using \(b=O(r/q^2)\) are both \(o(r^2/q)\). The edge difference is then negative by comparison with the cone bound on \(e(R)\). Otherwise, along any subsequence with \(r/q^2\to\theta<\infty\), (C.1) gives \(e(D)=O(q^2)\). The upper limiting edge difference divided by \(q^3\) is at most
+\[
+ -\theta^2/2-3\theta/2+\sqrt{2\theta(\theta+1)}<9/20.
+\]
+For the strict inequality, compare the square root with \(\theta^2/2+3\theta/2+9/20\) and square. The difference is \(\theta^4/4+3\theta^3/2+7\theta^2/10-13\theta/20+81/400\), positive since the remaining quadratic has negative discriminant. The antipodal gain divided by \(q^3\) tends to \(1/2\), proving the second range. These comparisons leave arbitrary \(D\) and intermediate deletion sizes unresolved, and do not provide a reduction from general graphs to the pairing model.
