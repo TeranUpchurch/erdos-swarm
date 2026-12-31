@@ -32,6 +32,10 @@
 
 **Mixed case ready (222b36a).** `mixed,tmin10,lexI`: every degree is 9 or 10 with at least one 9, vertex 0 has degree 10 and the fewest triangles among the degree-10 vertices, and z_v ↔ deg(v) = 9 is exact. The same 1620-cube list is valid here: a degree-10 vertex has out = in = 5; Hall's condition only uses independence; e(P, I) ≤ 45 − |B| together with Lemma 2 still gives |B| ≤ 17; and reversing every arc preserves the case. Smoke test: 1f7bde UNSAT in 4 s. The full mixed cube run starts once the regular run frees capacity.
 
+**Certification pipeline works (run `52945288146`).** `.github/workflows/erdos112-cert.yml` dumps a cube's full CNF, solves it with CaDiCaL (upstream build) writing an LRAT proof, and checks the proof with `lrat-check` (drat-trim repo). Test: 1f7bde (cnf sha256 prefix 3ff9650eb24ed452) and 1f1f5ad (bd22890d1e4fe457), both **VERIFIED**.
+
+**Cloud cube run switched to 4 processes per runner (run `52964886918`, `erdos112-cubes.yml`).** It covers cube indices 40–1183 at 8 cubes per job (143 jobs). The 1-process run `52940569565` was cancelled once this was found. Laptop solve time roughly doubles per unit drop in |B| (mean 7 s at |B| = 17, about 100–200 s at 16–15, 600–1200 s at 14–13).
+
 **Plan:**
 1. Finish the symmetry sweep: any graph with a nontrivial automorphism has one of prime order, so lowering the fixed-point counts eventually covers every symmetric graph.
 2. The 10-regular case: fix v with N⁺(v) = {1..5}, N⁻(v) = {6..10}. Then e(I(v)) = 50 + e(N⁺, N⁻) ≤ 67. Run cube-and-conquer with DRAT.
