@@ -6,7 +6,8 @@ N+(0) and N-(0) are independent and every arc between them points N+ -> N- (MOAI
 Every triangle is a directed 3-cycle (no transitive triangle), and e(N+(v), N-(v)) is the number
 t(v) of triangles through v.  In the regular case e(I(0)) = 50 + t(0), and MOAI Lemma 2 (IRW 3.3)
 gives t(0) <= 17.  Options:
-  tmin       vertex 0 has the fewest triangles: t(0) <= t(u) for every u.
+  tmin       vertex 0 has the fewest triangles: t(0) <= t(u) for every u (regular case only).
+  mixed      degrees in {9, 10} with at least one 9 (Schubr's other case); vertex 0 has degree 10.
   B=<hex>    fix the N+ -> N- arc matrix (bit 5*i+j: arc (1+i) -> (6+j)).
   cubes=F:S:C  solve the B matrices on lines S..S+C-1 of file F under assumptions (incremental).
   dump=f     write DIMACS and exit.
@@ -62,9 +63,24 @@ def card(lits, lo, hi):
     if lo is not None and lo - t > 0:
         if len(lits) < lo - t: cl.append([]); return
         cl.extend(CardEnc.atleast(lits, lo - t, vpool=pool, encoding=EncType.seqcounter).clauses)
-for v in range(N):
-    card([a(v, w) for w in range(N) if w != v], 5, 5)
-    card([a(w, v) for w in range(N) if w != v], 5, 5)
+if 'mixed' not in opts:
+    for v in range(N):
+        card([a(v, w) for w in range(N) if w != v], 5, 5)
+        card([a(w, v) for w in range(N) if w != v], 5, 5)
+else:
+    # mixed case (Schubr): every degree is 9 or 10, at least one vertex has degree 9;
+    # vertex 0 has degree 10, so out = in = 5 there (fixed above)
+    d9 = []
+    for v in range(N):
+        card([a(v, w) for w in range(N) if w != v], None, 5)
+        card([a(w, v) for w in range(N) if w != v], None, 5)
+        dg = [e(v, w) for w in range(N) if w != v]
+        card(dg, 9, 10)
+        z = pool.id(('d9', v)); d9.append(z)
+        # z -> deg(v) <= 9
+        for c_ in CardEnc.atmost([l for l in dg if l not in (TRUE, -TRUE)], 9 - sum(1 for l in dg if l == TRUE), vpool=pool, encoding=EncType.seqcounter).clauses:
+            cl.append([-z] + c_)
+    cl.append(d9)
 def tri_lits(u):
     """literals tr(u,x,y) <-> u -> x -> y -> u, one per ordered pair (x, y)."""
     out = []
@@ -79,6 +95,7 @@ def tri_lits(u):
         out.append(t)
     return out
 if 'tmin' in opts:
+    assert 'mixed' not in opts, 'tmin is only valid in the regular case'
     # t(0) <= t(u) for every u, as one cardinality constraint: #tri(u) + #(absent N+ -> N- arcs) >= 25
     t0 = [a(x, y) for x in P for y in M]
     for u in range(1, N):
