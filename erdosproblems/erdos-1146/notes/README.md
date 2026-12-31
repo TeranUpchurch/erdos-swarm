@@ -138,3 +138,5 @@ The Python scripts check finite examples. Run them individually from this direct
 ## Archive provenance
 
 All 181 research files in this directory match the saved December 30 OpenAI Codex work from [checkpoint 4f8b421](https://github.com/TeranUpchurch/erdos-swarm/commit/4f8b421b6e46978e31cbad42b4964df9a6cf3f32). The [earlier experiment source files](../experiments/) and [inactive historical CI configurations](../compute/) are preserved separately; the original research and compute branches remain available to reproduce the exact CI runs.
+
+Source update (2026-12-31): [Davis digit-change and expansion results](davis-source-update-2026-12-31.md), including limitations and attribution.
