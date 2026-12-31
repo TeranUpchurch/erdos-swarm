@@ -24,6 +24,7 @@ One numbered folder per problem, across all accounts, devices and AI tools. This
 | [#359](erdos-359/README.md) | greedy sequences avoiding sums of consecutive terms | Partial results; problem open | Claude Code (desktop swarm) |
 | [#377](erdos-377/README.md) | primes not dividing the central binomial coefficient | Attempted; no proved result | Claude Code (desktop swarm) |
 | [#382](erdos-382/README.md) | intervals whose largest prime factor is repeated | Attempted; no proved result | Claude Code (desktop swarm) |
+| [#400](erdos-400/README.md) | factorial excess g_k(n): existence of c_k for k ≥ 3 | Active claim (desktop-erdos-search); research notes, no proof yet | Claude Code (desktop) |
 | [#410](erdos-410/README.md) | iterated sum-of-divisors growth | Attempted; no proved result | Claude Code (desktop swarm) |
 | [#414](erdos-414/README.md) | orbits of n + τ(n) merging | Attempted; no proved result | Claude Code (desktop swarm) |
 | [#422](erdos-422/README.md) | Hofstadter-type recurrence f(n − f(n−1)) + f(n − f(n−2)) | Partial results; problem open | Claude Code (desktop swarm) |
