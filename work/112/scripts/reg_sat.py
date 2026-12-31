@@ -7,6 +7,7 @@ Every triangle is a directed 3-cycle (no transitive triangle), and e(N+(v), N-(v
 t(v) of triangles through v.  In the regular case e(I(0)) = 50 + t(0), and MOAI Lemma 2 (IRW 3.3)
 gives t(0) <= 17.  Options:
   tmin       vertex 0 has the fewest triangles: t(0) <= t(u) for every u (regular case only).
+  aux        add implied counting constraints (Lemma 2 cuts and e(I) = 50 + |B|).
   lexI       order the 19 non-neighbours of 0 lexicographically by their arcs to/from N+ u N-.
   mixed      degrees in {9, 10} with at least one 9 (Schubr's other case); vertex 0 has degree 10.
   B=<hex>    fix the N+ -> N- arc matrix (bit 5*i+j: arc (1+i) -> (6+j)).
@@ -126,6 +127,17 @@ if 'lexI' in opts:
     for i in range(len(I) - 1):
         X = [l for l in sig(I[i])]; Y = [l for l in sig(I[i + 1])]
         lex_leq(X, Y, ('I', i))
+if 'aux' in opts:
+    # redundant (implied) counting constraints, regular case:
+    # e(N+, I) = e(N-, I) = 45 - |B| (hence >= 28, MOAI Lemma 2), and e(I) = 50 + |B|.
+    assert 'mixed' not in opts
+    Bl = [a(x, y) for x in P for y in M]
+    # each u in N+ (or N-) has 10 - 1 - deg_B(u) neighbours in I, so e(N+, I) = e(N-, I) = 45 - |B|
+    card([e(x, y) for x in P for y in I] + Bl, 45, 45)
+    card([e(x, y) for x in M for y in I] + Bl, 45, 45)
+    eI = [e(x, y) for x, y in itertools.combinations(I, 2)]
+    # sum(eI) - sum(B) = 50  <=>  sum(eI) + sum(not B) = 75
+    card(eI + [-l for l in Bl], 75, 75)
 def b_assumptions(code):
     bits = int(code, 16); asm = []
     for i, x in enumerate(P):
