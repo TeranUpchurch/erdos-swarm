@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2026-12-31, desktop Codex. Correction to [power unions](power-unions.md) and [Boolean profiles](boolean-profiles.md). The previous unclipped tail omitted the numerator factor 1 minus t and had an unintended endpoint atom. Supersedes the earlier factor-of-two adjustment. Corrected the moments, added endpoint and transformation tests and reran both scripts. The averaged obstruction survives. Next use the trimmed inequality in the small subgroup odds limit.
+
 2026-12-31, desktop Codex. [Trimmed supply](trimmed-supply.md) removes dependence on the number of shifts by removing both overloaded boundary subsets and their internal predecessors before insertion. [Exact checker](../scripts/check_trimmed_supply.py) passed 3,976 cases with 3,560 nonempty trims. Next evaluate the zero-slack bound on the clipped model and sharpen the remaining error. No full proof.
 
 2026-12-31, desktop Codex. [Multiplicity layers](selected-overlap.md#combining-the-charges-by-multiplicity) reduce repeated slack to the top fraction of returned output multiplicities. Extended exact checks passed. Next use smooth differences and order selection to bound pairwise returned overlaps, or construct a concentration obstruction. No full proof.

@@ -102,10 +102,11 @@ useful bound for balanced inputs.
 
 The logarithmic order cannot be removed from these two constraints alone.
 For $0<h<1$ take the continuous input tail
-$P(t)=h/(h+(1-h)t)$ on the unit interval and set
+$P(t)=h(1-t)/(h+(1-h)t)$ on the unit interval and set
 $q=(1+m)p/(1+mp)$. Then $Q(t)=(1+m)P(t)/(1+mP(t))$ exactly by
-substitution. Here $x=h\log(1/h)/(1-h)$ and $\int P^2=h$.
-Thus $\epsilon=m(x-\int PQ)$ with $h\le\int PQ\le(1+m)h$.
+substitution. Here $x=h\log(1/h)/(1-h)^2-h/(1-h)$ and
+$\int P^2\sim h$ by rescaling $t=hu$ and dominated convergence.
+Thus $\epsilon=m(x-\int PQ)$ with $\int P^2\le\int PQ\le(1+m)\int P^2$.
 Even normalizing by $xz$, the relative loss is of order $1/\log(1/h)$
 as $h$ tends to zero, uniformly for $0<m\le1$. This is a relaxed
 profile only. Realizing the two equalities with the same smooth shifts
@@ -151,13 +152,13 @@ Keep $0<m\le1$ fixed, set $h=c^{3/2}/2$ and replace the continuous
 input above by its maximum with $c$, still taking $q=(1+m)p/(1+mp)$.
 The subgroup bound is exact. The quotient bound is exact outside
 $(c,(1+m)c/(1+mc))$ up to endpoints, and holds there because $Q=1$.
-For the unclipped laws the second moments are $2h+O(h^2\log(1/h))$
-and $2h'+O(h^2\log(1/h))$ for $h'=(1+m)h/(1+mh)$
+For the unclipped laws the second moments are $h+O(h^2\log(1/h))$
+and $h'+O(h^2\log(1/h))$ for $h'=(1+m)h$
 by integrating twice the height times the tail. Clipping either variable below
 at $d$ adds $d^2+O(dh)$ to its second moment by integrating twice
 the height times one minus the original tail up to $d$. Thus
 $$
- U=2h+c^2+o(c^2),\quad V=2(1+m)h+(1+m)^2c^2+o(c^2).
+ U=h+c^2+o(c^2),\quad V=(1+m)h+(1+m)^2c^2+o(c^2).
 $$
 Also $x=c+O(h\log(1/c))$ by integration. The exact vertical law gives
 $\epsilon=m(x-\mathbb E pq)$. For the unclipped laws
@@ -167,7 +168,7 @@ Clipping changes that expectation by $O(c^2)$. Thus
 $m-\mu\sim mJh/c$ where now $\mu=\epsilon/(xz)$ is just the
 candidate ratio. It follows that
 $$
- (R'V-RU)/c^2\to m(1+m+J/2)<2m(1+m)
+ (R'V-RU)/c^2\to m(1+m+J/4)<2m(1+m)
  =\lim 2\mu xy/c^2.
 $$
 So the averaged upper bound used here permits square-root losses.

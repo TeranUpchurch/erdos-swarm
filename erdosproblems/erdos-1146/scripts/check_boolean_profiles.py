@@ -32,7 +32,7 @@ def moments(h, c, k):
     integral = ((1+a)/(c+a)).ln()
     result = [D(1)]
     for i in range(1, k+1):
-        result.append(c**i+i*a*integral)
+        result.append(c**i+i*a*(1+a)*integral-a*(1-c**i))
         integral = (1-c**i)/i-a*integral
     return result
 
@@ -46,11 +46,11 @@ def check(k):
         h = c*c.sqrt()/2
         J = (1+m)*(1+m).ln()/m
         p = moments(h, c, k)
-        q = moments((1+m)*h/(1+m*h), (1+m)*c/(1+m*c), k)
+        q = moments((1+m)*h, (1+m)*c/(1+m*c), k)
         mu = (q[1]-p[1])/p[1]/(1-q[1])
         for poly in polys:
             L, C = poly[1:3]
-            I = sum(Fraction(i*poly[i], i-1) for i in range(2, k+1))
+            I = sum(Fraction(poly[i], i-1) for i in range(2, k+1))
             assert C >= -comb(L, 2) and I >= -L*(L-1)
             limit = (1+m)*(L*(L-1)+C)+J*I.numerator/I.denominator/4
             u, v = [sum(a*b for a, b in zip(poly, law)) for law in (p, q)]

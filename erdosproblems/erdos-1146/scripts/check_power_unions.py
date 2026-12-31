@@ -76,15 +76,23 @@ def clipped_check():
     def moments(r, d):
         a = r/(1-r)
         L = log((1+a)/(d+a))
-        return d+a*L, d*d+2*a*(1-d-a*L)
+        return d+a*(1+a)*L-a*(1-d), d*d+2*a*(1+a)*(1-d-a*L)-a*(1-d*d)
 
     for m in (.01, .1, 1):
+        def tail(r, t):
+            return r*(1-t)/(r+(1-r)*t)
+        assert tail(h, 1) == 0 and tail(h, 0) == 1
+        for t in (h, c, .25, .75):
+            w = (1+m)*t/(1+m*t)
+            P = tail(h, w)
+            assert abs(tail((1+m)*h, w)/tail(h, t)-1) < 1e-12
+            assert abs(tail((1+m)*h, w)*(1+m*P)/((1+m)*P)-1) < 1e-12
         x, U = moments(h, c)
-        y, V = moments((1+m)*h/(1+m*h), (1+m)*c/(1+m*c))
+        y, V = moments((1+m)*h, (1+m)*c/(1+m*c))
         mu = (y-x)/(x*(1-y))
         J = (1+m)*log1p(m)/m
         gap = (1+mu*x)*V-y/x*U
-        assert abs(gap/(m*c*c)-(1+m+J/2)) < .0001
+        assert abs(gap/(m*c*c)-(1+m+J/4)) < .0001
         assert abs((m-mu)/(m*c**.5)-J/2) < .0001
         assert gap < mu*(x*y+(x-U)*(y-V))
     print("clipped limits checked")

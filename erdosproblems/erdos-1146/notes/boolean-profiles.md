@@ -30,7 +30,7 @@ note. For coordinate projections the densities are deterministic.
 ## Expansion of the test
 
 Write $H(t)=F(t)-Lt=Ct^2+O_k(t^3)$ and
-$I=\int_0^1 H'(t)/t\,dt$. Keep $m$ fixed in $(0,1]$, $h=c^{3/2}/2$,
+$I=\int_0^1 H'(t)(1-t)/t\,dt$. Keep $m$ fixed in $(0,1]$, $h=c^{3/2}/2$,
 $d=(1+m)c/(1+mc)$ and $J=(1+m)\log(1+m)/m$. Then
 $$
  \mathbb E H(p)=hI+o(h),\qquad
@@ -51,7 +51,7 @@ $$
 $$
 Monotonicity gives $F(t)\ge1-(1-t)^L$. Hence
 $H(t)\ge-\binom L2 t^2$ by the first two inclusion-exclusion terms,
-so $C\ge-\binom L2$ and $I=H(1)+\int_0^1 H(t)/t^2\,dt\ge-L(L-1)$.
+so $C\ge-\binom L2$ and $I=\int_0^1 H(t)/t^2\,dt\ge-L(L-1)$.
 For $L\ge2$ the limit is strictly positive since $J\le1+m$.
 For $L=0,1$ we have $C\ge0$ and $I>0$ unless $H$ vanishes identically.
 That exception is a coordinate projection and gives equality exactly.
