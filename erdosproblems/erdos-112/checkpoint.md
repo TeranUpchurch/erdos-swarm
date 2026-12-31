@@ -26,6 +26,8 @@
   - Real cubes are hard: one ran more than 20 minutes locally without finishing. (An earlier note here saying "> 5 minutes" came from a run that had crashed on Windows path parsing, now fixed.) **Full run `52922810032`:** all 1620 cubes with `tmin,lexI`, 7 per job (232 jobs). Collect results with `work/112/scripts/collect_cubes.sh 52922810032 work/112/scripts/cubesB_f.txt`, which lists unfinished cubes in `todo.txt` for resubmission. These runs write no DRAT; UNSAT cubes need certified reruns before publication.
   - *Bug caught before any use:* an earlier totalizer encoding of `tmin` gave instant false UNSATs. It is replaced by an exact cardinality constraint; do not reuse old outputs.
 
+**Local cube timings (laptop, CaDiCaL 1.5.3, `tmin,lexI`).** 1f7bde (|B| = 17) UNSAT in 2 s; 718fb9 (|B| = 13) UNSAT in about 21 min; 111110 (|B| = 5) and 3695d4 (|B| = 11) unfinished after more than 1 h. `aux` (exact counting equalities) gave no speed-up on 718fb9. Options `arctri` (every arc lies in a directed triangle, from the desktop) and `solver=` are committed. The smallest-|B| cubes look hardest, so a lower bound on min t(v) (e.g. via m19, the minimum number of arcs in a free(5) graph on 19 vertices) would cut the most work.
+
 **Plan:**
 1. Finish the symmetry sweep: any graph with a nontrivial automorphism has one of prime order, so lowering the fixed-point counts eventually covers every symmetric graph.
 2. The 10-regular case: fix v with N⁺(v) = {1..5}, N⁻(v) = {6..10}. Then e(I(v)) = 50 + e(N⁺, N⁻) ≤ 67. Run cube-and-conquer with DRAT.
