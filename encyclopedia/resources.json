@@ -13,6 +13,13 @@
       "kind": "research discussion",
       "note": "dyadic reduction and partial results; no general solution claimed",
       "date": "2026-12-31"
+    },
+    {
+      "title": "Lopez: effective expansion by 3-smooth numbers",
+      "url": "https://github.com/Javilop/erdos-1146-digit-changes",
+      "kind": "partial result claim",
+      "note": "the repository describes effective bounds and partial Lean formalization; its expansion gain vanishes and the full essential-component question remains open",
+      "date": "2026-12-31"
     }
   ],
   "766": [
@@ -35,6 +42,31 @@
       "url": "https://github.com/rolottr/erdos-766-extremal-graph-min/tree/6c1d9da",
       "kind": "partial formalization",
       "note": "upper endpoint and conditional criteria for other steps; source read and kernel replay not repeated here",
+      "date": "2026-12-31"
+    }
+  ],
+  "195": [
+    {
+      "title": "Adenwalla: avoiding monotone arithmetic progressions",
+      "url": "https://arxiv.org/abs/2211.04451",
+      "kind": "partial result",
+      "note": "paper constructs an integer permutation avoiding monotone five-term progressions; it does not settle the four-term question",
+      "date": "2026-12-31"
+    }
+  ],
+  "475": [
+    {
+      "title": "Costa, Della Fiore, Fontana and Vena: Graham conjecture on small sets",
+      "url": "https://arxiv.org/abs/2603.20961",
+      "kind": "partial result",
+      "note": "the abstract reports sequenceability for sets of at most 20 elements in abelian groups; this does not resolve every case",
+      "date": "2026-12-31"
+    },
+    {
+      "title": "Graham rearrangement certificate framework",
+      "url": "https://github.com/Atomicium-org/graham-rearrangement-certificates",
+      "kind": "proof candidate",
+      "note": "repository describes a candidate and audit framework; consult its current gap and review status before relying on it",
       "date": "2026-12-31"
     }
   ]

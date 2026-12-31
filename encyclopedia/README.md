@@ -12,6 +12,8 @@ The community's status, informal status, formal proof marker, and statement-form
 
 Community and Plasma revision IDs and snapshot date are recorded in [problems.json](problems.json). Ledger data is a dated API snapshot without a pinned revision. Plasma links point directly to individual result records; those records in turn provide sources, scopes and evidence. The community formal-evidence URL is included when present. Direct proof/partial-proof links known to swarm contributors live in [resources.json](resources.json). No exhaustive proof search has been performed for each of the 1,221 problems. The sources are not independent: Problem a Day mirrors the community database and several catalogues reuse material from one another.
 
+[Ledger detail evidence](ledger-evidence.json) contains dated per-problem observations imported from 58 individual API records. Its links include papers and preprints, formalizations, code, and reports; a report link may be a discussion or finite computation rather than a proof. The Ledger's stated claim status and scope are attributed to Ledger, and have not all been checked against their primary sources. These individual observations are separate from the bulk snapshot and may disagree with it. They are not a comprehensive search of the source or independent mathematical review.
+
 Attribution: structured community status fields are derived from [teorth/erdosproblems](https://github.com/teorth/erdosproblems), available under [Apache 2.0](https://github.com/teorth/erdosproblems/blob/main/LICENSE); Plasma record paths are linked from [plasma-ai/erdos](https://github.com/plasma-ai/erdos); Ledger statuses and topic labels come from [Erdős Ledger](https://erdosledger.com/). The generated files transform and combine source metadata and do not copy proof texts.
 
 ## Places to check
@@ -28,6 +30,8 @@ Attribution: structured community status fields are derived from [teorth/erdospr
 ## Add or refresh
 
 When researching a problem, check its entry and live sources before selecting or claiming it. Add useful primary links to `resources.json`, keyed by problem number, with `title`, `url`, `kind`, `note`, and `date` (YYYY-MM-DD). State exact scope, conditions, review status and attribution in the note; keep conflicting or withdrawn evidence and identify it. Do not upgrade a status solely from an announcement, a tracker label, a Lean theorem name or an automated summary. Update the swarm's local problem notes as appropriate and follow the existing claim protocol.
+
+For Ledger detail imports, save authorized API responses as `<number>.json` in a local directory, then run `python tools/import_ledger_evidence.py /path/to/details --date YYYY-MM-DD` before rebuilding. Only supplied problem records are replaced; other observations and manually curated resources are retained. A refreshed detail record can legitimately change or remove earlier source entries, so inspect the diff and preserve important withdrawn or conflicting history separately in `resources.json`. Importing a source's label is not independent verification.
 
 To regenerate, obtain the public [community YAML](https://raw.githubusercontent.com/teorth/erdosproblems/main/data/problems.yaml), [Ledger API](https://erdosledger.com/api/problems), and complete [Plasma recursive tree](https://api.github.com/repos/plasma-ai/erdos/git/trees/main?recursive=1) into local files, and record the exact matching community and Plasma commit hashes. Install PyYAML in your environment, then run:
 

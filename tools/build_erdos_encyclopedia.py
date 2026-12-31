@@ -42,6 +42,8 @@ def build(community_path, ledger_path, plasma_path, date, community_rev, plasma_
         elif tail.startswith("claims/") and tail.endswith(".md") and not tail.endswith("/_index.md"):
             claims[n].append(url)
     curated = json.loads((OUT / "resources.json").read_text(encoding="utf-8"))
+    ledger_evidence_path = OUT / "ledger-evidence.json"
+    ledger_evidence = json.loads(ledger_evidence_path.read_text(encoding="utf-8")) if ledger_evidence_path.exists() else {}
     numbers = sorted(set(by_number) | set(by_ledger))
     rows = []
     for n in numbers:
@@ -54,7 +56,8 @@ def build(community_path, ledger_path, plasma_path, date, community_rev, plasma_
                      "community_claim_count": (c.get("forum") or {}).get("proof_claims", 0),
                      "ledger_status": l.get("status"), "ledger_group": l.get("group"),
                      "topics": l.get("topics", []), "plasma_page": pages.get(n),
-                     "plasma_claims": sorted(claims[n]), "resources": curated.get(str(n), [])})
+                     "plasma_claims": sorted(claims[n]), "resources": curated.get(str(n), []),
+                     "ledger_detail": ledger_evidence.get(str(n))})
     metadata = {"snapshot_date": date, "community_revision": community_rev,
                 "plasma_revision": plasma_rev, "community_count": len(community),
                 "ledger_count": len(ledger), "number_count": len(numbers),
@@ -73,6 +76,11 @@ def build(community_path, ledger_path, plasma_path, date, community_rev, plasma_
                       f"- [Community record](https://github.com/teorth/erdosproblems/blob/{community_rev}/data/problems.yaml) · [Ledger history and claims](https://erdosledger.com/problems/{n})" + (f" · [Plasma record]({x['plasma_page']})" if x['plasma_page'] else "") + f". Community forum claim count: {x['community_claim_count']}."]
             if x["formal_url"]:
                 lines.append(f"- [Community-linked formal evidence]({x['formal_url']}) (scope and verification require checking).")
+            if x["ledger_detail"]:
+                detail = x["ledger_detail"]
+                lines.append(f"- Ledger individual record checked {detail['checked']}: {detail['status'] or 'unknown'} ({detail['group'] or 'unknown'}).")
+                for resource in detail["evidence"]:
+                    lines.append(f"- [{resource['title']}]({resource['url']}) — {resource['kind']}; {resource['note']} (record checked {resource['date']}).")
             if x["plasma_claims"]:
                 links = " · ".join(f"[record {i}]({u})" for i, u in enumerate(x["plasma_claims"], 1))
                 lines.append(f"- Plasma claim records ({len(x['plasma_claims'])}): {links}. These include partial, disputed or rejected claims.")
