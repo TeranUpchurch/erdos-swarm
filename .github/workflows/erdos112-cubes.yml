@@ -1,0 +1,47 @@
+name: erdos112-cubes
+# Solve #112 cubes with one solver process per runner core. Each matrix entry is a start index into the
+# cube file; the job runs PROCS processes, process i taking cubes [start + i*PER, start + (i+1)*PER).
+on:
+  workflow_dispatch:
+    inputs:
+      opts:
+        description: reg_sat.py options (without cubes= / out=)
+        required: true
+        default: 'tmin,lexI,solver=cadical195'
+      file:
+        description: cube file under work/112/scripts
+        required: true
+        default: 'cubesB_f.txt'
+      starts:
+        description: JSON list of start indices, one per job
+        required: true
+      per:
+        description: cubes per process
+        required: true
+        default: '2'
+permissions:
+  contents: read
+jobs:
+  cubes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        start: ${{ fromJSON(inputs.starts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install python-sat
+      - name: solve
+        run: |
+          cd work/112/scripts
+          P=4; echo "cores $(nproc), processes $P"   # fixed so the start stride (4*per) never skips cubes
+          for i in $(seq 0 $((P-1))); do
+            s=$(( ${{ matrix.start }} + i * ${{ inputs.per }} ))
+            timeout 335m python -u reg_sat.py "${{ inputs.opts }},out=w_$i.txt,cubes=${{ inputs.file }}:$s:${{ inputs.per }}" > log_$i.txt 2>&1 &
+          done
+          wait || true
+          cat log_*.txt | grep -a "^CUBE\|^WITNESS\|Error" || true
+          for f in w_*.txt; do
+            if [ -f "$f" ]; then N=$(head -1 $f | cut -d' ' -f1); python check_free.py $f $N 6; echo "=== WITNESS $f"; cat $f; fi
+          done
