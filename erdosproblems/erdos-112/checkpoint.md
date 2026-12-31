@@ -16,7 +16,7 @@
 - 2¹⁵, 2¹⁴·1², 2¹³·1⁴, 2¹²·1⁶.
 
 **Results so far:**
-- **Symmetry sweep (run `52907931869`, degrees in {9, 10}).** No witness. UNSAT for cycle types 29·1, 23·1⁷, 19·1¹¹, 17·1¹³, 13²·1⁴, 13·1¹⁷, 11²·1⁸, 7⁴·1², 7³·1⁹, 5⁵·1⁵, 5⁴·1¹⁰ and 3⁹·1³. Still running: 3¹⁰, 5⁶, 2¹⁵, 3⁸·1⁶, 3⁷·1⁹, 2¹⁴·1², 2¹³·1⁴, 2¹²·1⁶.
+- **Symmetry sweep (run `52907931869`, degrees in {9, 10}), finished.** No witness. UNSAT: 29·1, 23·1⁷, 19·1¹¹, 17·1¹³, 13²·1⁴, 13·1¹⁷, 11²·1⁸, 7⁴·1², 7³·1⁹, 5⁵·1⁵, 5⁴·1¹⁰, 3⁹·1³. Timed out at 340 min, undecided: 3¹⁰, 3⁸·1⁶, 3⁷·1⁹, 5⁶, 2¹⁵, 2¹⁴·1², 2¹³·1⁴, 2¹²·1⁶. Cycle types not swept at all (e.g. 11·1¹⁹, 7·1²³, 7²·1¹⁶, 5^k·1^(30−5k) for k ≤ 3) remain open. These are uncertified pysat runs.
 - **10-regular case, `work/112/scripts/reg_sat.py`.**
   - Normalisation: vertex 0 has N⁺ = {1..5}, N⁻ = {6..10}.
   - `tmin`: vertex 0 has the fewest (directed) triangles.
