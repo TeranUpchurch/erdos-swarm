@@ -1,0 +1,46 @@
+name: erdos112-glue19
+# #112, regular case: glue 19-vertex free(5) graphs (one per line of FILE) as I(0) with
+# work/112/desktop/run_g19.py.  Each matrix entry is a start line; the job runs 4 processes,
+# process i taking lines [start + i*per, start + (i+1)*per).  Any SAT line is printed in the log.
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: graph list, path from the repository root
+        required: true
+        default: 'work/112/results/desktop_free5_19v_mindeg5.txt'
+      starts:
+        description: JSON list of start lines, one per job (stride 4*per)
+        required: true
+      per:
+        description: graphs per process
+        required: true
+        default: '100'
+permissions:
+  contents: read
+jobs:
+  glue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        start: ${{ fromJSON(inputs.starts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install python-sat
+      - name: glue
+        run: |
+          for i in 0 1 2 3; do
+            s=$(( ${{ matrix.start }} + i * ${{ inputs.per }} ))
+            timeout 335m python -u work/112/desktop/run_g19.py "${{ inputs.file }}" $s ${{ inputs.per }} g_$i.log cadical195 > out_$i.txt 2>&1 &
+          done
+          wait || true
+          cat out_*.txt | grep -a -E "Error|Traceback" || true
+          cat g_*.log | sort -n -k2 > glue_${{ matrix.start }}.log
+          echo "lines $(wc -l < glue_${{ matrix.start }}.log), SAT $(grep -c ' SAT ' glue_${{ matrix.start }}.log || true)"
+          grep ' SAT ' glue_${{ matrix.start }}.log && cat g_*.log.witness* || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glue-${{ matrix.start }}
+          path: glue_${{ matrix.start }}.log
