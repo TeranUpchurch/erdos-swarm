@@ -1,0 +1,44 @@
+name: erdos628-cert
+# DRAT-certified UNSAT runs for the #628 SAT models: dump the CNF with the model script's dump=
+# option, solve it with CaDiCaL writing a DRAT proof, and check the proof with drat-trim.
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: script path under work/628/scripts
+        required: true
+      drops:
+        description: JSON list of option strings (dump= is added automatically)
+        required: true
+      minutes:
+        description: time limit per solve and per check (minutes)
+        default: '150'
+jobs:
+  cert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 320
+    strategy:
+      fail-fast: false
+      matrix:
+        drop: ${{ fromJSON(inputs.drops) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install python-sat
+      - name: Build CaDiCaL and drat-trim
+        run: |
+          git clone --depth 1 https://github.com/arminbiere/cadical.git && (cd cadical && ./configure >/dev/null && make -j2 >/dev/null)
+          git clone --depth 1 https://github.com/marijnheule/drat-trim.git && (cd drat-trim && gcc -O2 -std=gnu99 -o drat-trim drat-trim.c)
+      - name: Dump, solve with proof, check
+        run: |
+          python work/628/scripts/${{ inputs.script }} "${{ matrix.drop }},dump=k.cnf"
+          sha256sum k.cnf | tee hash.txt
+          T=$(( ${{ inputs.minutes }} * 60 ))
+          timeout $T ./cadical/build/cadical -q --no-binary k.cnf proof.drat > solve.log 2>&1 || true
+          S=$(grep '^s ' solve.log || echo none)
+          V=none
+          if [ "$S" = "s UNSATISFIABLE" ]; then
+            timeout $T ./drat-trim/drat-trim k.cnf proof.drat > check.log 2>&1 || true
+            V=$(grep -o 's VERIFIED\|s NOT VERIFIED' check.log | head -1 || echo none)
+          fi
+          L="${{ matrix.drop }}: solver=[$S] drat-trim=[$V] proof=$(du -h proof.drat | cut -f1) cnf=$(cut -c1-16 hash.txt)"
+          echo "RESULT $L"; echo "$L" >> $GITHUB_STEP_SUMMARY

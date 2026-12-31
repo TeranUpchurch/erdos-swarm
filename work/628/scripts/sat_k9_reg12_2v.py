@@ -306,6 +306,19 @@ if 'cube' in opts:
         pairs = [adj(a, b) for a in A for b in B][:bits]
     for b, lit in enumerate(pairs):
         assum.append(lit if (ci >> b) & 1 else -lit)
+# dump=path: write the instance (assumptions as unit clauses) in DIMACS for an external DRAT-checked run
+if 'dump' in opts:
+    nv = max(abs(l) for c_ in cl for l in c_)
+    allc = [[TRUE]]
+    for c_ in cl + [[a_] for a_ in assum]:  # simplify the constant TRUE away, dedupe, drop tautologies
+        if TRUE in c_: continue
+        c2 = sorted(set(l for l in c_ if l != -TRUE))
+        if any(-l in c2 for l in c2): continue
+        allc.append(c2)
+    with open(opts['dump'], 'w') as f_:
+        f_.write('p cnf %d %d\n' % (nv, len(allc)))
+        for c_ in allc: f_.write(' '.join(map(str, c_)) + ' 0\n')
+    print('DUMPED', arg, nv, len(allc)); sys.exit(0)
 with Cadical153(bootstrap_with=cl) as s:
     r = s.solve(assumptions=assum)
     print('DROP', arg, 'RESULT', 'SAT' if r else 'UNSAT')
