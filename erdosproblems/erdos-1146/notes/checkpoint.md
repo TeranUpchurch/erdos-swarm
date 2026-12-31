@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2026-12-31, desktop Codex. [Rank doubling](rank-doubling.md) removes the squared logarithmic factor for fixed Q. The single-hole example forces linear dependence on R for general inputs. [Extended checker](../scripts/check_stack_variation.py) passed 52,352 start comparisons. Next use optimality to charge the extreme-rank contributions against excess expansion, since averaging alone is insufficient. No full solution.
+
 2026-12-31, desktop Codex. [Stack variation](stack-variation.md) bounds all starting points for odd smooth progression steps. [Checker](../scripts/check_stack_variation.py) passed 52,352 start comparisons. The loss still grows with the stack height. Next test whether averaging over the rank of a changing column can replace the worst-case factor R. [Cloud run 52889322536](https://github.com/TeranUpchurch/erdos-swarm/actions/runs/52889322536) verified the earlier closed-pair computation and prior checks. No full proof.
 
 2026-12-31, desktop Codex. [Closed pairs](closed-pairs.md) reproduces the previous smaller-side constants and gives 25/27 at order 64 by enumeration. The witness uses X minus S, so the ordinary forward input is the reflection of X. Next use the smaller missing side to bound any drop between consecutive groups by the overlap of translates. The general problem remains open.

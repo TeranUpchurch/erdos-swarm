@@ -14,10 +14,23 @@ def test(n,X):
                 p=[sum((w+j*m*L)%n in X for j in range(R)) for w in range(n)]
                 rows=[[sum(p[(w+i*m)%n]>=t for i in range(L)) for t in range(1,R+1)] for w in range(n)]
                 assert sum(max(a)-min(a) for a in zip(*rows))<=gain
+                means=[sum(col) for col in zip(*rows)]
+                if b:
+                    d=R//2
+                    prev=[sum(sum((w+j*m*L)%n in X for j in range(d))>=t
+                              for w in range(n))*L for t in range(1,d+1)]
+                    diff=[u-prev[i//2] for i,u in enumerate(means)]
+                    loss=sum((w+m*L*d)%n not in X for w in X)
+                    assert sum(diff)==0
+                    assert sum(map(abs,diff))<=R*L*loss
+                    assert 2*sum(z*z for z in diff)<=(R*L*loss)**2
                 for row in rows:
                     z=[abs(u*n-L*len(X)) for u in row]
                     cap=(n+2*b*R*L)*gain
                     assert sum(z)<=cap and sum(u*u for u in z)<=cap*cap
+                    assert sum(u*u for u in z)<=((n-R*L+4*R*L)*gain)**2
+                    if n==R*L and len(X)==n-1:
+                        assert sum(u*u for u in z)==R*(R-1)*L*L
                     checks+=1
     return checks
 
