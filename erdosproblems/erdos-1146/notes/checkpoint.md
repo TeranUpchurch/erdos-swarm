@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2026-12-31, desktop Codex. [Closed pairs](closed-pairs.md) reproduces the previous smaller-side constants and gives 25/27 at order 64 by enumeration. The witness uses X minus S, so the ordinary forward input is the reflection of X. Next use the smaller missing side to bound any drop between consecutive groups by the overlap of translates. The general problem remains open.
+
 [Boundary recurrence](boundary-lift.md), [direct check](check_boundary_lift.py) and [mask scan](boundary_scan.py) passed on [Actions 52852481765](https://github.com/TeranUpchurch/erdos-swarm/actions/runs/52852481765) at 1cf0584. At order 32 the smaller-side constant is 12/13 for smooth labels (442,347 masks) and 5/8 for binary (426,987). Independently checked the smooth witness X=G minus the negatives of the 13 labels, whose output omits zero only. Next examine small c where a near-tight majority P and its deletion P minus A must straddle half and have nearly matched boundary growth. No complete proof.
 
 [Coherent transport](coherent-transport.md) is an exact criterion, not a uniform lower bound. [Cloud checker](check_lift_blocks.py) passed 94,885 block/demand tests in [run 52851835494](https://github.com/TeranUpchurch/erdos-swarm/actions/runs/52851835494) at 6d80338, detecting the binary failure at order eight. Next use rerouting through smooth squares or a dual potential to force flow away from a coherent block. No complete proof.
