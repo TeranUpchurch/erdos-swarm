@@ -1,0 +1,16 @@
+name: Erdos 1146 boundary enumeration
+on:
+  push:
+    branches: [compute/1146-shift-tiles]
+permissions:
+  contents: read
+jobs:
+  lift-blocks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -B work/1146/check_boundary_lift.py
+      - run: python3 -B work/1146/boundary_scan.py

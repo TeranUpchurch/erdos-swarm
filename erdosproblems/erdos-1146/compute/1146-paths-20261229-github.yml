@@ -1,0 +1,15 @@
+name: Erdos 1146 finite midpoint checks
+on:
+  push:
+    branches: [compute/1146-paths-20261229]
+permissions:
+  contents: read
+jobs:
+  midpoint-counts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -I experiments/1146/midpoints.py 22

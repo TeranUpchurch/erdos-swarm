@@ -1,0 +1,15 @@
+name: Erdos 1146 arithmetic checks
+on:
+  push:
+    branches: [compute/1146-band-20261229]
+permissions:
+  contents: read
+jobs:
+  phase-identities:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -I experiments/1146/check_band.py returns shifts

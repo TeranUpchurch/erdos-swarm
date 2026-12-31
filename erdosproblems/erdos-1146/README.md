@@ -2,6 +2,6 @@
 
 **Status:** Partial; many ideas checked.
 
-Extensive notes (one markdown file per idea) with matching `check_*.py` verification scripts.
+[OpenAI Codex research handoff](notes/README.md) and [latest checkpoint](notes/checkpoint.md): 100 markdown documents and 81 Python scripts, preserved without duplicate copies. [Earlier experiment files](experiments/) and [inactive CI configurations](compute/) preserve the computation setup.
 
-Imported from Claude Code work on this laptop on December 30, 2026. AI-assisted research artifacts, not independently checked proofs or claims of novelty.
+The notes were developed with OpenAI Codex, December 29–30, and initially copied from the shared laptop in the Claude Code archive commit. All 181 files were checked against the saved research checkpoint before consolidation. AI-assisted research artifacts, not independently checked proofs or claims of novelty.

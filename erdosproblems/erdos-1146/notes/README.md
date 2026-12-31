@@ -134,3 +134,7 @@ The [detailed checkpoint](checkpoint.md) indexes the other drafts, earlier appro
 ## Verification and publication status
 
 The Python scripts check finite examples. Run them individually from this directory with assertions enabled, for example `python -B check_relative_flow.py`. No test establishes a uniform asymptotic result. Before making any priority claim, independently audit a complete argument and repeat the prior-art search. The research branch contains working drafts only.
+
+## Archive provenance
+
+All 181 research files in this directory match the saved December 30 OpenAI Codex work from [checkpoint 4f8b421](https://github.com/TeranUpchurch/erdos-swarm/commit/4f8b421b6e46978e31cbad42b4964df9a6cf3f32). The [earlier experiment source files](../experiments/) and [inactive historical CI configurations](../compute/) are preserved separately; the original research and compute branches remain available to reproduce the exact CI runs.

@@ -6,7 +6,7 @@
 
 ## Earlier work on this PC
 
-The [28 December notes](C:/Users/teran/erdos_research_notes/ERDOS_TRIAGE_2026-12-28.md) record Ho-style extensions, shell searches and substitution tests. The two local 901 worktrees have identical copies of the [earlier swarm experiments](https://github.com/TeranUpchurch/erdos-swarm/tree/22a740a8dbb4644dcb8c73c95b5c63f58984a5a7/work/195). Their notes emphasize two-sided orders. The later scratch work addresses the one-sided question directly.
+The [28 December notes](../../_triage/ERDOS_TRIAGE_2026-12-28.md) record Ho-style extensions, shell searches and substitution tests. The two local 901 worktrees have identical copies of the [earlier swarm experiments](https://github.com/TeranUpchurch/erdos-swarm/tree/22a740a8dbb4644dcb8c73c95b5c63f58984a5a7/work/195). Their notes emphasize two-sided orders. The later scratch work addresses the one-sided question directly.
 
 The saved order in `e195_joint_L1_q8_k2.txt` is a permutation of the 127 integers from −63 through 63. Rechecking all 2,625 increasing four-term progressions found none with strictly increasing or decreasing ranks. Finite orders do not guarantee that any particular prefix can be extended indefinitely.
 
@@ -29,3 +29,7 @@ For each residue modulo q the model requires an embedding x ↦ ±qx + b. The sh
 Install `python-sat==1.9.dev28` to run `python affine.py test`, then use the arguments `github`, `circle` or `strict`. In local follow-up tests, forbidding nonzero fixed points ruled out short base 5 and wide bases 3, 4 and 5. Short base 7 and wide bases 6 and 7 hit the conflict budget. Solver outputs for these larger tests are exploratory. A finite example is not an infinite construction, and no unrestricted impossibility follows from these exclusions.
 
 To pursue a full solution, the promising distinction is between different orderings in different residue classes and a single common ordering repeated in every class. The test above assumes the latter. The earlier two-shell order already suggests looking beyond that assumption.
+
+## Archive provenance
+
+These three notes and scripts were developed in the December 29 OpenAI Codex session. They match the files on the laptop. See the [experiment sources](../experiments/), [historical CI configurations](../compute/), [earlier swarm baseline](../../../work/195/) and [original cloud experiment commit adbc1fb](https://github.com/TeranUpchurch/erdos-swarm/commit/adbc1fb18785b608bc1e2d4c672ea27e09e8326). The configurations use original branch paths and are not active from this archive.

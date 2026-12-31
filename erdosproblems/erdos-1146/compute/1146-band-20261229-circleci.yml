@@ -1,0 +1,16 @@
+version: 2.1
+jobs:
+  coefficient-check:
+    docker:
+      - image: cimg/python:3.12
+    resource_class: small
+    steps:
+      - checkout
+      - run: timeout 60 python -I experiments/1146/check_band.py coefficients
+workflows:
+  top-band:
+    jobs:
+      - coefficient-check:
+          filters:
+            branches:
+              only: compute/1146-band-20261229

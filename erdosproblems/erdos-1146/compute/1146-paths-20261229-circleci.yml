@@ -1,0 +1,17 @@
+version: 2.1
+jobs:
+  layer-counts:
+    docker:
+      - image: gcc:14
+    resource_class: small
+    steps:
+      - checkout
+      - run: g++ -O3 -std=c++20 -Wall -Wextra experiments/1146/layers.cpp -o /tmp/layers
+      - run: timeout 90 /tmp/layers 26
+workflows:
+  finite-layers:
+    jobs:
+      - layer-counts:
+          filters:
+            branches:
+              only: compute/1146-paths-20261229
