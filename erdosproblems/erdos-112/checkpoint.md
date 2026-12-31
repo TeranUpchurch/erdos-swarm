@@ -30,6 +30,8 @@
 
 **Overnight split (2026-12-31).** The desktop runs cubesB_f lines 1–40 with no time limit (111318: UNSAT, 439 s). The laptop runs a 7-process local pool working backwards from line 1620 and stopping before line 40, with results in `work/112/results/laptop_cubes.txt`, committed in batches. The cloud run `52940569565` covers everything; a cube's result counts once any of the three has it. `split2` (refining a cube by x₂'s attachment under lexI) was tried and is unbalanced: on 718fb9, 2 of 32 subcubes took 97% of the time, 24 min in total against 10 min unsplit. Cubes stay the unit of work.
 
+**Mixed case ready (222b36a).** `mixed,tmin10,lexI`: every degree is 9 or 10 with at least one 9, vertex 0 has degree 10 and the fewest triangles among the degree-10 vertices, and z_v ↔ deg(v) = 9 is exact. The same 1620-cube list is valid here: a degree-10 vertex has out = in = 5; Hall's condition only uses independence; e(P, I) ≤ 45 − |B| together with Lemma 2 still gives |B| ≤ 17; and reversing every arc preserves the case. Smoke test: 1f7bde UNSAT in 4 s. The full mixed cube run starts once the regular run frees capacity.
+
 **Plan:**
 1. Finish the symmetry sweep: any graph with a nontrivial automorphism has one of prime order, so lowering the fixed-point counts eventually covers every symmetric graph.
 2. The 10-regular case: fix v with N⁺(v) = {1..5}, N⁻(v) = {6..10}. Then e(I(v)) = 50 + e(N⁺, N⁻) ≤ 67. Run cube-and-conquer with DRAT.
