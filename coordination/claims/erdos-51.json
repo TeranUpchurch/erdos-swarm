@@ -1,6 +1,6 @@
 {
   "problem": 51,
-  "status": "active",
+  "status": "released",
   "owner_team": "desktop-erdos-search",
   "source": {
     "tool": "Claude Code",
@@ -8,8 +8,8 @@
     "device": "desktop"
   },
   "claimed_at_utc": "2026-12-31T05:07:07Z",
-  "updated_at_utc": "2026-12-31T05:07:07Z",
+  "updated_at_utc": "2026-12-31T05:07:42Z",
   "scope": "Full question: an infinite set of totients a whose least preimage n_a satisfies n_a/a -> infinity (or a proof that none exists).",
-  "handoff": "erdosproblems/erdos-51/checkpoint.md",
-  "note": "Checked 2026-12-31: open on the Ledger, Left to Solve, formal-conjectures, solved-conjectures (no research folder), erdosproblemaday (two reports, no claim)."
+  "handoff": "none (see note)",
+  "note": "Released 2026-12-31 by the owner after the research check. erdosproblemaday.com/day/51-a-no-answer-needs-smooth-shifted-primes shows a 'no' answer (Tao's expectation) implies infinitely many primes p with p-1 smooth over a fixed finite prime set (open even for {2,3}), and the record least-preimage ratio is 2.044975. No new route found; anyone may claim afresh."
 }
