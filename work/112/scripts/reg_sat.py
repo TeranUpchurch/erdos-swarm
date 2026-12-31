@@ -12,6 +12,7 @@ gives t(0) <= 17.  Options:
   arctri     every arc lies in a directed triangle (implied in the regular case).
   aux        add implied counting constraints (Lemma 2 cuts and e(I) = 50 + |B|).
   lexI       order the 19 non-neighbours of 0 lexicographically by their arcs to/from N+ u N-.
+  tmin10     (mixed) vertex 0 has the fewest triangles among degree-10 vertices.
   mixed      degrees in {9, 10} with at least one 9 (Schubr's other case); vertex 0 has degree 10.
   B=<hex>    fix the N+ -> N- arc matrix (bit 5*i+j: arc (1+i) -> (6+j)).
   cubes=F:S:C  solve the B matrices on lines S..S+C-1 of file F under assumptions (incremental).
@@ -83,10 +84,22 @@ else:
         dg = [e(v, w) for w in range(N) if w != v]
         card(dg, 9, 10)
         z = pool.id(('d9', v)); d9.append(z)
-        # z -> deg(v) <= 9
-        for c_ in CardEnc.atmost([l for l in dg if l not in (TRUE, -TRUE)], 9 - sum(1 for l in dg if l == TRUE), vpool=pool, encoding=EncType.seqcounter).clauses:
-            cl.append([-z] + c_)
+        free = [l for l in dg if l not in (TRUE, -TRUE)]; nfix = sum(1 for l in dg if l == TRUE)
+        def guarded(g, kind, k):
+            # clauses of (#free >= k) or (#free <= k), each extended by the guard literal g
+            if kind == 'le':
+                if k < 0: cl.append([g]); return
+                if len(free) <= k: return
+                cs = CardEnc.atmost(free, k, vpool=pool, encoding=EncType.seqcounter).clauses
+            else:
+                if k <= 0: return
+                if len(free) < k: cl.append([g]); return
+                cs = CardEnc.atleast(free, k, vpool=pool, encoding=EncType.seqcounter).clauses
+            for c_ in cs: cl.append([g] + c_)
+        guarded(-z, 'le', 9 - nfix)    # z -> deg(v) <= 9
+        guarded(z, 'ge', 10 - nfix)    # not z -> deg(v) >= 10
     cl.append(d9)
+    cl.append([-d9[0]])   # vertex 0 has degree 10
 def tri(u, x, y):
     """literal for the directed triangle u -> x -> y -> u (shared with tri_lits)."""
     l1, l2, l3 = a(u, x), a(x, y), a(y, u)
@@ -113,6 +126,17 @@ if 'tmin' in opts:
     t0 = [a(x, y) for x in P for y in M]
     for u in range(1, N):
         card(tri_lits(u) + [-l for l in t0], len(t0), None)
+if 'tmin10' in opts:
+    # mixed case: vertex 0 has the fewest triangles among the degree-10 vertices
+    assert 'mixed' in opts
+    t0 = [a(x, y) for x in P for y in M]
+    for u in range(1, N):
+        lits = tri_lits(u) + [-l for l in t0]
+        lits = [l for l in lits if l != -TRUE]
+        k = len(t0) - sum(1 for l in lits if l == TRUE); lits = [l for l in lits if l != TRUE]
+        if k > 0:
+            for c_ in CardEnc.atleast(lits, k, vpool=pool, encoding=EncType.seqcounter).clauses:
+                cl.append([pool.id(('d9', u))] + c_)
 def lex_leq(X, Y, tag):
     """X <=_lex Y for equal-length literal lists (standard prefix-equality encoding)."""
     eqp = None   # literal meaning "prefixes so far are equal"
