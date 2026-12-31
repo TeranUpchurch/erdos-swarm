@@ -22,6 +22,8 @@ Do not treat the start-of-work check as a one-time exercise. While actively rese
 
 ## Where work goes
 
+Read [the repository map and migration guide](docs/REPOSITORY-MAP.md) for existing archive locations, compatibility paths, and explicit redirects. If a path has moved, follow that map rather than recreating duplicate files. For cleanup or moves, use an isolated checkout, protect affected archives with a temporary maintenance claim, verify duplicate bytes and all references, record the old/new paths, and release the claim promptly. Never clean active or reserved folders without the owning team's coordination.
+
 - **One folder per problem: `erdosproblems/erdos-<number>/`**, for example [#568](erdosproblems/erdos-568/README.md) or [#766](erdosproblems/erdos-766/README.md). Create it if missing; otherwise extend it without overwriting existing contributions.
 - Each substantive research folder contains:
   - `README.md`: **Status:** line, concise topic and evidence, contributor/source attribution (non-sensitive tool/account/device alias and date), links to files, and **Resume:** pointer.
