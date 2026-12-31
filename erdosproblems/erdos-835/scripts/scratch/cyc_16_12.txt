@@ -1,0 +1,1 @@
+cyclic LSQS(16) mult=12 vars=10220 clauses=27020: NONE 0.0s

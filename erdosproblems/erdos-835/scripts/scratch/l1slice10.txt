@@ -1,0 +1,14 @@
+k=10 rho=2,2,2,2 slices=R:0 verts=2245: SAT 25.7s
+k=10 rho=2,2,2,2 slices=R:64 verts=2245: SAT 37.8s
+k=10 rho=2,2,2,2 slices=A:36 verts=2245: SAT 47.0s
+k=10 rho=2,2,2,2 slices=A:64 verts=2245: SAT 114.9s
+k=10 rho=2,2,2,2 slices=A:0 verts=2245: SAT 146.6s
+k=10 rho=2,2,2,2 slices=R:65 verts=2245: SAT 149.7s
+k=10 rho=8 slices=R:64 verts=2245: SAT 70.9s
+k=10 rho=8 slices=R:0 verts=2245: SAT 270.0s
+k=10 rho=8 slices=A:64 verts=2245: SAT 7.6s
+k=10 rho=2,2,2,2 slices=R:8 verts=2245: SAT 456.0s
+k=10 rho=8 slices=R:8 verts=2245: SAT 406.3s
+k=10 rho=8 slices=R:65 verts=2245: SAT 423.7s
+k=10 rho=8 slices=A:0 verts=2245: SAT 490.9s
+k=10 rho=8 slices=A:36 verts=2245: SAT 1110.5s

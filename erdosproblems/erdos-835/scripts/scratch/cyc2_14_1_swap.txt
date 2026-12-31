@@ -1,0 +1,1 @@
+cyclic LSQS(14) mult=1 fix=swap vars=5551 clauses=14651: NONE 0.0s

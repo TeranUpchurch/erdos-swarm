@@ -1,0 +1,1 @@
+k=6 r=3 nc=3 comp=False verts=662: UNSAT 3.2s

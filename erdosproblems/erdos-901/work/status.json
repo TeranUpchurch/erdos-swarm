@@ -1,0 +1,207 @@
+{
+ "problem": 901,
+ "verdict": "CLEAR",
+ "checked_at": "2026-12-23T14:44:05Z",
+ "blocks": [],
+ "leads": [
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, answered, partial): Östergård's value m(4) = 23 by Patric R.J. Östergård",
+   "url": "https://erdosledger.com/problems/901"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Radhakrishnan and Srinivasan's bound 0.7 sqrt(n / ln n) 2^n by Jaikumar Radhakrishnan, Aravind Srinivasan",
+   "url": "https://erdosledger.com/problems/901"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Beck's bound n^(1/3-o(1)) 2^n for m(n) by J. Beck",
+   "url": "https://erdosledger.com/problems/901"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Beck's bound c (log n) 2^n and the Erdős–Lovász conjecture by J. Beck",
+   "url": "https://erdosledger.com/problems/901"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Erdős's upper bound n^2 2^(n+1) for m(n) by P. Erdős",
+   "url": "https://erdosledger.com/problems/901"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger claim (accepted, proved, partial): Erdős's lower bound 2^(n-1) for m(n) by P. Erdős",
+   "url": "https://erdosledger.com/problems/901"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-18, Ahraz Arifuddin (AI-assisted) (Bound report): Reports m(7)≥135, m(8)≥276 and m(9)≥565, respectively 4, 9 and 22 better than the cited November SII report.",
+   "url": "https://github.com/Foundation-0/math0/pull/170"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-18, Abraham Ledesma Márquez (Bound report): Reports m(5)≥37, m(6)≥70, m(7)≥145, m(8)≥300, m(9)≥620, m(10)≥1275, m(11)≥2616 and m(12)≥5361. At order 13 or 14 it reports m_n(5)≥52, and at order 15 or 16 m_n(5)≥42. A 5-uniform hypergraph with at most 50 edges retaining at least 36 of the 51 Abbott–Hanson edges is reported 2-colorable even with a",
+   "url": "https://zenodo.org/records/25370871"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-17, Cinna Davis and OpenAI Codex (project credit) (Special case or related result): For n-uniform non-2-colorable H with |H|≤2ⁿn^α, 1/2≤α≤1, the release claims ≥2ⁿ/n^(α+b+1+η) centers with order n disjoint exact contacts per center and ⌈n^b⌉ distinct neighboring edges for each contact. Each vertex participates in contacts of only O(|X|log n/n) centers. For small sets of selected en",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/blob/f42145326d7170aa671729ed5f8e775f166f3a8d/results/erdos-901-property-b/SPREAD.md"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2026-12-12, Cinna Davis, with OpenAI Codex (Special case or related result): Shows a small obstruction to Property B contains a large retained family in which every subset of a given size in a linear-sized marked portion of each edge occurs in exponentially many edges.",
+   "url": "https://itsdavis.com/solved-conjectures/results/erdos-901-property-b/"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2024-06-20, Karl Grill, Daniel Linzmayer (Bound report): Theorem 1 gives m(5)≥32, m(6)≥64, m(7)≥128, m(8)≥263, m(9)≥538 for minimum non-2-colorable uniform hypergraphs.",
+   "url": "https://arxiv.org/html/2403.05674v3"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2021, Jakub Kozik (Bound report): Gives an explicit construction with 2^(n+Õ(n^(1/2))) edges, improving the deterministic Gebauer construction’s overhead Θ(n^(2/3)) in the exponent.",
+   "url": "https://arxiv.org/abs/2102.11674"
+  },
+  {
+   "source": "ledger",
+   "level": "lead",
+   "text": "Ledger report 2019-06-11, Sachin Aglave, V. A. Amarnath, Saswata Shannigrahi, Shwetank Singh (Bound report): Constructive upper bounds for m(n) are m(8)≤1212, m(13)≤200889, m(14)≤528218, m(16)≤3308499 and m(17)≤10375782.",
+   "url": "https://arxiv.org/html/1602.00218v4"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1963_01_01_erdos.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/set_systems/E0901/claims/1963_01_01_erdos.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1964_09_01_erdos.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/set_systems/E0901/claims/1964_09_01_erdos.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1977_01_01_beck.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/set_systems/E0901/claims/1977_01_01_beck.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 1978_01_01_beck.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/set_systems/E0901/claims/1978_01_01_beck.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2000_01_01_radhakrishnan_srinivasan.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/set_systems/E0901/claims/2000_01_01_radhakrishnan_srinivasan.md"
+  },
+  {
+   "source": "plasma",
+   "level": "lead",
+   "text": "plasma-ai claim page 2014_01_01_ostergard.md",
+   "url": "https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/problems/set_systems/E0901/claims/2014_01_01_ostergard.md"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: [batch] 2 files: Erdos787.erdos_787, Erdos901.erdos_901 (2026-12-12)",
+   "url": "https://github.com/lefttosolve2/open-math-agents/pull/263101"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000901: Lean formalization — contact number (2026-09-23)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3898"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub open: Erdős 901 — the Erdős–Lovász Property B problem for uniform hypergraphs (2026-12-11)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/issues/1607"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Erdős Problem 901 (2025-10-12)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/issues/1011"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000901: register Lean formalization (2026-09-22)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/3208"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: Force exponential internal codegrees in small Property B obstructions (Erdős 901, partial) (2026-12-12)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/pull/1810"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: feat(ErdosProblems/629): add Erdős Problem 629 (2026-10-18)",
+   "url": "https://github.com/google-deepmind/formal-conjectures/pull/7437"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000749: Lean formalization of Erdős's 2^{n-1} ≤ m(n) and m(2)=3 (Erdős 901, Property B) (2026-09-17)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/714"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub merged: Publish 27 proposed resolutions and reconcile the December 12 partial results (2026-12-12)",
+   "url": "https://github.com/1337isnot1337/solved-conjectures/pull/1892"
+  },
+  {
+   "source": "github_prs",
+   "level": "lead",
+   "text": "GitHub closed: JSP-000749: Lean formalization of the classical Property B upper bound (partial scope) (2026-09-17)",
+   "url": "https://github.com/TheJustinSunPrize/awards/pull/392"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo joaquimmj/erdos901: Erdős problem #901 (Property B): certified SAT search for 6-uniform hypergraphs that are not 2-colourable with fewer than 147 edges.",
+   "url": "https://github.com/joaquimmj/erdos901"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo vibemathing/problem-um-ep-901-erd-s-problem-901-537c1e25: Vibe Mathing single-problem candidate research: Erdős Problem #901",
+   "url": "https://github.com/vibemathing/problem-um-ep-901-erd-s-problem-901-537c1e25"
+  },
+  {
+   "source": "github_repos",
+   "level": "lead",
+   "text": "GitHub repo AbrahamCete/erdos-901-lean: Kernel-verified Lean 4 formalization of Property B lower bounds m(5..12) >= 37..5361 and witnesses (Erdős #901)",
+   "url": "https://github.com/AbrahamCete/erdos-901-lean"
+  },
+  {
+   "source": "catalogues",
+   "level": "lead",
+   "text": "solved-conjectures catalogue: - **Erdős–Lovász Property B problem (partial).** For fixed $`\\alpha\\ge0`$, any non-two-colorable $n$-uniform family of at most $`2^n n^\\alpha`$ edges contains two edges meeting in at least $`(1/(\\alpha+1/2)-o(1))n/\\log_2 n`$ vertices. The stronger theorem forc",
+   "url": "https://raw.githubusercontent.com/1337isnot1337/solved-conjectures/main/CONTENTS.md"
+  }
+ ],
+ "failed_sources": {}
+}

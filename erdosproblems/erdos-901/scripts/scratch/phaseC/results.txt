@@ -1,0 +1,25 @@
+[K7core] k=2 graphs=2 budget g<=36; best LPs: LP=57.545 w=12 E=[(0, 1), (2, 3)]; LP=66.000 w=12 E=[(0, 1), (0, 2)]
+  k=2 graphs with ceil(LP)<=budget: 0
+  k=2 E=[(0, 1), (2, 3)] w=12 LP=57.545 MIP=72.0 bound=58.000 Time limit reached 120s
+  k=2 E=[(0, 1), (0, 2)] w=12 LP=66.000 MIP=83.0 bound=66.000 Time limit reached 120s
+  k=2 best MIP g=72 total=86; min ceil(LP) total=72
+[K7core] k=3 graphs=5 budget g<=29; best LPs: LP=46.000 w=12 E=[(0, 1), (2, 3), (4, 5)]; LP=52.420 w=12 E=[(0, 1), (0, 2), (3, 4)]; LP=57.545 w=12 E=[(0, 1), (0, 2), (1, 3)]
+  k=3 graphs with ceil(LP)<=budget: 0
+  k=3 E=[(0, 1), (2, 3), (4, 5)] w=12 LP=46.000 MIP=53.0 bound=47.000 Time limit reached 120s
+  k=3 best MIP g=53 total=74; min ceil(LP) total=67
+[K7core] k=4 graphs=11 budget g<=22; best LPs: LP=32.000 w=12 E=[(0, 1), (2, 3), (4, 5), (6, 7)]; LP=38.948 w=12 E=[(0, 1), (0, 2), (3, 4), (5, 6)]; LP=43.640 w=12 E=[(0, 1), (0, 2), (1, 3), (4, 5)]
+  k=4 graphs with ceil(LP)<=budget: 0
+  k=4 E=[(0, 1), (2, 3), (4, 5), (6, 7)] w=12 LP=32.000 MIP=36.99999999999944 bound=33.000 Time limit reached 120s
+  k=4 best MIP g=37 total=65; min ceil(LP) total=60
+[K7core] k=5 graphs=26 budget g<=15; best LPs: LP=16.000 w=12 E=[(0, 1), (2, 3), (4, 5), (6, 7), (8, 9)]; LP=26.236 w=12 E=[(0, 1), (0, 2), (3, 4), (5, 6), (7, 8)]; LP=29.084 w=12 E=[(0, 1), (0, 2), (1, 3), (4, 5), (6, 7)]
+  k=5 graphs with ceil(LP)<=budget: 0
+  k=5 E=[(0, 1), (2, 3), (4, 5), (6, 7), (8, 9)] w=12 LP=16.000 MIP=16.0 bound=16.000 Optimal 1s
+  k=5 best MIP g=16 total=51; min ceil(LP) total=51
+[K7core] k=6 graphs=68 budget g<=8; best LPs: LP=16.000 w=12 E=[(0, 1), (0, 2), (1, 3), (4, 5), (6, 7), (8, 9)]; LP=16.000 w=12 E=[(0, 1), (0, 2), (3, 4), (5, 6), (7, 8), (9, 10)]; LP=16.000 w=12 E=[(0, 1), (2, 3), (4, 5), (6, 7), (8, 9), (10, 11)]
+  k=6 graphs with ceil(LP)<=budget: 0
+  k=6 E=[(0, 1), (0, 2), (1, 3), (4, 5), (6, 7), (8, 9)] w=12 LP=16.000 MIP=16.0 bound=16.000 Optimal 1s
+  k=6 best MIP g=16 total=58; min ceil(LP) total=58
+[K7core] k=7 graphs=177 budget g<=1; best LPs: LP=16.000 w=12 E=[(0, 1), (0, 2), (1, 3), (2, 4), (5, 6), (7, 8), (9, 10)]; LP=16.000 w=12 E=[(0, 1), (0, 2), (0, 3), (1, 2), (4, 5), (6, 7), (8, 9)]; LP=16.000 w=14 E=[(0, 1), (2, 3), (4, 5), (6, 7), (8, 9), (10, 11), (12, 13)]
+  k=7 graphs with ceil(LP)<=budget: 0
+  k=7 E=[(0, 1), (0, 2), (1, 3), (2, 4), (5, 6), (7, 8), (9, 10)] w=12 LP=16.000 MIP=16.0 bound=16.000 Optimal 2s
+  k=7 best MIP g=16 total=65; min ceil(LP) total=65

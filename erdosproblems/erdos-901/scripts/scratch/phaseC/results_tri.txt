@@ -1,0 +1,15 @@
+[K3core] k=2 exhaustive families LP'd=3 budget g<=44 8s; best: LP=64.000 total>=70 [(0, 3, 6), (1, 4, 7)]; LP=66.000 total>=72 [(0, 1, 2), (0, 3, 4)]; LP=66.000 total>=72 [(0, 1, 2), (0, 1, 3)]
+  k=2 families with ceil(LP)<=budget: 0
+  k=2 F=[(0, 3, 6), (1, 4, 7)] LP=64.000 MIP=78.0 bound=64.000 Time limit reached 120s
+  k=2 F=[(0, 1, 2), (0, 3, 4)] LP=66.000 MIP=81.0 bound=66.000 Time limit reached 120s
+  k=2 best MIP g=78.0 total=84; min ceil(LP) total=70
+[K3core] k=3 exhaustive families LP'd=12 budget g<=41 32s; best: LP=62.000 total>=71 [(0, 3, 6), (1, 4, 7), (0, 2, 6)]; LP=62.000 total>=71 [(0, 3, 6), (1, 4, 7), (2, 5, 6)]; LP=63.000 total>=72 [(0, 1, 2), (3, 4, 5), (6, 7, 8)]
+  k=3 families with ceil(LP)<=budget: 0
+  k=3 F=[(0, 3, 6), (1, 4, 7), (0, 2, 6)] LP=62.000 MIP=65.99999999999997 bound=62.000 Time limit reached 120s
+  k=3 F=[(0, 3, 6), (1, 4, 7), (2, 5, 6)] LP=62.000 MIP=64.00000000000078 bound=63.000 Time limit reached 120s
+  k=3 best MIP g=64.00000000000078 total=73; min ceil(LP) total=71
+[K3core] k=4 exhaustive families LP'd=66 budget g<=38 573s; best: LP=59.000 total>=71 [(0, 1, 2), (3, 4, 5), (6, 7, 8), (0, 1, 9)]; LP=59.000 total>=71 [(0, 1, 2), (3, 4, 5), (6, 7, 8), (1, 9, 10)]; LP=59.000 total>=71 [(0, 3, 6), (1, 4, 7), (2, 5, 6), (1, 8, 9)]
+  k=4 families with ceil(LP)<=budget: 0
+  k=4 F=[(0, 1, 2), (3, 4, 5), (6, 7, 8), (0, 1, 9)] LP=59.000 MIP=71.0 bound=59.000 Time limit reached 120s
+  k=4 F=[(0, 1, 2), (3, 4, 5), (6, 7, 8), (1, 9, 10)] LP=59.000 MIP=71.0 bound=59.000 Time limit reached 121s
+  k=4 best MIP g=71.0 total=83; min ceil(LP) total=71

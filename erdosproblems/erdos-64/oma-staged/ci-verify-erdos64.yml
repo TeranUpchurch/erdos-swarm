@@ -1,0 +1,121 @@
+name: ci-verify-erdos64
+
+on:
+  push:
+    branches: [ci-verify-erdos64]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Fetch repo tarball (retry on 429)
+        run: |
+          for i in 1 2 3 4 5 6; do
+            if curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/${GITHUB_REPOSITORY}/tarball/${GITHUB_SHA}" -o /tmp/src.tgz; then break; fi
+            echo "retry $i"; sleep $((i*30))
+          done
+          tar -xzf /tmp/src.tgz --strip-components=1 --wildcards '*/tools/*' '*/data/*' '*/staged/*'
+          ls tools staged
+      - name: Read pinned formal-conjectures commit
+        id: fc
+        run: |
+          C=$(python3 -c 'import json; print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')
+          echo "commit=$C" >> "$GITHUB_OUTPUT"
+          echo "Pinned commit: $C"
+      - name: Prepare /mnt/oma
+        run: sudo mkdir -p /mnt/oma && sudo chown "$(id -u):$(id -g)" /mnt/oma
+      - name: Restore Lean + Mathlib cache
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: /mnt/oma
+          key: oma64-lean-fc-${{ steps.fc.outputs.commit }}-v1
+      - name: Populate Lean + formal-conjectures if cache miss
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          C="${{ steps.fc.outputs.commit }}"
+          git init -q "$OMA_FC"
+          cd "$OMA_FC"
+          git remote add origin https://github.com/google-deepmind/formal-conjectures
+          for i in 1 2 3 4 5; do
+            git fetch -q --depth 1 origin "$C" && break
+            sleep $((i * 15))
+          done
+          git checkout -q FETCH_HEAD
+          curl -sSfL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          export PATH="$ELAN_HOME/bin:$PATH"
+          for i in 1 2 3 4; do
+            lake exe cache get && break
+            sleep $((i * 20))
+          done
+          lake env lean --version
+      - name: Check staged files
+        run: |
+          set -u
+          export PATH="$ELAN_HOME/bin:$PATH"
+          sed -i 's/\r$//' tools/*.sh
+          chmod +x tools/*.sh
+          mkdir -p proofs reductions verdicts
+          python3 - <<'PY'
+          import os, re, json, shutil, subprocess, time, urllib.request
+          token = os.environ.get("GH_TOKEN", "")
+          def fetch(rel):
+              if os.path.exists(rel): return True
+              url = f"https://api.github.com/repos/lefttosolve2/open-math-agents/contents/{rel}"
+              for attempt in range(5):
+                  req = urllib.request.Request(url, headers={"Accept": "application/vnd.github.raw+json",
+                      "Authorization": f"Bearer {token}", "User-Agent": "erdos64-ci-verify"})
+                  try:
+                      with urllib.request.urlopen(req, timeout=30) as r: data = r.read()
+                      os.makedirs(os.path.dirname(rel), exist_ok=True)
+                      open(rel, "wb").write(data); return True
+                  except urllib.error.HTTPError as e:
+                      if e.code == 404: return False
+                      time.sleep(10 * (attempt + 1))
+                  except Exception:
+                      time.sleep(10 * (attempt + 1))
+              return False
+          files = []
+          for d in ("proofs", "reductions"):
+              sd = os.path.join("staged", d)
+              if os.path.isdir(sd):
+                  files += [f"{d}/{f}" for f in sorted(os.listdir(sd)) if f.endswith(".lean")]
+          for rel in files:
+              print(f"\n===== {rel} =====", flush=True)
+              shutil.copyfile(os.path.join("staged", rel), rel)
+              base = os.path.basename(rel)[:-5]
+              cur = re.sub(r"\.R\d+$", "", base) if rel.startswith("reductions/") else base
+              while True:
+                  m = re.match(r"^(.+\.R\d+)\.H\d+$", cur)
+                  if not m: break
+                  rp = f"reductions/{m.group(1)}.lean"
+                  print(f"  ancestor {rp}: {fetch(rp)}", flush=True)
+                  cur = re.sub(r"\.R\d+$", "", m.group(1))
+              vpath = f"verdicts/{base}.json"
+              t0 = time.time()
+              p = subprocess.run(["bash", "tools/check.sh", rel, vpath], text=True, capture_output=True)
+              print("--- check.sh stdout (tail) ---\n" + p.stdout[-4000:], flush=True)
+              print("--- check.sh stderr (tail) ---\n" + p.stderr[-12000:], flush=True)
+              try:
+                  vd = json.load(open(vpath))
+              except Exception as e:
+                  vd = {"verdict": "error", "reason": str(e), "log": ""}
+              print(f">>> RESULT [{vd.get('verdict','?').upper()}] ({time.time()-t0:.0f}s) {rel} :: {vd.get('reason','')}", flush=True)
+              print("--- verdict log ---\n" + (vd.get("log") or ""), flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verdicts
+          path: verdicts/

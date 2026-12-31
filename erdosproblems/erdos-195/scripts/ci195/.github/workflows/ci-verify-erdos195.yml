@@ -1,0 +1,40 @@
+name: ci-verify-erdos195
+on:
+  push:
+    branches: [ci-verify-erdos195]
+  workflow_dispatch:
+jobs:
+  sat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [joint_1_8_3, ext3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install python-sat (retry)
+        run: |
+          for i in 1 2 3 4 5; do pip install python-sat && break; echo "retry $i"; sleep $((i*20)); done
+      - name: Run SAT
+        working-directory: e195
+        run: |
+          set -x
+          if [ "${{ matrix.mode }}" = "joint_1_8_3" ]; then
+            timeout 20700 python -u e195_joint2.py 20000 1,8,3 2>&1 | tee log_${{ matrix.mode }}.txt || true
+          else
+            timeout 20700 python -u e195_ext3.py 20000 2>&1 | tee log_${{ matrix.mode }}.txt || true
+          fi
+          ls -la
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: erdos195-${{ matrix.mode }}
+          path: |
+            e195/log_*.txt
+            e195/e195_joint_L1_q8_k3.txt
+            e195/e195_listing_L1_q8_k3.txt
+          if-no-files-found: warn

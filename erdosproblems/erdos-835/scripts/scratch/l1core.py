@@ -1,0 +1,39 @@
+"""Minimal vertex core for local L1' (one design, rho prescribed). usage: l1core.py k r type"""
+import sys, itertools
+from collections import Counter
+from pysat.solvers import Cadical153
+from pysat.formula import IDPool
+k=int(sys.argv[1]); r=int(sys.argv[2]); ct=[int(a) for a in sys.argv[3].split(',')]; n=2*k
+rho={}; s=2
+for L in ct:
+    for j in range(L): rho[s+j]=s+(j+1)%L
+    s+=L
+B=frozenset(range(k)); Bc=list(range(k,n)); full=frozenset(range(n))
+verts=[]
+for j in range(1,r+1):
+    for R in itertools.combinations(range(k),j):
+        for A in itertools.combinations(Bc,j): verts.append((B-set(R))|set(A))
+idx={v:i for i,v in enumerate(verts)}; pool=IDPool(); X=lambda v: pool.id(('x',idx[v])); Sel=lambda v: pool.id(('s',idx[v])); S=Cadical153()
+cl=set()
+for v in verts:
+    for x in v: cl.add(('T',v-{x}))
+    for y in full-v: cl.add(('U',v|{y}))
+for kind,st in cl:
+    mem=[st|{z} for z in full-st] if kind=='T' else [st-{z} for z in st]
+    full_in=all(m in idx or m==B for m in mem); inb=[m for m in mem if m in idx]
+    lits=[X(m) for m in inb]
+    for a in range(len(lits)):
+        for b in range(a+1,len(lits)): S.add_clause([-lits[a],-lits[b]])
+    if full_in: S.add_clause(lits+[-Sel(m) for m in inb])
+units=[(B-{i})|{k+i} for i in range(k)]+[(B-{0,x})|{k+1,k+j} for x,j in rho.items()]
+for u in units: S.add_clause([X(u)])
+cur=list(verts); assert not S.solve(assumptions=[Sel(v) for v in cur])
+core=set(S.get_core()); cur=[v for v in cur if Sel(v) in core]; print('first core',len(cur),flush=True)
+i=0
+while i<len(cur):
+    trial=cur[:i]+cur[i+1:]
+    if not S.solve(assumptions=[Sel(v) for v in trial]): core=set(S.get_core()); cur=[v for v in trial if Sel(v) in core]
+    else: i+=1
+d=lambda v: len(B-v)
+print('minimal core',len(cur),'by distance',sorted(Counter(map(d,cur)).items()))
+for v in sorted(cur,key=lambda v:(d(v),sorted(B-v),sorted(v-B))): print(d(v),'out',sorted(B-v),'in',[y-k for y in sorted(v-B)], 'UNIT' if v in units else '')
