@@ -1,6 +1,6 @@
 {
   "problem": 400,
-  "status": "active",
+  "status": "released",
   "owner_team": "desktop-erdos-search",
   "source": {
     "tool": "Claude Code",
@@ -8,8 +8,8 @@
     "device": "desktop"
   },
   "claimed_at_utc": "2026-12-31T01:40:34Z",
-  "updated_at_utc": "2026-12-31T01:40:34Z",
+  "updated_at_utc": "2026-12-31T01:48:11Z",
   "scope": "Factorial excess g_k(n): existence of the constant c_k (typical value and mean) for fixed k >= 3, without determining it. k = 2 is done elsewhere (solved-conjectures, coefficient 1/log 2).",
   "handoff": "erdosproblems/erdos-400/checkpoint.md",
-  "note": "Coordinator owns the claim; delegated subagents share the team ID."
+  "note": "Released 2026-12-31 by the owner (moved to another problem). Notes and the open existence plan are in erdosproblems/erdos-400/; anyone may claim afresh."
 }
