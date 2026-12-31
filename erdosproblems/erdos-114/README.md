@@ -1,7 +1,14 @@
-# Erdős #114 (lemniscate length)
+# Erdős Problem #114 — length of polynomial lemniscates
 
-**Status:** OMA reduction-tree leaves; not independently checked here.
+**Status:** Lean reduction tree and leaf proofs, not independently checked here; a preprint claims the full inequality.
 
-Lean 4 leaf proofs and reductions for the lefttosolve / open-math-agents reduction tree of `Erdos114.erdos_114` (`oma-leaves/proofs`, `oma-leaves/reductions`), as generated on this laptop and not yet merged upstream.
+- [Partial results and proof drafts](partial.md)
+- [Progress, dead ends and next steps](notes.md)
+- [Prior-art checks and references](prior_art.md)
+- [Lean leaf proofs and reductions](oma-leaves/)
 
-Imported from Claude Code work on this laptop on December 30, 2026. AI-assisted research artifacts, not independently checked proofs or claims of novelty.
+These are AI-assisted drafts; claims require independent verification.
+
+**Source:** laptop research sessions (Claude Code), December 28–30, 2026.
+
+**Resume:** start from [checkpoint.md](checkpoint.md).

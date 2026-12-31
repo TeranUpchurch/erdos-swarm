@@ -1,7 +1,14 @@
-# Erdős #810
+# Erdős Problem #810 — rainbow four-cycles in dense graphs
 
-**Status:** Exploratory computation.
+**Status:** open; exploratory computation and negative findings.
 
-Construction / search programs and a field-family script.
+- [Partial results and proof drafts](partial.md)
+- [Progress, dead ends and next steps](notes.md)
+- [Prior-art checks and references](prior_art.md)
+- [Search programs and scripts](scripts/)
 
-Imported from Claude Code work on this laptop on December 30, 2026. AI-assisted research artifacts, not independently checked proofs or claims of novelty.
+These are AI-assisted drafts; claims require independent verification.
+
+**Source:** laptop research sessions (Claude Code), December 28–30, 2026.
+
+**Resume:** start from [checkpoint.md](checkpoint.md).

@@ -1,7 +1,15 @@
-# Erdős #64 (cycles of power-of-2 length)
+# Erdős Problem #64 — cycles of power-of-2 length
 
-**Status:** Partial; search code and one staged Lean leaf.
+**Status:** open; search programs and one staged Lean leaf for at most ten vertices, with no verification result recorded here.
 
-Exhaustive search programs (`search/`) and a staged open-math-agents leaf proof with its CI workflow (`oma-staged/`).
+- [Partial results and proof drafts](partial.md)
+- [Progress, dead ends and next steps](notes.md)
+- [Prior-art checks and references](prior_art.md)
+- [Search programs](search/)
+- [Staged Lean leaf and CI workflow](oma-staged/)
 
-Imported from Claude Code work on this laptop on December 30, 2026. AI-assisted research artifacts, not independently checked proofs or claims of novelty.
+These are AI-assisted drafts; claims require independent verification.
+
+**Source:** laptop research sessions (Claude Code), December 28–30, 2026.
+
+**Resume:** start from [checkpoint.md](checkpoint.md).

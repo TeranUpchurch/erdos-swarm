@@ -2,7 +2,7 @@ exec(open('ah.py').read().split('for swap')[0])
 M=[sum(1<<x for x in e) for e in build(False)]
 tab=[[m for m in M if (m&-m)==(1<<k)] for k in range(17)]
 assert sum(map(len,tab))==51
-p='C:/Users/teran/erdos-swarm-901-lean/work/901/Erdos901_m5_le_51.lean'
+p='<local-path>'
 s=open(p,encoding='utf-8').read()
 a=s.index('/-- Check `leafOK` on every way')
 b=s.index('/-- The bitmask of the set')

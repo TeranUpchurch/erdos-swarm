@@ -1,7 +1,15 @@
-# Erdős #835 (Johnson graph chromatic number)
+# Erdős Problem #835 — chromatic number of the Johnson graph J(2k,k)
 
-**Status:** Partial; k + 1 prime case open.
+**Status:** partial results; the case k + 1 prime is open.
 
-Handoff and lemma notes (`notes/`), SAT generators and cube runners (`scripts/`). Main routes: large sets of SQS(k+4) (no LSQS(20) ⇒ k = 16), a parity / matching-sign route, and a certified result: no cyclic LSQS(14).
+- [Partial results and proof drafts](partial.md)
+- [Progress, dead ends and next steps](notes.md)
+- [Prior-art checks and references](prior_art.md)
+- [Handoff and lemma notes](notes/)
+- [SAT generators, cube runners and scratch scripts](scripts/)
 
-Imported from Claude Code work on this laptop on December 30, 2026. AI-assisted research artifacts, not independently checked proofs or claims of novelty.
+These are AI-assisted drafts; claims require independent verification.
+
+**Source:** laptop research sessions (Claude Code), December 28–30, 2026.
+
+**Resume:** start from [checkpoint.md](checkpoint.md).

@@ -11,7 +11,7 @@ def term(k,m):
     a=term(j,m); b=term(j,m|(1<<j))
     return f"(go_node {j} {m} {m|(1<<j)} rfl\n  {a}\n  {b})"
 root=term(17,0)
-p='C:/Users/teran/erdos-swarm-901-lean/work/901/Erdos901_m5_le_51.lean'
+p='<local-path>'
 s=open(p,encoding='utf-8').read()
 a=s.index('set_option profiler true in')
 b=s.index('/-- The bitmask of the set')

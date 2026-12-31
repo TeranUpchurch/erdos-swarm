@@ -1,7 +1,14 @@
-# Erdős #149
+# Erdős Problem #149 — strong chromatic index
 
-**Status:** Exploratory computation.
+**Status:** open; exploratory computation only, no results recorded.
 
-SAT / exhaustive-search scripts and small results.
+- [Partial results and proof drafts](partial.md)
+- [Progress, dead ends and next steps](notes.md)
+- [Prior-art checks and references](prior_art.md)
+- [Search programs and scripts](scripts/)
 
-Imported from Claude Code work on this laptop on December 30, 2026. AI-assisted research artifacts, not independently checked proofs or claims of novelty.
+These are AI-assisted drafts; claims require independent verification.
+
+**Source:** laptop research sessions (Claude Code), December 28–30, 2026.
+
+**Resume:** start from [checkpoint.md](checkpoint.md).

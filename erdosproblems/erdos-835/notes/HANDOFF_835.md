@@ -5,7 +5,7 @@
 ## (earlier) PAUSED 2026-12-29 by user. Nothing running (local jobs stopped, CI runs 52570528728 / 52576432848 cancelled, no results yet).
 To resume: re-dispatch on <separate-compute-repo> `par.yml` (bench-d) with jobs like "lsq 20 3 base", "lsq 20 4 base", "lsq 20 4 m16",
 "lsq 14 4 m10", "lsq 16 4 m12", and the gluing tests "lsq 20 0 g2" (variant gM is committed locally in
-C:/Users/teran/<separate-compute-repo>/scripts/genlsq.py but NOT pushed yet). Local equivalents: erdos835_scripts/lball.py, lglue.py.
+<local-path> but NOT pushed yet). Local equivalents: erdos835_scripts/lball.py, lglue.py.
 Facts so far: lq 8 SAT on CI; D(10)=5 reproduced by `lsq 10 4 m5/m6`; v=10 two-point gluing UNSAT (240 s).
 
 **Problem.** χ(J(2k,k)) ≥ k+2. Open only for k even with k+1 prime; smallest open case k=16 (J(32,16)).

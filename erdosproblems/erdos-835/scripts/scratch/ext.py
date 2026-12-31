@@ -4,7 +4,7 @@ import sys, itertools, time, subprocess
 from pysat.formula import CNF
 from pysat.solvers import Solver
 Y, nsol, T = int(sys.argv[1]), int(sys.argv[2]), float(sys.argv[3])
-G = 'C:/Users/teran/<separate-compute-repo>/scripts/genpar.py'; P = sys.executable
+G = '<local-path>'; P = sys.executable
 subprocess.run([P, G, 'cl', '19', str(Y), 'clY.cnf'], check=True, capture_output=True)
 subprocess.run([P, G, 'cyc', '20', 'x', 'c20.cnf'], check=True, capture_output=True)
 T3 = list(itertools.combinations(range(19), 3)); Q4 = {Q: i + 1 for i, Q in enumerate(itertools.combinations(range(20), 4))}

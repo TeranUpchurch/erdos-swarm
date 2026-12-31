@@ -21,21 +21,21 @@ Snapshots of the Claude Code research on this laptop, one folder per problem. Bi
 
 | Problem | Topic | Status |
 | --- | --- | --- |
-| [#64](erdos-64/README.md) | cycles of power-of-2 length | Partial; search code and one staged Lean leaf |
-| [#114](erdos-114/README.md) | lemniscate length | OMA reduction-tree leaves; not independently checked here |
-| [#149](erdos-149/README.md) | — | Exploratory computation |
-| [#167](erdos-167/README.md) | — | Exploratory computation |
+| [#64](erdos-64/README.md) | cycles of power-of-2 length | Open; search programs and a staged Lean leaf |
+| [#114](erdos-114/README.md) | length of polynomial lemniscates | Lean reduction tree, unchecked here; preprint claims the full inequality |
+| [#149](erdos-149/README.md) | strong chromatic index | Open; exploratory computation only |
+| [#167](erdos-167/README.md) | Tuza's conjecture on triangles | Open; exploratory computation only |
 | [#195](erdos-195/README.md) | monotone 4-APs in bijections ℕ→ℤ | Partial; ℤ case open; earlier scripts plus Codex notes |
-| [#203](erdos-203/README.md) | — | Exploratory computation |
-| [#458](erdos-458/README.md) | — | Exploratory computation |
-| [#468](erdos-468/README.md) | — | Exploratory computation |
-| [#611](erdos-611/README.md) | — | Closed upstream |
-| [#628](erdos-628/README.md) | Erdős–Lovász Tihany | Active; 115/115 Lean files GREEN |
-| [#810](erdos-810/README.md) | — | Exploratory computation |
-| [#835](erdos-835/README.md) | Johnson graph chromatic number | Partial; k + 1 prime case open |
-| [#901](erdos-901/README.md) | Property B, m(5) | Partial; 32/33 ≤ m(5) ≤ 51 |
-| [#931](erdos-931/README.md) | — | Exploratory computation |
-| [#938](erdos-938/README.md) | consecutive powerful numbers in AP | Triage only |
+| [#203](erdos-203/README.md) | composite values of 2^k 3^l m + 1 | Open; exploratory computation only |
+| [#458](erdos-458/README.md) | least common multiples across a prime gap | Open; exploratory computation only |
+| [#468](erdos-468/README.md) | partial sums of divisors | Exploratory computation only; trackers disagree on status |
+| [#611](erdos-611/README.md) | clique transversals | Part (i) solved upstream (answer no); exploratory script only |
+| [#628](erdos-628/README.md) | Erdős–Lovász Tihany conjecture | Active; partial results (115 Lean files), unresolved |
+| [#810](erdos-810/README.md) | rainbow four-cycles in dense graphs | Open; exploratory computation and negative findings |
+| [#835](erdos-835/README.md) | chromatic number of J(2k,k) | Partial; k + 1 prime case open |
+| [#901](erdos-901/README.md) | Property B, m(5) | Partial; 32 (33 claimed) ≤ m(5) ≤ 51 |
+| [#931](erdos-931/README.md) | consecutive blocks with the same prime factors | Exploratory computation only |
+| [#938](erdos-938/README.md) | consecutive powerful numbers in AP | Open; triage only |
 | [#1146](erdos-1146/README.md) | Schnirelmann density growth | Shared archive; OpenAI Codex work, cross-listed above |
 
 ## Claude Code swarm work (desktop, imported December 30, 2026)

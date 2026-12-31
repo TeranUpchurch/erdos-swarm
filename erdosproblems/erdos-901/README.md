@@ -1,7 +1,16 @@
-# Erdős #901 (Property B, m(5))
+# Erdős Problem #901 — Property B and m(5)
 
-**Status:** Partial; 32/33 ≤ m(5) ≤ 51.
+**Status:** partial; 32 (33 claimed, unreviewed) ≤ m(5) ≤ 51, general estimate open.
 
-Statement, prior art and status (`work/`), the kernel-verified Lean bound `m(5) ≤ 51` (`lean/`), C++ search engines (`scripts/engines`) and scratch searches. Results so far: no 50-edge repair of Abbott–Hanson by small local moves.
+- [Partial results and proof drafts](partial.md)
+- [Progress, dead ends and next steps](notes.md)
+- [Prior-art checks and references](prior_art.md)
+- [Statement, prior art and status records](work/)
+- [Lean proof of the upper bound](lean/)
+- [Search engines and scratch searches](scripts/)
 
-Imported from Claude Code work on this laptop on December 30, 2026. AI-assisted research artifacts, not independently checked proofs or claims of novelty.
+These are AI-assisted drafts; claims require independent verification.
+
+**Source:** laptop research sessions (Claude Code), December 28–30, 2026.
+
+**Resume:** start from [checkpoint.md](checkpoint.md).

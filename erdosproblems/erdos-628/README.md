@@ -1,7 +1,14 @@
-# Erdős #628 (Erdős–Lovász Tihany)
+# Erdős Problem #628 — Erdős–Lovász Tihany conjecture
 
-**Status:** Active; 115/115 Lean files GREEN.
+**Status:** active; partial results in a 115-file Lean 4 development, general problem open.
 
-The full Lean 4 development lives in [`work/628/`](../../work/628/) (115 cloud-verified files; see its `README.md` and `HANDOFF.md`). Latest: claw-free double-critical `k = 9` graphs are `12`-regular; the `12`-regular case is under SAT attack (`work/628/scripts/`).
+- [Partial results and proof drafts](partial.md)
+- [Progress, dead ends and next steps](notes.md)
+- [Prior-art checks and references](prior_art.md)
+- [Lean development and handoff](../../work/628/)
 
-Imported from Claude Code work on this laptop on December 30, 2026. AI-assisted research artifacts, not independently checked proofs or claims of novelty.
+These are AI-assisted drafts; claims require independent verification.
+
+**Source:** laptop research sessions (Claude Code), December 28–30, 2026.
+
+**Resume:** start from [checkpoint.md](checkpoint.md).

@@ -220,7 +220,7 @@ Unclaimed, concrete targets, ranked:
 - k=10 r=3 CNF: 16.5k verts, 7.7M clauses (148 MB). k=16 r=3 would be ~300M clauses: too big; needs a partial third shell or symmetry reduction.
 - Partial third shell (rows=3, cols=3) for k=8 was HARDER (>10 min) than the full radius-3 ball.
 
-- Compute repo renamed to <separate-compute-repo> (public, neutral name); local clone C:/Users/teran/<separate-compute-repo>. Workflows bench-a (radius-2 abstraction), bench-b (ball radius r).
+- Compute repo renamed to <separate-compute-repo> (public, neutral name); local clone <local-path> Workflows bench-a (radius-2 abstraction), bench-b (ball radius r).
 
 ### 835: correction and new facts (late evening)
 - CORRECTION: k=3,5,7,8 have k+1 composite (already solved by Ma–Tang divisibility). Of our local UNSAT results, only k=4 and k=6 are prime cases, and both are already known. The open cases are k=16 (smallest), then 112, 256, 268 below 500; k=10, 12 are dead by single-class derived designs S(4,5,15), S(4,5,17).
@@ -247,7 +247,7 @@ Decision tree:
   invariant over the large set). The k=4/6 3-class global failures are the test bed for such an argument.
 
 ### 835 status at pause (2026-12-28 late) — PAUSED by user, switched to a finite problem
-- Scripts saved durably: C:/Users/teran/erdos_research_notes/erdos835_scripts/ (ball.py, ballc.py, loc.py, probe.py, parity.py)
+- Scripts saved durably: <local-path> (ball.py, ballc.py, loc.py, probe.py, parity.py)
   and in GitHub <separate-compute-repo> (genloc.py, genball.py, workflows bench-a/bench-b).
 - Local k=10 results: radius-2 abstraction with m rows: m=4 SAT (0.1 s), m=5 SAT (66 s); m≥6 not finished.
   Single class k=10 r=3: no answer in 20 min. Local jobs stopped to free CPU.
@@ -272,7 +272,7 @@ Conclusion: no 700s main question is realistically doable; experts on the forum 
 Also checked: 1186 main = growth of δ_k ⇔ van der Waerden growth (infeasible); 1049 (partial results known, deep); 273/203 (crowded constructions).
 
 ### Full 383-problem triage (2026-12-29)
-Written to C:\Users\teran\lefttosolve\research\erdos-triage-writeup.md (all open sections, one-line reasons, promising tiers).
+Written to <local-path> (all open sections, one-line reasons, promising tiers).
 Key new facts: erdosproblems.com treats abc/RH/GRH/Schanuel/weak Bombieri-Lang as resolved (Dec 2026); OpenAI abc Lean proof in openai/math;
 Alpöge effective abc constant is tower-sized (useless for searches). #445 GRH route gives only 3/4 near 0 (Foo + Linnik L=2), not c>1/2.
 #938: 521 consecutive-powerful AP triples < 1e23 (IulianRobert94 repo); seryn33 proved a Pell family never consecutive. Recommendation: resume 835.
