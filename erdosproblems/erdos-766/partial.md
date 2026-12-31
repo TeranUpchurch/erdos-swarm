@@ -3209,7 +3209,7 @@ Comparing the three terms proves \(m=O(q^{11/6})\).
 
 For a slope \(w\), its intercepts are the points \(z\in H\) where its occupied lines meet \(H\). Fix 60 intercepts from the definition of a heavy slope. For a direction \(l\) in \(H\), each intercept \(z\) for which \(z+l\) is an affine secant of \(P\) supplies a four-label witness of direction \(\langle e+w,l\rangle\), using its two labels outside \(H\) and the two points of \(P\) on that secant. We show that, outside \(O(1)\) two-dimensional directions \(D\subset H\), a strict majority of the projective directions \(l\subset D\) have at least six choices of intercept with secants on distinct lines.
 
-For odd \(q\) and the paraboloid, the previous transverse-slope argument gives the \(O(s)\) ordered-pair bound directly, since heights may be chosen to separate coinciding base labels. Consider instead the remaining odd case of a full quadric with affine equation \(Q_0(z)+c=0\), where \(Q_0\) is nondegenerate ternary and \(c\ne0\). Put \(F_z=Q_0(z)+c\) and \(\ell_z(l)=2Q_0(z,l)\). The discriminant for the secant at \(z\) is
+For odd \(q\) and the paraboloid, the previous discriminant calculation gives the individual and pairwise secant fractions for 30 intercepts, outside \(O(1)\) planes. The off-paraboloid discriminants are nonsingular and pairwise nonproportional, with at most \(O(1)\) shared singular restrictions per pair. Intercepts on the paraboloid give all but \(O(1)\) secants in each nontangent plane. The same majority argument below therefore applies. In the other odd case the full quadric has affine equation \(Q_0(z)+c=0\), where \(Q_0\) is nondegenerate ternary and \(c\ne0\). Put \(F_z=Q_0(z)+c\) and \(\ell_z(l)=2Q_0(z,l)\). The discriminant for the secant at \(z\) is
 \[
  \ell_z(l)^2-4F_z Q_0(l).
 \]
@@ -3252,3 +3252,60 @@ For types with the same linear form globally, the displayed linear coefficient o
 In either characteristic, discard the \(O(1)\) directions \(l\) that are parallel to a difference of two retained intercepts. This makes the lines \(z+l\) distinct. If at least six retained intercepts lie on \(P\), they all provide secants except for \(O(1)\) directions \(l\) in each nonexceptional plane. Otherwise at least 24 nondegenerate nonzero types remain. If there are \(h_0\ge24\) such types, the number of their secants for a uniformly chosen \(l\subset D\) has mean \(h_0/2+o(1)\) and variance at most \(h_0/2+o(1)\), counting the possible colliding pairs in characteristic two. Chebyshev's inequality gives fewer than half the directions with fewer than six secants, proving the majority assertion.
 
 Now consider \(w,w'\) with \(B(w,w')=-B(e,e)\). For fixed \(w\), the plane \(D=H\cap(e+w')^\perp\) determines \(w'\), so only \(O(1)\) partners are exceptional. Excluding exceptions from either slope, perpendicularity pairs the \(q+1\) choices of \(l\subset D\) with the \(q+1\) choices for \(w'\) in \(H\cap(e+w)^\perp\). Both have a strict majority of eligible choices, giving a perpendicular pair. Fix one of the four-label witnesses for \(w'\). Its two labels outside \(H\) lie on at most two occupied lines of direction \(e+w\). Its two labels on \(P\) lie on at most two secant lines of direction \(l\). Since the six candidates for \(w\) use distinct occupied lines and distinct secant lines, one avoids all four fixed labels. This gives \(K_{4,4}\) with disjoint bases in either characteristic. Therefore under \(J\)-avoidance every orthogonal slope pair involves an exception, and there are \(O(s)\) such ordered pairs.
+
+### Stability when the retained quadric has missing labels
+
+Suppose instead that \(P_0\subset P\) is retained and \(M=|P\setminus P_0|\le\delta q^2\), for a sufficiently small absolute \(\delta>0\). The same construction has
+\[
+ |U\setminus H|=O\bigl(q^{5/3}(M+q)^{1/6}\bigr).
+\]
+In particular, retaining a \(1-o(1)\) fraction of the quadric leaves no leading improvement over \(1/2\).
+
+Each two-dimensional direction in \(H\) has a translate with at least \(|P_0|/q\) retained points by pigeonholing among its \(q\) affine translates. This suffices for transversality of \(H^\perp=\langle e\rangle\), the projection line cap, and the full-space cap of three labels per affine line. For the parallel-layer estimate, at most \(M\) secant cosets are lost from each full-quadric secant set \(P_d\). In the previous good-direction argument use the threshold \(|W_d|\ge C(M+q)\). Outside fewer than \(q/4\) shifts the full intersection has size at least half its mean by the same Fourier estimate, and for large enough \(C\) subtracting \(M\) still leaves sufficiently many secants to choose disjoint witnesses. The directional pair count guarantees more than \(2q^{3/2}\) good directions whenever the layer has more than \(C' q\sqrt{M+q}\) points. Thus we may take \(L=O(q\sqrt{M+q})\).
+
+Call an occupied transverse line clean if its intercept is outside \(P\setminus P_0\). For a fixed clean intercept \(z\), project the missing points from \(z\) to the projective directions of \(H\). Each resulting direction has weight at most two by the cap property of \(P\), and the sum of weights is \(M\). The projective point-line incidence matrix has off-constant norm \(\sqrt q\). Thus the number of missing points in \(z+D\), over the two-dimensional directions \(D\subset H\), has mean at most \(M/q\) and squared deviation sum at most \(2qM\). For any small fixed \(\epsilon>0\), taking \(\delta<\epsilon/2\) gives only \(O(M/q)\) planes \(D\) with more than \(\epsilon q\) missing points in \(z+D\).
+
+Take the heavy set \(S\) to consist of the nonzero slopes with at least 60 clean occupied lines. For each slope the majority argument can use its 30 clean intercepts. Away from \(O(1+M/q)\) exceptional planes, at most \(30\epsilon q\) directions suffer a loss of any selected secant, since a missing point distinct from an intercept can remove only the single direction from that intercept to the missing point. The majority bound has an absolute positive margin from the fraction \(1/2\), so a sufficiently small \(\epsilon\) preserves it. The disjoint-witness argument therefore bounds the number of ordered perpendicular slope pairs in \(S^2\) by \(O((1+M/q)|S|)\).
+
+For a nonzero slope \(w'\), denote by \(g_{w'}\) the number of cross-layer pairs from occupied lines whose intercept is missing. Then \(\max g_{w'}\le3M\), and \(\sum_{w'}g_{w'}\le M m\), where \(m=|U\setminus H|\). The first bound counts at most three pairs per line. The second holds because the lines through a fixed missing intercept partition the outside labels and each carries at most three, so contributes at most \(m\) pairs. If \(m\) is more than a sufficiently large constant times \(L+M+q^{3/2}\), the same cross-layer pair count shows \(s=|S|=\Omega(m)\), after subtracting the pairs from the missing intercepts, the slope zero, and the slopes with at most 59 clean occupied lines.
+
+Use the scalar partitions for \(w\in S\) as in the complete-quadric proof. The light clean slopes contribute \(O(q^2)\) pairs on average and the heavy clean slopes contribute \(O((1+M/q)m)\). For the pairs from missing intercepts use the fixed-nonzero-dot-product matrix on \(H\setminus\{0\}\). Its row sum is \(q^2\) and off-constant norm at most \(q\), as shown in the original slope bound. The average of \(g_{w'}\) over \(w\in S\) and \(w'\) perpendicular to \(w\) in the lifted sense is consequently at most
+\[
+ O(Mm/q)+\frac{q}{\sqrt s}\|g\|_2
+ \le O(Mm/q+qM).
+\]
+The same-layer term remains \(O(mL/q+qm\sqrt{L/s})\). Combining all the terms and using \(s=\Omega(m)\) gives
+\[
+ m=O\bigl(L+M+q^{3/2}+q\sqrt M+q^{4/3}L^{1/3}\bigr)
+   =O\bigl(q^{5/3}(M+q)^{1/6}\bigr).
+\]
+If \(m\) was too small to ensure \(s=\Omega(m)\), the same conclusion already follows from that threshold. The rank-three bound again controls the labels in \(H\).
+
+## Fixed scalar layers of the cubic projective norm graph
+
+For every sufficiently large prime power \(q\) and each \(c\in\mathbb F_q^*\), the graph on \(\mathbb F_{q^3}\) with \(xy\) an edge when \(x\ne y\) and \(N(x+y)=c\) contains \(J=K_{4,4}-e\). In characteristic two it contains \(K_{4,4}\). In particular, keeping an entire scalar layer of the cubic projective norm graph cannot supply a fifteen-edge-free construction, and a union of whole scalar layers cannot do so either.
+
+For odd \(q\), take \(y\) with irreducible polynomial \(f(T)=T^3-uT^2+vT-a\) over \(\mathbb F_q\), with
+\[
+ uv=9a,\qquad 1+u+v=7a,\qquad a\ne0.
+\]
+Let \(y_1,y_2,y_3\) be its conjugates. All nine cross sums between two copies of this triple have norm \(8a\). The diagonal sums have norm \(N(2y_i)=8a\); the off-diagonal norms are all
+\[
+ (y_1+y_2)(y_1+y_3)(y_2+y_3)=uv-a=8a.
+\]
+Also each \(N(1+y_i)=1+u+v+a=8a\). Adjoin the scalar \(1\) on each side. All cross entries are now correct except possibly the scalar-to-scalar entry. Scale both sides by an element of norm \(c/(8a)\), which exists by norm surjectivity. Translating the rows by \(z\) and the columns by \(-z\) preserves their cross sums. Each possible equality of a row and a column forbids at most one \(z\). Thus the two sides can be made disjoint.
+
+To find the odd-characteristic polynomial, for characteristic different from three take \(v=9(1+u)/(7u-9)\), \(a=u(1+u)/(7u-9)\). The polynomial after multiplying by \(7u-9\) is
+\[
+ (7u-9)T^3-u(7u-9)T^2+9(1+u)T-u(1+u).
+\]
+As a quadratic in \(u\) its discriminant is
+\(49T^6-126T^5+207T^4+364T^3+63T^2+18T+1\), whose polynomial discriminant is \(2^{45}3^{12}7^3\). This is squarefree in characteristic different from two, three and seven. In characteristic seven the quadratic discriminant reduces to \(4T^4+4T+1\), which is nonsquare because a quadratic square with zero cubic term has zero linear term. In either case the quadratic has no content in the \(T\)-variable: the leading and constant coefficients are \(-7T^2-1\) and \(9T(1-T^2)\), which are coprime. Therefore the curve and its cubic over \(\overline{\mathbb F}_q(u)\) are irreducible. The discriminant in \(T\) of the multiplied polynomial is
+\[
+ -4(u-3)^2(u+1)(7u-9)(7u^2+12u+9)^2.
+\]
+This is geometrically nonsquare, including in characteristic seven, so the geometric Galois group is \(S_3\). In characteristic three take \(v=0\), \(a=1+u\). The cubic is geometrically irreducible by the degree-three separable rational map \(u=(T^3-1)/(T^2+1)\); its discriminant \(-4u^3(1+u)\) is geometrically nonsquare. In each case the splitting field is regular because its geometric and arithmetic groups both equal \(S_3\). Function-field Chebotarev gives an irreducible specialization for all sufficiently large \(q\). The ramification and genus are bounded uniformly by the degrees, and the finitely many excluded parameters \(7u=9\), \(a=0\) and the discriminant zeros can be omitted.
+
+For characteristic two choose an irreducible \(f(T)=T^3+uT^2+(u+1)T+1\). The rational map \((T^3+T+1)/(T^2+T)\) on \(\mathbb P^1(\mathbb F_q)\) has three distinct preimages of infinity, so it misses at least two finite \(u\)'s. Such a \(u\) gives a cubic with no root. Let \(y_i\) be its conjugate roots. Take rows \(0,1+y_1,1+y_2,1+y_3\) and columns \(1,y_1,y_2,y_3\). The orbits of the triples are disjoint, since \(y_i+1=y_j\) would, by cycling conjugation of order three, imply \(1=0\). The mixed sums involving the scalars have norm one as do the diagonal \(1+y_i+y_i\) sums. For the other entries, \(1+y_i+y_j=1+u+y_k\) for the remaining conjugate \(y_k\), and \(N(1+u+y_k)=f(1+u)=1\). This gives \(K_{4,4}\) at norm one, and scaling realizes any nonzero \(c\).
+
+The norm-one scalings and opposite translations act transitively on *ordered cross edges* of the norm-sum relation, including possible loops. In odd characteristic the fraction of translations making any chosen witness coincide across its two sides is \(O(q^{-3})\). Averaging the witness counts shows that a spanning \(J\)-free thinning must delete at least \((1-o(1))/15\) of the edges. In characteristic two translations coincide on the two sides and preserve distinctness, so the complete witnesses give a deletion fraction of at least \(1/8\), since each needs two deletions.
