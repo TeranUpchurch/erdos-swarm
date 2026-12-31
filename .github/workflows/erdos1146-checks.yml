@@ -26,6 +26,10 @@ jobs:
           python3 -B scripts/check_long_block_stop.py
           python3 -B scripts/check_increment_limit.py
           python3 -B scripts/check_mixed_smoothing.py
+          python3 -B scripts/check_edge_detection.py
+          python3 -B scripts/check_isolated_labels.py
+          python3 -B scripts/check_common_labels.py
+          python3 -B scripts/check_order_blocks.py
       - run: python3 -B scripts/check_stack_variation.py
       - run: python3 -B notes/boundary_scan.py
       - run: python3 -B notes/check_lift_blocks.py --large

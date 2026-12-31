@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2026-12-31, desktop Codex. [Order blocks](order-blocks.md) obtains whole isolated blocks of any fixed polynomial width in the range, for almost quadratically many frequencies, using Davis as input. Arithmetic checks passed on 143,376 synthetic block entries. Next control repeated interruptions to multiplication across different reductions of a common numerator. No full proof.
+
 2026-12-31, desktop Codex. [Common labels](common-labels.md) strengthens the paired test to many distinct witnesses simultaneously avoiding all small multiples. Exact steering and orbit checks passed (60,200 cases and 130 tests). Earlier Actions run 52928351172 succeeded, excluding these new checks. Bounded relations alone give insufficient counting. Next study joint predecessor strips and shared numerator orbits. Unreviewed, no full proof.
 
 2026-12-31, desktop Codex. [Paired witnesses](isolated-labels.md#avoiding-all-small-denominators-at-once) uses a factorial multiplier to avoid every small denominator on one label and a nearby doubling to obtain constant detection. Analytic draft only. Next check whether the paired tests can enforce a common witness or constrain simultaneous rational approximations across many frequencies. Cloud run 52928351172 was still queued at the last check. No full solution.
