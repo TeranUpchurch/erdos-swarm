@@ -20,6 +20,16 @@ Orden's conditional bound and the laptop's {9, 10} degree restriction rest on H3
 1. For w ∈ I, x ∈ P and y ∈ M both adjacent to w, the arc x → y can exist only if y → w → x. (x → w → y gives a transitive triangle; w → x, w → y puts both in the independent N⁺(w); x → w, y → w puts both in N⁻(w).)
 2. Every arc u → w lies in a triangle: N⁺(w) ∪ {u} has 6 vertices, so u has a neighbour z ∈ N⁺(w), and u → z would give a transitive triangle, so z → u. Hence |B| ≥ 5 at every vertex (equivalently, the Hall argument in `checkpoint.md`).
 3. Exact counts: each x ∈ P has 4 in-neighbours in I and 5 − deg_B(x) out-neighbours in I. Each y ∈ M has 4 out-neighbours in I and 5 − deg_B(y) in-neighbours in I. So there are exactly 20 arcs I → P, exactly 20 arcs M → I, and 25 − |B| arcs in each of P → I and I → M.
-4. e(I) = 50 + |B| (also in `checkpoint.md`). So the minimum arc count m19 of a free(5) graph on 19 vertices gives |B| ≥ m19 − 50. A computation of m19 is in progress (`minarcs.py`, vertex 0 of minimum degree δ ∈ {4, 5, 6}; δ ≥ 7 already forces ≥ 67 arcs).
+4. e(I) = 50 + |B| (also in `checkpoint.md`), so |B| ≥ m19 − 50, where m19 is the minimum arc count of a free(5) graph on 19 vertices. **This gives little:** SAT finds a 6-regular free(5) graph on 19 vertices with 57 arcs (minimum-degree type (3,3)), so m19 ≤ 57 and this route can never give more than |B| ≥ 7. The minimum-degree 4 and 5 types did not finish in 20 min, so m19 itself is not settled.
+
+## Facts about the catalogues (checked 2026-12-31)
+
+- MOAI's `upper_bound/data/free5/s20_le70.txt` has 153,623 graphs with 736, 15,538 and 137,349 graphs of 68, 69 and 70 arcs. **68 is the minimum** arc count of a free(5) graph on 20 vertices (Schubr's "no free(5) graph on 20 vertices with at most 67 arcs"), not the maximum.
+- So the mixed case (a degree-9 vertex v) is covered by gluing onto s20 only when e(I(v)) ≤ 70. Here e(I(v)) = (119 + n9(N(v)) − n9(I(v)) + 2t(v))/2, where n9 counts degree-9 vertices, so this does not hold automatically.
+- In MOAI's 2716 free(6) graphs on 29 vertices (a population sample, not a catalogue), t(v) always lies in 8..15 and arc counts lie in 137..143.
+
+## Cubes run on the desktop
+
+Cube lines 2–6 of `work/112/scripts/cubesB_f.txt` (111308, 111318, 113098, 113284, 130b08) run here with `tmin,lexI,solver=cadical195`, with no time limit. Results are reported in `checkpoint.md` by the laptop session.
 
 **Verification:** AI-assisted computations, not peer reviewed; UNSAT results are uncertified until the LRAT pass.
