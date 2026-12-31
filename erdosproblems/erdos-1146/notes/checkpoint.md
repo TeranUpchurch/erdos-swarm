@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2026-12-31, desktop Codex. [Variance sampling](variance-rays.md) keeps the original frequency weights after integrating the smoothing times. Choosing a binary or ternary window ensures the finite masses diverge even excluding exact zero. [Checker](../scripts/check_variance_rays.py) recovered 82 missed ternary rows and checked window leakage. Next test whether concentration near zero can hide all the divergence in the weak limit. No complete proof.
+
 2026-12-31, desktop Codex. [Full smoothing](full-smoothing.md) removes the rate restriction for the relative mixed energy by stopping at half variance. The estimate uses all smooth labels on the original group. [Checker](../scripts/check_mixed_smoothing.py) passed 120 energy and 40 stopping tests locally. [Cloud suite](https://github.com/TeranUpchurch/erdos-swarm/actions/runs/52928351172) at e8d4f60 was queued at last check. Next exploit the upper bound for interactions between independent labels while tracking the risk of the energy vanishing. No full proof.
 
 2026-12-31, desktop Codex. [Mixed smoothing](mixed-smoothing.md) finds small relative mixed energy and a lower bound on common correction cost if inverse expansion grows faster than the square root of log log k. [Numerical checker](../scripts/check_mixed_smoothing.py) passed 120 independent energy comparisons. The estimate is relative and the slow regime remains. Next test whether weighted rescaling can avoid the slow-regime restriction by using a different distribution. No full proof.
