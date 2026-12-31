@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2026-12-31, desktop Codex. [Trimmed supply](trimmed-supply.md) removes dependence on the number of shifts by removing both overloaded boundary subsets and their internal predecessors before insertion. [Exact checker](../scripts/check_trimmed_supply.py) passed 3,976 cases with 3,560 nonempty trims. Next evaluate the zero-slack bound on the clipped model and sharpen the remaining error. No full proof.
+
 2026-12-31, desktop Codex. [Multiplicity layers](selected-overlap.md#combining-the-charges-by-multiplicity) reduce repeated slack to the top fraction of returned output multiplicities. Extended exact checks passed. Next use smooth differences and order selection to bound pairwise returned overlaps, or construct a concentration obstruction. No full proof.
 
 2026-12-31, desktop Codex. [Selected overlaps](selected-overlap.md) forces a shift moving dense fibers to move sparse fibers too under near equality. [Checker](../scripts/check_selected_overlap.py) passed 9,040 shifts and 10,768 thresholds, including forward and reverse subgroup insertion checks. Next try charging the fiber slack once by combining intersections before applying subgroup expansion. No full proof.
