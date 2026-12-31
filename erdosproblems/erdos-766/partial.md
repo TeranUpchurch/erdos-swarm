@@ -3075,3 +3075,46 @@ Take \(\lambda=0.9,\ \tau=0.215,\ A=1.1156,\ C=0.425\). Bound the right side by 
 The [exact interval certificate](scripts/check_domino_support_capacity.py) shows strict positivity at both endpoints for all feasible \(p\) and \(z\in[0,1/3]\) on the boundary \(M=A+Cz^2\) whenever \(M^2\le4/3\). Scaling all kernels by the same factor in \([0,1]\) preserves the required row, column and whole-interval inequalities, so a higher \(M\) would also give feasibility on the boundary. For \(z\ge1/3\) the earlier domino bound applies since \(A+C/9>\sqrt{4/3}\). This proves the quadratic envelope.
 
 Now apply the padded-link summation used for (QB.1). In the record argument the minimum degree exceeds \(0.895n^{2/3}\), since \(5A^{2/3}/6>0.895\). The explicit cap there gives \(\Delta\le(3/0.895^2+o(1))n^{2/3}\). The constant \(C\sqrt3/0.895<3A/4\), so the variance loss absorbs the sum of quadratic imbalance terms exactly as in the earlier proof. The strict numerical comparisons and the local endpoint check are included in the certificate.
+
+## Receiver incidences for the matching deletion
+
+Here is an additional unrestricted local inequality after minimum-degree pruning. Let \(G\) be \(F=K_{4,4}-M_2\)-free with minimum degree at least \(c n^{2/3}\), for fixed \(c>0\), and write \(q=n^{1/3}\). Fix any family \(\mathcal A\) of triples of codegree at least five. For a pair \(P\), set \(U_P=N(P)\), let \(h_P=|\{A\in\mathcal A:A\subset U_P\}|\), and let \(N_2\) be the number of triples of codegree exactly two. Then
+\[
+N_2 \ge
+ \sum_{A\in\mathcal A}\ \sum_{Q\in\binom{N(A)}2}\bigl(c(Q)-3\bigr)-O_c(q^8).
+\tag{RI.1}
+\]
+In addition, if all triples in \(\mathcal A\) have width at least \(\delta q\) for fixed \(\delta>0\), then
+\[
+N_2 \ge \frac16\sum_P
+ \left[c(P)^3-\bigl(c(P)^2-6h_P\bigr)^{3/2}\right]
+ -O_{c,\delta}(q^8).
+\tag{RI.2}
+\]
+These count the receiver side of the rich orientations. The inequalities alone do not remove the main \(n^{5/3}\) coefficient gap.
+
+For (RI.1), choose \(Q=\{p,q'\}\subset N(A)\) and \(x\in N(Q)\setminus A\). The large-neighborhood exclusion gives \(|N(x)\cap N(A)|=2\). For every pair \(P\subset A\), the mixed-neighborhood exclusion therefore says that \(N(P\cup\{x\})\) is exactly \(Q\) except possibly for the third vertex \(z\) of \(A\). If that exceptional vertex is present, \(G[N(z)]\) contains the four-cycle between \(P\) and \(Q\), and \(x\in N(Q)\). The neighborhood graph \(G[N(z)]\) is \(J_{\rm dis}\)-free in the notation of Theorem F. Its first codegree inequality there bounds its number of four-cycles by \(O(d(z)^2)\), since \(\binom j2-j\ge\frac13\binom j2\) for \(j\ge4\). The pair-codegree cap gives only \(O_c(q)\) choices for \(x\) for each such four-cycle, so the total exceptional terms are \(O_c(q^8)\) by the degree cap. Given a nonexceptional output triple, \(Q\) is its common pair, and after choosing which vertex is \(x\) the other pair \(P\) is fixed. The common neighborhoods of two large triples containing \(P\) intersect in at most one vertex. So at most one \(A\) is possible for each choice of \(x\). There are three choices, giving (RI.1).
+
+For (RI.2), fix the receiver pair \(P\). The triples of \(\mathcal A\) within \(U_P\) form a linear triple system, since two sharing a pair would have large common neighborhoods both containing \(P\), contrary to the intersection restriction. Their pairs cover \(3h_P\) distinct edges of the complete graph on \(U_P\). Every triple containing a covered edge other than the original triple of that edge is a codegree-two triple identifying \(P\), except the already counted \(O_c(q^8)\) exceptional incidences globally. This follows by taking the covered pair as the pair from \(A\) in the preceding argument. The triples with no covered edge are triangles in the complementary graph with \(\binom{c(P)}2-3h_P\) edges. The triangle bound \((2e)^{3/2}/6\) follows from the trace of the cube of its adjacency matrix and the Frobenius norm. Subtract the exceptional and original triples, use \(\binom{c(P)}3=c(P)^3/6+O(c(P)^2)\), and sum. The \(O(q^8)\) error also absorbs the original triples and the binomial corrections using the pair cap.
+
+## A local matching property for the adjacent deletion
+
+Let \(F'=K_{4,4}-S_2\) with the deleted edges incident. Fix a four-cycle in an \(F'\)-free host, with opposite pairs \(P,Q\), and form the auxiliary bipartite graph between the additional common-neighbor sets of \(Q\) and \(P\), discarding both roots and any vertices belonging to both sets. If both parts have at least two vertices, its edges form a matching. Otherwise a vertex with two neighbors on the opposite side together with a second vertex on its own side would extend the original four-cycle to \(F'\), with both missing entries incident to that second vertex. In a bipartite host no discarding of overlap is needed, because the sets are in opposite parts. In contrast, for matching-deletion avoidance the analogous extension edges are pairwise intersecting.
+
+For the adjacent deletion there is an unrestricted estimate
+\[
+\operatorname{ex}(n,F')\le 2^{-2/3}n^{5/3}+O(n^{4/3}).
+\]
+It has the same upper coefficient as the standard estimate for \(K_{3,4}\), and is too large for the target comparison. To prove it, first fix any triple \(B\) of codegree \(s\ge4\). If \(s\ge5\), any outside common neighbor of a pair \(Q\subset N(B)\) would extend four columns of the triple to \(F'\), so \(c(Q)=3\). If \(s=4\), outsiders adjacent to both vertices of \(Q\) must lie in \(N(B)\setminus Q\), so \(c(Q)\le5\). In either case \(Q\) is in the common neighborhood of at most \(\binom53\) such triples, and \(\sum_{B:c(B)\ge4} c(B)^2=O(n^2)\).
+
+Prune at fixed threshold \(n^{2/3}/4\), and let \(N\) be the remaining order and \(d(v)\) the remaining degrees. For a remaining vertex \(v\), write \(b_v=\sum_{x\ne v} c(v,x)\) and \(e_v=\sum_{B\subset N(v),\,|B|=3}(c(B)-3)_+\). All codegrees are now in the remainder. Double counting gives
+\[
+ \sum_{x\ne v}\binom{c(v,x)}3
+ \le 2\binom{d(v)}3+ e_v,\qquad
+ \sum_v e_v=O(N^2).
+\]
+Use \(6\binom j3\ge(j-2)_+^3\), Jensen, and the concavity of the cube root at \(2d(v)^3\) to get
+\[
+ b_v\le 2N+2^{1/3}N^{2/3}d(v)+O(N^{2/3}e_v/d(v)^2).
+\]
+The minimum-degree threshold makes the sum of the errors \(O(N^{8/3}/n^{4/3})\). Writing \(\bar d\) for average degree in the remainder, \(\sum_v b_v=\sum_v d(v)(d(v)-1)\ge N\bar d(\bar d-1)\). The quadratic gives \(e(G_{\rm rem})\le2^{-2/3}N^{5/3}+O(N^{4/3})\), and the pruning loss \((n-N)n^{2/3}/4\) is absorbed by the leading term. The empty remainder is immediate.
