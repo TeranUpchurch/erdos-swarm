@@ -1,0 +1,16 @@
+{
+  "problem": 112,
+  "status": "active",
+  "owner_team": "joint-112",
+  "source": {
+    "tool": "Claude Code",
+    "account": "desktop account",
+    "device": "desktop"
+  },
+  "members": ["desktop-erdos-search (claim owner: literature, prior art, proofs)", "laptop session (delegated contributor: SAT searches, Lean on GitHub Actions)"],
+  "claimed_at_utc": "2026-12-31T05:16:30Z",
+  "updated_at_utc": "2026-12-31T05:16:30Z",
+  "scope": "Finite target only: determine k(6,3) (currently 30 <= k(6,3) <= 31), i.e. decide whether a 30-vertex oriented graph with no transitive triangle and no independent 6-set exists; also Orden's finite hypothesis H30. Not the general growth question for k(n,m).",
+  "handoff": "erdosproblems/erdos-112/checkpoint.md",
+  "note": "Checked 2026-12-31: #112 open on the Ledger and all trackers (only Ledger claim: Muhamadiev's k(3,4)=21, partial). Others publishing on k(6,3): Orden, MOAI-cloud, Schubr, Sergio, Shmalo."
+}
