@@ -128,6 +128,15 @@ for N, tg in ((NX, 'x'), (NY, 'y'), (NZ, 'z')):
 if 'ymax' in opts:
     for v_, cap_ in ((q0, dy), (q1, dy), (q2, dz)):
         le([-adj(v_, u) for u in NX if u != v_], cap_)
+# tmin: among y's two cycle-neighbours of equal non-adjacency degree, z minimises the overlap
+# t = |N(z) & (N(y) - N[x])|; N(y) - N[x] = Oy + Ob is in the model, so q2's overlap is visible:
+# deg(q2) = dz  ->  |N(q2) & (Oy + Ob)| >= t
+if 'tmin' in opts and t > 0:
+    tie = pool.id(('tie',))
+    hq = [-adj(q2, u) for u in NX if u != q2]
+    for c_ in CardEnc.atleast(hq, dz, vpool=pool, encoding=EncType.seqcounter).clauses: cl.append([-tie] + c_)
+    for c_ in CardEnc.atmost(hq, dz - 1, vpool=pool, encoding=EncType.seqcounter).clauses: cl.append([tie] + c_)
+    for c_ in CardEnc.atleast([adj(q2, o) for o in Oy + Ob], t, vpool=pool, encoding=EncType.seqcounter).clauses: cl.append([-tie] + c_)
 # H-degree cap from common neighbours
 for N in CENTRES:
     for v in N:

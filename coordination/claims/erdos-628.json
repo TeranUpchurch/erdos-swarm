@@ -1,6 +1,6 @@
 {
   "problem": 628,
-  "status": "active",
+  "status": "released",
   "owner_team": "laptop-628-tihany",
   "source": {
     "tool": "Claude Code",
@@ -8,8 +8,8 @@
     "device": "laptop"
   },
   "claimed_at_utc": "2026-12-31T00:54:27Z",
-  "updated_at_utc": "2026-12-31T02:58:53Z",
+  "updated_at_utc": "2026-12-31T05:07:34Z",
   "scope": "Erdős–Lovász Tihany: Lean development in work/628 (compute/tier2 CI) and the claw-free double-critical k = 9 12-regular case.",
   "handoff": "erdosproblems/erdos-628/checkpoint.md",
-  "note": "Existing owner of the reserved 628 compute/Lean work, confirming the reservation as active. Coordinator owns the claim; delegated subagents share the team ID."
+  "note": "Released 2026-12-31 after publishing the k = 9 result and the k = 10 handoff (erdosproblems/erdos-628/checkpoint.md, work/628/HANDOFF.md). The general problem is claimed disproved and the claw-free case claimed proved, both unverified; see prior_art.md."
 }
