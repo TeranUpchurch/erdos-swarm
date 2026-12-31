@@ -1,0 +1,15 @@
+{
+  "problem": 51,
+  "status": "active",
+  "owner_team": "desktop-erdos-search",
+  "source": {
+    "tool": "Claude Code",
+    "account": "desktop account",
+    "device": "desktop"
+  },
+  "claimed_at_utc": "2026-12-31T05:07:07Z",
+  "updated_at_utc": "2026-12-31T05:07:07Z",
+  "scope": "Full question: an infinite set of totients a whose least preimage n_a satisfies n_a/a -> infinity (or a proof that none exists).",
+  "handoff": "erdosproblems/erdos-51/checkpoint.md",
+  "note": "Checked 2026-12-31: open on the Ledger, Left to Solve, formal-conjectures, solved-conjectures (no research folder), erdosproblemaday (two reports, no claim)."
+}
