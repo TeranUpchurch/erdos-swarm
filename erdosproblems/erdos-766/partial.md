@@ -3118,3 +3118,17 @@ Use \(6\binom j3\ge(j-2)_+^3\), Jensen, and the concavity of the cube root at \(
  b_v\le 2N+2^{1/3}N^{2/3}d(v)+O(N^{2/3}e_v/d(v)^2).
 \]
 The minimum-degree threshold makes the sum of the errors \(O(N^{8/3}/n^{4/3})\). Writing \(\bar d\) for average degree in the remainder, \(\sum_v b_v=\sum_v d(v)(d(v)-1)\ge N\bar d(\bar d-1)\). The quadratic gives \(e(G_{\rm rem})\le2^{-2/3}N^{5/3}+O(N^{4/3})\), and the pruning loss \((n-N)n^{2/3}/4\) is absorbed by the leading term. The empty remainder is immediate.
+
+## Additive height lifts in characteristic two
+
+Let \(q=2^f\), with \(f\ge2\), let \(B\) be any symmetric \(\mathbb F_q\)-bilinear form, and let \(U=u_0+W\) be an affine binary subspace of its ambient space. The graph has vertices \((x,r)\in U\times\mathbb F_q\) and edges between distinct vertices when \(r+s=B(x,y)\). If \(|U|>q^2\), this graph contains \(K_{4,4}\). More precisely, writing \(N=|U|\), every \(J\)-free spanning subgraph must delete at least \(2q\binom{N/4}{2}\) edges, a fraction \(1/8-o(1)\) of the full graph as \(q\to\infty\).
+
+To prove this, let \(H=\{x\in W:B(x,x)=0\}\). Symmetry and characteristic two make \(x\mapsto B(x,x)\) binary linear, so \(\dim H\ge\dim W-f\ge f+1\). The restriction of \(B\) to \(H\) is alternating. There are independent binary vectors \(a,b\in H\) with \(B(a,b)=0\). In fact, if \(\dim H>f+1\), the kernel of \(B(a,-)|_H\) has dimension at least two for any nonzero \(a\), and contains \(a\). If \(\dim H=f+1\) and there is no such pair, then \(B(a,-)|_H\) is onto \(\mathbb F_q\) for every nonzero \(a\). Consequently every nonzero binary linear functional \(\lambda\) on \(\mathbb F_q\) gives a nondegenerate scalar alternating form \(\lambda\circ B\) on \(H\).
+
+An odd value of \(\dim H\) contradicts this. In even dimension \(f+1\), one has \(f\ge3\), and the Pfaffian of the matrix of \(\lambda\circ B\) is a binary polynomial in the \(f\) coordinates of \(\lambda\), of degree at most \((f+1)/2<f\). In characteristic two the determinant is the square of the sum of products over pairings, since permutations with a cycle of length at least three cancel in opposite orientations and the diagonal is zero. Thus singularity is the vanishing of this polynomial. Every monomial of degree less than \(f\) has even sum on the binary cube, since it omits some variable. The number of zeros is even by summing one plus the polynomial, so the zero at \(\lambda=0\) cannot be its only zero.
+
+The binary plane \(L=\langle a,b\rangle\) above satisfies \(B(L,L)=0\). Given distinct cosets \(x+L,y+L\) in \(U\), the cross-pairings satisfy
+\[
+B(x+u,y+v)=B(x,y)+B(u,y)+B(x,v).
+\]
+For each \(t\in\mathbb F_q\), give the vertex over \(x+u\) height \(t+B(u,y)\), and the vertex over \(y+v\) height \(t+B(x,y)+B(x,v)\). This gives \(q\) edge-disjoint \(K_{4,4}\) copies for the coset pair, partitioning its cross edges. Different unordered coset pairs use disjoint edges. At least two edges must go from each of these complete blocks to avoid \(J\). There are \(q\binom N2+O(qN)\) edges in the graph, giving the fraction asserted above. The same proof applies to a base subset of density \(\rho>3/4\) in \(U\), since at least \((\rho-3/4)N\) of the cosets are then complete. This leaves smaller-density base subsets and more substantial edge thinnings open.
