@@ -79,8 +79,8 @@ def minimum(*values):
     return -maximum(*(-span(v) for v in values))
 
 
-def narrow_box(z, p):
-    m = A + C * z.square()
+def narrow_box(z, p, intercept, imbalance):
+    m = intercept + imbalance * z.square()
     x = m.square()
     if x.low >= F(4, 3):
         return None
@@ -93,7 +93,7 @@ def narrow_box(z, p):
     return m, x, p_cap, q_cap, p
 
 
-def check_box(z, m, x, p_cap, q_cap, p):
+def check_box(z, m, x, p_cap, q_cap, p, damping, multiplier, tau):
     q = m - p
     p_second = maximum(p.square(), 2 * (x - 1 + z))
     q_second = maximum(q.square(), 2 * (x - 1 - z))
@@ -102,47 +102,54 @@ def check_box(z, m, x, p_cap, q_cap, p):
     if sigma_lower.low > sigma_upper.high:
         return True
     d_square = maximum(
-        (F(9, 5) - 4 * (q_cap - q)).square(),
-        (F(9, 5) - 4 * (p_cap - p)).square(),
+        (2 * damping - multiplier * (q_cap - q)).square(),
+        (2 * damping - multiplier * (p_cap - p)).square(),
     )
     centered = p.square() + q.square()
-    core = F(99, 100) * x - 2 - 2 * z * (p - q) / m
-    core += 4 * (m * p * q - m * (q_cap * p + p_cap * q) + maximum(0, p_cap - q_cap) * q_second)
-    core -= (F(4, 3) - x) / (4 * TAU)
+    core = (2 * damping - damping**2) * x - 2 - 2 * z * (p - q) / m
+    core += multiplier * (m * p * q - m * (q_cap * p + p_cap * q) + maximum(0, p_cap - q_cap) * q_second)
+    core -= (F(4, 3) - x) / (4 * tau)
 
     def at(sigma):
         v = maximum(0, sigma - centered)
-        lower = core + sigma.square() / x + 4 * q_cap * sigma
-        return lower - TAU * (d_square * v + 4 * v.square())
+        lower = core + sigma.square() / x + multiplier * q_cap * sigma
+        return lower - tau * (d_square * v + multiplier**2 / 4 * v.square())
 
     return at(sigma_lower).low > 0 and at(sigma_upper).low > 0
 
 
-def check():
-    assert 4 * TAU * A**2 > 1
-    assert (A + C / 9)**2 > F(4, 3)
-    # Record pruning uses minimum degree at least 0.895 times n^(2/3).
-    assert (F(6, 5) * F(179, 200))**3 < A**2
-    assert 3 * C**2 / F(179, 200)**2 < (3 * A / 4)**2
-    assert A**2 < (2 * F(537827, 10**6))**3
+def check(intercept, imbalance, damping, multiplier, tau):
+    assert tau * multiplier**2 * intercept**2 > 4
+    assert (intercept + imbalance / 9)**2 > F(4, 3)
 
     todo = [(Interval(F(0), F(1, 3)), Interval(F(0), F(2)))]
     seen = 0
     while todo:
         z, p = todo.pop()
         seen += 1
-        narrowed = narrow_box(z, p)
+        narrowed = narrow_box(z, p, intercept, imbalance)
         if narrowed is None:
             continue
         m, x, p_cap, q_cap, p = narrowed
-        if not check_box(z, m, x, p_cap, q_cap, p):
+        if not check_box(z, m, x, p_cap, q_cap, p, damping, multiplier, tau):
             assert max(z.width, p.width) > F(1, 10**7), (z, p)
             if z.width >= p.width:
                 todo.extend((part, p) for part in z.halves())
             else:
                 todo.extend((z, part) for part in p.halves())
-    print(f"Support-capacity envelope certified in {seen:,} exact boxes.")
+    print(f"Support-capacity envelope at A={intercept}, C={imbalance}: {seen:,} exact boxes.")
 
 
 if __name__ == "__main__":
-    check()
+    assert (F(6, 5) * F(179, 200))**3 < A**2
+    assert 3 * C**2 / F(179, 200)**2 < (3 * A / 4)**2
+    assert A**2 < (2 * F(537827, 10**6))**3
+    check(A, C, F(9, 10), F(4), TAU)
+
+    intercept = F(557, 500)
+    imbalance = F(18, 25)
+    minimum_degree = F(89, 100)
+    assert (F(6, 5) * minimum_degree)**3 < intercept**2
+    assert 3 * imbalance**2 / minimum_degree**2 < (4 * intercept / 3)**2
+    assert intercept**2 < (2 * F(537313, 10**6))**3
+    check(intercept, imbalance, F(253, 250), F(4573, 1000), F(24, 125))

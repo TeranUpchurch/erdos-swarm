@@ -3132,3 +3132,43 @@ The binary plane \(L=\langle a,b\rangle\) above satisfies \(B(L,L)=0\). Given di
 B(x+u,y+v)=B(x,y)+B(u,y)+B(x,v).
 \]
 For each \(t\in\mathbb F_q\), give the vertex over \(x+u\) height \(t+B(u,y)\), and the vertex over \(y+v\) height \(t+B(x,y)+B(x,v)\). This gives \(q\) edge-disjoint \(K_{4,4}\) copies for the coset pair, partitioning its cross edges. Different unordered coset pairs use disjoint edges. At least two edges must go from each of these complete blocks to avoid \(J\). There are \(q\binom N2+O(qN)\) edges in the graph, giving the fraction asserted above. The same proof applies to a base subset of density \(\rho>3/4\) in \(U\), since at least \((\rho-3/4)N\) of the cosets are then complete. This leaves smaller-density base subsets and more substantial edge thinnings open.
+
+## A spectral variance bound strengthens the matching-deletion coefficient
+
+The unconditional bound improves to
+\[
+\limsup_{n\to\infty}\frac{\operatorname{ex}(n,K_{4,4}-M_2)}{n^{5/3}}
+<\tfrac12(557/500)^{2/3}<0.537313.
+\]
+The gap to the \(1/2\) lower bound for the fifteen-edge pattern remains open.
+
+For the normalized oriented links in the support-capacity argument, multiply the capacity inequality by \(\gamma>0\) in place of four. The same Cauchy–Schwarz calculation bounds the variance term by \(\sqrt{(4/3-X)H}\), where \(H\) is at most \(Dv+\gamma^2v^2/4\) and \(D\) is the larger of \((2\lambda-\gamma(Q_0-q))^2\) and \((2\lambda-\gamma(P_0-p))^2\). The tested left side is
+\[
+ (2\lambda-\lambda^2)X+\Sigma^2/X-2-2z(p-q)/M+
+ \gamma[Mpq-M(Q_0p+P_0q)+Q_0\Sigma+(P_0-Q_0)\max(q^2,2(X-1-z))].
+\]
+Subtract \(\tau(Dv+\gamma^2v^2/4)+(4/3-X)/(4\tau)\). The resulting quadratic in \(\Sigma\) is concave for \(X\ge A^2\) since its leading coefficient is \(1/X-\tau\gamma^2/4\). The same two endpoint tests in the [exact rational certificate](scripts/check_domino_support_capacity.py) give \(M\le A+Cz^2\) for \(A=557/500,\ C=18/25,\ \lambda=253/250,\ \gamma=4573/1000,\ \tau=24/125\). The certificate retains the earlier bound as a separate check.
+
+Write \(G\)'s adjacency matrix as \(L\), and put \(T=\operatorname{tr}L^4,\ X_G=\sum_v d(v)^2,\ d=\overline d\). In an orthonormal basis beginning with \(n^{-1/2}\mathbf1\), write \(L\) in blocks \(\bigl(\begin{smallmatrix}d&b^{\mathsf T}\\b&R\end{smallmatrix}\bigr)\), and put \(B=\|b\|^2=X_G/n-d^2\). Squaring the block matrix and using the Frobenius norm gives
+\[
+T=(d^2+B)^2+2\|db+Rb\|^2+\|bb^{\mathsf T}+R^2\|_F^2
+\ \ge\ (d^2+B)(d^2+2B).
+\]
+Indeed, the difference is \(4\|Rb+(d/2)b\|^2+\operatorname{tr}R^4\). Set \(r=X_G/(n\sqrt T)\) and \(s=1-d^2/\sqrt T\). The inequality gives \(r(2r-1+s)\le1\), and since \(r\ge1-s\), it implies \(r\le1-s/4\). Substitution of \(1-s/4\) into the product yields \(1+s/4-s^2/8\ge1\).
+
+In the padded-link sum keep \(X_G\) in both terms instead of using \(X_G\le n\sqrt T\). The preceding weighted sums give
+\[
+T\le A T^{1/8}X_G+C\sqrt{\Delta}(X_G-nd^2)+o(T).
+\]
+Along strict records used to test the extremal coefficient, the minimum degree exceeds \(0.89n^{2/3}\), so the same explicit cap gives \(\Delta\le(3/0.89^2+o(1))n^{2/3}\). For \(t=T/n^{8/3}\ge1\) and \(K=C\sqrt3/0.89\) it follows that
+\[
+t^{3/8}\le Ar+K(r-1+s)+o(1)\le A+\tfrac{3K-A}{4}s+o(1).
+\]
+Here \(K<4A/3\), which the certificate also checks. Thus \(d/n^{2/3}=\sqrt{1-s}\,(t^{3/8})^{2/3}\le A^{2/3}+o(1)\), with a strict asymptotic loss whenever \(s\) stays bounded away from zero, by the logarithm inequalities of the preceding quadratic bound. This gives the non-strict upper bound by taking strict records of \(\operatorname{ex}(n,F)-c_*n^{5/3}\) for \(c_*>\tfrac12 A^{2/3}\) if a larger limsup were possible.
+
+If the limsup equals \(\tfrac12 A^{2/3}\), take strict records with \(c_*\) tending to that value from below to obtain a sequence attaining it and still having the same minimum-degree cap. On this sequence \(s\to0\) and
+\[
+ \left\|L^2-\frac{d^2}{n}\mathbf1\mathbf1^{\mathsf T}\right\|_F^2
+ =T-2d^2X_G/n+d^4\le T-d^4=o(n^{8/3}).
+\]
+By Cauchy–Schwarz the off-diagonal entries satisfy the average concentration hypothesis (1). The mixed-triple bound would then give coefficient below \(0.514297\), a contradiction. This rules out equality at the displayed constant.
