@@ -26,6 +26,23 @@ def minimum(n, steps):
     return best, pairs
 
 
+def pair_check(n, l, steps, mu, u, v, masks):
+    a = minimum(n//l, tuple(h//l for h in steps if h % l == 0))[0]
+    b = minimum(l, tuple(sorted({h % l for h in steps} - {0})))[0]
+    a = a if a is not None else 100
+    b = b if b is not None else 100
+    x, y = Fraction(u.bit_count(), n), Fraction(v.bit_count(), n)
+
+    def second(w):
+        return Fraction(l*sum((w & mask).bit_count()**2 for mask in masks), n*n)
+
+    U, V = second(u), second(v)
+    assert (1+mu*x)*V-(1+mu*(1-y))*U <= 2*mu*x*y
+    assert V-U >= b*(U-x*y)
+    assert (b-mu)*U <= (b+2*mu)*x*y
+    assert x*(a-mu*(1-y)) <= a*(1+a)*U
+
+
 def check(n, steps):
     mu, pairs = minimum(n, steps)
     count = 0
@@ -41,6 +58,7 @@ def check(n, steps):
             d = max((shift(u, h, n) & ~u).bit_count()/n for h in range(0, n, l))
             k = (1+mu*(1-y))/(1+mu*(x-d))
             masks = [sum(1 << i for i in range(j, n, l)) for j in range(l)]
+            pair_check(n, l, steps, mu, u, v, masks)
             for r in (.125, .333, .5, .75, .99):
                 def moment(w):
                     return sum(((w & m).bit_count()*l/n)**r for m in masks)/l
@@ -114,3 +132,4 @@ if __name__ == "__main__":
     for steps in ((1, 2, 4, 8), (1, 2, 3, 4, 6, 8, 9, 12)):
         total += check(16, steps)
     print(total, "moment comparisons passed")
+    print(total//5, "exact pair checks passed")

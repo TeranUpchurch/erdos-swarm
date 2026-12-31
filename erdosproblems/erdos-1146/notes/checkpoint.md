@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2026-12-31, desktop Codex. [Two translates](power-unions.md#two-translates-exclude-that-obstruction-at-a-minimum) rules out the logarithmic obstruction for minimizers and gives square-root relative loss on the sparse side. Passed 1,988 exact pair checks. Next test centered second moments for balanced pairs across nested subgroups. No full proof.
+
 2026-12-31, desktop Codex. [Threshold split and obstruction](power-unions.md#comparable-scales-with-a-sparse-input) rules out fixed relative drops on a vanishing side. An exact continuous profile permits logarithmic losses under both constraints. Checked 123,432 finite splits, three sparse profiles and 9,940 moments. Next test the continuous obstruction against translated-union minimality and the simultaneous lifts of quotient shifts. No full proof.
 
 2026-12-31, desktop Codex. [Power unions](power-unions.md) controls both projection variances when subgroup odds exceed twice the minimum by a fixed relative margin at small minimum. [Checker](../scripts/check_power_unions.py) passed 9,940 moment comparisons. Next combine quotient expansion with fractional moments for very unequal sides at comparable scales. No full proof.

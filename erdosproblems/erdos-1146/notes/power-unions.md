@@ -110,3 +110,37 @@ Even normalizing by $xz$, the relative loss is of order $1/\log(1/h)$
 as $h$ tends to zero, uniformly for $0<m\le1$. This is a relaxed
 profile only. Realizing the two equalities with the same smooth shifts
 would require additional structure.
+
+## Two translates exclude that obstruction at a minimum
+
+Return to a minimizing pair. Suppose $a,b\ge\mu$ and let
+$U=\mathbb E p^2$, $V=\mathbb E q^2$. Then
+$$
+ (b-\mu)U\le (b+2\mu)xy,\qquad
+ x(1-\mu z/a)\le(1+a)U.
+$$
+In particular
+$$
+ (1-\mu/b)(1-\mu z/a)\le 3(1+a)y.
+$$
+For $a=b=m\le1$ this gives $1-\mu/m\le\sqrt{6y}$.
+The continuous profile above violates this for sufficiently small $h$.
+
+To prove the first inequality use a union with a single uniform
+translate in $D$. Its density increments $i,j$ on the two sides
+have means $x-U,y-V$ and satisfy $0\le i\le x$, $0\le j\le y$.
+By (5) of [transport](transport.md),
+$$
+ R'V-RU\le R'y-Rx+\mu\mathbb E ij\le 2\mu xy
+$$
+since $R=1+\mu z$, $R'=1+\mu x$, $Rx=y$. Thus
+$V-U\le\mu U+2\mu xy$. On the other hand quotient expansion gives
+$$
+ V-U\ge b\int_0^1 2tP(t)(1-Q(t))\,dt\ge b(U-xy).
+$$
+Indeed for independent copies from the two marginal laws,
+$\mathbb E\min(p,q')^2\le\mathbb E[pq']=xy$.
+Finally subgroup expansion gives
+$\epsilon\ge a\mathbb E[p(1-p)/(1+ap)]\ge a(x-(1+a)U)$.
+Combining proves the claims. Reflecting gives the analogue when $z$
+is small. Balanced pairs and accumulation of small losses remain open.
