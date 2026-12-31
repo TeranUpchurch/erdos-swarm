@@ -2,6 +2,7 @@
 
 **Status:** partial research; the general conjecture remains unresolved in these notes. This account worked on the fixed-pattern function, not the distinct host-dependent formulation. The latest saved checkpoint (December 30, 2026) reports strict comparisons through $k=7$ and all but the $14\to15$ comparison at $k=8$, with additional results for larger $k$. These are the researcher's recorded claims, not independent verification.
 
+- [Research checkpoint and handoff](checkpoint.md)
 - [Partial results and proof drafts](partial.md)
 - [Progress, failed approaches and remaining gaps](notes.md)
 - [Prior-art checks and references](prior_art.md)
