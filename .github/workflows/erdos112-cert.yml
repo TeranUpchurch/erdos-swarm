@@ -1,0 +1,58 @@
+name: erdos112-cert
+# Certify UNSAT cubes of the #112 10-regular model: dump the CNF of each cube (all options included),
+# solve it with CaDiCaL writing an LRAT proof, check the proof with lrat-check. A job fails unless
+# every cube in its list is verified UNSAT.
+on:
+  workflow_dispatch:
+    inputs:
+      opts:
+        description: reg_sat.py options shared by all cubes (without B= / dump=)
+        required: true
+        default: 'tmin,lexI'
+      cubes:
+        description: JSON list of space-separated cube lists, one per job
+        required: true
+permissions:
+  contents: read
+jobs:
+  cert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        list: ${{ fromJSON(inputs.cubes) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install python-sat
+      - name: build cadical and lrat-check
+        run: |
+          git clone --depth 1 https://github.com/arminbiere/cadical.git /tmp/cadical
+          (cd /tmp/cadical && ./configure >/dev/null && make -j4 >/dev/null)
+          git clone --depth 1 https://github.com/marijnheule/drat-trim.git /tmp/drat-trim
+          gcc -O2 -o /tmp/lrat-check /tmp/drat-trim/lrat-check.c
+          /tmp/cadical/build/cadical --version
+      - name: certify
+        run: |
+          cd work/112/scripts
+          ok=0; bad=0
+          for c in ${{ matrix.list }}; do
+            python reg_sat.py "${{ inputs.opts }},B=$c,dump=/tmp/c.cnf" >/dev/null
+            sha=$(sha256sum /tmp/c.cnf | cut -c1-16)
+            t0=$(date +%s)
+            set +e
+            /tmp/cadical/build/cadical -q --lrat --no-binary /tmp/c.cnf /tmp/c.lrat
+            rc=$?
+            set -e
+            if [ $rc -ne 20 ]; then echo "CERT $c FAIL solver-exit-$rc cnf=$sha"; bad=$((bad+1)); continue; fi
+            /tmp/lrat-check /tmp/c.cnf /tmp/c.lrat > /tmp/chk.txt 2>&1 || true
+            tail -n 3 /tmp/chk.txt
+            if grep -q "^c VERIFIED\|^s VERIFIED" /tmp/chk.txt; then
+              echo "CERT $c VERIFIED cnf=$sha $(( $(date +%s)-t0 ))s proof=$(du -h /tmp/c.lrat | cut -f1)"; ok=$((ok+1))
+            else
+              echo "CERT $c FAIL check cnf=$sha"; bad=$((bad+1))
+            fi
+            rm -f /tmp/c.lrat
+          done
+          echo "SUMMARY verified=$ok failed=$bad"
+          [ $bad -eq 0 ]
