@@ -26,7 +26,7 @@ so the answer to the monotonicity question is yes for `k = 6`.
 \(f(n;7,8)<f(n;7,9)<f(n;7,10)<f(n;7,11)<f(n;7,12)\).
 Moreover \(f(n;7,10)=(\sqrt3/2+o(1))n^{3/2}\).
 
-**Eight vertices.** Theorems H–J and edge transitivity settle \(9\to10\), \(10\to11\), \(11\to12\), \(12\to13\), \(13\to14\) and \(15\to16\). The remaining comparison is \(14\to15\). The quadratic imbalance estimate gives an unconditional fourteen-edge upper coefficient below \(0.540267\).
+**Eight vertices.** Theorems H–J and edge transitivity settle \(9\to10\), \(10\to11\), \(11\to12\), \(12\to13\), \(13\to14\) and \(15\to16\). The remaining comparison is \(14\to15\). The support-capacity estimate gives an unconditional fourteen-edge upper coefficient below \(0.537827\).
 
 **Nine through eleven vertices.** At \(k=9\), the steps \(10\to11\), \(11\to12\), \(12\to13\) and \(16\to17\) are strict, including \(11\to12\) where both leading terms are \(n^{3/2}/2\). At \(k=10\) the steps \(12\to13\) and \(13\to14\) are strict. At \(k=11\) the steps \(12\to13\), \(14\to15\) and \(15\to16\) are strict.
 
@@ -3029,3 +3029,49 @@ On each projective \(\mathbb F_q\)-slope of \(D\), \(n\) ranges bijectively over
 If a translate has \(j\) labels, its contribution is \(j(j-1)\). Thus \(\sum j(j-3)\ge(3-o(1))Q\) since \(\sum j=3Q+4\). For \(j\le12\), \(j(j-3)\le44\lfloor j/4\rfloor\) by inspection, and the possible thirteen-label central translate contributes \(O(1)\). Taking disjoint four-label blocks gives the stated count.
 
 The perpendiculars of the \(Q+1\) distinct \(K\)-line directions form a spread of pairwise disjoint two-dimensional subspaces apart from zero. At most \(O(q)\) of these are exceptional: their nonzero vectors lie among the \(3(q-1)(Q+1)\) vectors with norm in the three special multiplicative classes, and each subspace contains \(Q-1\) such vectors. Choose a \(K\)-line whose perpendicular is nonexceptional. The first direction gives \((3/4+o(1))Q\) disjoint four-label blocks and the second gives at least \((3/44-o(1))Q\). Of their block pairs only \(O(Q)\) share a base label, since the blocks within each family are disjoint. For each disjoint pair there are \(q\) different full \(K_{4,4}\) height certificates. A graph edge is used by at most two certificates, according to its two orientations between the two block families, and each certificate must lose at least two edges. Thus there are at least \((9/176-o(1))q^5\) deletions, which is the claimed fraction of \((9/2+o(1))q^5\) edges.
+
+## Support capacity lowers the unrestricted coefficient below 0.537827
+
+The two orientations of a domino-free link share the capacity of the same kernel point by point. Incorporating this constraint improves the unconditional upper bound for \(F=K_{4,4}-M_2\) to
+\[
+\limsup_{n\to\infty}\frac{\operatorname{ex}(n,F)}{n^{5/3}}
+\le \tfrac12(1.1156)^{2/3}<0.537827.
+\]
+This does not meet the \(1/2\) lower coefficient for \(J\).
+
+Use the oriented link normalization again. Let \(p,q\) below denote the two *mean* support degrees, \(p_2,q_2\) their second moments, \(P_0=\sqrt{1+z}\), \(Q_0=\sqrt{1-z}\). Pointwise support degrees are at most \(P_0,Q_0\) respectively, by Jensen in the squared row and column inequalities. Thus \(p+q=M\), and \(p_2\le P_0p,\ q_2\le Q_0q\). The whole-interval inequalities give
+\[
+p_2\ge2(X-1+z),\qquad q_2\ge2(X-1-z),
+\]
+and \(p_2\ge p^2,q_2\ge q^2\). As before \(\Sigma=p_2+q_2\ge4(X-1)+2V\). Write \(\sigma_p=p_2-p^2,\ \sigma_q=q_2-q^2\) and let \(K_r,K_c\) be the covariances of the support degree with the full degree on the two respective parts. Define the residual variance \(R=\operatorname{Var}(W)-V\), so \(R+V\le4/3-X\).
+
+For clarity write \(p(x),q(y)\) for the support functions inside integrals. Since \(P+Q=W\), \(p(x)\le P_0,\ q(y)\le Q_0\) gives
+\[
+\int W p(x)q(y)\le P_0\int P q(y)+Q_0\int Q p(x).
+\]
+The right side is \(P_0(Mq+K_c-q_2)+Q_0(Mp+K_r-p_2)\). The left is at least \(Mpq+qK_r+pK_c-\sqrt{R\sigma_p\sigma_q}\), by projecting onto the row and column degree functions and applying Cauchy–Schwarz to the remaining kernel. On the other hand, before taking the last covariance bound in (QB.1) we have
+\[
+2+2z(p-q)/M
+\ge(2\lambda-\lambda^2)X+2\lambda(K_r+K_c)+\Sigma^2/X .
+\]
+Add four times the capacity inequality, in the direction putting the new expression on the right, and apply Cauchy–Schwarz to the two covariances and the residual. The result is the necessary inequality
+\[
+(2\lambda-\lambda^2)X+\Sigma^2/X-2-2z(p-q)/M
+ +4[Mpq-M(Q_0p+P_0q)+Q_0p_2+P_0q_2]
+\le\sqrt{(4/3-X)H},
+\]
+where
+\[
+H=(2\lambda-4(Q_0-q))^2\sigma_p+
+  (2\lambda-4(P_0-p))^2\sigma_q+16\sigma_p\sigma_q.
+\]
+If \(D\) is the larger of the two squared coefficients, then \(H\le Dv+4v^2\) with \(v=\Sigma-p^2-q^2\).
+
+Take \(\lambda=0.9,\ \tau=0.215,\ A=1.1156,\ C=0.425\). Bound the right side by \(\tau(Dv+4v^2)+(4/3-X)/(4\tau)\). On the left use \(Q_0p_2+P_0q_2\ge Q_0\Sigma+(P_0-Q_0)\max(q^2,2(X-1-z))\). This leaves a necessary quadratic inequality in \(\Sigma\), with leading coefficient \(1/X-4\tau<0\) for \(X\ge A^2\). Its minimum on the allowed interval is at one of
+\[
+\max\bigl(4(X-1),\,\max(p^2,2(X-1+z))+\max(q^2,2(X-1-z))\bigr),
+\qquad P_0p+Q_0q .
+\]
+The [exact interval certificate](scripts/check_domino_support_capacity.py) shows strict positivity at both endpoints for all feasible \(p\) and \(z\in[0,1/3]\) on the boundary \(M=A+Cz^2\) whenever \(M^2\le4/3\). Scaling all kernels by the same factor in \([0,1]\) preserves the required row, column and whole-interval inequalities, so a higher \(M\) would also give feasibility on the boundary. For \(z\ge1/3\) the earlier domino bound applies since \(A+C/9>\sqrt{4/3}\). This proves the quadratic envelope.
+
+Now apply the padded-link summation used for (QB.1). In the record argument the minimum degree exceeds \(0.895n^{2/3}\), since \(5A^{2/3}/6>0.895\). The explicit cap there gives \(\Delta\le(3/0.895^2+o(1))n^{2/3}\). The constant \(C\sqrt3/0.895<3A/4\), so the variance loss absorbs the sum of quadratic imbalance terms exactly as in the earlier proof. The strict numerical comparisons and the local endpoint check are included in the certificate.
