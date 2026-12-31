@@ -7,6 +7,7 @@ Every triangle is a directed 3-cycle (no transitive triangle), and e(N+(v), N-(v
 t(v) of triangles through v.  In the regular case e(I(0)) = 50 + t(0), and MOAI Lemma 2 (IRW 3.3)
 gives t(0) <= 17.  Options:
   tmin       vertex 0 has the fewest triangles: t(0) <= t(u) for every u (regular case only).
+  solver=X   pysat solver name (default cadical153; e.g. cadical195, kissat404, glucose4).
   arctri     every arc lies in a directed triangle (implied in the regular case).
   aux        add implied counting constraints (Lemma 2 cuts and e(I) = 50 + |B|).
   lexI       order the 19 non-neighbours of 0 lexicographically by their arcs to/from N+ u N-.
@@ -19,7 +20,8 @@ Usage: python reg_sat.py "tmin[,B=...][,cubes=...][,dump=f.cnf]"
 import itertools, sys, time
 from pysat.formula import IDPool
 from pysat.card import CardEnc, EncType
-from pysat.solvers import Cadical153
+from pysat.solvers import Solver
+SOLVER = 'cadical153'
 
 arg = sys.argv[1] if len(sys.argv) > 1 else ''
 opts = dict((o.split('=') + [''])[:2] for o in arg.split(',') if o)
@@ -146,6 +148,7 @@ if 'aux' in opts:
     eI = [e(x, y) for x, y in itertools.combinations(I, 2)]
     # sum(eI) - sum(B) = 50  <=>  sum(eI) + sum(not B) = 75
     card(eI + [-l for l in Bl], 75, 75)
+if 'solver' in opts: SOLVER = opts['solver']
 if 'arctri' in opts:
     # regular case: every arc u -> w lies in a directed triangle u -> w -> z -> u
     # (u has a neighbour z in the independent 5-set N+(w); u -> z would give a transitive triangle)
@@ -177,14 +180,14 @@ def write_witness(m):
 if 'cubes' in opts:
     fn, st, cnt = opts['cubes'].rsplit(':', 2); st = int(st); cnt = int(cnt)
     codes = [l.strip() for l in open(fn) if l.strip()][st:st + cnt]
-    with Cadical153(bootstrap_with=cl) as s:
+    with Solver(name=SOLVER, bootstrap_with=cl) as s:
         for c in codes:
             t0_ = time.time(); r = s.solve(assumptions=b_assumptions(c))
             print('CUBE', c, 'SAT' if r else 'UNSAT', '%.1fs' % (time.time() - t0_), flush=True)
             if r:
                 write_witness(set(l for l in s.get_model() if l > 0)); break
     print('DROP', arg, 'RESULT', 'DONE', flush=True); sys.exit(0)
-with Cadical153(bootstrap_with=cl) as s:
+with Solver(name=SOLVER, bootstrap_with=cl) as s:
     r = s.solve()
     print('DROP', arg, 'RESULT', 'SAT' if r else 'UNSAT', flush=True)
     if r: write_witness(set(l for l in s.get_model() if l > 0))
