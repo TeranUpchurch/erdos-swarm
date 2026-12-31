@@ -1,8 +1,8 @@
-"""Check both tangent decorations at q=7 with an exhaustive triple search."""
+"""Check tangent decorations at q=7 with an exhaustive triple search."""
 from itertools import combinations, product
 
 
-def tangent_graph(include_vertical):
+def tangent_graph(include_vertical, include_axis=False):
     q = 7
     nonsquare = 3
 
@@ -31,7 +31,8 @@ def tangent_graph(include_vertical):
             (left + right) % q == 0 for left, right in zip(labels[first], labels[second])
         )
         vertical = include_vertical and first >= len(old) and (x, y) == (z, w)
-        if pairing == 1 or antipodal or vertical:
+        axis = include_axis and second < q - 1
+        if pairing == 1 or antipodal or vertical or axis:
             adjacency[first] |= 1 << second
             adjacency[second] |= 1 << first
     return adjacency
@@ -57,8 +58,9 @@ def contains_fifteen_edge_pattern(adjacency):
 
 
 if __name__ == "__main__":
-    for include_vertical, expected in ((False, 9306), (True, 9432)):
-        graph = tangent_graph(include_vertical)
+    cases = ((False, False, 9306), (True, False, 9432), (True, True, 9444))
+    for include_vertical, include_axis, expected in cases:
+        graph = tangent_graph(include_vertical, include_axis)
         assert len(graph) == 343
         assert sum(neighbors.bit_count() for neighbors in graph) // 2 == expected
         assert not contains_fifteen_edge_pattern(graph)
