@@ -34,7 +34,7 @@ for P in (A, B):
     for u, v in itertools.combinations(P, 2): fixed[(u, v)] = True
 for v in W + B: fixed[(Y, v)] = True
 for v in A: fixed[(Y, v)] = False
-# odd=L: G is not quasi-line (the quasi-line case is Balogh-Kostochka-Prince-Stiebitz 2009), so some
+# odd=L: G is not quasi-line (the quasi-line case is the separate option bip), so some
 # vertex x has a non-bipartite non-adjacency graph on N(x); take a shortest odd cycle C there (it is
 # induced, length L in {5,7,9,11}) and y on C. Then C = y, A[0], W[0], ..., W[L-4], A[1], since the
 # non-neighbours of y in N(x) are exactly A and an induced cycle meets them only next to y.
@@ -317,7 +317,7 @@ if 'dump' in opts:
         c2 = sorted(set(l for l in c_ if l != -TRUE))
         if any(-l in c2 for l in c2): continue
         allc.append(c2)
-    with open(opts['dump'], 'w') as f_:
+    with open(opts['dump'], 'w', newline='\n') as f_:
         f_.write('p cnf %d %d\n' % (nv, len(allc)))
         for c_ in allc: f_.write(' '.join(map(str, c_)) + ' 0\n')
     print('DUMPED', arg, nv, len(allc)); sys.exit(0)

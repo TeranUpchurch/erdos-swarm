@@ -14,17 +14,17 @@
 | --- | --- |
 | claw-free, degrees \(\le12\), \(K_9\)-free on the model | hypotheses (induced subgraph) |
 | \(\lvert N(u)\cap N(v)\rvert\ge7\) for every edge (so \(d\le4\)) | Lean `common_nbrs_ge` (Kawarabayashi–Pedersen–Toft) |
-| no \(\bar H\)-degree 1 | Lean `no_non_nbr_deg_one` |
-| \(\bar H_x,\bar H_y\) have perfect matchings | there is an edge \(zw\) with both ends outside \(N[x]\) (otherwise some \(z\notin N[x]\) has \(N(z)\subseteq N(x)\), contradicting vertex-criticality); a 7-colouring of \(G-z-w\) puts \(N(x)\) into 6 colour pairs. All runs are UNSAT without this family too (run `52887727638`) |
+| no \(\bar H\)-degree 1 | Lean `no_non_nbr_deg_one` (with the perfect matching below, every weight \(d\ge2\)) |
+| \(\bar H_x,\bar H_y\) have perfect matchings | there is an edge \(zw\) with both ends outside \(N[x]\) (otherwise some \(z\notin N[x]\) has \(N(z)\subseteq N(x)\), contradicting vertex-criticality); a 7-colouring of \(G-z-w\) puts \(N(x)\) into 6 colour pairs. It is also what excludes weight \(d=0\), so the theorem does use it, although all 21 instances stay UNSAT without it (run `52887727638`) |
 | \(A\), \(B\) cliques | \(x\), \(y\) and two non-adjacent vertices of \(A\) form a claw |
 | every colour on \(W\); colour paths \(x-s-w-y\) | Lean `common_color_in_every_col`, `path_color_nat` |
 | per-vertex structure: for \(y'\in N(x)\), \(N(x)-y'\) is 4 colour pairs + 3 singletons in a 7-colouring of \(G-x-y'\); singletons and one vertex of each pair are adjacent to \(y'\) | \(\alpha(N(x))\le2\) and the common-colour lemma |
-| per-vertex "#bad \(\le h\)" | each bad vertex's colour has a neighbour of \(y'\) outside \(N[x]\) by Lean `cover_of_anticomplete` (Rolek–Song Lemma 2.4(a)); bad vertices have distinct colours, and \(y'\) has exactly \(h=\deg_{\bar H_x}(y')\) neighbours outside \(N[x]\) |
-| per-vertex partner clause (\(h+d_p+d_a\le10\)) | the proof of Lean `partner_lemma`, using \(\lvert N(x)\cap N(y')\rvert=11-h\) exactly and the actual \(\bar H\)-degrees of \(p\), \(a\) in place of the bound 3 |
-| class count (patterns Z, P2, P4) | exactly-2 rule (a vertex off \(N[x]\cup N[y]\) has exactly 2 neighbours in each other colour class); double counting gives \(14\lvert I_i\rvert=2(n-2)+d_i(x)+d_i(y)-\mathrm{Def}_i\); the excesses are \(\le4\), congruent mod 14 and sum to 0, so the pattern is Z, P2 or P4 |
+| per-vertex "#bad \(\le h\)" | (hand argument from a Lean lemma) each bad vertex's colour has a neighbour of \(y'\) outside \(N[x]\) by Lean `cover_of_anticomplete` (Rolek–Song Lemma 2.4(a)); bad vertices have distinct colours, and \(y'\) has exactly \(h=\deg_{\bar H_x}(y')\) neighbours outside \(N[x]\) |
+| per-vertex partner clause (\(h+d_p+d_a\le10\)) | (hand argument) the proof of Lean `partner_lemma`, using \(\lvert N(x)\cap N(y')\rvert=11-h\) exactly and the actual \(\bar H\)-degrees of \(p\), \(a\) in place of the bound 3 |
+| class count (patterns Z, P2, P4) | exactly-2 rule (a vertex off \(N[x]\cup N[y]\) has exactly 2 neighbours in each other colour class); double counting gives \(14\lvert I_i\rvert=2(n-2)+d_i(x)+d_i(y)-\mathrm{Def}_i\); the excesses \(e_i=d_i(x)+d_i(y)-\mathrm{Def}_i\) are congruent mod 14 and sum to 0, with \(e_i\le4\); and \(e_i\ge-22\), because each model vertex \(v\) has total deficit \(\sum_i\mathrm{def}_i(v)=\lvert\{x,y\}\cap N(v)\rvert\), so \(\sum_i\mathrm{Def}_i=2\lvert W\rvert+\lvert A\rvert+\lvert B\rvert=22\). Residue 0 forces all \(e_i=0\) (Z); residue 2 allows only \(\{2,-12\}\) (P2); residue 4 only \(\{4,-10\}\) (P4; \(-24<-22\)); odd residues and residues \(\ge5\) admit no zero sum |
 | Kempe parity, isolated-vertex swaps | each Kempe graph \(B_{ij}\) has max degree 2, so its deficit is twice its number of path components; recolouring an isolated vertex of \(B_{ij}\) is another 7-colouring, whose pattern must again be valid and still satisfy the common-colour lemma |
 | colour symmetry breaking in Z | Z is colour-symmetric; \(A\) is a clique |
-| `odd=L,oddmin` / `bip,bipx=s` | case split below |
+| `odd=L` / `bip,bipx=s` | case split below (`oddmin` is only used in a robustness check; `bipx=5,7` are vacuous because a bipartite \(\bar H_x\) with a perfect matching has sides 6+6, but harmless) |
 
 ## Case analysis (all UNSAT, DRAT-verified)
 
@@ -57,6 +57,10 @@
 | `d=3,pat=Z,cap=3,bip,bipx=7` | VERIFIED | 11M | `8c35d12801e69a1f` |
 
 Certification runs: GitHub Actions `erdos628-cert.yml`, runs `52886563031` and `52887574586`. Reproduce with `gh workflow run erdos628-cert.yml --ref main -f script=sat_k9_reg12_2v.py -f drops='["<instance>"]'`; a hash difference means the script changed after these runs.
+
+## Independent audit
+
+A separate review pass (2026-12-31) traced every clause family in the script against these justifications, regenerated all 21 CNFs (hashes match after LF normalisation), checked the cardinality encoder against brute force, and fed a real claw-free 12-regular graph (\(C_n^6\)) through the counting/parity encoding (satisfiable, as it should be with double-criticality removed). It found no invalid family. Its two write-up gaps (the \(e_i\ge-22\) step and the role of the perfect matching for \(d=0\)) are fixed above. The Lean file was not recompiled in that pass; it is GREEN in CI (#115).
 
 ## Robustness checks
 

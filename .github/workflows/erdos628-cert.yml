@@ -42,3 +42,4 @@ jobs:
           fi
           L="${{ matrix.drop }}: solver=[$S] drat-trim=[$V] proof=$(du -h proof.drat | cut -f1) cnf=$(cut -c1-16 hash.txt)"
           echo "RESULT $L"; echo "$L" >> $GITHUB_STEP_SUMMARY
+          [ "$V" = "s VERIFIED" ] || exit 1
