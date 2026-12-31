@@ -161,6 +161,18 @@ def per_vertex(N, skip):
                                     if dd + 1 <= 4: cc.append(hdeg_ge(N, vv, dd + 1))
                                 cl.append(cc)
 per_vertex(NX, Y); per_vertex(NY, X)
+# oddmin (with odd=L): choose x minimising the odd girth of the non-adjacency graph over all vertices,
+# so neither N(x) nor N(y) (both fully modelled) has an induced odd antihole cycle shorter than L:
+# every 5-cycle (and 7-cycle when L >= 9) of non-edges inside N(x) or N(y) is forbidden.
+if 'odd' in opts and 'oddmin' in opts:
+    def forbid_cycles(N, m):
+        seen = set()
+        for tup in itertools.permutations(N, m):
+            if tup[0] != min(tup) or tup[1] > tup[-1]: continue
+            cl.append([adj(tup[i_], tup[(i_ + 1) % m]) for i_ in range(m)])
+    for m_ in (5, 7):
+        if m_ < int(opts['odd']):
+            forbid_cycles(NX, m_); forbid_cycles(NY, m_)
 # colouring of G - x - y
 R = W + A + B
 C = {(v, i): pool.id(('C', v, i)) for v in R for i in range(K)}
