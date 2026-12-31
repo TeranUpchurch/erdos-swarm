@@ -93,7 +93,7 @@ def narrow_box(z, p, intercept, imbalance):
     return m, x, p_cap, q_cap, p
 
 
-def check_box(z, m, x, p_cap, q_cap, p, damping, multiplier, tau):
+def check_box(z, m, x, p_cap, q_cap, p, damping, multiplier, tau, covariance=F(0)):
     q = m - p
     p_second = maximum(p.square(), 2 * (x - 1 + z))
     q_second = maximum(q.square(), 2 * (x - 1 - z))
@@ -101,24 +101,35 @@ def check_box(z, m, x, p_cap, q_cap, p, damping, multiplier, tau):
     sigma_upper = p_cap * p + q_cap * q
     if sigma_lower.low > sigma_upper.high:
         return True
-    d_square = maximum(
-        (2 * damping - multiplier * (q_cap - q)).square(),
-        (2 * damping - multiplier * (p_cap - p)).square(),
-    )
+    a_square = (2 * damping + covariance - multiplier * (q_cap - q)).square()
+    b_square = (2 * damping + covariance - multiplier * (p_cap - p)).square()
+    d_square = maximum(a_square, b_square)
     centered = p.square() + q.square()
     core = (2 * damping - damping**2) * x - 2 - 2 * z * (p - q) / m
     core += multiplier * (m * p * q - m * (q_cap * p + p_cap * q) + maximum(0, p_cap - q_cap) * q_second)
     core -= (F(4, 3) - x) / (4 * tau)
 
-    def at(sigma):
+    root_two = span(2).sqrt()
+    core += covariance * (x - root_two * (p_cap * p + q_cap * q))
+
+    def at(sigma, refined):
         v = maximum(0, sigma - centered)
-        lower = core + sigma.square() / x + multiplier * q_cap * sigma
-        return lower - tau * (d_square * v + multiplier**2 / 4 * v.square())
+        lower = core + sigma.square() / x
+        lower += (multiplier * q_cap + covariance * (root_two - 1)) * sigma
+        linear = d_square * v
+        if refined:
+            linear = (a_square + b_square) * v / 2
+            linear += (a_square - b_square).square() / (4 * multiplier**2)
+        return lower - tau * (linear + multiplier**2 / 4 * v.square())
 
-    return at(sigma_lower).low > 0 and at(sigma_upper).low > 0
+    alternatives = (False, True) if covariance else (False,)
+    return any(
+        at(sigma_lower, refined).low > 0 and at(sigma_upper, refined).low > 0
+        for refined in alternatives
+    )
 
 
-def check(intercept, imbalance, damping, multiplier, tau):
+def check(intercept, imbalance, damping, multiplier, tau, covariance=F(0)):
     assert tau * multiplier**2 * intercept**2 > 4
     assert (intercept + imbalance / 9)**2 > F(4, 3)
 
@@ -131,7 +142,7 @@ def check(intercept, imbalance, damping, multiplier, tau):
         if narrowed is None:
             continue
         m, x, p_cap, q_cap, p = narrowed
-        if not check_box(z, m, x, p_cap, q_cap, p, damping, multiplier, tau):
+        if not check_box(z, m, x, p_cap, q_cap, p, damping, multiplier, tau, covariance):
             assert max(z.width, p.width) > F(1, 10**7), (z, p)
             if z.width >= p.width:
                 todo.extend((part, p) for part in z.halves())
@@ -153,3 +164,10 @@ if __name__ == "__main__":
     assert 3 * imbalance**2 / minimum_degree**2 < (4 * intercept / 3)**2
     assert intercept**2 < (2 * F(537313, 10**6))**3
     check(intercept, imbalance, F(253, 250), F(4573, 1000), F(24, 125))
+
+    intercept = F(1111, 1000)
+    imbalance = F(21, 20)
+    assert (F(6, 5) * minimum_degree)**3 < intercept**2
+    assert 3 * imbalance**4 / minimum_degree < (4 * intercept / 3)**4
+    assert intercept**2 < (2 * F(536348, 10**6))**3
+    check(intercept, imbalance, F(24, 25), F(35), F(2707, 10**5), F(163, 10))

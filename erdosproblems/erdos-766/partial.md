@@ -26,7 +26,7 @@ so the answer to the monotonicity question is yes for `k = 6`.
 \(f(n;7,8)<f(n;7,9)<f(n;7,10)<f(n;7,11)<f(n;7,12)\).
 Moreover \(f(n;7,10)=(\sqrt3/2+o(1))n^{3/2}\).
 
-**Eight vertices.** Theorems H–J and edge transitivity settle \(9\to10\), \(10\to11\), \(11\to12\), \(12\to13\), \(13\to14\) and \(15\to16\). The remaining comparison is \(14\to15\). The spectral support-capacity estimate gives an unconditional fourteen-edge upper coefficient below \(0.537313\).
+**Eight vertices.** Theorems H–J and edge transitivity settle \(9\to10\), \(10\to11\), \(11\to12\), \(12\to13\), \(13\to14\) and \(15\to16\). The remaining comparison is \(14\to15\). The spectral support-capacity estimate gives an unconditional fourteen-edge upper coefficient below \(0.536348\).
 
 **Nine through eleven vertices.** At \(k=9\), the steps \(10\to11\), \(11\to12\), \(12\to13\) and \(16\to17\) are strict, including \(11\to12\) where both leading terms are \(n^{3/2}/2\). At \(k=10\) the steps \(12\to13\) and \(13\to14\) are strict. At \(k=11\) the steps \(12\to13\), \(14\to15\) and \(15\to16\) are strict.
 
@@ -3346,7 +3346,7 @@ In the corresponding two-dimensional vector space, choose a direction \(d\) dist
 
 ## Both decorations in the tangent construction
 
-In the antipodal tangent construction, partition \(D\) by its last coordinate \(z\). Inside each resulting vertical fibre add any \(J\)-free graph. The combined construction still avoids \(J\). In particular, choose \(q-1\) full fibres of size \(q\) and one singleton in \(D\). At \(n=q^3\) the preceding lower bound increases by \((q-1)\operatorname{ex}(q;J)\), which is at least \((1/2-o(1))q^{8/3}\). The \(q=7\) test with full cliques on the six size-seven fibres gave 9,432 edges and no \(J\).
+In the antipodal tangent construction, partition \(D\) by its last coordinate \(z\). Inside each resulting vertical fibre add any \(J\)-free graph. The combined construction still avoids \(J\). In particular, choose \(q-1\) full fibres of size \(q\) and one singleton in \(D\). At \(n=q^3\) the preceding lower bound increases by \((q-1)\operatorname{ex}(q;J)\), which is at least \((1/2-o(1))q^{8/3}\). The [exhaustive \(q=7\) check](scripts/check_tangent_decorations.py) with full cliques on the six size-seven fibres gave 9,432 edges and no \(J\).
 
 Outside any old scalar fibre or new vertical fibre, each vertex has at most one neighbor in that fibre. Two vertices in the same fibre also have no common neighbor outside it. Thus a copy of \(J\) either stays in one fibre or has at most one row and one column from each, since two same-fibre rows would draw at least three common columns from the fibre and force every row and column into it. In a copy spanning fibres the added edges are a matching. At most one of them is a vertical edge in \(D\), since two vertical matches in distinct fibres would make both cross edges absent.
 
@@ -3395,3 +3395,57 @@ Each new direction contributes \(q-1\) vertices of cross degree \(q^2-q\), just 
   =\tfrac12 n^{5/3}+\tfrac12 n^{4/3}+\tfrac13 n^{7/6}+O(n).
 \]
 This increases the lower-order term along this sequence and leaves the leading coefficient at \(1/2\).
+
+## Full-degree covariance and a smaller link imbalance loss
+
+One further unrestricted improvement is
+\[
+ \limsup_n\frac{\operatorname{ex}(n,K_{4,4}-M_2)}{n^{5/3}}
+ < \frac12(1111/1000)^{2/3}<0.536348.
+\]
+In the oriented-link notation, the pointwise squared-row bound implies \(d(x)\le\sqrt2 P_0-(\sqrt2-1)p(x)\). Indeed \(W^2-Q^2/2\ge(P+Q/\sqrt2)^2\) and the integral of \(P+Q/\sqrt2\) is \((d(x)+(\sqrt2-1)p(x))/\sqrt2\). Consequently
+\[
+ K_r\le\sqrt2 P_0 p-Mp-(\sqrt2-1)p_2,\qquad
+ K_c\le\sqrt2 Q_0 q-Mq-(\sqrt2-1)q_2.
+\]
+Add \(\zeta\ge0\) times the sum of these upper bounds, written with everything on the left, before the final covariance and residual Cauchy–Schwarz step. This shifts both covariance coefficients upward by \(\zeta\) and adds
+\[
+ \zeta\bigl[X-\sqrt2(P_0p+Q_0q)+(\sqrt2-1)\Sigma\bigr]
+\]
+to the tested left side. If \(D_1,D_2\) are the squares of the shifted coefficients, then for \(v=\sigma_p+\sigma_q\),
+\[
+ H=D_1\sigma_p+D_2\sigma_q+\gamma^2\sigma_p\sigma_q
+ \le \frac{D_1+D_2}{2}v+\frac{\gamma^2}{4}v^2+\frac{(D_1-D_2)^2}{4\gamma^2}.
+\]
+This follows by completing the square in \(\sigma_p-\sigma_q\). The older bound \(\max(D_1,D_2)v+\gamma^2v^2/4\) is still valid. For either bound the lower estimate tested at the two \(\Sigma\) endpoints is concave in \(\Sigma\). Thus the certificate may use either bound on a box where it verifies both endpoints with that bound. The [exact arithmetic check](scripts/check_domino_support_capacity.py) gives the envelope with \(A=1111/1000,\ C=21/20,\ \lambda=24/25,\ \gamma=35,\ \tau=2707/10^5,\ \zeta=163/10\).
+
+In the padded-link sum write \(a=d(u), b=d(v)\) and \(\mu=\bar d\). Instead of bounding the imbalance multiplier by a maximum-degree expression, use
+\[
+ z^2\sqrt{ab(a+b)}
+ \le \left(\frac{(a-\mu)^2}{a}+\frac{(b-\mu)^2}{b}\right)
+       \sqrt{\frac{ab}{a+b}}.
+\]
+For a fixed \(u\), the average of the square-root factor over its neighbors is at most \(b_u^{1/4}/\sqrt2\), where \(b_u=\sum_{v\sim u}d(v)\). This follows by concavity as a function of \(b\) and then the arithmetic–geometric mean inequality with \(b\) replaced by \(b_u/a\). On the record sequences the pair-codegree cap gives \(b_u\le(3/0.89+o(1))n^{4/3}\), including the diagonal summand \(d(u)\). The coefficient of \(r-1+s\) in the spectral argument can therefore be taken as \(K=C(3/0.89)^{1/4}\). The exact check confirms \(K<4A/3\). The same block fourth-moment argument gives the asserted global bound, with equality excluded by the same pair-concentration contradiction as before.
+
+### Quantitative deletion bounds from the same radius calculation
+
+In the variable-radius model let \(r_C,r_O\) be the number of deleted cross and old edges in a spanning \(J\)-free thinning. Then
+\[
+ M=O\bigl(q^2+r_C/q^2+\sqrt{qr_O}\bigr)
+\]
+for \(M\) new centers. If instead \(R\) old vertices were deleted and all surviving old and cross incidences are retained, then \(M=O(q^2+R)\) for \(R\le\delta q^3\) with a sufficiently small absolute \(\delta\).
+
+Choose the larger of the radius-\(s\) subset of new labels and its complement. The spectral bound and the exceptional-pair estimates give \(\Omega(M^2)\) compatible pairs on that choice if \(M\) exceeds a sufficiently large constant times \(q^2\). The radius-\(s\) subset has the same conclusion directly since its nonisotropic pairs at distance other than \(4s\) are compatible. Let \(d_0(a)\) be the original cross degree on old rows into the chosen labels. The full incidence matrix \(L\) from old rows \(a\) to all center-radius columns \((x,r)\) satisfies
+\[
+ LL^{\mathsf T}=(q^3-q^2)I+q^2\mathbf1\mathbf1^{\mathsf T},
+\]
+because off-diagonal common columns count the solutions of \(Q(a-x)=Q(a'-x)\), a nonconstant affine-linear equation. Therefore, if \(\mu\) is the mean of \(d_0\), then \(\mu=O(M/q)\) and \(\sum_a(d_0(a)-\mu)^2=O(q^3M)\).
+
+For edge deletions the cross charge weighted by \(d_0(a)\) is \(O((M/q)r_C+q^3 M)\), by using the bound \(2\mu\) for low-degree rows and \(d_0(a)^2\le4(d_0(a)-\mu)^2\) for the rest. The corresponding directed old-edge charge is \(O(q^2 r_O+q^3 M)\): split at a sufficiently large constant times \(q^2\) and use the original old degree \(O(q^2)\) to bound the high-degree contribution by the same tail second moment. The [circle-charging argument](#stability-under-edge-deletions-with-a-positive-proportion-of-new-centers) requires a total charge \(\Omega(qM^2)\), since each compatible pair either has a new sphere with at least \(|C|/10\) missing edges to its circle \(C\), or is in a group of at most three good new spheres and has an old center with at least \(|C|/10\) missing edges to \(C\). Comparing gives the displayed edge-deletion bound.
+
+For vertex deletion, circles left with fewer than four old points each require \(\Omega(q)\) lost row incidences. Their compatible pairs number at most
+\[
+ O\!\left(q^{-1}\sum_{a\ {\rm removed}}d_0(a)^2\right)
+ =O(RM^2/q^3+q^2M).
+\]
+On any other compatible circle there are at most three new vertices, since four would give \(K_{4,4}\) using only retained cross edges. Lift a sphere of center \(x\) and radius \(r_x\) to \((x,r_x-Q(x))\in\mathbb F_q^4\). The new labels whose spheres contain a fixed nonzero-radius circle lie on an affine line: their centers lie on its normal line, and the lifted last coordinate varies affinely along that line by the radius equation. The two old centers for the circle lift to points on the same line with radius \(s\). For any discarded old center, the lines through its lift containing at least two new labels number at most \(M\), since their new labels away from that common point are disjoint. Each good circle of this kind supplies at most three compatible pairs. A compatible pair not yet charged needs a discarded endpoint center, since otherwise its complete bipartite witness survives. Thus \(M^2=O(RM^2/q^3+q^2 M+RM)\); taking \(\delta\) small proves the vertex-deletion bound.
