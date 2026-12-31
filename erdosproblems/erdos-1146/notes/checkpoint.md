@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2026-12-31, desktop Codex. [Full smoothing](full-smoothing.md) removes the rate restriction for the relative mixed energy by stopping at half variance. The estimate uses all smooth labels on the original group. [Checker](../scripts/check_mixed_smoothing.py) passed 120 energy and 40 stopping tests locally. [Cloud suite](https://github.com/TeranUpchurch/erdos-swarm/actions/runs/52928351172) at e8d4f60 was queued at last check. Next exploit the upper bound for interactions between independent labels while tracking the risk of the energy vanishing. No full proof.
+
 2026-12-31, desktop Codex. [Mixed smoothing](mixed-smoothing.md) finds small relative mixed energy and a lower bound on common correction cost if inverse expansion grows faster than the square root of log log k. [Numerical checker](../scripts/check_mixed_smoothing.py) passed 120 independent energy comparisons. The estimate is relative and the slow regime remains. Next test whether weighted rescaling can avoid the slow-regime restriction by using a different distribution. No full proof.
 
 2026-12-31, desktop Codex. [Increment spectrum](increment-spectrum.md) gives two possibilities. Unbounded limit variances would produce a counterexample to the Furstenberg measure conjecture. Bounded variances give an exact potential invariant under grouping, possible for independent fair bits. Next test whether the finite potential can be subtracted simultaneously across smooth rays without destroying the directed bounds. No full proof.

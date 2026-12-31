@@ -11,6 +11,23 @@ def check(n, rng):
     roots = [exp(2j*pi*k/n) for k in range(n)]
     q = [sum(w*abs(1-roots[s*k % n])**2 for s, w in zip(labels, p)) for k in range(n)]
     hat = [sum(y*roots[-k*i % n] for i, y in enumerate(f))/n for k in range(n)]
+    def spectral(t):
+        weights = [abs(x)**2*exp(-t*y).real for x, y in zip(hat[1:], q[1:])]
+        return [sum(w*y**j for w, y in zip(weights, q[1:])) for j in range(3)]
+
+    variance, initial, _ = spectral(0)
+    lo, hi = 0., 1.
+    while spectral(hi)[0] > variance/2:
+        hi *= 2
+    for _ in range(60):
+        mid = (lo+hi)/2
+        if spectral(mid)[0] > variance/2:
+            lo = mid
+        else:
+            hi = mid
+    last, E, mixed = spectral(hi)
+    assert abs(last-variance/2) < 1e-12
+    assert mixed*variance <= 2*E*(initial-E)+1e-12
 
     def state(t):
         a = [x*exp(-t*y/2) for x, y in zip(hat, q)]
@@ -39,4 +56,4 @@ if __name__ == "__main__":
     for n in (8, 16, 32, 64):
         for _ in range(10):
             check(n, rng)
-    print("120 smoothing comparisons passed")
+    print("120 smoothing comparisons and 40 half-variance tests passed")
