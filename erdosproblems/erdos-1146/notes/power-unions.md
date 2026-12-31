@@ -57,3 +57,56 @@ $\epsilon\ge b(xz-\sqrt{W_XW_Z})$ by Cauchy-Schwarz on the two centered
 threshold functions (reflect the threshold for $Z$). The denominators
 can still fail for very unequal sides at comparable scales. Even a
 constant relative variance loss per doubling does not prove uniform expansion.
+
+## Comparable scales with a sparse input
+
+There is a different bound requiring no minimality. Assume finite positive
+odds lower bounds $a,b$ for the subgroup and quotient respectively.
+Choose $y<l<u<1$, and put
+$$
+ A=a(1-u)/(1+au),\quad B=b(1-y/l),\quad D=A+aB,\quad
+ s=(A-B)/D,\quad T=\log(u/l).
+$$
+Then
+$$
+ \frac{\epsilon}{x}\ge B-\frac{D s}{\exp(sT)-1},
+$$
+where the subtracted term is $D/T$ at zero.
+
+Indeed let $H(t)=\mathbb E\min(p,t)$ and $P(t)=\Pr(p>t)$.
+Count the lengths of the intervals from $p$ to $q$, first below
+$v=\min(1,(1+a)t)$, then above it. For $p\le t$ the interval below
+$v$ has length at least $Ap$ by the subgroup bound. At each height
+$w\ge v$, the output tail $Q(w)$ is at most $y/l$, so
+$Q(w)-P(w)\ge bP(w)(1-Q(w))\ge BP(w)$ by projection.
+Consequently for $l\le t\le u$,
+$$
+ \epsilon\ge A(H(t)-tP(t))+B(x-H(v))
+ \ge Bx+(A-B)H(t)-D tP(t).
+$$
+Now $P=H'$ almost everywhere. Integrate the resulting lower bound
+on $(t^{-s}H(t))'$ from $l$ to $u$, using $H(l)\ge0$ and $H(u)\le x$.
+This gives the displayed bound for either sign of $s$.
+
+In particular take both lower bounds equal to $m\le1$, let
+$L=\log(1/y)$ tend to infinity, and set $l=yL^2,u=L^{-2}$.
+Uniformly in $m$ this gives
+$$
+ \epsilon/x\ge m\left(1-\frac{1+m+o(1)}{L}\right)
+$$
+since $s=O(L^{-2})$, $D=m(1+m+O(L^{-2}))$ and
+$T=L-4\log L$. Thus a fixed relative drop below both smaller odds
+constants is impossible on a vanishing side (reflect if needed).
+The estimate permits successive drops tending to zero and gives no
+useful bound for balanced inputs.
+
+The logarithmic order cannot be removed from these two constraints alone.
+For $0<h<1$ take the continuous input tail
+$P(t)=h/(h+(1-h)t)$ on the unit interval and set
+$q=(1+m)p/(1+mp)$. Then $Q(t)=(1+m)P(t)/(1+mP(t))$ exactly by
+substitution. Here $x=h\log(1/h)/(1-h)$ and $\int P^2=h$.
+Thus $\epsilon=m(x-\int PQ)$ with $h\le\int PQ\le(1+m)h$.
+Even normalizing by $xz$, the relative loss is of order $1/\log(1/h)$
+as $h$ tends to zero, uniformly for $0<m\le1$. This is a relaxed
+profile only. Realizing the two equalities with the same smooth shifts
+would require additional structure.

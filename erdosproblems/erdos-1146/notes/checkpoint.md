@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2026-12-31, desktop Codex. [Threshold split and obstruction](power-unions.md#comparable-scales-with-a-sparse-input) rules out fixed relative drops on a vanishing side. An exact continuous profile permits logarithmic losses under both constraints. Checked 123,432 finite splits, three sparse profiles and 9,940 moments. Next test the continuous obstruction against translated-union minimality and the simultaneous lifts of quotient shifts. No full proof.
+
 2026-12-31, desktop Codex. [Power unions](power-unions.md) controls both projection variances when subgroup odds exceed twice the minimum by a fixed relative margin at small minimum. [Checker](../scripts/check_power_unions.py) passed 9,940 moment comparisons. Next combine quotient expansion with fractional moments for very unequal sides at comparable scales. No full proof.
 
 2026-12-31, desktop Codex. [Rank doubling](rank-doubling.md) removes the squared logarithmic factor for fixed Q. The single-hole example forces linear dependence on R for general inputs. [Extended checker](../scripts/check_stack_variation.py) passed 52,352 start comparisons. Next use optimality to charge the extreme-rank contributions against excess expansion, since averaging alone is insufficient. No full solution.
