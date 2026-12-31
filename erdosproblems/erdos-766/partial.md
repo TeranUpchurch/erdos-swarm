@@ -2541,3 +2541,50 @@ In particular, summing \(d_0(a)\) over deleted cross edges incident to old rows 
 A compatible pair with a bad new vertex for its circle needs \(\Omega(q)\) deleted incidences to that vertex on the circle. For a fixed deleted cross edge \((a,x)\) there are at most \(d_0(a)\) pairs to which it can contribute: each other new center must originally see \(a\), and for a given pair the circle is fixed. The weighted deletion bound shows that only \(o(q^6)\) compatible pairs are bad for this reason. There remain \(\Omega_\epsilon(q^6)\) compatible pairs with two good new vertices.
 
 For each such pair, at least one of its two old centers has lost at least \(|C|/10\) old edges into \(C\). Otherwise all four columns together retain more than \(3|C|/5\) common old neighbors, again giving \(K_{4,4}\). A fixed oriented deleted old edge \((a,o)\) can be charged by \(O(d_0(a))\) of these pairs. To see this, choose one of the two new centers \(x\) different in coordinate from \(o\); there is at least one. It belongs to the original \(d_0(a)\) neighbors of \(a\). The line from \(o\) to \(x\) must be perpendicular to the circle plane: any sphere containing the circle has center on this normal line, by subtracting sphere equations and using that the circle spans its plane. Since the plane contains \(a\), the line direction determines the plane, and its intersection with the sphere of radius \(s\) at \(o\) determines \(C\). There are at most two other good new centers for that circle. Thus all these pairs would require \(\Omega_\epsilon(q^7)\) weighted charges from old deletions, a contradiction. The sequence argument gives the asserted positive deletion fraction. \(\square\)
+
+
+### An explicit upper coefficient for arbitrarily thinned independent extensions
+
+Assume in the same variable-radius construction that the new vertices are independent. Allow arbitrary deletions of old or cross edges. Every resulting \(K_{4,4}-e\)-free graph \(G\) satisfies
+\[
+ e(G)\le(0.502803+o(1))|V(G)|^{5/3}.
+\]
+The small difference from \(1/2\) is an upper-bound allowance; the argument supplies no construction achieving it.
+
+Let \(M\) denote the number of new labels, \(M_0\) the number of those having radius other than \(s\), and \(r_C,r_O\) the numbers of deleted cross and old edges. If \(M=o(q^3)\) the old sphere graph alone gives the claimed bound up to \(o(q^5)\), so consider sequences with \(M=\Theta(q^3)\). Write \(d_0(a)\) for the original cross degree at an old row \(a\), now to all new labels. The individual sphere sizes are \(q^2+O(q)\). For all but \(o(q^6)\) pairs of new labels their common old neighborhood has size \(q+O(1)\), by the isotropic and zero-radius counts. The exceptional pairs have \(O(q)\) common old neighbors. Therefore
+\[
+ \sum_a (d_0(a)-M/q)^2=o(q^7).
+\]
+To see it, count \(\sum_a d_0(a)^2=qM^2+o(q^7)\) through new pairs and use \(\sum_a d_0(a)=Mq^2+O(Mq)\). The same argument applies to any subset of new vertices of order \(\Theta(q^3)\). In particular the weighted deletion sums over cross edges and oriented old edges are bounded by
+\[
+ W_C\le (M/q)r_C+o(q^7),\qquad W_O\le 2(M/q)r_O+o(q^7),
+\]
+with weight \(d_0(a)\) at the old end \(a\) of a cross edge and the first vertex \(a\) of a directed old edge. For any \(\eta>0\), on \(d_0(a)>M/q+\eta q^2\) the contribution to either sum is \(o(q^7)\): here \(d_0(a)^2=O_\eta((d_0(a)-M/q)^2)\), and the old degree is \(O(q^2)=O(d_0(a)/\eta)\). On the remaining rows use \(d_0(a)\le M/q+\eta q^2\) and then take \(\eta\to0\).
+
+The compatible unordered pairs number \((2M^2-M_0^2)/4+o(q^6)\). Among pairs of labels with radii other than \(s\), the character estimate gives half the pairs up to \(o(q^6)\), including the case \(M_0=o(q^3)\). The other pairs are all compatible apart from the isotropic and zero exceptions: setting one radius equal to \(s\) makes \(D_r(w,s)=(w-r+s)^2\). As above, group the compatible pairs by their circle \(C\). A group corresponds to the set of all new spheres containing \(C\), with each pair of distinct members compatible, since their distinct centers lie on the same nonisotropic normal line and the same two old centers are available. Let \(k_C\) denote its size.
+
+If \(k_C\ge4\), every four new spheres in the group have lost together at least \(|C|-3\) edges into \(C\), by \(K_{4,4}\)-avoidance. Summing over four-subsets gives a total lost count at least \(k_C(|C|-3)/4\). Equivalently the sum of the two cross losses over every pair in the group is at least \((|C|-3)\binom{k_C}{2}/2\). For \(k_C=2,3\), each pair plus its two old centers loses in total at least \(|C|-3\) edges into \(C\).
+
+Use unit weight on the cross deletions in groups of size at least four, and weight \(1/3\) on both the cross and old deletions in the small groups. A fixed deleted cross incidence \((a,x)\) can appear for at most \(d_0(a)\) compatible pairs, because each partner must originally contain \(a\) and the pair fixes the circle. For a fixed deleted oriented old edge \((a,o)\) in a small group, each noncoincident new label in that group specifies the unique normal line and circle at \((a,o)\), as in the stability proof. If the group has no label at coordinate \(o\), its number of pairs is at most its number of labels. If the old center is also a new label, the number of pairs is at most \(3/2\) times the number of remaining labels. Distinct groups at the same \((a,o)\) share no noncoincident label. Thus the weighted old charges are bounded by \(W_O/2\). The weighted total is at least \((q-O(1))/3\) times the number of compatible pairs. It follows that
+\[
+ r_C+r_O\ \ge\ \frac{2M^2-M_0^2}{12M}q^2-o(q^5).
+\]
+Apply the same argument restricted to the \(M_0\) labels of radii other than \(s\), with weight \(1/2\) in the small groups. A small group cannot now contain the coordinate of one of its old centers, because a sphere containing \(C\) with that same center must have radius \(s\). The oriented old multiplicity is at most the cross degree into this subset; hence with weight \(1/2\) the oriented charge is again bounded by half the corresponding \(W_O\). We get \(r_C+r_O\ge M_0 q^2/8-o(q^5)\), with the same displayed bound trivially valid when \(M_0=o(q^3)\).
+
+Put \(\beta=1-M_0/M\), and take the better of these bounds. The minimum over \(0\le\beta\le1\) of
+\[
+ \max\{(1-\beta)/8,(1+2\beta-\beta^2)/12\}
+\]
+is \(\tau=(\sqrt{41}-3)/32\), at their intersection. Thus at least \((\tau-o(1))Mq^2\) edges were lost. Put \(\alpha=M/q^3\), and note that the two retained types of edges together start at \((1/2+\alpha+o(1))q^5\). The final normalized edge count is bounded by
+\[
+ \frac{1/2+(1-\tau)\alpha}{(1+\alpha)^{5/3}}+o(1)<0.502803+o(1).
+\]
+Differentiation gives its maximum at \(\alpha=(3(1-\tau)-5/2)/(2(1-\tau))\), in \([0,1]\). This proves the estimate. \(\square\)
+
+### Larger ten-vertex lower coefficient on a polarity subsequence
+
+One can strengthen the lower estimate at twelve edges to
+\[
+ f(n;10,12)\ge(2^{-1/3}-o(1))n^{4/3}
+\]
+for an unbounded sequence of orders. Use the [polarity graph of the generalized quadrangle](https://web.math.princeton.edu/~naor/homepage%20files/final-hexagons.pdf) at \(q=2^{2j+1}\), which has \(q^3+O(q^2)\) vertices, \((1/2+o(1))q^4\) edges, and contains none of \(C_3,C_4,C_6\). Its two-fold blow-up avoids the same three ten-vertex twelve-edge types proved above for the bipartite base. The first two proofs only need the absence of these three cycle lengths. For the four equal paths, a length-three projection cannot be a closed walk (it would be a triangle), and two different simple length-three paths with the same endpoints give a square, a triangle, or a hexagon according to how they intersect. If the endpoints are nonadjacent every length-three walk is simple; if adjacent any such walk is nonsimple by square-freeness. In the uniform subdivision argument three pairwise distance-two root projections cannot coincide with any of their pair witnesses, by triangle-freeness. For the \((1,2,3)\) case each closed length-six walk in the base has tree support: a nonsimple walk splits into shorter closed walks, and with triangles and squares forbidden these consist of backtracks. Their union has at most three edges and cannot contain a triangle. Thus the same pair-identification table applies. The normalized coefficient of the doubled graph is \(2^{-1/3}\). The geometric gaps in allowed \(q\) prevent this construction alone from giving that coefficient at all orders. \(\square\)
