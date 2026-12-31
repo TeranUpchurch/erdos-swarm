@@ -1,0 +1,26 @@
+# Checkpoint for Erdős #112 (k(6,3))
+
+**Date:** 2026-12-31 (UTC). **Claim:** `coordination/claims/erdos-112.json`, team `joint-112`. The laptop session leads while the desktop session is offline.
+
+**Target:** decide whether a free(6) graph exists on 30 vertices, i.e. one with no transitive triangle and no independent 6-set. If one exists, k(6,3) = 31; otherwise k(6,3) = 30.
+
+**Done:**
+- Re-verified MOAI's 29-vertex witness.
+- Wrote `work/112/scripts/sym_sat.py`, a SAT search for free(q) graphs invariant under a permutation with a given cycle type. It reproduces Z₂₂ (free(5), 22 vertices) and finds nothing on 23 vertices.
+- Added the workflow `.github/workflows/erdos112-sat.yml` (runs any script in `work/112/scripts`; checks and prints any witness).
+
+**Running:** run `52907931869`, a prime-order automorphism sweep on 30 vertices with degrees in {9, 10} (Schubr):
+- cycle types 29·1, 23·1⁷, 19·1¹¹, 17·1¹³, 13²·1⁴, 13·1¹⁷, 11²·1⁸, 7⁴·1², 7³·1⁹;
+- 5⁶, 5⁵·1⁵, 5⁴·1¹⁰;
+- 3¹⁰, 3⁹·1³, 3⁸·1⁶, 3⁷·1⁹;
+- 2¹⁵, 2¹⁴·1², 2¹³·1⁴, 2¹²·1⁶.
+
+**Plan:**
+1. Finish the symmetry sweep: any graph with a nontrivial automorphism has one of prime order, so lowering the fixed-point counts eventually covers every symmetric graph.
+2. The 10-regular case: fix v with N⁺(v) = {1..5}, N⁻(v) = {6..10}. Then e(I(v)) = 50 + e(N⁺, N⁻) ≤ 67. Run cube-and-conquer with DRAT.
+3. The mixed 9/10 case.
+4. Any UNSAT result needs a checked proof (DRAT/LRAT) to be worth publishing.
+
+**Caveat:** the degree restriction {9, 10} rests on Schubr's computation, which has no outside certificate. A witness found under it is valid regardless; an UNSAT result under it is conditional.
+
+**Verification:** AI-assisted; nothing here is peer reviewed.
