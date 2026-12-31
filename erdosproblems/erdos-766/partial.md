@@ -3172,3 +3172,83 @@ If the limsup equals \(\tfrac12 A^{2/3}\), take strict records with \(c_*\) tend
  =T-2d^2X_G/n+d^4\le T-d^4=o(n^{8/3}).
 \]
 By Cauchy–Schwarz the off-diagonal entries satisfy the average concentration hypothesis (1). The mixed-triple bound would then give coefficient below \(0.514297\), a contradiction. This rules out equality at the displayed constant.
+
+## A global bound on extra labels above a full elliptic quadric
+
+In the four-dimensional height lift with the complete affine section \(P\subset H\) of a projective elliptic quadric and a nondegenerate symmetric pairing, \(J\)-avoidance implies
+\[
+ |U\setminus H|=O(q^{11/6}).
+\]
+The lift on the labels in \(H\) is rank three and has at most \(q^2+O(q^{3/2})\) base labels by the [rank-three bound](#rank-three-bilinear-lifts-force-the-fifteen-edge-pattern-above-the-cap-scale), which applies in both characteristics. Hence the edge coefficient in the full lift is at most \(1/2+o(1)\).
+
+Put \(V=H\oplus\langle e\rangle\) with \(e\in H^\perp\), as in the [parallel-layer bound](#any-full-affine-section-of-an-elliptic-quadric). Every affine line of the projection onto \(H\) contains at most three projected labels counted with multiplicity.
+
+Write \(E=U\setminus H\), \(m=|E|\), and let \(L=O(q^{3/2})\) bound the number of extra labels in any nonzero layer of the \(e\)-coordinate. Each affine line in the full four-dimensional space contains at most three labels. Indeed, for its direction \(d\), choose a two-dimensional direction \(D\subset d^\perp\cap H\). It is rich by completeness of \(P\), and four labels on the line would make \(D^\perp\) rich as well.
+
+Call \(w\in H\) heavy when at least 60 lines of direction \(\langle e+w\rangle\) carry at least two labels of \(E\). Write \(S\) for the heavy slopes excluding zero, and \(s=|S|\). A light slope accounts for at most 177 cross-layer pairs and any single slope accounts for at most \(m\), using the three-point line cap. The zero slope likewise accounts for at most \(m\). The cross-layer pair count is at least \(\binom m2-mL/2\). Therefore, if \(m\) exceeds a sufficiently large constant times \(q^{3/2}\), then \(s=\Omega(m)\). The slope estimate proved below shows that there are \(O(s)\) ordered pairs \((w,w')\in S^2\) with \(B(w,w')=-B(e,e)\).
+
+For each \(w\in S\), partition \(E\) by the \(q\) values of \(x\mapsto B(e+w,x)\). This gives at least \(m^2/(2q)-m/2\) unordered pairs with difference perpendicular to \(e+w\). Cross-layer pairs among these have slopes \(w'\) with \(B(w,w')=-B(e,e)\). The light slopes lie in a plane of \(H\), so they contribute at most \(177q^2\) such pairs for each \(w\). The heavy slopes contribute \(O(m)\) pairs per \(w\) on average, by the \(O(s)\) ordered-pair bound and the cap of \(m\) per slope. Slope zero is excluded by \(B(e,e)\ne0\).
+
+For the same-layer pairs in the average, let \(a_d\) count such pairs of direction \(d\) in the projective plane of \(H\), and let \(b_{d'}\) count members of \(S\) with projective direction \(d'\). Then
+\[
+ \sum_d a_d\le mL/2,\quad \max_d a_d\le m,\qquad
+ \sum_{d'} b_{d'}=s,\quad \max_{d'} b_{d'}\le q.
+\]
+The bound on \(a_d\) follows by partitioning each layer into lines and using the three-point cap. A same-layer pair is perpendicular to \(e+w\) exactly when \(d\) is perpendicular to the projective direction of \(w\). The projective orthogonality matrix on \(H\) has degree \(q+1\) and off-constant spectral norm \(\sqrt q\), as above. Thus its incidence estimate bounds the average same-layer contribution by
+\[
+ O(mL/q)+\frac{\sqrt q}{s}\|a\|_2\|b\|_2
+ \le O(mL/q)+O\!\left(qm\sqrt{L/s}\right).
+\]
+Together with the cross-layer estimate and \(s=\Omega(m)\), this gives
+\[
+ m^2/q=O\bigl(q^2+m q^{1/2}+m^{1/2}q^{7/4}\bigr).
+\]
+Comparing the three terms proves \(m=O(q^{11/6})\).
+
+### The slope estimate in both characteristics
+
+For a slope \(w\), its intercepts are the points \(z\in H\) where its occupied lines meet \(H\). Fix 60 intercepts from the definition of a heavy slope. For a direction \(l\) in \(H\), each intercept \(z\) for which \(z+l\) is an affine secant of \(P\) supplies a four-label witness of direction \(\langle e+w,l\rangle\), using its two labels outside \(H\) and the two points of \(P\) on that secant. We show that, outside \(O(1)\) two-dimensional directions \(D\subset H\), a strict majority of the projective directions \(l\subset D\) have at least six choices of intercept with secants on distinct lines.
+
+For odd \(q\) and the paraboloid, the previous transverse-slope argument gives the \(O(s)\) ordered-pair bound directly, since heights may be chosen to separate coinciding base labels. Consider instead the remaining odd case of a full quadric with affine equation \(Q_0(z)+c=0\), where \(Q_0\) is nondegenerate ternary and \(c\ne0\). Put \(F_z=Q_0(z)+c\) and \(\ell_z(l)=2Q_0(z,l)\). The discriminant for the secant at \(z\) is
+\[
+ \ell_z(l)^2-4F_z Q_0(l).
+\]
+If \(F_z=0\), all but \(O(1)\) directions of a plane \(D\ne\ker\ell_z\) give secants. Indeed a direction with nonzero discriminant and \(Q_0(l)\ne0\) gives two distinct affine roots. Otherwise the ternary discriminant form is nondegenerate: the matrix determinant lemma gives its determinant as that of \(-4F_z Q_0\) times \(c/F_z\). Two of these forms can be proportional only when the intercepts are equal or opposite. To see this, subtract the rank-one terms after scaling. Since their difference has rank at most two, the coefficients of \(Q_0\) agree. Proportional rank-one terms then give \(z'=\alpha z\) and \(F_{z'}=\alpha^2 F_z\), so \(\alpha^2=1\). The zero intercept has no other proportional representative. Keep 30 intercepts of distinct types, allowing all \(F_z=0\) intercepts as separate types. The type here only identifies proportional forms of nonzero \(F_z\).
+
+For any pair of the retained nondegenerate forms, restrictions to \(D\) can be proportional on only \(O(1)\) planes, by the singular-pencil argument for the paraboloid. Likewise both restrictions can be singular on only \(O(1)\) planes: the dual conics are nondegenerate and distinct, so have at most four common points over the algebraic closure. Outside these exceptional directions, at most one retained nondegenerate form is singular on \(D\). For each remaining form the individual secant fraction is \(1/2+O(q^{-1/2})\). For each pair, the joint secant fraction is \(1/4+O(q^{-1/2})\) by the quadratic character bound, since the two squarefree binary forms are nonproportional and their product is not a square. Directions with \(Q_0(l)=0\) contribute only \(O(1)\) exceptions in each \(D\) because nondegenerate ternary \(Q_0\) has no totally singular plane.
+
+For characteristic two, write the affine equation as
+\[
+ Q_b(h)+A z_0^2+z_0+c=0,\qquad (h,z_0)\in\mathbb F_q^2\times\mathbb F_q.
+\]
+Here the last axis is the radical of the polar form of the homogeneous quadratic part \(Q_0\), the binary polar form \(B_b\) is nondegenerate, and the linear term along the radical was scaled to one. Translation in the binary coordinates absorbs their linear term. If \(A=0\), ellipticity makes \(Q_b\) anisotropic. For the intercept \(z=(h,z_0)\) put \(F_z=Q_b(h)+A z_0^2+z_0+c\) and \(\ell_z(l)=l_3+B_b(h,l_{\rm bin})\), where \(l_{\rm bin}\) denotes the first two coordinates of \(l\). Away from the zeros of \(Q_0(l)\) and \(\ell_z(l)\), the secant condition is
+\[
+ \operatorname{Tr}_{\mathbb F_q/\mathbb F_2}\!\left(F_z Q_0(l)/\ell_z(l)^2\right)=0 .
+\]
+The directions omitted per plane \(D\) are \(O(1)\), except for \(D=\ker\ell_z\). In fact \(Q_0\) cannot vanish identically on a plane: such a plane would contain the radical by vanishing of the binary polar form. This is impossible when \(A\ne0\), and anisotropy of \(Q_b\) excludes it when \(A=0\). Again an intercept with \(F_z=0\) gives almost every secant. Keep 30 distinct types, where a nonzero type is \((\ell_z,F_z)\). The intercepts of each such type have the same \(h\) and satisfy a quadratic equation for \(z_0\), hence number at most two.
+
+On a plane \(D\ne\ker\ell_z\) choose coordinates \(l=u+t v\) with \(\ell_z(u)=1\), \(\ell_z(v)=0\), \(v\ne0\). The trace is the trace of an affine-linear function of \(t\) with linear coefficient
+\[
+ \sqrt{F_z Q_0(v)}+F_z B_{Q_0}(u,v).
+\]
+Its vanishing is equivalent to singularity of the projective section on the affine plane \(z+D\). In coordinates \((u,v,1)\) the radical of the restricted polar form is generated by \((0,1,B_{Q_0}(u,v))\), so singularity means \(Q_0(v)+F_z B_{Q_0}(u,v)^2=0\).
+
+Each pair of inequivalent nonzero types has only \(O(1)\) planes with both coefficients zero. For planes \(D\) containing the radical axis of \(Q_0\), the singularity equation reduces to the quadratic \(Q_b(v_{\rm bin})+A B_b(h,v_{\rm bin})^2=0\). Its polar form is nonzero, so there are at most two such projective directions. The other planes have direction \(l_3=B_b(\xi,l_{\rm bin})\) for a unique \(\xi\in\mathbb F_q^2\). Completing the square by translating the binary coordinates by \(h+\xi\) shows that singularity is the equation
+\[
+ Q_b(\xi)+B_b(\xi,h)+A B_b(\xi,h)^2+A z_0^2+z_0+c=0.
+\]
+This plane conic in \(\xi\) is nondegenerate when \(F_z\ne0\), since its homogenized radical has binary coordinate \(h\) and quadratic value \(F_z\). If two intercepts have different \(h\), subtracting their equations confines common zeros to at most two affine lines. Each meets the first conic at most twice. If their \(h\) agree and the types differ, the two equations differ by a nonzero constant. We can therefore discard \(O(1)\) planes so that at most one retained nonzero type has a vanishing linear coefficient.
+
+On any remaining \(D\), the trace functions of two nondegenerate types with distinct poles are asymptotically uncorrelated. In the affine coordinate with one pole at infinity, a quadratic polynomial inside the trace can be replaced by a linear polynomial, as in the displayed coefficient calculation. Equivalently, subtracting a rational function of the form \(g^2+g\) removes the double pole and leaves a nonzero simple pole. Thus the sum of two trace arguments with distinct poles still has simple poles, and the additive character bound gives \(O(\sqrt q)\) for the signed sum over projective directions. Their joint secant fraction is \(1/4+O(q^{-1/2})\).
+
+For different linear forms \(\ell_z,\ell_{z'}\) with the same pole on \(D\), the reduced trace sum can have vanishing linear coefficient on only \(O(1)\) planes \(D\). To check it, let \(v\) span their common kernel in \(H\), and let \(t_0\ne0\) satisfy \(\ell_{z'}|_D=t_0\ell_z|_D\). This ratio specifies \(D\). Write \(B_{Q_0}(-,v)=a\ell_z+b\ell_{z'}\); this is possible since the form on the left vanishes on \(v\). Also \(a,b\) are not both zero, since \(v\) is not the radical axis, where \(\ell_z\) takes value one on a normalized generator. The combined numerator parameter is \(F_z+F_{z'}/t_0^2\). The zero parameter happens for at most one ratio. Otherwise a vanishing reduced coefficient requires
+\[
+ F_z b^2t_0^4+\bigl(F_z a^2+F_{z'}b^2+Q_0(v)\bigr)t_0^2+F_{z'}a^2=0,
+\]
+which is a nonzero polynomial of degree at most four. This accounts for \(O(1)\) further planes per pair.
+
+For types with the same linear form globally, the displayed linear coefficient on \(D\) is a binary-linear function of \(\sqrt{F_z}\), with kernel of size at most two. The exceptional case where both coefficients of this binary-linear map vanish requires \(D\) to contain the radical axis and \(Q_0(v)=0\), giving at most two planes for that linear form by the vertical-plane calculation. Hence for any remaining \(D\) there are at most half as many colliding unordered pairs as retained nonzero types. All other pairs have nontrivial trace sum and the joint secant fraction is \(1/4+O(q^{-1/2})\).
+
+In either characteristic, discard the \(O(1)\) directions \(l\) that are parallel to a difference of two retained intercepts. This makes the lines \(z+l\) distinct. If at least six retained intercepts lie on \(P\), they all provide secants except for \(O(1)\) directions \(l\) in each nonexceptional plane. Otherwise at least 24 nondegenerate nonzero types remain. If there are \(h_0\ge24\) such types, the number of their secants for a uniformly chosen \(l\subset D\) has mean \(h_0/2+o(1)\) and variance at most \(h_0/2+o(1)\), counting the possible colliding pairs in characteristic two. Chebyshev's inequality gives fewer than half the directions with fewer than six secants, proving the majority assertion.
+
+Now consider \(w,w'\) with \(B(w,w')=-B(e,e)\). For fixed \(w\), the plane \(D=H\cap(e+w')^\perp\) determines \(w'\), so only \(O(1)\) partners are exceptional. Excluding exceptions from either slope, perpendicularity pairs the \(q+1\) choices of \(l\subset D\) with the \(q+1\) choices for \(w'\) in \(H\cap(e+w)^\perp\). Both have a strict majority of eligible choices, giving a perpendicular pair. Fix one of the four-label witnesses for \(w'\). Its two labels outside \(H\) lie on at most two occupied lines of direction \(e+w\). Its two labels on \(P\) lie on at most two secant lines of direction \(l\). Since the six candidates for \(w\) use distinct occupied lines and distinct secant lines, one avoids all four fixed labels. This gives \(K_{4,4}\) with disjoint bases in either characteristic. Therefore under \(J\)-avoidance every orthogonal slope pair involves an exception, and there are \(O(s)\) such ordered pairs.
