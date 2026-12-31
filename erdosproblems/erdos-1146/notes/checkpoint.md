@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2026-12-31, desktop Codex. [Unsupported sites](site-obstruction.md) gives a sharp size threshold for failure of all eligible incoming steps at one site. The sharp smooth order-32 example is below maximum variance. Next use maximality for larger level sets and test multi-site obstructions by the joint flow dual. No full proof. Local checks and earlier handoffs are saved. Last observed Actions status for 53015327466 was queued.
+
 2026-12-31, desktop Codex. [Order 32](height-flux.md#exhaustion-at-order-32) exhausted smooth maximizers up to translation and reflected negation. All 23 normalized lists at maximum variance 3/8 passed joint rational flow certificates. No general proof. Resume by checking whether doubling closure prevents the forbidden budget at an individual site, then test joint cuts with several valuations. Run 53015327466 was queued at last check and covers only the earlier arithmetic workflow.
 
 2026-12-31, desktop Codex. [Height flux](height-flux.md) realizes all sorted vertical budgets using any one smooth step per valuation, with exact demand summed by height. Joint pointwise demand passed rational certificate checks for the smooth maximizing samples through order 16, but fails for labels 0 through 5 at order eight. Next test doubling closure and larger smooth examples. No full proof. Run 53015327466 was still queued at last check.
