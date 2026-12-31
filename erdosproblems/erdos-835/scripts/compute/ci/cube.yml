@@ -1,0 +1,43 @@
+name: bench-e
+
+on:
+  workflow_dispatch:
+    inputs:
+      v:
+        description: 'Points'
+        default: '20'
+      n:
+        description: 'Total slices'
+        default: '30'
+      slices:
+        description: 'JSON list of slice indices'
+        default: '[8]'
+      seconds:
+        description: 'Time limit per cube'
+        default: '1800'
+
+jobs:
+  solve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        slice: ${{ fromJSON(github.event.inputs.slices) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build CaDiCaL and Kissat
+        run: |
+          git clone --depth 1 https://github.com/arminbiere/cadical.git
+          (cd cadical && ./configure >/dev/null && make -j2 >/dev/null)
+          git clone --depth 1 https://github.com/arminbiere/kissat.git
+          (cd kissat && ./configure >/dev/null && make -j2 >/dev/null)
+      - name: Solve cube slice
+        run: |
+          python3 scripts/runcubes.py ${{ github.event.inputs.v }} ${{ matrix.slice }} ${{ github.event.inputs.n }} ${{ github.event.inputs.seconds }} | tee cubes.txt
+          grep CUBE cubes.txt | sed 's/^/RESULT /' ; grep CUBE cubes.txt >> $GITHUB_STEP_SUMMARY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cubes-${{ matrix.slice }}
+          path: cubes.txt

@@ -1,0 +1,52 @@
+name: bench-c
+
+on:
+  workflow_dispatch:
+    inputs:
+      v:
+        description: 'Number of points'
+        default: '20'
+      cubes:
+        description: 'JSON list of cube indices'
+        default: '[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54]'
+      minutes:
+        description: 'Solver time limit per job (minutes)'
+        default: '330'
+
+jobs:
+  solve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        cube: ${{ fromJSON(github.event.inputs.cubes) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build CaDiCaL and Kissat
+        run: |
+          git clone --depth 1 https://github.com/arminbiere/cadical.git
+          (cd cadical && ./configure >/dev/null && make -j2 >/dev/null)
+          git clone --depth 1 https://github.com/arminbiere/kissat.git
+          (cd kissat && ./configure >/dev/null && make -j2 >/dev/null)
+      - name: Self-test (v=10, all cubes UNSAT)
+        run: |
+          for c in 0 1 2 3; do python3 scripts/genls.py 10 $c t.cnf >/dev/null; ./cadical/build/cadical -q t.cnf | grep '^s '; done
+      - name: Generate v=${{ github.event.inputs.v }} cube ${{ matrix.cube }}
+        run: python3 scripts/genls.py ${{ github.event.inputs.v }} ${{ matrix.cube }} k.cnf
+      - name: Solve (CaDiCaL and Kissat in parallel)
+        run: |
+          T=$(( ${{ github.event.inputs.minutes }} * 60 ))
+          ( timeout $((T+60)) ./cadical/build/cadical -t $T k.cnf > cadical.log 2>&1; echo "exit=$?" >> cadical.log ) &
+          ( timeout $((T+60)) ./kissat/build/kissat --time=$T k.cnf > kissat.log 2>&1; echo "exit=$?" >> kissat.log ) &
+          wait
+          A=$(grep -h '^s ' cadical.log kissat.log | head -1 || true)
+          echo "RESULT v=${{ github.event.inputs.v }} cube=${{ matrix.cube }}: cadical=[$(grep '^s ' cadical.log || echo none)] kissat=[$(grep '^s ' kissat.log || echo none)]"
+          echo "v=${{ github.event.inputs.v }} cube=${{ matrix.cube }}: cadical=[$(grep '^s ' cadical.log || echo none)] kissat=[$(grep '^s ' kissat.log || echo none)]" >> $GITHUB_STEP_SUMMARY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ls-v${{ github.event.inputs.v }}-c${{ matrix.cube }}
+          path: |
+            cadical.log
+            kissat.log

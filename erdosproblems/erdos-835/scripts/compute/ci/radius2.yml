@@ -1,0 +1,60 @@
+name: bench-a
+
+on:
+  workflow_dispatch:
+    inputs:
+      ks:
+        description: 'JSON list of k values'
+        default: '[8, 10, 12, 16]'
+      minutes:
+        description: 'Solver time limit per job (minutes)'
+        default: '330'
+  push:
+    branches: [main]
+    paths: ['runs.cfg']
+
+jobs:
+  solve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        k: ${{ fromJSON(github.event.inputs.ks || '[8, 10, 12, 16]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build CaDiCaL and Kissat
+        run: |
+          git clone --depth 1 https://github.com/arminbiere/cadical.git
+          (cd cadical && ./configure >/dev/null && make -j2 >/dev/null)
+          git clone --depth 1 https://github.com/arminbiere/kissat.git
+          (cd kissat && ./configure >/dev/null && make -j2 >/dev/null)
+          ls -la cadical/build/cadical kissat/build/kissat
+      - name: Self-test (k=2 SAT, k=4/6 UNSAT)
+        run: |
+          for k in 2 4 6; do python3 scripts/genloc.py $k $k t$k.cnf; ./cadical/build/cadical -q t$k.cnf | grep '^s '; done
+      - name: Generate CNF k=${{ matrix.k }}
+        run: python3 scripts/genloc.py ${{ matrix.k }} ${{ matrix.k }} k.cnf
+      - name: Solve k=${{ matrix.k }} (CaDiCaL and Kissat in parallel)
+        run: |
+          MIN=${{ github.event.inputs.minutes || '330' }}
+          T=$(( MIN * 60 ))
+          ( timeout $((T+60)) ./cadical/build/cadical -t $T k.cnf > cadical.log 2>&1; echo "exit=$?" >> cadical.log ) &
+          ( timeout $((T+60)) ./kissat/build/kissat --time=$T k.cnf > kissat.log 2>&1; echo "exit=$?" >> kissat.log ) &
+          wait
+          echo "=== cadical ==="; grep -E '^s |exit=|total process time' cadical.log || true
+          echo "=== kissat ===";  grep -E '^s |exit=|process-time' kissat.log || true
+          {
+            echo "## k=${{ matrix.k }}"
+            echo '```'
+            echo "cadical: $(grep -E '^s ' cadical.log || echo 'no answer')"
+            echo "kissat:  $(grep -E '^s ' kissat.log || echo 'no answer')"
+            echo '```'
+          } >> $GITHUB_STEP_SUMMARY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: radius2-k${{ matrix.k }}
+          path: |
+            cadical.log
+            kissat.log

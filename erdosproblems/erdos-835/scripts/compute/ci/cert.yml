@@ -1,0 +1,40 @@
+name: bench-f
+
+on:
+  workflow_dispatch:
+    inputs:
+      jobs:
+        description: 'JSON list of genpar argument strings to certify'
+        default: '["cyc 14 x"]'
+      minutes:
+        description: 'Time limit (minutes)'
+        default: '300'
+
+jobs:
+  cert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(github.event.inputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build CaDiCaL and drat-trim
+        run: |
+          git clone --depth 1 https://github.com/arminbiere/cadical.git && (cd cadical && ./configure >/dev/null && make -j2 >/dev/null)
+          git clone --depth 1 https://github.com/marijnheule/drat-trim.git && (cd drat-trim && gcc -O2 -std=gnu99 -o drat-trim drat-trim.c)
+      - name: Solve with proof and check it
+        run: |
+          python3 scripts/genpar.py ${{ matrix.job }} k.cnf
+          sha256sum k.cnf | tee hash.txt
+          T=$(( ${{ github.event.inputs.minutes }} * 60 ))
+          timeout $T ./cadical/build/cadical -q --no-binary k.cnf proof.drat > solve.log 2>&1 || true
+          S=$(grep '^s ' solve.log || echo none)
+          V=none
+          if [ "$S" = "s UNSATISFIABLE" ]; then
+            timeout $T ./drat-trim/drat-trim k.cnf proof.drat > check.log 2>&1 || true
+            V=$(grep -o 's VERIFIED\|s NOT VERIFIED' check.log | head -1 || echo none)
+          fi
+          L="${{ matrix.job }}: solver=[$S] drat-trim=[$V] proof=$(du -h proof.drat | cut -f1) cnf=$(cut -c1-16 hash.txt)"
+          echo "RESULT $L"; echo "$L" >> $GITHUB_STEP_SUMMARY

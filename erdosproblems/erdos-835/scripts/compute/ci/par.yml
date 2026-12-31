@@ -1,0 +1,52 @@
+name: bench-d
+
+on:
+  workflow_dispatch:
+    inputs:
+      jobs:
+        description: 'JSON list of "mode k r type" strings'
+        default: '["two 10 3 10"]'
+      minutes:
+        description: 'Solver time limit per job (minutes)'
+        default: '330'
+
+jobs:
+  solve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(github.event.inputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build CaDiCaL and Kissat
+        run: |
+          git clone --depth 1 https://github.com/arminbiere/cadical.git
+          (cd cadical && ./configure >/dev/null && make -j2 >/dev/null)
+          git clone --depth 1 https://github.com/arminbiere/kissat.git
+          (cd kissat && ./configure >/dev/null && make -j2 >/dev/null)
+      - name: Self-test (k=6 known answers)
+        run: |
+          for a in "two 6 3 4,2 20" "two 6 3 3,3 20" "two 6 3 6 10" "one 6 2 2,2 20" "one 6 2 4 10"; do
+            set -- $a; python3 scripts/genpar.py $1 $2 $3 $4 t.cnf >/dev/null
+            got=$(./cadical/build/cadical -q t.cnf | grep '^s ' || true); echo "$1 $2 $3 $4: $got"
+            [ "$got" = "s $( [ $5 = 20 ] && echo UNSATISFIABLE || echo SATISFIABLE)" ] || exit 1
+          done
+      - name: Generate
+        run: python3 scripts/genpar.py ${{ matrix.job }} k.cnf
+      - name: Solve (CaDiCaL and Kissat in parallel)
+        run: |
+          T=$(( ${{ github.event.inputs.minutes }} * 60 ))
+          ( timeout $((T+60)) ./cadical/build/cadical -t $T k.cnf > cadical.log 2>&1; echo "exit=$?" >> cadical.log ) &
+          ( timeout $((T+60)) ./kissat/build/kissat --time=$T k.cnf > kissat.log 2>&1; echo "exit=$?" >> kissat.log ) &
+          wait
+          L="${{ matrix.job }}: cadical=[$(grep '^s ' cadical.log || echo none)] kissat=[$(grep '^s ' kissat.log || echo none)]"
+          echo "RESULT $L"; echo "$L" >> $GITHUB_STEP_SUMMARY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: par-${{ strategy.job-index }}
+          path: |
+            cadical.log
+            kissat.log

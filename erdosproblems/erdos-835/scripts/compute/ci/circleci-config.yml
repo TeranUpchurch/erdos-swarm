@@ -1,0 +1,58 @@
+version: 2.1
+jobs:
+  cubes:
+    docker:
+      - image: cimg/python:3.12
+    resource_class: medium
+    parallelism: 8
+    steps:
+      - checkout
+      - run: |
+          git clone --depth 1 https://github.com/arminbiere/cadical.git && (cd cadical && ./configure >/dev/null && make -j2 >/dev/null)
+          git clone --depth 1 https://github.com/arminbiere/kissat.git && (cd kissat && ./configure >/dev/null && make -j2 >/dev/null)
+      - run:
+          name: Solve cube slice
+          no_output_timeout: 30m
+          command: DEPTH=3 python3 scripts/runcubes.py 20 $CIRCLE_NODE_INDEX 1365 1200 | tee cubes.txt
+      - store_artifacts:
+          path: cubes.txt
+  cl:
+    docker:
+      - image: cimg/python:3.12
+    resource_class: medium
+    parallelism: 9
+    steps:
+      - checkout
+      - run: |
+          git clone --depth 1 https://github.com/arminbiere/cadical.git && (cd cadical && ./configure >/dev/null && make -j2 >/dev/null)
+          git clone --depth 1 https://github.com/arminbiere/kissat.git && (cd kissat && ./configure >/dev/null && make -j2 >/dev/null)
+      - run:
+          name: Solve one cube
+          no_output_timeout: 60m
+          command: |
+            YS=(-1 2 3 4 5 8 10 11 16); Y=${YS[$CIRCLE_NODE_INDEX]}
+            python3 scripts/genpar.py cl 19 $Y k.cnf
+            bash scripts/solve2.sh k.cnf 2700 "cl 19 Y=$Y" | tee out.txt
+      - store_artifacts:
+          path: out.txt
+workflows:
+  cubes:
+    when:  # only the TeranUpchurch org project, never another org following this repo
+      or:
+        - equal: [ "github/<separate-compute-repo>", << pipeline.project.slug >> ]
+        - equal: [ "gh/<separate-compute-repo>", << pipeline.project.slug >> ]
+    jobs:
+      - cubes:
+          filters:
+            branches:
+              only: run
+  cl:
+    when:
+      or:
+        - equal: [ "github/<separate-compute-repo>", << pipeline.project.slug >> ]
+        - equal: [ "gh/<separate-compute-repo>", << pipeline.project.slug >> ]
+    jobs:
+      - cl:
+          filters:
+            branches:
+              only: run

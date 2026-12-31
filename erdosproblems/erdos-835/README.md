@@ -6,6 +6,7 @@
 - [Progress, dead ends and next steps](notes.md)
 - [Prior-art checks and references](prior_art.md)
 - [Handoff and lemma notes](notes/)
+- [Compute-repo run results (archived 2026-12-30)](contributions/2026-12-30-compute-repo-runs.md)
 - [SAT generators, cube runners and scratch scripts](scripts/)
 
 These are AI-assisted drafts; claims require independent verification.
