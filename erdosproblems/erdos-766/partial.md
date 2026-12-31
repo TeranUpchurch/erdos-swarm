@@ -2588,3 +2588,58 @@ One can strengthen the lower estimate at twelve edges to
  f(n;10,12)\ge(2^{-1/3}-o(1))n^{4/3}
 \]
 for an unbounded sequence of orders. Use the [polarity graph of the generalized quadrangle](https://web.math.princeton.edu/~naor/homepage%20files/final-hexagons.pdf) at \(q=2^{2j+1}\), which has \(q^3+O(q^2)\) vertices, \((1/2+o(1))q^4\) edges, and contains none of \(C_3,C_4,C_6\). Its two-fold blow-up avoids the same three ten-vertex twelve-edge types proved above for the bipartite base. The first two proofs only need the absence of these three cycle lengths. For the four equal paths, a length-three projection cannot be a closed walk (it would be a triangle), and two different simple length-three paths with the same endpoints give a square, a triangle, or a hexagon according to how they intersect. If the endpoints are nonadjacent every length-three walk is simple; if adjacent any such walk is nonsimple by square-freeness. In the uniform subdivision argument three pairwise distance-two root projections cannot coincide with any of their pair witnesses, by triangle-freeness. For the \((1,2,3)\) case each closed length-six walk in the base has tree support: a nonsimple walk splits into shorter closed walks, and with triangles and squares forbidden these consist of backtracks. Their union has at most three edges and cannot contain a triangle. Thus the same pair-identification table applies. The normalized coefficient of the doubled graph is \(2^{-1/3}\). The geometric gaps in allowed \(q\) prevent this construction alone from giving that coefficient at all orders. \(\square\)
+
+
+## A variance bound for oriented domino links
+
+The unrestricted matching-deletion estimate improves to
+\[
+ \limsup_{n\to\infty}\frac{\operatorname{ex}(n,K_{4,4}-M_2)}{n^{5/3}}
+ \ \le\ \frac12 A^{2/3}\exp\left(\frac{2B^2}{9A^2}\right)
+ \ <\ 0.543923,
+ \qquad A=\frac{113}{100},\quad B=\frac18 .
+\]
+This is above the \(1/2\) lower coefficient for \(K_{4,4}-e\). The improvement uses both orientations of the domino link simultaneously and bounds the covariance with the two supported degree functions.
+
+Use the cut-limit kernels \(W,P,Q\) from (DC.3). Add any unsupported part of \(W\) to \(P\), so \(W=P+Q\). This only relaxes the inequalities. Rescale the kernels so the two pointwise bounds on the squared-degree expressions have right sides \(\beta=1+z\) on the rows and \(\alpha=1-z\) on the columns, where \(z=|a-b|/(a+b)\). We have arranged \(a\ge b\), by transposing and exchanging the supported types if needed. On each row and each column,
+\[
+ \int (W^2-Q^2/2)\,dy\le\beta,\qquad
+ \int (W^2-P^2/2)\,dx\le\alpha.
+\]
+Write \(d(x)=\int W(x,y)\,dy\), \(\widehat d(y)=\int W(x,y)\,dx\), \(p(x)=\int P(x,y)\,dy\) and \(q(y)=\int Q(x,y)\,dx\). The whole-interval versions of (DC.3) give
+\[
+ \int(d^2-p^2/2)\le\alpha,\qquad
+ \int(\widehat d^{\,2}-q^2/2)\le\beta.
+\]
+Let \(M=\int W\), \(X=M^2\), \(V=\operatorname{Var}(d)+\operatorname{Var}(\widehat d)\), and \(\Sigma=\int p^2+\int q^2\). The pointwise bounds, integrated and added, give \(\int W^2\le4/3\), because \(P^2+Q^2\le W^2\). Orthogonality of the centered row and column projections gives \(V\le\operatorname{Var}(W)\le s_0=4/3-X\). The whole-interval inequalities give \(\Sigma\ge L+2V\), where \(L=4(X-1)\).
+
+For half of each local bound use \(W^2-Q^2/2\ge(W^2+WP)/2\) on the rows and \(W^2-P^2/2\ge(W^2+WQ)/2\) on the columns. Multiply by \(p(x)\) and \(q(y)\), respectively, and integrate and add. For \(C=Pp+Qq\) this yields
+\[
+ 2M+2z\left(\int p-\int q\right)
+ \ \ge\ \int W^2(p+q)+\int WC.
+\]
+Since \(\int C=\Sigma\), the right side is bounded below by
+\[
+ M^3+M\Sigma
+ -2M\sqrt{V(\Sigma-X/2)}
+ -\sqrt{s_0\operatorname{Var}(C)}.
+\]
+Indeed in the first term expand \(W^2=M^2+2M(W-M)+(W-M)^2\), dropping the last term. The covariance with \(p+q\) sees only the two degree projections and is bounded in absolute value by \(\sqrt{V(\Sigma-X/2)}\), since \((\int p)^2+(\int q)^2\ge M^2/2\). The second covariance is bounded by Cauchy–Schwarz.
+
+For the variance of \(C\), the pointwise inequality \(C^2\le W(Pp^2+Qq^2)\) follows by weighted Cauchy–Schwarz. The row bound gives \(\int WP\,dy\le2\beta-\int W^2\,dy\le2\beta-p^2\), and the column bound gives the analogous estimate for \(WQ\). Hence
+\[
+ \int C^2\le2(1+z)\Sigma-\int p^4-\int q^4\le2(1+z)\Sigma-\Sigma^2/2.
+\]
+For \(0\le z\le0.198\) and \(M\ge1.13\), the function \(2(1+z)\Sigma-3\Sigma^2/2\) is decreasing for \(\Sigma\ge L\). In that range \(\Sigma\mapsto 2M\sqrt{V(\Sigma-X/2)}-M\Sigma\) is also decreasing because \(\Sigma-X/2\ge L-X/2> s_0\). Substituting the lower endpoint \(L+2V\) into the latter expression, and \(L\) into the variance bound, gives
+\[
+ 5X-6-2z\ \le\
+ 2\left(\sqrt{V(7X/2-4+2V)}-V\right)
+ +\sqrt{\frac{s_0}{X}\max\{0,2(1+z)L-3L^2/2\}} .
+\]
+The first term on the right increases with \(V\) (differentiate for \(V>0\)), so replace \(V\) by \(s_0\). Denote by \(g(X,z)\) the left side minus the resulting right side. It increases with \(X\) on \(1.13^2\le X\le4/3\). In fact \(s_0(7X/2-4+2s_0)=(4/3-X)(3X/2-4/3)\) decreases in this interval, the linear part of \(g\) has slope three, and \(s_0\max\{0,2(1+z)L-3L^2/2\}/X\) also decreases. At fixed \(X\), \(g\) decreases with \(z\). The [rational arithmetic check](scripts/check_domino_variance_bound.py) tests \(g((A+B i/1000)^2,(i+1)/1000)>0\) for \(0\le i<198\) whenever the tested \(X\) is below \(4/3\), with the square roots rounded upwards. Since \((A+0.198 B)^2>4/3\), this rules out \(M>A+Bz\) throughout the range of \(z\). For larger \(z\) the latter bound is at least \(\sqrt{4/3}\).
+
+Undoing the kernel normalization gives
+\[
+ e(L)\le\left(\frac{A+Bz}{\sqrt2}+o(1)\right)\sqrt{ab(a+b)}
+\]
+for a domino-free link \(L\) with both part sizes large and a bounded side ratio. For ratios outside \([1/2,2]\) the main term of (M.1) gives the same since its coefficient is at most \(\sqrt{2/3}\). The bounded-ratio error is uniform by the cut-limit subsequence argument in (DC.3). Sum the link bounds as in (DC.4), replacing \(A_0,B_0\) there by \(A,B\). The same degree variance estimate yields the stated coefficient, whose upper rounding is checked in the script. \(\square\)
