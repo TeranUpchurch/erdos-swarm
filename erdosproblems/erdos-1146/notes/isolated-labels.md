@@ -72,3 +72,33 @@ at most $1/16$, a contradiction.
 This gives many separated families, but separation alone permits
 packing in a triangle of order $k^2$ sites. The missing condition is
 a bound on simultaneous realizability of their specified phases.
+
+## Avoiding all small denominators at once
+
+For $1\le L\le R$ one can obtain paired witnesses. Put
+$J=\lfloor\log R/(10\log\log R)\rfloor$, $D=J!$, so
+$D\le R^{1/10}$ for large $R$, and $B=\lceil\log_2(8D)\rceil$.
+There are $\gg R^2/(L+B)$ frequencies each with $\gg k\log k$
+distinct initial labels $s$ satisfying $\|Ds\alpha_a\|\ge1/8$
+and a companion $2^b s$ with $0\le b\le B$ detecting $\alpha_a$.
+
+First carry out the detection count on $D\alpha$ instead. The
+edge expectations are $O(D^2/R)=o(1)$ by telescoping. Separately,
+frequencies killed by $D$ have order dividing $2^B$, and their
+mass is $O(B/R)$ by testing the binary step acting by $-1$ on
+each order. Exclude the same boundary strips as before with
+$L$ replaced there by $L+B$. Their expected loss is now
+$O(kD^2(\log(2R)/R+(L+B)/R^2))$. To ensure it is $o(k\log k)$,
+restrict this strengthening to $L\le R$. The number of interior
+detections of $D\alpha$ is still $\gg k\log k$.
+
+For each such label $s$, $\|s\alpha\|\ge1/(8D)$. Double the label
+until the first distance at least $1/8$, using at most $B$ steps.
+This alone need not preserve the test on $D\alpha$ because of
+wrapping. Instead, if doubling is needed, retain the original label
+alongside the doubled one. The original phase is at least $1/(8D)$
+from every rational with denominator at most $J$, since multiplying
+such a rational by $D$ gives an integer. Apply the three lines of
+tests to the original label with length $L+B$. Then both labels
+satisfy the off-diagonal accuracy and divisibility requirements
+at length $L$. The companions need not be distinct.
