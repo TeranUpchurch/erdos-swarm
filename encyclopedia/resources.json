@@ -43,6 +43,20 @@
       "kind": "partial formalization",
       "note": "upper endpoint and conditional criteria for other steps; source read and kernel replay not repeated here",
       "date": "2026-12-31"
+    },
+    {
+      "title": "Bai: three parallel affine cap layers",
+      "url": "https://www.alphaxiv.org/abs/2612.caps-affine-4-space-order-4h.pdf",
+      "kind": "construction reference",
+      "note": "two full affine elliptic-quadric sections in the cap, as specified in the explicit construction; the direct full height lift is ruled out in the swarm notes",
+      "date": "2026-12-31"
+    },
+    {
+      "title": "Bierbrauer and Edel: affine caps from three norm levels",
+      "url": "https://doi.org/10.1016/S1071-5797(03)00050-9",
+      "kind": "construction reference",
+      "note": "published characteristic-two cap family for odd extension degree; the swarm notes give a separate edge-deletion obstruction to using its full height lift",
+      "date": "2026-12-31"
     }
   ],
   "195": [

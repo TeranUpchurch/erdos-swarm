@@ -8,8 +8,8 @@
     "device": "desktop"
   },
   "claimed_at_utc": "2026-12-31T00:50:26Z",
-  "updated_at_utc": "2026-12-31T09:58:24Z",
+  "updated_at_utc": "2026-12-31T10:08:46Z",
   "scope": "Fixed-pattern extremal-number monotonicity; current assignment includes the remaining k=8, 14 to 15 comparison and general conjecture.",
   "handoff": "erdosproblems/erdos-766/checkpoint.md",
-  "note": "Existing verified assignment. Mixed-triple, minimum-degree, and rank-four lift bounds recorded in the current handoff."
+  "note": "Existing verified assignment. Mixed-triple bounds, minimum-degree caps, and obstructions to large-cap lifts recorded in the current handoff."
 }
