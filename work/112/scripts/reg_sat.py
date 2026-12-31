@@ -7,6 +7,7 @@ Every triangle is a directed 3-cycle (no transitive triangle), and e(N+(v), N-(v
 t(v) of triangles through v.  In the regular case e(I(0)) = 50 + t(0), and MOAI Lemma 2 (IRW 3.3)
 gives t(0) <= 17.  Options:
   tmin       vertex 0 has the fewest triangles: t(0) <= t(u) for every u (regular case only).
+  split2=F:S:C  like cubes=, but refine each cube by the I-attachment of x1 and x2 (needs lexI).
   solver=X   pysat solver name (default cadical153; e.g. cadical195, kissat404, glucose4).
   arctri     every arc lies in a directed triangle (implied in the regular case).
   aux        add implied counting constraints (Lemma 2 cuts and e(I) = 50 + |B|).
@@ -177,6 +178,61 @@ def write_witness(m):
         f.write('%d %d\n' % (N, len(arcs)))
         for u, w in arcs: f.write('%d %d\n' % (u, w))
     print('WITNESS', len(arcs), 'arcs', flush=True)
+def split2(code):
+    """Refine a B-cube by the attachment of x1 = 1 and x2 = 2 to I (requires lexI).
+    Under lexI the vertices of I are sorted by (a(1,y), a(y,1), a(2,y), a(y,2), ...), so x1's pattern on I
+    is forced: first the non-neighbours, then the 4 in-neighbours (y -> 1), then the out-neighbours (1 -> y).
+    Inside each of those blocks x2's pattern is sorted the same way, so a 3x3 count matrix (block x type)
+    with the right row/column sums determines both rows completely. Returns a list of assumption lists."""
+    c = int(code, 16)
+    degB = lambda i: sum((c >> (5 * i + j)) & 1 for j in range(5))
+    r1, r2 = 5 - degB(0), 5 - degB(1)          # out-neighbours of x1, x2 inside I
+    sizes = [19 - 4 - r1, 4, r1]               # x1 blocks: non, in, out
+    cols = [19 - 4 - r2, 4, r2]                # x2 totals: non, in, out
+    if min(sizes) < 0 or min(cols) < 0: return []
+    base = b_assumptions(code)
+    pat = {0: (0, 0), 1: (0, 1), 2: (1, 0)}    # type -> (a(x,y), a(y,x))
+    def lits(x, y, t):
+        o, i_ = pat[t]
+        return [a(x, y) if o else -a(x, y), a(y, x) if i_ else -a(y, x)]
+    out = []
+    def rows(k, rem):
+        if k == 3:
+            if rem == [0, 0, 0]: yield []
+            return
+        n = sizes[k]
+        for u in range(min(n, rem[0]) + 1):
+            for v in range(min(n - u, rem[1]) + 1):
+                w = n - u - v
+                if w <= rem[2]:
+                    for rest in rows(k + 1, [rem[0] - u, rem[1] - v, rem[2] - w]):
+                        yield [(u, v, w)] + rest
+    for mat in rows(0, cols[:]):
+        asm = list(base); pos = 0
+        for k in range(3):
+            for t2, cnt in enumerate(mat[k]):
+                for _ in range(cnt):
+                    y = I[pos]; pos += 1
+                    asm += lits(1, y, k) + lits(2, y, t2)
+        asm = [l for l in asm if l != TRUE]
+        if -TRUE in asm: continue
+        out.append(asm)
+    return out
+if 'split2' in opts:
+    assert 'lexI' in opts and 'mixed' not in opts, 'split2 relies on lexI and the regular case'
+    fn, st, cnt = opts['split2'].rsplit(':', 2); st = int(st); cnt = int(cnt)
+    codes = [l.strip() for l in open(fn) if l.strip()][st:st + cnt]
+    with Solver(name=SOLVER, bootstrap_with=cl) as s:
+        for c in codes:
+            subs = split2(c); t0_ = time.time(); res = 'UNSAT'
+            for k, asm in enumerate(subs):
+                t1_ = time.time(); r = s.solve(assumptions=asm)
+                print('SUB', c, k, len(subs), 'SAT' if r else 'UNSAT', '%.1fs' % (time.time() - t1_), flush=True)
+                if r:
+                    res = 'SAT'; write_witness(set(l for l in s.get_model() if l > 0)); break
+            print('CUBE', c, res, '%.1fs' % (time.time() - t0_), 'subs', len(subs), flush=True)
+            if res == 'SAT': break
+    print('DROP', arg, 'RESULT', 'DONE', flush=True); sys.exit(0)
 if 'cubes' in opts:
     fn, st, cnt = opts['cubes'].rsplit(':', 2); st = int(st); cnt = int(cnt)
     codes = [l.strip() for l in open(fn) if l.strip()][st:st + cnt]
