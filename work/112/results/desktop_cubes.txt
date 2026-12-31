@@ -1,0 +1,2 @@
+# desktop, regular case: tmin,lexI,solver=cadical195; columns: log, CUBE hex result time
+idx 2 CUBE 111318 UNSAT 439.3s
