@@ -17,6 +17,7 @@
 
 **Results so far:**
 - **Symmetry sweep (run `52907931869`, degrees in {9, 10}), finished.** No witness. UNSAT: 29·1, 23·1⁷, 19·1¹¹, 17·1¹³, 13²·1⁴, 13·1¹⁷, 11²·1⁸, 7⁴·1², 7³·1⁹, 5⁵·1⁵, 5⁴·1¹⁰, 3⁹·1³. Timed out at 340 min, undecided: 3¹⁰, 3⁸·1⁶, 3⁷·1⁹, 5⁶, 2¹⁵, 2¹⁴·1², 2¹³·1⁴, 2¹²·1⁶. Cycle types not swept at all (e.g. 11·1¹⁹, 7·1²³, 7²·1¹⁶, 5^k·1^(30−5k) for k ≤ 3) remain open. These are uncertified pysat runs.
+- **Low-|B| regular cubes settled by gluing (joint, 5358599; uncertified).** Every free(5) graph on 19 vertices with at most 59 arcs was enumerated: min degree 4 gives none, min degree 5 gives 3,245 classes, min degree 6 gives 61 classes, all up to reversal, 3,306 in total. The enumerator reproduces Schubr's 511 classes on 21 vertices. Min degree ≤ 3 is impossible because KMAX(4) = 14, and min degree ≥ 7 would need more than 59 arcs. Each graph was tried as I(v) in a 10-regular base with no tmin assumption (`work/112/desktop/run_g19.py`), and all 3,306 are UNSAT. Since e(I(v)) = 50 + t(v), **every vertex of a 10-regular free(6) graph on 30 vertices has t(v) ≥ 10**. This settles the 53 cubes with |B| ≤ 9 (indices 0–52 of `cubesB_f.txt`). Logs: `work/112/results/laptop_g19_d5.log`, `laptop_g19_d5b.log` and the desktop logs. LRAT certification of a sample is next. Remaining regular work: the 1567 cubes with 10 ≤ |B| ≤ 17.
 - **10-regular case, `work/112/scripts/reg_sat.py`.**
   - Normalisation: vertex 0 has N⁺ = {1..5}, N⁻ = {6..10}.
   - `tmin`: vertex 0 has the fewest (directed) triangles.
