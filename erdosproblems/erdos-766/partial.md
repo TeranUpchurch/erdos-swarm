@@ -26,7 +26,7 @@ so the answer to the monotonicity question is yes for `k = 6`.
 \(f(n;7,8)<f(n;7,9)<f(n;7,10)<f(n;7,11)<f(n;7,12)\).
 Moreover \(f(n;7,10)=(\sqrt3/2+o(1))n^{3/2}\).
 
-**Eight vertices.** Theorems H–J and edge transitivity settle \(9\to10\), \(10\to11\), \(11\to12\), \(12\to13\), \(13\to14\) and \(15\to16\). The remaining comparison is \(14\to15\). The cut-limit domino argument gives an unconditional fourteen-edge upper coefficient below \(0.545258\).
+**Eight vertices.** Theorems H–J and edge transitivity settle \(9\to10\), \(10\to11\), \(11\to12\), \(12\to13\), \(13\to14\) and \(15\to16\). The remaining comparison is \(14\to15\). The quadratic imbalance estimate gives an unconditional fourteen-edge upper coefficient below \(0.540267\).
 
 **Nine through eleven vertices.** At \(k=9\), the steps \(10\to11\), \(11\to12\), \(12\to13\) and \(16\to17\) are strict, including \(11\to12\) where both leading terms are \(n^{3/2}/2\). At \(k=10\) the steps \(12\to13\) and \(13\to14\) are strict. At \(k=11\) the steps \(12\to13\), \(14\to15\) and \(15\to16\) are strict.
 
@@ -2912,3 +2912,46 @@ Put \(K=\mathbb F_{q^2}\), \(E=\mathbb F_{q^4}\), and \(N=\mathrm N_{E/K}\). The
 There is always one \(K\)-line \(L\) self-perpendicular for \(B\). To prove this let \(B_0\) be the trace to \(\mathbb F_q\) of a nondegenerate alternating \(K\)-form on \(K^2=E\), and express \(B(u,v)=B_0(Tu,v)\), with invertible \(T\) self-adjoint for \(B_0\) since the characteristic is two. Write \(T u=A u+C u^{(q)}\) with \(K\)-matrices \(A,C\), possible uniquely by the two-term linearized representation of each coordinate. Relative to the usual two-dimensional alternating matrix, self-adjointness gives \(A=\operatorname{adj}(A)\), so \(A\) is scalar, and \(C^{(q)}=\operatorname{adj}(C)\), by trace invariance under \(q\)-power conjugation. If \(C\) is singular, a \(K\)-line in the kernel of \(C\,u^{(q)}\) is preserved by \(T\). Otherwise \(C C^{(q)}=\det(C)I\) with \(\det(C)\in\mathbb F_q^\times\). Scale \(C\) by a \(K\)-scalar of norm \(1/\det(C)\) to obtain a semilinear involution \(R\). Taking \(u+Ru\ne0\) for any \(u\ne Ru\) gives a fixed nonzero vector, and its \(K\)-line is preserved by \(T\). In both cases the preserved line is self-perpendicular for \(B_0\), hence for \(B\).
 
 Partition \(U\) into its \(|U|/4\) four-point translates of this self-perpendicular direction. For each unordered pair of parts, perpendicularity makes the edge expression separate, and its \(16q\) lift edges partition into \(q\) edge-disjoint \(K_{4,4}\)'s. Explicitly, choosing one row height determines the other three row heights and the four column heights, and each edge determines this parameter uniquely. The two parts have disjoint base labels. Copies from distinct pairs of parts are also edge-disjoint. At least two edges must be deleted in each copy to avoid \(J\), proving the claim.
+
+## A quadratic imbalance bound for oriented domino links
+
+The unrestricted leading coefficient for \(F=K_{4,4}-M_2\) improves to
+\[
+\limsup_{n\to\infty}\frac{\operatorname{ex}(n,F)}{n^{5/3}}
+\le \frac12(1.1232)^{2/3}<0.540267.
+\]
+The previous estimate was \(0.543923\). The argument gives a quadratic dependence on link imbalance instead of the earlier affine estimate.
+
+Use the kernels, normalizations and notation of the oriented domino link bound, with \(X=M^2\), \(V=\operatorname{Var}(d)+\operatorname{Var}(\widehat d)\), \(\Sigma=\int p^2+\int q^2\), and \(b=(\int p-\int q)/M\). The earlier whole-interval and pointwise inequalities give \(\Sigma\ge4(X-1)+2V\) and \(V\le4/3-X\). Multiplying the two pointwise inequalities by \(p\) and \(q\), respectively, as before yields
+\[
+2M+2zbM\ge\int W^2(p+q)+\int W(Pp+Qq).
+\]
+Here \(W=P+Q\), adding any unsupported mass to \(P\) as in the earlier argument. The second integral is at least \(\int p^3+\int q^3\ge\Sigma^2/M\), by replacing \(WP\) by \(P^2\) and \(WQ\) by \(Q^2\) and applying Cauchy–Schwarz twice. For the first, Jensen in the perpendicular coordinate gives \(\int d^2p+\int\widehat d^{\,2}q\) as a lower bound. For any \(\lambda>0\) this is at least \(2\lambda M(\int dp+\int\widehat d q)-\lambda^2M^3\), from the two nonnegative squared errors about \(\lambda M\). By Cauchy–Schwarz on the two centered degree functions,
+\[
+\int dp+\int\widehat d q\ge X-\sqrt{V\bigl(\Sigma-X(1+b^2)/2\bigr)}.
+\]
+Divide by \(M\) and combine the \(b\)-term with the covariance by Cauchy–Schwarz in two dimensions. This gives the necessary inequality
+\[
+(2\lambda-\lambda^2)X+\Sigma^2/X
+-2\sqrt{(\Sigma-X/2)(\lambda^2V+2z^2/X)}-2\le0. \tag{QB.1}
+\]
+
+Take \(\lambda=0.89\), \(A=1.1232\) and \(C=0.43\). Whenever \(A^2\le X\le4/3\) and \(0\le z\le1/3\), the left side of (QB.1) is increasing in \(\Sigma\) on the allowed range. Indeed \(V<0.08\), \(\lambda^2V+2z^2/X<0.26\), \(\Sigma-X/2>0.4\), and \(2\Sigma/X>1.5\). Substitute \(s=4(X-1)+2V\) for \(\Sigma\). The result is increasing in \(X\) at fixed \(V,z\) on the same range: the derivative of the polynomial and rational terms is \(2\lambda-\lambda^2+8s/X-(s/X)^2\), with \(0.8<s/X<1.3\), and the derivative of the subtracted square root term is at most \((7/2)\sqrt{0.26/0.4}\). The result is decreasing in \(z\).
+
+The [exact rational certificate](scripts/check_quadratic_domino_envelope.py) verifies positivity for \(X=(A+Cz^2)^2\) whenever this is below \(4/3\). It splits \(z\in[0,1/3]\) into intervals of length \(1/3000\), uses \(X\) at the left endpoint, and uses the right endpoint in the square root. For a positive rational \(r\), the sum \(r(s-X/2)+(\lambda^2V+2z^2/X)/r\) bounds the doubled square root above. Minimizing the resulting quadratic lower bound exactly over \(0\le V\le4/3-X\) gives a strictly positive margin in every nontrivial interval. The script chooses a suitable rational \(r\) numerically and checks the inequality using only rational arithmetic. For \(z\ge1/3\), \(A+C z^2>\sqrt{4/3}\). Thus \(M\le A+Cz^2\) throughout the relevant range. As in the earlier bound, outside ratios between \(1/2\) and \(2\) the original domino estimate suffices since \(A+C/9>\sqrt{4/3}\).
+
+To sum links, put \(T=\operatorname{tr}A_G^4\), \(X_G=\sum_v d(v)^2\), \(\overline d=2e(G)/n\), and \(\Delta=\max_v d(v)\). For two link sizes \(a,b\), \(z^2\sqrt{ab(a+b)}=(a-b)^2\sqrt{ab}/(a+b)^{3/2}\). For an edge \(uv\) use *padded link sizes* \(a=d(u)\), \(b=d(v)\), by adjoining isolated vertices to each part before applying the local estimate. This avoids any monotonicity requirement for the quadratic imbalance term by itself. By the same Cauchy–Schwarz calculation as in (DC.4),
+\[
+\sum_{uv\in E(G)} z^2\sqrt{ab(a+b)}
+\le \sqrt{\Delta/2}\,(X_G-n\overline d^{\,2}).
+\]
+Together with (M.2) and the weighted sum of the main \(A\)-term, this gives
+\[
+T\le A nT^{5/8}+ C\sqrt{\Delta}\,n\sqrt T\,u^2+o(T),
+\qquad u^2=1-\overline d^{\,2}/\sqrt T.
+\]
+The local errors are uniform after fixing an asymptotic ratio range, as in (DC.4), and their sum is \(o(T)\) on a positive-density counterexample sequence.
+
+If the claimed extremal coefficient failed, choose \(c_*\) strictly between \(\tfrac12 A^{2/3}\) and the proposed limsup, and take arbitrarily large strict records of \(\operatorname{ex}(n,F)-c_* n^{5/3}\). At a record, deleting any vertex from an extremal graph proves minimum degree at least \((5c_*/3-o(1))n^{2/3}\), which exceeds \(0.9n^{2/3}\) for large \(n\). There is a convenient explicit cap at this minimum degree. For any pair with common neighborhood \(S\) of size \(s=O(n^{1/3})\) by the previous degree cap, vertices outside \(S\) and the roots with at least four neighbors in \(S\) cannot share two neighbors there, by the four-row construction of \(F\). Their total degree into \(S\) is \(O(s^2)\) by counting pairs; vertices of \(S\) also contribute at most \(s^2\) incidences. All other outside vertices contribute at most three each. Hence \(0.9n^{2/3}s\le3n+O(s^2+s)\), giving \(s\le(3/0.9+o(1))n^{1/3}\) uniformly. Summing pair codegrees at a vertex of maximum degree yields \(\Delta\le(3/0.9^2+o(1))n^{2/3}\).
+
+Write \(t=T/n^{8/3}\ge1\) on the record sequence. The link sum gives \(t^{3/8}\le A+(C\sqrt{3}/0.9)u^2+o(1)\) since \(t^{1/8}\ge1\). The coefficient \(K=C\sqrt{3}/0.9\) is strictly below \(3A/4\). Therefore \(\sqrt{1-u^2}(A+Ku^2)^{2/3}\le A^{2/3}\), by \(\log(1-u^2)\le-u^2\) and \(\log(1+Ku^2/A)\le Ku^2/A\). It follows that \(\overline d/n^{2/3}\le A^{2/3}+o(1)\) on the record sequence, contradicting its density.
