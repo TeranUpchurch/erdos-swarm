@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2026-12-31, desktop Codex. [Global trim](global-trim.md) charges only the positive part of the local rate deficit. [Checker](../scripts/check_global_trim.py) passed 1,972 exact cases, 1,412 nonempty removals, 16 in the small-parameter range and zero positive net gaps. These tests check the mechanism but miss the hard sign. Next test synthetic positive gaps and use both directions to bound allowable skewness. No full proof.
+
 2026-12-31, desktop Codex. [Zero-slack moment test](trimmed-supply.md#excluding-a-clipped-profile-when-the-subgroup-constant-is-small) excludes the corrected clipped obstruction for subgroup odds little-oh of the square root of the clipping level. Direct 120-digit evaluation of the original cost gave normalized residuals approaching -0.25. Exact insertion checks passed. Next combine the reflected and forward tests to control general tails and quantify the positive slack required to evade them. No full proof.
 
 2026-12-31, desktop Codex. Correction to [power unions](power-unions.md) and [Boolean profiles](boolean-profiles.md). The previous unclipped tail omitted the numerator factor 1 minus t and had an unintended endpoint atom. Supersedes the earlier factor-of-two adjustment. Corrected the moments, added endpoint and transformation tests and reran both scripts. The averaged obstruction survives. Next use the trimmed inequality in the small subgroup odds limit.
