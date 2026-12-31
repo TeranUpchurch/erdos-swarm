@@ -34,7 +34,47 @@ Orden's conditional bound and the laptop's {9, 10} degree restriction rest on H3
 - **Covering conditions.** For an independent J ⊆ I, α(B − N(J)) ≤ 5 − |J|. In particular, each w ∈ I meets every maximum independent set of B, which gives ν(B − N(w)) ≥ d_I(w) − 4, and so d_I(w) ≤ 8. A free(4) argument on I(v) ∩ I(w) gives d_PM(w) ≤ 6. Goodman-type counting with the free(4) catalogue minima (26, 33 and 42 arcs on 12, 13 and 14 vertices) is satisfied by 55-arc parameters, so it does not raise the bound.
 - **Catalogue lemma (proved, valid in every cube).** For X ⊆ P ∪ M, e(I ∪ X) = 50 + |B| + Σ_{x∈X} (9 − d_B(x)) + e_B(X). The minimum arc counts of free(5) graphs are 68 on 20 vertices (MOAI Lemma 3(c)), 77 on 21 (Schubr's F5_21), 88 on 22 (Z22 is the only one), and there are none on 23. When e(I ∪ X) is below that minimum, I ∪ X contains an independent 5-set meeting X. For |B| ≤ 9 this means every x ∈ P ∪ M is non-adjacent to some independent 4-set of I.
 - **The lemma as clauses does not help the solver.** `work/112/desktop/reg_ext.py` (`ext=K`, needs `B=`) adds these existence clauses for |X| ≤ K. On cube 111318 (|B| = 7), ext=3 adds 175 lemmas and 87,210 auxiliary variables, and the run was UNSAT in about 340 s. The control run with the same `B=` and ext=0 was UNSAT in about 160 s. Both ran with all 6 cores loaded, so the timing is rough, but the lemma is not a speed-up.
-- **Next route, not built yet: glue over a sparse 19-vertex catalogue.** All cubes with |B| ≤ 9 have e(I) ≤ 59. A free(5) graph on 19 vertices with at most 59 arcs has minimum degree 4, 5 or 6, so it can be built from the free(4) catalogues on 14, 13 and 12 vertices, as MOAI did on 20 vertices. Each such I would then be glued to a 30-vertex regular graph in one SAT call, as in H30. This covers every |B| ≤ 9 cube at once. Its cost depends on the catalogue's size, which is unknown.
+- **Catalogue route for |B| ≤ 9 (in progress, see below).**
+
+## Settling every regular cube with |B| ≤ 9 by gluing (2026-12-31, in progress)
+
+**Claim.** In the 10-regular case, if no free(5) graph H on 19 vertices with 55–59 arcs can be glued as I(v), then t(v) ≥ 10 at every vertex. Every cube with |B| ≤ 9 is then UNSAT.
+
+**Why the catalogue is complete.**
+- e(I(v)) = 50 + t(v), and Hall gives t(v) ≥ 5. So a vertex with t(v) ≤ 9 has e(I(v)) in 55..59.
+- Let H = I(v) be free(5) on 19 vertices and w a vertex of minimum degree δ, with type (a, b).
+  - H − N[w] is free(4) on 18 − δ vertices, and KMAX(4) = 14, so δ ≥ 4.
+  - 19δ ≤ 2·59, so δ ≤ 6.
+  - N⁺(w) and N⁻(w) are independent in H, so a, b ≤ 4.
+  - Reversing every arc of G keeps the regular case, so it is enough to list H up to reversal, which allows a ≥ b.
+- So H arises from a free(4) graph J on 14, 13 or 12 vertices (complete catalogues: 1, 1786 and 120,265 graphs) as listed by `enum19` with type (a, b), a ≥ b, a + b = δ:
+  - δ = 4: (4,0), (3,1), (2,2) on F4_14;
+  - δ = 5: (4,1), (3,2) on F4_13;
+  - δ = 6: (4,2), (3,3) on F4_12.
+
+**`work/112/desktop/enum19.cpp`.**
+- The header comment derives every condition. The search uses compatibility bitsets and three prunes:
+  - an arc budget;
+  - a degree shortfall (e(A,B) ≥ Σ (δ − 1 − |N_J(u)|) on each side);
+  - forced A→B arcs.
+- Every output graph is re-checked from scratch: oriented, no transitive triangle, no independent 5-set.
+- **Validation:** with J from F4_14 and F4_13 and at most 80 arcs, it lists exactly Schubr's 511 classes (up to reversal) of free(5) graphs on 21 vertices with ≤ 80 arcs. The counts match at every arc count (77: 3, 78: 31, 79: 142, 80: 335).
+- `dedup.py` removes duplicates up to isomorphism and reversal (WL-hash buckets, then exact isomorphism tests).
+
+**Results so far.**
+- δ = 4: no graphs.
+- δ = 5: 3,245 classes up to reversal, all with exactly 59 arcs (`work/112/results/desktop_free5_19v_mindeg5.txt`).
+- δ = 6: enumeration running.
+
+**Gluing: `work/112/desktop/run_g19.py`.**
+- One incremental CaDiCaL 1.9.5 formula for the regular case:
+  - out = in = 5 everywhere, no transitive triangle, no independent 6-set;
+  - N⁺(0), N⁻(0) independent, with arcs only N⁺ → N⁻.
+- Symmetry: N⁺(0) and N⁻(0) are each sorted by their arcs to and from I(0). These are two permutations of disjoint vertex sets that leave each other's sort keys unchanged, so the sorting is sound.
+- No tmin assumption: an UNSAT result rules out every vertex with t ≤ 9, not only the minimum one.
+- Each H is given as assumptions on the I(0) arcs, about 4 s per graph.
+- The desktop glues indices 0–1699 of the δ = 5 list; the laptop takes 1700–3244.
+- A sample will be dumped and LRAT-certified later.
 
 ## Cubes run on the desktop
 
