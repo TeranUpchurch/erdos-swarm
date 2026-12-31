@@ -35,3 +35,5 @@
 
 
 The [polarity subsequence](partial.md#larger-ten-vertex-lower-coefficient-on-a-polarity-subsequence) gives the stronger twelve-edge coefficient \(2^{-1/3}\) at an unbounded sequence of orders. It does not replace the all-order \(2^{-2/3}\) bound.
+
+**Four-dimensional lift with a retained paraboloid.** The [layer and transverse-slope bounds](partial.md#four-dimensional-lifts-containing-a-full-paraboloid) give \(O(q^{3/2})\) extra labels per parallel layer and at most \(O(q^2)\) transverse slopes occurring on at least three separate lines through pairs of extra labels. This excludes improvement using \(o(\sqrt q)\) parallel layers. A bound over more layers and general rank-four caps remain open.
