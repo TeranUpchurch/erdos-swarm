@@ -8,8 +8,8 @@
     "device": "desktop"
   },
   "claimed_at_utc": "2026-12-31T00:50:26Z",
-  "updated_at_utc": "2026-12-31T21:29:38Z",
+  "updated_at_utc": "2026-12-31T21:40:35Z",
   "scope": "Fixed-pattern extremal-number monotonicity; current assignment includes the remaining k=8, 14 to 15 comparison and general conjecture.",
   "handoff": "erdosproblems/erdos-766/checkpoint.md",
-  "note": "The newest proof gives strict comparison for arbitrary cross neighborhoods on a full cone with sparse internal edges among the additions."
+  "note": "The newest proof allows small old-label deletions in the strict arbitrary-cross comparison and records a restriction on internal edges."
 }
