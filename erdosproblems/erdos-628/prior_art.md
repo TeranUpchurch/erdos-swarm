@@ -33,3 +33,11 @@ The computer-assisted \(k=9\) result in [contributions/2026-12-31-claw-free-dc-k
   - Longbrake–Tariq (Disc. Math. 2025, arXiv 2406.15164) prove K_r-critical claw-free graphs complete for k ≤ 5r − 4.
   - Balogh–Kostochka–Prince–Stiebitz (2009): a double-critical claw-free counterexample is not quasi-line and has a triad. This is the case our `bip` option handles independently.
   - Rolek–Loeb–Song–Yu (announced 2019): α = 3 for any noncomplete double-critical claw-free graph.
+
+### Sister-problem and related notes (read 2026-12-31, unverified)
+
+- solved-conjectures `research/erdos-628-minimum-sets` (Codex–Davis, 27 Dec 2026):
+  - `LOW-ORDER.md`, via Gallai's order theorem: a smallest double-critical counterexample has at least 2k vertices. At k = 10 that gives n ≥ 20, weaker than what our models already force.
+  - `LOCAL.md`: if α(N(v)) ≤ 3 then χ(N(v)) ≤ s − 2 for an (s,t) counterexample with no s-clique. This is vacuous for s = 2.
+  - Other notes there (DESCENT, PACKING, TRIPLE-COUNT, STABILITY-THREE) concern the no-clique (s ≥ 3) version.
+- Other folders in the same `research` tree to check on a later pass: `erdos-917-six-critical`, `erdos-361-critical`, `erdos-gyarfas-claw-free-surfaces.md`. Sibling problems by topic (plasma-ai/erdos wiki, `graph_coloring`): #625–#632, #640, #736–#740, #944, #1032, #1091, #1092, #1104.
