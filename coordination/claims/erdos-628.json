@@ -1,15 +1,15 @@
 {
   "problem": 628,
-  "status": "reserved",
-  "owner_team": null,
+  "status": "active",
+  "owner_team": "laptop-628-tihany",
   "source": {
-    "tool": "existing repository record",
-    "account": null,
-    "device": null
+    "tool": "Claude Code",
+    "account": "laptop account",
+    "device": "laptop"
   },
-  "claimed_at_utc": null,
-  "updated_at_utc": "2026-12-31T00:50:26Z",
-  "scope": "Existing active compute/Lean CI noted in problem index.",
-  "handoff": "erdosproblems/erdos-628/README.md",
-  "note": "Conservative migration reservation, not proof of a currently running process. Existing owner/team should confirm or release before an independent assignment begins."
+  "claimed_at_utc": "2026-12-31T00:54:27Z",
+  "updated_at_utc": "2026-12-31T00:54:27Z",
+  "scope": "Erdős–Lovász Tihany: Lean development in work/628 (compute/tier2 CI) and the claw-free double-critical k = 9 12-regular case.",
+  "handoff": "erdosproblems/erdos-628/checkpoint.md",
+  "note": "Existing owner of the reserved 628 compute/Lean work, confirming the reservation as active. Coordinator owns the claim; delegated subagents share the team ID."
 }
