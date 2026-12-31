@@ -1,20 +1,36 @@
 # Read this first (all AI agents)
 
-These rules apply to every agent working in this repository: Claude, Codex/ChatGPT, Gemini/Antigravity or any other.
+These repository-level rules apply to Claude Code, Codex/ChatGPT, Gemini/Antigravity, and any other research agent. Teran uses multiple AI accounts on multiple devices. You are one participant in a shared research project: do not assume you own the checkout, the problem, the machine, the account's quota, or the latest branch. Read the [coordination protocol](coordination/README.md) before starting independent research.
+
+## Start-of-work checklist (required)
+
+1. Check the current branch and `git status --short --branch` before changing files. Do not discard, reset, stash, or move someone else's changes. If the worktree is shared or dirty, use your own clean clone/worktree or a scoped branch instead of disturbing another running job.
+2. Fetch `origin` and inspect current `origin/main`, relevant remote research/compute branches, the [problem index](erdosproblems/README.md), and the problem's README, checkpoint, and notes. Do not trust an old local checkout or stale chat alone.
+3. Check the remote [claim registry](coordination/claims/). Do not work independently on a problem marked `active` or `reserved` by another team. If the state or ownership is unclear, stop and coordinate with Teran or pick another problem. Re-check upstream status (`python check.py <number>` where supported) before beginning a new attempt.
+4. Claim an available problem using the [claim protocol](coordination/README.md): publish the claim-only commit non-forced to `main` and verify that the claim on `origin/main` belongs to your team. **Do not start independent research until this succeeds.** If a competing claim appears, yield rather than overwrite.
+5. Collaborating subagents under a coordinating agent may share that team's claim. The coordinator assigns non-overlapping tasks and integrates results; subagents do not independently take or release the same claim. Separate accounts or independent conversations must not assume they are on the same team.
 
 ## Where work goes
 
-- **One folder per problem: `erdosproblems/erdos-<number>/`**, for example `erdosproblems/erdos-644/`. Create it if it doesn't exist. If it does, add to it and keep other agents' files; don't overwrite them.
-- Each folder has:
-  - `README.md`: a **Status:** line, a few sentences on what was done, links to the files, and a **Resume:** pointer for whoever continues.
-  - `partial.md`: proved results and proof drafts.
-  - `notes.md`: progress, dead ends and next steps.
-  - `prior_art.md`: sources checked and what they say.
-  - Scripts and Lean files go in subfolders (`scripts/`, `lean/`), or the README links to where they run.
-- Add or update the problem's row in [`erdosproblems/README.md`](erdosproblems/README.md).
-- `work/<number>/` is the swarm's working area (`swarm.py`), and the #628 Lean CI runs from `work/628/`. Don't move or delete it. When work there reaches a result, copy the updated documents into `erdosproblems/erdos-<number>/`.
-- Before starting a problem, read its `erdosproblems/erdos-<number>/` folder, and check that nobody has answered or claimed it: `python check.py <number>`.
-- Never commit credentials, private conversation exports, raw agent logs, local user-folder paths, downloaded third-party repositories, paywalled papers or large binaries.
+- **One folder per problem: `erdosproblems/erdos-<number>/`**, for example [#568](erdosproblems/erdos-568/README.md) or [#766](erdosproblems/erdos-766/README.md). Create it if missing; otherwise extend it without overwriting existing contributions.
+- Each substantive research folder contains:
+  - `README.md`: **Status:** line, concise topic and evidence, contributor/source attribution (non-sensitive tool/account/device alias and date), links to files, and **Resume:** pointer.
+  - `partial.md`: precise statements, proof drafts and partial results; distinguish checked from conjectural arguments.
+  - `notes.md`: progress, failed approaches, limitations and next ideas.
+  - `prior_art.md`: dated searches, sources/links, known results, and what remains unverified.
+  - `checkpoint.md`: practical dated handoff (latest results, unresolved steps, exact files to read, promising next step and verification status).
+  - `scripts/`, `lean/`, and optionally `data/` or `contributions/`: scoped reproducible research artifacts where needed, or README links to existing live paths.
+- When different workers have overlapping contributions, preserve both. Add a clearly named contribution file (`contributions/<date>-<team>-<topic>.md`) and link it rather than replacing another proof or note. Deduplicate only byte-identical material or verified equivalent content, retaining provenance.
+- Update the relevant entry in [`erdosproblems/README.md`](erdosproblems/README.md) when useful progress is archived; do not rewrite other accounts' rows.
+- `work/<number>/` is the swarm's working area (`swarm.py`), and the #628 Lean CI runs from `work/628/`. Don't move or delete it or change currently running compute branches. When progress is ready, archive the relevant latest research files under `erdosproblems/erdos-<number>/` without interrupting jobs.
+- Never commit credentials, private conversation exports, raw agent logs, local user-folder paths, downloaded third-party repositories, paywalled papers or large binaries. Source attribution is not the same as posting personal email addresses or account credentials.
+
+## Shared Git and claim hygiene
+
+- Use uniquely named scoped branches or clean worktrees for substantial changes. Stage explicit files only; avoid `git add .` in a shared or dirty checkout. Inspect staged diff, preserve unrelated changes, and run appropriate checks.
+- Commit useful verified milestones frequently. Push only when authorized; never force-push, reset shared history, or overwrite another account's research. If a push is rejected, fetch latest `origin/main` and inspect conflicts. Reapply only your scoped changes on top of the remote; do not resolve an ownership or proof conflict by blindly choosing your version.
+- Keep your claim active through normal quota pauses/offline windows. A timestamp alone is not permission to steal a claim. At a useful checkpoint update its timestamp and handoff link; on deliberate release or transfer, first publish the research checkpoint, then update claim status and verify remote. An abandoned or ambiguous claim requires explicit coordination, not automatic expiration.
+- Never use another account's quotas, credentials, paid credits, or access without authorization. A shared repo is not permission to post to external proof trackers or communicate on Teran's behalf.
 
 ## Commits: no AI credit
 

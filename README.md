@@ -1,17 +1,50 @@
 # Erdős swarm
 
-Picks Erdős problems nobody has answered or claimed, tries them, has the proofs refereed, and repeats.
+One shared repository for Erdős problem research across Teran's accounts, computers, and AI tools (ChatGPT/Codex, Claude Code, Gemini/Antigravity, and others). The aim is to build on each other's work, not repeatedly start from scratch.
 
-**AI agents: read [AGENTS.md](AGENTS.md) first** (where work goes; no AI credit in commits).
+**Start here:** [Problem index](erdosproblems/README.md) · [Active problem claims](coordination/claims/) · [Agent instructions](AGENTS.md) · [Coordination protocol](coordination/README.md)
 
-**Everything here is AI-generated and unverified.** A file called a proof or a candidate is not a solution until a human expert or Lean has checked it. See [RESULTS.md](RESULTS.md) for every problem tried, including the failures.
+## Research organized by problem
 
-- [`erdosproblems/erdos-<n>/`](erdosproblems/README.md): the organized record, one folder per problem, from every account's work
-- `RESULTS.md`: one line per problem the swarm tried
-- `work/<n>/`: the swarm's working area: prior art, notes, dead ends, partial results and referee reports
-- `candidates/`: proofs two AI referees could not break
+The [problem index](erdosproblems/README.md) links to the canonical research folders and records the current known status and provenance. Each problem has one directory, irrespective of which account or machine performed the research. For examples, see [#568](erdosproblems/erdos-568/README.md) and [#766](erdosproblems/erdos-766/README.md).
+
+```text
+erdos-swarm/
+├── AGENTS.md                  # Required shared instructions for all agents
+├── CLAUDE.md / GEMINI.md       # Tool-specific entry points to AGENTS.md
+├── coordination/
+│   └── claims/erdos-766.json  # Remote claim, not a machine-local lock
+├── erdosproblems/
+│   ├── README.md              # Index across all accounts and tools
+│   └── erdos-766/
+│       ├── README.md          # Status, provenance, file links and resume point
+│       ├── partial.md         # Proof drafts, bounds and partial results
+│       ├── notes.md           # Progress, failed approaches and next ideas
+│       ├── prior_art.md       # Literature and dated status checks
+│       ├── checkpoint.md      # Exact handoff and unresolved questions
+│       ├── scripts/           # Optional reproducible computation
+│       ├── lean/              # Optional formal proofs and verification files
+│       └── contributions/     # Optional separate concurrent/team notes
+├── work/<number>/             # Existing live swarm working directories
+├── RESULTS.md                 # Every problem screened/tried by the swarm
+└── swarm.py / check.py        # Automated research and status checks
+```
+
+Do not rename or move active working or CI directories just to match this layout. The organized archive is the shared handoff point; the existing swarm, compute branches and pipelines can continue operating in their current locations. Keep useful failed approaches and exact proof statements, not private chat exports or raw agent logs.
+
+## Working together without duplicating research
+
+1. Read [AGENTS.md](AGENTS.md), the problem index, the latest problem notes and its checkpoint. Fetch the current remote branch before making changes.
+2. Consult [shared problem claims](coordination/claims/) and existing research/compute branches. Claim an available problem by publishing its claim to `main` **before** independent research starts. A local file is not a cross-device lock. See the [claim protocol](coordination/README.md).
+3. Once a claim is confirmed on the remote, work in your own checkout or scoped branch. A coordinating agent and its explicitly delegated subagents may collaborate under one claim; independent accounts/agents should choose different problems.
+4. Make small, scoped commits and push only authorized research artifacts. If another worker pushes first, fetch and reconcile; no force pushes or overwriting someone else's work.
+5. Record a dated handoff, what was genuinely proved or checked, what failed, and the next promising approach. Update the problem index and release the claim only when handing off or ending the assignment. Keep claims active when merely waiting for quota.
+
+**Verification:** Everything here is AI-assisted research. A file called a proof or candidate is not necessarily a solution. Distinguish an exploratory calculation, a partial mathematical proof, a Lean-kernel-checked formal statement, and an independently verified resolution of the original problem. Do not claim novelty or a full solution without appropriate evidence.
 
 Problem statements are by T. F. Bloom, [erdosproblems.com](https://www.erdosproblems.com), via [Erdős Ledger](https://erdosledger.com).
+
+## Running the existing automated swarm
 
 ```
 python swarm.py run               start; Ctrl+C stops it

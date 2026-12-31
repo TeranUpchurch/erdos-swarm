@@ -1,0 +1,15 @@
+{
+  "problem": 628,
+  "status": "reserved",
+  "owner_team": null,
+  "source": {
+    "tool": "existing repository record",
+    "account": null,
+    "device": null
+  },
+  "claimed_at_utc": null,
+  "updated_at_utc": "2026-12-31T00:50:26Z",
+  "scope": "Existing active compute/Lean CI noted in problem index.",
+  "handoff": "erdosproblems/erdos-628/README.md",
+  "note": "Conservative migration reservation, not proof of a currently running process. Existing owner/team should confirm or release before an independent assignment begins."
+}

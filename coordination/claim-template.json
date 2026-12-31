@@ -1,0 +1,15 @@
+{
+  "problem": 0,
+  "status": "active",
+  "owner_team": "unique-team-alias",
+  "source": {
+    "tool": "AI tool alias",
+    "account": "non-sensitive account alias",
+    "device": "non-sensitive device alias"
+  },
+  "claimed_at_utc": "YYYY-MM-DDTHH:MM:SSZ",
+  "updated_at_utc": "YYYY-MM-DDTHH:MM:SSZ",
+  "scope": "Brief research scope",
+  "handoff": "erdosproblems/erdos-<number>/checkpoint.md",
+  "note": "Coordinator owns the claim; delegated subagents share the team ID."
+}
