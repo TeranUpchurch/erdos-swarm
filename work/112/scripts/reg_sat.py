@@ -7,6 +7,7 @@ Every triangle is a directed 3-cycle (no transitive triangle), and e(N+(v), N-(v
 t(v) of triangles through v.  In the regular case e(I(0)) = 50 + t(0), and MOAI Lemma 2 (IRW 3.3)
 gives t(0) <= 17.  Options:
   tmin       vertex 0 has the fewest triangles: t(0) <= t(u) for every u (regular case only).
+  lexI       order the 19 non-neighbours of 0 lexicographically by their arcs to/from N+ u N-.
   mixed      degrees in {9, 10} with at least one 9 (Schubr's other case); vertex 0 has degree 10.
   B=<hex>    fix the N+ -> N- arc matrix (bit 5*i+j: arc (1+i) -> (6+j)).
   cubes=F:S:C  solve the B matrices on lines S..S+C-1 of file F under assumptions (incremental).
@@ -100,6 +101,31 @@ if 'tmin' in opts:
     t0 = [a(x, y) for x in P for y in M]
     for u in range(1, N):
         card(tri_lits(u) + [-l for l in t0], len(t0), None)
+def lex_leq(X, Y, tag):
+    """X <=_lex Y for equal-length literal lists (standard prefix-equality encoding)."""
+    eqp = None   # literal meaning "prefixes so far are equal"
+    for k, (x, y) in enumerate(zip(X, Y)):
+        # if prefix equal, then x <= y  (x -> y)
+        cl.append(([-eqp] if eqp else []) + [-x, y])
+        if k == len(X) - 1: break
+        nxt = pool.id(('lexeq', tag, k))
+        # nxt -> eqp, nxt -> (x <-> y)
+        if eqp: cl.append([-nxt, eqp])
+        cl.append([-nxt, -x, y]); cl.append([-nxt, x, -y])
+        # eqp & (x <-> y) -> nxt
+        cl.append(([-eqp] if eqp else []) + [x, y, nxt])
+        cl.append(([-eqp] if eqp else []) + [-x, -y, nxt])
+        eqp = nxt
+if 'lexI' in opts:
+    # the vertices of I are interchangeable: sort them by their attachment to N+ u N-
+    Nn = P + M
+    def sig(y):
+        out = []
+        for u in Nn: out += [a(u, y), a(y, u)]
+        return out
+    for i in range(len(I) - 1):
+        X = [l for l in sig(I[i])]; Y = [l for l in sig(I[i + 1])]
+        lex_leq(X, Y, ('I', i))
 def b_assumptions(code):
     bits = int(code, 16); asm = []
     for i, x in enumerate(P):
@@ -122,7 +148,7 @@ def write_witness(m):
         for u, w in arcs: f.write('%d %d\n' % (u, w))
     print('WITNESS', len(arcs), 'arcs', flush=True)
 if 'cubes' in opts:
-    fn, st, cnt = opts['cubes'].split(':'); st = int(st); cnt = int(cnt)
+    fn, st, cnt = opts['cubes'].rsplit(':', 2); st = int(st); cnt = int(cnt)
     codes = [l.strip() for l in open(fn) if l.strip()][st:st + cnt]
     with Cadical153(bootstrap_with=cl) as s:
         for c in codes:

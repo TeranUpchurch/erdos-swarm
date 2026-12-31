@@ -21,8 +21,9 @@
   - Normalisation: vertex 0 has N⁺ = {1..5}, N⁻ = {6..10}.
   - `tmin`: vertex 0 has the fewest (directed) triangles.
   - Cubes are the N⁺→N⁻ arc matrices B, up to row/column permutations and transposition, with |B| ≤ 17. That bound is sound: e(I(0)) = 50 + |B|, and Lemma 2 gives |B| ≤ 17.
-  - Filtering by α ≤ 5 (no zero row or column; no two lines with the same single-entry support) leaves **1671 cubes** (`cubesB_f.txt`).
-  - Single cubes take more than 5 minutes locally. Gauge run `52911419038` measures cloud times (it uses the unfiltered list).
+  - **Hall's condition.** N⁺ and N⁻ are independent, so for any set Y ⊆ N⁻, (N⁺ − N_B(Y)) ∪ Y is independent. α ≤ 5 then forces |N_B(Y)| ≥ |Y| for every Y, so **B contains a perfect matching**. This leaves **1620 cubes** (`cubesB_f.txt`, |B| = 5…17). Every cube that fails Hall is refuted instantly by a single α clause, which explains the instant UNSATs seen in testing.
+  - `lexI`: the 19 non-neighbours of 0 are interchangeable, so they are sorted lexicographically by their arcs to and from N⁺ ∪ N⁻. This is sound symmetry breaking.
+  - Real cubes are hard: one ran more than 20 minutes locally without finishing. (An earlier note here saying "> 5 minutes" came from a run that had crashed on Windows path parsing, now fixed.) Gauge run `52911419038` measures cloud times.
   - *Bug caught before any use:* an earlier totalizer encoding of `tmin` gave instant false UNSATs. It is replaced by an exact cardinality constraint; do not reuse old outputs.
 
 **Plan:**
