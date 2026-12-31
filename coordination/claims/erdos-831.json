@@ -1,0 +1,15 @@
+{
+  "problem": 831,
+  "status": "active",
+  "owner_team": "antigravity-creative-831",
+  "source": {
+    "tool": "Antigravity",
+    "account": "desktop",
+    "device": "desktop"
+  },
+  "claimed_at_utc": "2026-12-31T05:49:31Z",
+  "updated_at_utc": "2026-12-31T05:49:31Z",
+  "scope": "Estimate h(n), the minimum number of distinct circumradii determined by n points in the plane in general position (no three collinear, no four concyclic); exploring unconventional geometric, algebraic, and analytic constructions and bounds.",
+  "handoff": "erdosproblems/erdos-831/checkpoint.md",
+  "note": "Checked 2026-12-31: #831 CLEAR in check.py, open on Ledger, teorth/erdosproblems, Problem a Day, and Plasma (0 forum claims, 0 Plasma claims). Existing work is small exact values (h(4)=1, h(5)=4, h(6)=5, h(7)=8, h(8)<=11, h(9)<=16, h(10)<=24..h(14)<=69) and curve-family bounds."
+}
