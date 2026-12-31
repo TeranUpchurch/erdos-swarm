@@ -36,7 +36,7 @@ Orden's conditional bound and the laptop's {9, 10} degree restriction rest on H3
 - **The lemma as clauses does not help the solver.** `work/112/desktop/reg_ext.py` (`ext=K`, needs `B=`) adds these existence clauses for |X| ≤ K. On cube 111318 (|B| = 7), ext=3 adds 175 lemmas and 87,210 auxiliary variables, and the run was UNSAT in about 340 s. The control run with the same `B=` and ext=0 was UNSAT in about 160 s. Both ran with all 6 cores loaded, so the timing is rough, but the lemma is not a speed-up.
 - **Catalogue route for |B| ≤ 9 (in progress, see below).**
 
-## Settling every regular cube with |B| ≤ 9 by gluing (2026-12-31, in progress)
+## Settling every regular cube with |B| ≤ 9 by gluing (2026-12-31, done; LRAT pending)
 
 **Claim.** In the 10-regular case, if no free(5) graph H on 19 vertices with 55–59 arcs can be glued as I(v), then t(v) ≥ 10 at every vertex. Every cube with |B| ≤ 9 is then UNSAT.
 
@@ -64,7 +64,8 @@ Orden's conditional bound and the laptop's {9, 10} degree restriction rest on H3
 **Results so far.**
 - δ = 4: no graphs.
 - δ = 5: 3,245 classes up to reversal, all with exactly 59 arcs (`work/112/results/desktop_free5_19v_mindeg5.txt`).
-- δ = 6: enumeration running.
+- δ = 6: (4,2) gives 213 labelled graphs and (3,3) gives 1,265; together 61 classes up to reversal (57 arcs: 1, 58: 1, 59: 59), `work/112/results/desktop_free5_19v_mindeg6.txt`.
+- So there are 3,306 classes in all, and no free(5) graph on 19 vertices has fewer than 57 arcs.
 
 **Gluing: `work/112/desktop/run_g19.py`.**
 - One incremental CaDiCaL 1.9.5 formula for the regular case:
@@ -73,8 +74,11 @@ Orden's conditional bound and the laptop's {9, 10} degree restriction rest on H3
 - Symmetry: N⁺(0) and N⁻(0) are each sorted by their arcs to and from I(0). These are two permutations of disjoint vertex sets that leave each other's sort keys unchanged, so the sorting is sound.
 - No tmin assumption: an UNSAT result rules out every vertex with t ≤ 9, not only the minimum one.
 - Each H is given as assumptions on the I(0) arcs, about 4 s per graph.
-- The desktop glues indices 0–1699 of the δ = 5 list; the laptop takes 1700–3244.
-- A sample will be dumped and LRAT-certified later.
+- δ = 5: desktop 0–1299, laptop 1300–3244. All 3,245 UNSAT (`desktop_g19_d5.log`, `laptop_g19_d5.log`, `laptop_g19_d5b.log`).
+- δ = 6: all 61 UNSAT (`desktop_g19_d6_batch1.log`; the complete δ = 6 list has the same 61 classes as batch 1).
+- A sample will be dumped and LRAT-certified.
+
+**Result (uncertified).** In the 10-regular case every vertex has t(v) ≥ 10, so every cube with |B| ≤ 9 is UNSAT, including the slow low-|B| cubes. Only cubes with 10 ≤ |B| ≤ 17 remain.
 
 ## Cubes run on the desktop
 
