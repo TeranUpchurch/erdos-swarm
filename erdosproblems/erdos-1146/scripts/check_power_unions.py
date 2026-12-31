@@ -1,7 +1,7 @@
 """Exhaustive small odds minimizers. Desktop Codex, 2026-12-31."""
 from fractions import Fraction
 from functools import lru_cache
-from math import expm1, log
+from math import expm1, log, log1p
 
 
 def shift(x, h, n):
@@ -69,6 +69,27 @@ def check(n, steps):
     return count
 
 
+def clipped_check():
+    c = 1e-12
+    h = c**1.5/2
+
+    def moments(r, d):
+        a = r/(1-r)
+        L = log((1+a)/(d+a))
+        return d+a*L, d*d+2*a*(1-d-a*L)
+
+    for m in (.01, .1, 1):
+        x, U = moments(h, c)
+        y, V = moments((1+m)*h/(1+m*h), (1+m)*c/(1+m*c))
+        mu = (y-x)/(x*(1-y))
+        J = (1+m)*log1p(m)/m
+        gap = (1+mu*x)*V-y/x*U
+        assert abs(gap/(m*c*c)-(1+m+J/2)) < .0001
+        assert abs((m-mu)/(m*c**.5)-J/2) < .0001
+        assert gap < mu*(x*y+(x-U)*(y-V))
+    print("clipped limits checked")
+
+
 def sparse_check():
     # Descending quantiles satisfying both relaxed constraints.
     # For a prefix of length j the output must cover ceil(g_b(j/n)*n).
@@ -127,6 +148,7 @@ def split_check():
 if __name__ == "__main__":
     split_check()
     sparse_check()
+    clipped_check()
     total = sum(check(8, tuple(h for h in range(1, 8) if mask >> h & 1))
                 for mask in range(2, 256, 2))
     for steps in ((1, 2, 4, 8), (1, 2, 3, 4, 6, 8, 9, 12)):

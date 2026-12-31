@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2026-12-31, desktop Codex. [Clipped profile](power-unions.md#sharpness-for-the-averaged-two-translate-test) permits square-root losses under the averaged constraints. Numerical integration formulas caught a factor of two in the draft, corrected before commit. [Cloud suite](https://github.com/TeranUpchurch/erdos-swarm/actions/runs/52891014542) passed at 336d24f. Next test larger translated families against the profile. No full proof.
+
 2026-12-31, desktop Codex. [Two translates](power-unions.md#two-translates-exclude-that-obstruction-at-a-minimum) rules out the logarithmic obstruction for minimizers and gives square-root relative loss on the sparse side. Passed 1,988 exact pair checks. Next test centered second moments for balanced pairs across nested subgroups. No full proof.
 
 2026-12-31, desktop Codex. [Threshold split and obstruction](power-unions.md#comparable-scales-with-a-sparse-input) rules out fixed relative drops on a vanishing side. An exact continuous profile permits logarithmic losses under both constraints. Checked 123,432 finite splits, three sparse profiles and 9,940 moments. Next test the continuous obstruction against translated-union minimality and the simultaneous lifts of quotient shifts. No full proof.
