@@ -2643,3 +2643,94 @@ Undoing the kernel normalization gives
  e(L)\le\left(\frac{A+Bz}{\sqrt2}+o(1)\right)\sqrt{ab(a+b)}
 \]
 for a domino-free link \(L\) with both part sizes large and a bounded side ratio. For ratios outside \([1/2,2]\) the main term of (M.1) gives the same since its coefficient is at most \(\sqrt{2/3}\). The bounded-ratio error is uniform by the cut-limit subsequence argument in (DC.3). Sum the link bounds as in (DC.4), replacing \(A_0,B_0\) there by \(A,B\). The same degree variance estimate yields the stated coefficient, whose upper rounding is checked in the script. \(\square\)
+
+
+## Growing fibres over a base without a three-by-three biclique
+
+Suppose a \(K_{4,4}\)-free graph \(G\) on \(n\) vertices is partitioned into fibres of maximum size \(b\), and let \(B\) be the graph on the fibres with an edge for each nonempty cross block. Write \(V_j\) for the fibres of size at least \(j\). Then
+\[
+ e(G)\le \sum_{j=1}^{b}e(B[V_j])+O(b n^{3/2}+b^2n).
+\]
+In particular, for \(b=o(n^{1/6})\) and \(K_{3,3}\)-free \(B\),
+\[
+ e(G)\le(1/2+o(1))n^{5/3}.
+\]
+This also applies to a \(K_{4,4}-e\)-free graph. It extends the bounded-fibre obstruction to a growing maximum size without a pseudorandomness condition on the base.
+
+**Proof.** For an old fibre \(U_i\) and a vertex \(v\), let \(r_i(v)\) count unordered pairs of \(v\)'s neighbors in \(U_i\). Put \(R(v)=\sum_i r_i(v)\), and \(P=\sum_i\binom{|U_i|}{2}\le bn/2\). Two pairs from distinct fibres have at most three common neighbors of all four of their vertices, by \(K_{4,4}\)-avoidance. Counting such pairs through common neighbors gives
+\[
+ \sum_v\sum_{i\ne j} r_i(v)r_j(v)\le 3P^2.
+\]
+The same-fibre terms satisfy \(\sum_i r_i(v)^2\le (b^2/2)R(v)\). Write \(S=\sum_vR(v)\). By Cauchy–Schwarz,
+\[
+ S^2/n\le\sum_vR(v)^2\le3P^2+(b^2/2)S.
+\]
+Solving for \(S\) gives \(S=O(P\sqrt{n}+b^2n)\). Within each cross block, delete edges incident to vertices with block degree at least two until it is a matching. Every such deletion reduces the sum of the block binomial degrees by at least one, so the total number deleted is at most \(S\). There are also at most \(bn/2\) internal edges. The remaining blocks contribute at most the smaller fibre size each, whose sum over base edges is exactly \(\sum_j e(B[V_j])\).
+
+When the base is \(K_{3,3}\)-free use the Brown–Füredi asymptotic for each \(B[V_j]\), with a uniform additive \(O_\epsilon(|V_j|)\) after allowing \(\epsilon |V_j|^{5/3}\). The identities \(\sum_j|V_j|=n\) and \(\sum_j |V_j|^{5/3}\le n^{5/3}\) give the claim, since the two error terms are \(o(n^{5/3})\) for the stated range of \(b\). \(\square\)
+
+
+### The larger range \(b=o(n^{2/3})\)
+
+The same leading bound \(e(G)\le(1/2+o(1))n^{5/3}\) holds for \(b=o(n^{2/3})\) over a \(K_{3,3}\)-free base. Moreover, if each nonempty fibre has size tending to infinity uniformly, then \(e(G)=o(n^{5/3})\) in this range.
+
+Use dyadic groups \(A_s\) of fibres with sizes in \([s,2s)\), where \(s\) runs over powers of two. Write \(a_s=|A_s|\) and \(n_s\) for their total physical order. For \(i\in A_s\), let \(\ell_i\) count all physical vertices in the base neighbors of \(i\) in groups \(A_t\) with \(t\le s\). Put \(L_s=\sum_{i\in A_s}\ell_i\). Because the base is \(K_{3,3}\)-free, for any two groups the bipartite incidence of old edges satisfies both unbalanced estimates obtained by counting triples through one part. This includes using two copies of the same group: a \(K_{3,3}\) between the copies could not use the same base vertex on opposite sides, since the loop would be missing. In particular,
+\[
+ \sum_{i\in A_s}d_{A_t}(i)\ll a_s^{2/3}a_t+a_s.
+\]
+Multiplying by \(2t\) and summing over \(t\le s\) gives
+\[
+ L_s\ll a_s^{2/3}n+a_s s.
+\]
+In the other direction, count triples of \(A_s\) through all lower groups. Then \(\sum_j (d_{A_s}(j)-2)_+^3\ll a_s^3\), so Hölder with the actual fibre sizes \(b_j\) gives another estimate:
+\[
+ L_s=\sum_{j\in\bigcup_{t\le s}A_t} b_j d_{A_s}(j)
+ \ll n+a_s \left(\sum_{j\in\bigcup_{t\le s}A_t} b_j^{3/2}\right)^{2/3}
+ \ll n+a_s s^{1/3}n^{2/3}.
+\]
+The two estimates will control different terms.
+
+In the physical graph a fibre in \(A_s\) sends at most \(O(s\ell_i^{3/4}+\ell_i)\) edges to those neighbors, by the bipartite \(K_{4,4}\) bound with four-sets in the fibre. For example, the sum over its opposite vertices of the fourth power of their degree minus three, with the difference truncated at zero, is \(O(s^4)\). Count every cross block from its larger dyadic group, allowing double counting at equality. Hölder bounds the contribution charged to group \(s\) by \(O(s a_s^{1/4}L_s^{3/4}+L_s)\). Use the first estimate on \(L_s\) in the power term and the second estimate in the linear term. Since \(n_s\ge s a_s\), the result is
+\[
+ O\!\left(s^{1/4}n_s^{3/4}n^{3/4}
+       +n_s s^{3/4}
+       +n+\frac{n_s n^{2/3}}{s^{2/3}}\right).
+\]
+For any fixed dyadic \(K\), summing the first three terms over groups \(s\ge K\) gives \(O(b^{1/4}n^{3/2}+nb^{3/4}+n\log n)=o(n^{5/3})\). In the first term use \(\sum_s s=O(b)\) and \(\sum_s n_s=n\) with Hölder. The last term sums to \(O(n^{5/3}K^{-2/3})\). Internal edges across all fibres cost at most \(bn/2=o(n^{5/3})\).
+
+The blocks between fibres of size below \(K\) have at most \((1/2+o(1))n^{5/3}\) edges by the fixed-size argument. Let \(n\) tend to infinity with \(K\) fixed, then let \(K\) tend to infinity. This gives the claimed leading bound. If all fibres eventually have size at least \(K\), use only the bound for blocks charged to the groups \(s\ge K\) and let \(K\) tend to infinity. \(\square\)
+
+
+## Rank-three bilinear lifts force the fifteen-edge pattern above the cap scale
+
+Let \(q\) be odd, \(B\) a nondegenerate symmetric bilinear form on \(\mathbb F_q^3\), and \(U\subseteq\mathbb F_q^3\). On the vertices \((x,r)\in U\times\mathbb F_q\) use the adjacency \(r+s=B(x,y)\) for distinct \((x,r),(y,s)\). If this graph is \(K_{4,4}-e\)-free, then
+\[
+ |U|\le q^2+O(q^{3/2}).
+\]
+In particular this fully retained lift cannot improve the \(1/2\) leading coefficient. Each vertex has at most \(|U|\) neighbors, so for \(n=q|U|\) the coefficient is at most \(\frac12(|U|/q^2)^{1/3}\).
+
+**Lift criterion.** Given four distinct base labels \(x_1,\ldots,x_4\) and four distinct labels \(y_1,\ldots,y_4\), it suffices that
+\[
+ B(x_i-x_1,y_j-y_1)=0
+ \quad\text{for all }(i,j)\ne(4,4).
+\]
+Indeed this allows the corresponding entries \(B(x_i,y_j)\) to be written as \(r_i+s_j\), taking \(r_i=B(x_i,y_1)+t\) and \(s_j=B(x_1,y_j)-B(x_1,y_1)-t\). If base labels agree on opposite sides, the two lifted vertices coincide for at most one \(t\) per equal-label pair, because 2 is invertible. Taking \(q>16\) lets us avoid all coincidences. The criterion with all entries zero gives \(K_{4,4}\).
+
+If \(|U|<4q\) there is nothing to prove. Otherwise \(U\) cannot have four collinear points. If it did, take them for the rows in direction \(d\). One of the \(q\) affine planes with direction \(d^\perp\) has at least four labels of \(U\), which can be the columns in the complete version of the criterion.
+
+**Directions with many triples.** A direction is a projective point of \(\mathbb F_q^3\) considered up to scaling. Let \(t_d\) count the affine lines in direction \(d\) with three points of \(U\), and put \(m=|U|\). With no four collinear, the number of unordered pairs in a given direction is at most \(m/2+3t_d/2\). Summing over the \(q^2+q+1\) directions gives
+\[
+ \sum_d t_d\ \ge\ \frac{m(m-q^2-q-2)}{3}.
+\]
+Let \(D=\{d:t_d>q\}\). Each \(t_d\le m/3\), and the directions outside \(D\) contribute at most \(q(q^2+q+1)\). Thus
+\[
+ |D|\ge m-q^2-q-2-\frac{3q(q^2+q+1)}m.
+\]
+
+Suppose distinct \(d,e\in D\) are perpendicular. An affine plane with direction \(e^\perp\) contains lines in direction \(d\). Of the \(t_d>q\) rich lines, at most \(q\) can be the entire intersection of \(U\) with their plane of that direction, since there are only \(q\) such planes. Choose a rich line of direction \(d\) with an extra label \(x_4\) in the same \(e^\perp\) plane outside the line. Similarly choose a rich line of direction \(e\) with an extra label \(y_4\) in the same \(d^\perp\) plane. Use the two triples for the other labels in the lift criterion. Orthogonality gives all the required zero entries: each column difference is perpendicular to \(d\), and each row difference perpendicular to \(e\). This proves the existence of the forbidden pattern.
+
+Finally the symmetric matrix \(A\) of orthogonality on projective points, allowing absolute-point loops, satisfies \(A^2=qI+\mathbf 1\mathbf 1^{\mathsf T}\). Two distinct polar lines meet in one point, and a polar line has \(q+1\) points. Therefore the number of ordered perpendicular pairs in \(D\) is at least
+\[
+ \frac{q+1}{q^2+q+1}|D|^2-\sqrt q\,|D|.
+\]
+If no two distinct directions are perpendicular, this number is at most \(|D|\). It follows that \(|D|=O(q^{3/2})\), and the previous inequality gives \(m\le q^2+O(q^{3/2})\). \(\square\)

@@ -8,8 +8,8 @@
     "device": "desktop"
   },
   "claimed_at_utc": "2026-12-31T00:50:26Z",
-  "updated_at_utc": "2026-12-31T08:36:36Z",
+  "updated_at_utc": "2026-12-31T08:45:12Z",
   "scope": "Fixed-pattern extremal-number monotonicity; current assignment includes the remaining k=8, 14 to 15 comparison and general conjecture.",
   "handoff": "erdosproblems/erdos-766/checkpoint.md",
-  "note": "Resumed existing verified assignment. Unrestricted matching-deletion variance bound recorded. Coordinated collaborators may share this claim."
+  "note": "Existing verified assignment. Growing-fibre and rank-three lift bounds recorded. Coordinated collaborators may share this claim."
 }
