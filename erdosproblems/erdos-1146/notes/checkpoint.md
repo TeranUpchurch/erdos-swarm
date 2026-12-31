@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2026-12-31, desktop Codex. [Fixed monotone tests](boolean-profiles.md) all pass asymptotically on the clipped obstruction after averaging. [Checker](../scripts/check_boolean_profiles.py) passed all 7,579 nonconstant monotone rules on five variables, 94 distinct polynomials at three parameters. Next exploit shifts conditioned on actual overlaps rather than a fixed rule sampled independently. No full proof.
+
 2026-12-31, desktop Codex. [Clipped profile](power-unions.md#sharpness-for-the-averaged-two-translate-test) permits square-root losses under the averaged constraints. Numerical integration formulas caught a factor of two in the draft, corrected before commit. [Cloud suite](https://github.com/TeranUpchurch/erdos-swarm/actions/runs/52891014542) passed at 336d24f. Next test larger translated families against the profile. No full proof.
 
 2026-12-31, desktop Codex. [Two translates](power-unions.md#two-translates-exclude-that-obstruction-at-a-minimum) rules out the logarithmic obstruction for minimizers and gives square-root relative loss on the sparse side. Passed 1,988 exact pair checks. Next test centered second moments for balanced pairs across nested subgroups. No full proof.
