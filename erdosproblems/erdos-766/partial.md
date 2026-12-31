@@ -1,0 +1,2346 @@
+# Erdős Problem 766: partial results
+
+`f(n;k,l) = min ex(n;G)` over graphs `G` with `k` vertices and `l` edges, `k < l <= k^2/4`, `k` fixed, `n -> infinity`.
+Constants may depend on `k`. This is the fixed-graph function of `statement.md`, not the host-dependent forcing number.
+
+## Results
+
+Write `l = k-2+t`, so `k < l <= 2k-4` means `3 <= t <= k-2`.
+
+**Theorem A (estimates).** For `3 <= t <= k-2` (and `l <= k^2/4`) there are `c, C > 0` depending on `k` with
+
+    c n^{1+(t-1)/(k+t-3)} (log n)^{1/(k+t-3)}  <=  f(n;k,k-2+t)  <=  C n^{1+1/(1+floor((k-2)/t))}.
+
+The lower bound, in the form `c n^{2-(k-2)/(l-1)} (log n)^{1/(l-1)}`, holds for every `l` with `k < l <= k^2/4`.
+
+**Corollary B (strict jumps).** Let `k < l <= 2k-4`, `t = l-k+2`, `q = floor((k-2)/t)`. For every `l'` with
+`k-1+ceil((k-2)/q) <= l' <= k^2/4` we have `f(n;k,l) = o(f(n;k,l'))`.
+In particular, if `t` divides `k-2` and `l+1 <= k^2/4`, then `f(n;k,l) = o(f(n;k,l+1))`, so
+`f(n;k,l) < f(n;k,l+1)` for large `n`. The step from `l = 2k-4` to `2k-3` (`t = k-2`) is one such case.
+
+**Theorem C (k = 6).** For large `n`, `f(n;6,7) < f(n;6,8) < f(n;6,9)`. This is the whole range `6 < l <= 9`,
+so the answer to the monotonicity question is yes for `k = 6`.
+(For `k <= 5` the range contains at most one value of `l`, so there is nothing to prove.)
+
+**Theorem G (k = 7).** For all sufficiently large \(n\),
+\(f(n;7,8)<f(n;7,9)<f(n;7,10)<f(n;7,11)<f(n;7,12)\).
+Moreover \(f(n;7,10)=(\sqrt3/2+o(1))n^{3/2}\).
+
+**Eight vertices.** Theorems H–J and edge transitivity settle \(9\to10\), \(10\to11\), \(11\to12\), \(12\to13\), \(13\to14\) and \(15\to16\). The remaining comparison is \(14\to15\). The cut-limit domino argument gives an unconditional fourteen-edge upper coefficient below \(0.545258\).
+
+**Nine through eleven vertices.** At \(k=9\), the steps \(10\to11\), \(11\to12\), \(12\to13\) and \(16\to17\) are strict, including \(11\to12\) where both leading terms are \(n^{3/2}/2\). At \(k=10\) the steps \(12\to13\) and \(13\to14\) are strict. At \(k=11\) the steps \(12\to13\), \(14\to15\) and \(15\to16\) are strict.
+
+**Twelve vertices.** The step \(17\to18\) is strict. Allowing a second witness on the new path from the eleven-vertex argument preserves the leading coefficient \(1/2\). A two-fold lift of a \(C_4\)-free graph in which every edge block has three edges handles the exceptional eighteen-edge pattern.
+
+**Sharp pattern estimates.** Theorems V and W determine the leading coefficients for bipartite patterns with one side of maximum degree two and for a family formed by stars with subdivided connections between their leaves. Theorem X determines the leading coefficient for forbidding both fourteen-edge deletions of \(K_{4,4}-e\).
+
+**General \(k\).** Strictness beyond these cases is known here for the jumps in Corollary B, the top step, and selected additional comparisons. The cycle-rank-five bound gives the \(20\to21\) step at \(k=17\) and \(30\to31\) at \(k=27\). Matching estimates for general \(l\) remain open.
+
+## Cited theorems
+
+* **[BK]** T. Bohman, P. Keevash, *The early evolution of the H-free process*, Invent. Math. 181 (2010) 291-336.
+  If `H` is strictly 2-balanced, i.e. `(e(F)-1)/(v(F)-2) < (e(H)-1)/(v(H)-2)` for all proper subgraphs `F` with
+  `v(F) >= 3` (here `H` is bipartite and contains a cycle), then
+  `ex(n;H) >= c n^{2-(v(H)-2)/(e(H)-1)} (log n)^{1/(e(H)-1)}`.
+* **[FS]** R. Faudree, M. Simonovits, *On a class of degenerate extremal graph problems*, Combinatorica 3 (1983) 83-93.
+  If `θ_{s,t}` is the union of `t` internally disjoint paths of length `s` with common ends, then
+  `ex(n;θ_{s,t}) = O_{s,t}(n^{1+1/s})`, `s >= 2`. (For `s = 2` this is Kővári-Sós-Turán for `K_{2,t}`.)
+* **[F]** Z. Füredi, *New asymptotics for bipartite Turán numbers*, J. Combin. Theory Ser. A 75 (1996) 141-144.
+  \(\operatorname{ex}(n;K_{2,r+1})=(\sqrt r/2+o(1))n^{3/2}\) for fixed \(r\ge1\).
+
+## Proof of Theorem A
+
+**Lemma 1.** If `G` is a `k`-vertex graph obtained from `H` by successively adding vertices of degree 1, then
+`ex(n;G) <= ex(n;H) + kn`.
+
+*Proof.* Let a graph have `n` vertices and more than `ex(n;H)+kn` edges. Repeatedly delete vertices of degree less than `k`.
+Fewer than `kn` edges are lost, so a nonempty graph with more than `ex(n;H)` edges and minimum degree at least `k` remains.
+It contains `H` (it has at most `n` vertices). Since all degrees are at least `k`, the remaining at most `k-1` vertices
+can be attached greedily. ∎
+
+**Upper bound.** Put `q = floor((k-2)/t) >= 1`, `s = q+1`, `r = k-2-tq`. The graph `θ_{s,t}` has `2+t(s-1) = k-r` vertices
+and `ts = k-r-2+t` edges. Attach a pendant path with `r` new vertices. The result has `k` vertices and `k-2+t = l` edges.
+By [FS] and Lemma 1 its extremal number is `O(n^{1+1/s})`.
+
+**Lower bound.** Let `G` have `k` vertices and `l > k` edges. If `G` is not bipartite, `ex(n;G) >= floor(n^2/4)`, which is
+larger than claimed. Let `G` be bipartite. Among subgraphs of `G` with at least 3 vertices, choose `H` maximising
+`(e-1)/(v-2)`, and among the maximisers one minimal under inclusion. Then `H` is strictly 2-balanced, and
+`m := (e(H)-1)/(v(H)-2) >= (l-1)/(k-2) > 1`. Hence `e(H) >= v(H)`, so `H` contains a cycle. By [BK],
+`ex(n;G) >= ex(n;H) >= c n^{2-1/m}(log n)^{1/(e(H)-1)} >= c n^{2-(k-2)/(l-1)}(log n)^{1/(l-1)}`.
+There are finitely many `G`, so the constant can be chosen uniformly. With `l = k-2+t` the exponent is `1+(t-1)/(k+t-3)`. ∎
+
+## Proof of Corollary B
+
+Let `t' = l'-k+2`. The lower bound for `l'` is `c n^{1+(t'-1)/(k+t'-3)}(log n)^δ` and the upper bound for `l` is
+`C n^{1+1/(1+q)}`. The ratio tends to infinity as soon as `1/(1+q) <= (t'-1)/(k+t'-3)`, that is
+`k-2 <= q(t'-1)`, that is `t' >= 1+ceil((k-2)/q)`, that is `l' >= k-1+ceil((k-2)/q)`.
+If `t | k-2`, then `(k-2)/q = t` and the condition is `l' >= k-1+t = l+1`. ∎
+
+(The logarithmic factor matters: when `t | k-2`, the upper exponent for `l` equals the lower exponent for `l+1`.)
+
+The same lower bound separates any step \(l\to l+1\) for which an \(l\)-edge pattern on \(k\) vertices has extremal number \(O(n^{2-(k-2)/l})\). At equality of the polynomial exponents, the factor \((\log n)^{1/l}\) gives the strict gap.
+
+## Proof of Theorem C
+
+**8 → 9.** Here `k-2 = 4` and `l = 8` gives `t = 4`, which divides 4. Apply Corollary B.
+
+**7 → 8.** Let `D` be the *domino*: two 4-cycles sharing exactly one edge and no other vertex. It has 6 vertices and
+7 edges, so `f(n;6,7) <= ex(n;D)`.
+
+**Lemma 2.** `f(n;6,8) >= (1/√2+o(1)) n^{3/2}`.
+
+*Proof.* A non-bipartite `G` has `ex(n;G) >= floor(n^2/4)`. A bipartite graph with 6 vertices and 8 edges has parts of
+sizes `(2,4)` or `(3,3)`, since parts `(1,5)` allow only 5 edges. So it is `K_{2,4}` or `K_{3,3}` minus an edge.
+Both contain `K_{2,3}`. Use [F]. ∎
+
+**Lemma 3.** `ex(n;D) <= (√(32/73)+o(1)) n^{3/2}`, and `√(32/73) < 0.6622 < 0.7071 < 1/√2`.
+
+Lemmas 2 and 3 give `f(n;6,7) < f(n;6,8)` for large `n`, with a gap of order `n^{3/2}`.
+
+### Proof of Lemma 3
+
+Let a `D`-free graph have `n` vertices and `e` edges. Let `N(u,w) = N(u)∩N(w)` and `cod(u,w) = |N(u,w)|` for `u ≠ w`.
+For an edge `uv` let `B(uv)` be the set of edges `{z,w}` with `z ∈ N(u)\{v}`, `w ∈ N(v)\{u}`. Each gives a 4-cycle
+`u v w z`, and two disjoint members of `B(uv)` give a domino with shared edge `uv`. So
+
+> (0) `B(uv)` is an intersecting family of edges.
+
+Call `{v,c}` *heavy* if `cod(v,c) >= 4`.
+
+**(a) For fixed `u`, the sets `N(u,w)` over `w` heavy with `u` are pairwise disjoint.**
+Suppose `v ∈ N(u,w)∩N(u,w')`, `w ≠ w'`, both pairs heavy. Choose `v' ∈ N(u,w')\{v,w}` and then
+`v'' ∈ N(u,w)\{v,v',w'}`. Then `{v'',w}` and `{v',w'}` are disjoint members of `B(uv)`, contradicting (0).
+
+Let `Out(v)` be the union of `N(v,c)` over all `c` heavy with `v`, and `out(v) = |Out(v)|`. By (a),
+`out(v) = Σ_c cod(v,c)` over heavy `c`, and `out(v) <= d(v)`.
+
+**(b) At most `e/4` edges `uv` satisfy both `u ∈ Out(v)` and `v ∈ Out(u)`.** Call such edges *double*.
+Let `u ∈ N(v,c)` and `v ∈ N(u,x)` with `{v,c}`, `{u,x}` heavy.
+
+First, `c = x`. Otherwise choose `w ∈ N(v,c)\{u,x}` (at least 2 choices) and `y ∈ N(u,x)\{v,c}` (at least 2 choices)
+with `w ≠ y`. Then `c ∈ N(u)\{v}`, `w ∈ N(v)\{u}`, `y ∈ N(u)\{v}`, `x ∈ N(v)\{u}`, and `{c,w}`, `{y,x}` are disjoint
+members of `B(uv)`, a contradiction.
+
+So `c` is adjacent to both `u` and `v`, and `{u,c}`, `{v,c}` are heavy. Next, for given `v` and `c` there is at most one
+double edge `vu` of this kind. Suppose `vu_1` and `vu_2` are two. Then `v ∈ N(u_i,c)` and `cod(u_i,c) >= 4`.
+The set `N(u_1,c)\{v,u_2}` has at least 2 elements, and so does `N(u_2,c)\{v,u_1}`. Choose distinct `p_1`, `p_2` from
+them. Then `{u_1,p_1}`, `{u_2,p_2}` are disjoint, with `u_i ∈ N(v)\{c}` and `p_i ∈ N(c)\{v}`, so they are disjoint
+members of `B(vc)`, a contradiction.
+
+By (a) the number of `c` heavy with `v` is at most `d(v)/4`. So `v` lies in at most `d(v)/4` double edges, and there are
+at most `(1/2)Σ d(v)/4 = e/4` of them.
+
+Consequently `Σ_v out(v) <= e + e/4`, and
+
+    (1)   Σ_v (d(v)-out(v)) >= (3/4) e.
+
+**(c) Light pairs.** For an ordered adjacent pair `(u,v)` let `W_{uv}` be the set of `w ∈ N(v)\{u}` with
+`cod(u,w) ∈ {2,3}`. If `|W_{uv}| >= 7`, then there is a `c` heavy with `v` such that `u ∈ N(v,c)` and, for every
+`w ∈ W_{uv}\{c}`, `N(u,w) = {v,c}` (in particular `w ∈ N(v,c)`).
+
+For each `w ∈ W_{uv}` pick `z_w ∈ N(u,w)\{v}`. Then `{z_w,w} ∈ B(uv)`. An edge arises from at most two `w`, so
+`|B(uv)| >= 4`. An intersecting family of at least 4 edges is a star. Let `c` be its centre. For `w ∈ W_{uv}\{c}` every
+`z ∈ N(u,w)\{v}` has `c ∈ {z,w}`, so `z = c`. Thus `N(u,w) = {v,c}`, so `c ≠ v`, `c ~ u` and `c ~ w`. Hence `N(v,c)`
+contains `u` and all of `W_{uv}\{c}`, at least 7 vertices, and `{v,c}` is heavy.
+
+**(d) Counting.** Consider ordered paths `(u,v,w)`, `u ≠ w`, with `cod(u,w) ∈ {2,3}`, i.e. `w ∈ W_{uv}`. Call the path
+*exceptional* if `|W_{uv}| <= 6`, or if `|W_{uv}| >= 7` and `w = c` with `c` as in (c). There are at most `6·2e = 12e`
+exceptional paths. Let `R` be the number of non-exceptional ones. By (c), each has `u,w ∈ N(v,c)` for some `c` heavy
+with `v`, so
+
+    (2)   R <= Σ_v Σ_{c heavy with v} cod(v,c)^2 <= Σ_v out(v)^2.
+
+Now `Σ_v d(v)(d(v)-1) = Σ cod(u,w)` over ordered pairs `u ≠ w`. Heavy pairs contribute `Σ_u out(u) <= 2e`. Every other
+pair contributes at most `1 + max(0,cod(u,w)-1)`. For a pair with codegree 2 or 3, if one of its paths is exceptional,
+the excess `cod-1` is at most 2, hence at most twice the number of its exceptional paths. If none is, then
+`cod(u,w) = 2` by (c), and the excess 1 is half the number of its non-exceptional paths. So
+
+    (3)   Σ_v d(v)^2 <= n^2 + 2e + 2e + 24e + R/2 <= n^2 + 28e + (1/2) Σ_v out(v)^2.
+
+**Conclusion.** Let `X = Σ d(v)^2` and `Y = Σ out(v)^2`. Since `0 <= out(v) <= d(v)`, we have
+`(d-out)^2 <= d^2-out^2`. With (1) and Cauchy-Schwarz,
+
+    (9/16) e^2/n <= Σ (d(v)-out(v))^2 <= X - Y.
+
+Also `4e^2/n <= X`. Adding, and using (3) in the form `2X - Y <= 2n^2 + 56e`,
+
+    (73/16) e^2/n <= 2X - Y <= 2n^2 + 56e.
+
+Hence `e = O(n^{3/2})`, so `56e = o(n^2)` and `e <= (√(32/73)+o(1)) n^{3/2}`. ∎
+
+## Computer check (not used in the proof)
+
+`check_domino.py` tests (a)-(d) on 150 random maximal domino-free graphs, some with planted twin vertices, and on two twin
+blow-ups of projective-plane incidence graphs, where many non-exceptional paths occur. No violation was found. No double
+edge occurred in these samples, so (b) was tested only vacuously. The script also confirms that all bipartite graphs on
+6 vertices with 8 edges contain `K_{2,3}`.
+
+## Theorem D. The step from eight to nine edges on seven vertices
+
+For sufficiently large \(n\),
+\[
+f(n;7,8)<f(n;7,9),
+\qquad
+f(n;7,8)\le\bigl(\sqrt{32/73}+o(1)\bigr)n^{3/2},
+\qquad
+f(n;7,9)\ge\bigl(1/\sqrt2-o(1)\bigr)n^{3/2}.
+\]
+The steps from ten to eleven and from eleven to twelve follow from Corollary B and the edge-transitivity of \(K_{3,4}\), respectively. Theorem G proves the step from nine to ten.
+
+**Proof.** The domino \(D\) on six vertices and seven edges, with one pendant edge attached, gives the asserted upper bound for \(f(n;7,8)\) by Lemmas 1 and 3. For the lower bound, a nonbipartite nine-edge pattern has a quadratic extremal number lower bound from the complete bipartite graph. Any bipartite nine-edge pattern with parts of sizes \(2,5\) contains \(K_{2,3}\). In parts of sizes \(3,4\), the three missing cross-edges must use different rows and different columns to avoid \(K_{2,3}\). Indeed every two rows must together miss at least two columns. If one row misses no column, each of the other two must miss at least two. So all three rows miss exactly one, and their missing columns must be distinct. It follows that the only \(K_{2,3}\)-free bipartite nine-edge pattern on seven vertices is \(Q_3-v\), the cube with one vertex deleted. For the patterns containing \(K_{2,3}\), the desired lower bound is Füredi's asymptotic for \(K_{2,3}\).
+
+To bound the remaining pattern, let \(B\) be any \(C_4\)-free graph and replace each vertex by two independent twins, joining twin sets completely for each edge of \(B\). This graph is \(Q_3-v\)-free. Write the three vertices on the smaller side of \(Q_3-v\) as \(x_1,x_2,x_3\). On the other side there is a common neighbor \(z\) and a distinct additional neighbor \(z_{ij}\) for each pair \(x_i,x_j\). In the twin blow-up, if \(x_i,x_j\) project to distinct vertices of \(B\), then the two common neighbors \(z,z_{ij}\) must project to the same vertex of \(B\). Otherwise these four images form a \(C_4\). Among \(x_1,x_2,x_3\) at least two pairs project to distinct vertices, since each fiber has size two. Consequently \(z\) and at least two different \(z_{ij}\) project to the same vertex, a contradiction. This is the \(k=3\) case of the blow-up construction for \(U^+(k,2,1)\) recorded by [Füredi and Simonovits, Section 7.3](https://www.renyi.hu/~miki/FureSimSurvC.pdf#page=70).
+
+Take \(B\) on \(\lfloor n/2\rfloor\) vertices with \((1/2+o(1))\lfloor n/2\rfloor^{3/2}\) edges using the classical \(C_4\)-free lower bound, and pad the blow-up with one isolated vertex if needed. The edge count is \((1/\sqrt2+o(1))n^{3/2}\). Since \(\sqrt{32/73}<1/\sqrt2\), the strict comparison follows. ∎
+
+**Reduction of the remaining seven-vertex step.** Define \(J_{\mathrm{row}}\) to be \(K_{3,4}\) minus two edges with their common endpoint on the three-vertex side. Define \(J_{\mathrm{dis}}\) to be \(K_{3,4}\) minus two disjoint edges. Then proving \(f(n;7,9)<f(n;7,10)\) for all sufficiently large \(n\) is equivalent to proving both \(f(n;7,9)<\operatorname{ex}(n;J_{\mathrm{row}})\) and \(f(n;7,9)<\operatorname{ex}(n;J_{\mathrm{dis}})\) eventually.
+
+Indeed the ten-edge bipartite candidates are \(K_{2,5}\) and the three types of two-edge deletions from \(K_{3,4}\). The type with both deletions incident to the same vertex on the four-vertex side contains \(K_{3,3}\), whose extremal number is \(\Omega(n^{5/3})\) by Brown's construction. Nonbipartite candidates likewise have a larger exponent. The nine-edge graph obtained by attaching one leaf to \(K_{2,4}\) gives \(f(n;7,9)\le(\sqrt3/2+o(1))n^{3/2}\), using Lemma 1 and Füredi's \(K_{2,4}\) asymptotic. Thus \(K_{2,5}\), whose leading coefficient is one, also gives strict inequality. Only \(J_{\mathrm{row}}\) and \(J_{\mathrm{dis}}\) remain. The former contains \(K_{2,4}\), while the latter contains \(Q_3-v\).
+
+## Theorem E. A smaller upper constant and the nine-to-ten step on a subsequence
+
+For every \(n\),
+\[
+\operatorname{ex}(n;K_{3,3}-e)\le \frac{2}{\sqrt7}n^{3/2}+O(n).
+\tag{1}
+\]
+In consequence \(f(n;7,9)\le(2/\sqrt7+o(1))n^{3/2}\), and the \(J_{\mathrm{row}}\) candidate is strictly above \(f(n;7,9)\) for all sufficiently large \(n\). For \(q=3^j\) and \(n=q^2/3\),
+\[
+\operatorname{ex}(n;J_{\mathrm{dis}})\ge
+\bigl(\sqrt3/2-o(1)\bigr)n^{3/2}.
+\tag{2}
+\]
+Consequently all four comparisons for \(k=7\) hold along this sequence. Theorem G gives a different construction to handle every sufficiently large \(n\).
+
+**Proof of (1).** In a graph \(G\) with \(n\) vertices and \(e_G\) edges and no \(K_{3,3}-e\), write \(c(x,y)\) for pair codegree. A pair of codegree at least three is heavy. Call an incidence from a heavy pair \(\{x,y\}\) to a pair \(\{a,b\}\) of its common neighbors good if \(c(a,b)=2\). Each codegree-two pair receives at most one good incidence because its two common neighbors identify the sending pair.
+
+Suppose an incidence is not good. A third common neighbor \(z\) of \(a,b\) must be the only vertex in \(N(x)\cap N(y)\setminus\{a,b\}\). Otherwise take \(c\) in that last set with \(c\ne z\). The classes \(\{x,y,z\}\) and \(\{a,b,c\}\) then give \(K_{3,3}-e\). Thus \(c(x,y)=3\), and \(x,a,y,b\) form a 4-cycle inside the neighborhood of \(z\). Every such 4-cycle in a vertex neighborhood lies in a component on exactly four vertices, since a 4-cycle with a pendant edge in a neighborhood gives \(K_{3,3}-e\) together with the root. That neighborhood has \(O(\deg z)\) 4-cycles. Each such 4-cycle and root account for at most two bad incidences, by choosing which opposite pair sends the incidence. Therefore if \(s_2\) counts codegree-two pairs,
+\[
+\sum_{\{x,y\}:c(x,y)\ge3}\binom{c(x,y)}2\le s_2+O(e_G).
+\]
+For every \(c\ge3\), \(7(c-2)\le2(\binom c2+1)\), since the difference is \((c-4)^2\). Thus
+\[
+\sum_{v}\binom{\deg(v)}2=\sum_{x<y}c(x,y)
+ \le 2\binom n2+\frac27\left(\sum_{\{x,y\}:c(x,y)\ge3}\binom{c(x,y)}2
+          +\#\{\text{heavy pairs}\}\right)
+ \le \frac{16}{7}\binom n2+O(e_G).
+\]
+Cauchy's inequality gives \(2e_G^2/n-e_G\) as a lower bound on the first sum, proving (1). Attaching one leaf to \(K_{3,3}-e\) yields the desired nine-edge pattern by Lemma 1.
+
+**Proof of (2).** Use the additive-quotient graph of [Füredi and Simonovits, Construction 3.17](https://www.renyi.hu/~miki/FurediSimW.pdf#page=34), allowing first coordinate zero. Work over \(\mathbb F_q\) for \(q=3^j\), and put \(U=\mathbb F_3\subseteq\mathbb F_q\) as an additive subgroup. Vertices are \((a,b+U)\) with \(a,b\in\mathbb F_q\), and distinct \((a,b+U)\) and \((x,y+U)\) are adjacent when
+\[
+b+y+U=ax+U.
+\]
+The graph has \(n=q^2/3\) vertices and degree \(q\) at each vertex up to a possible discarded loop, since there is exactly one possible coset \(y+U\) for each \(x\). Thus it has at least \((q-1)n/2\) edges.
+
+For a fixed vertex \((a,b+U)\), label its neighbors by their first coordinates. A vertex \((c,d+U)\) with \(c\ne a\) has common neighbors with it only at coordinates \(x\) satisfying
+\[
+(a-c)x+U=b-d+U .
+\]
+This is an affine line of three elements in the \(\mathbb F_3\)-vector space \(\mathbb F_q\). It gives exactly three common neighbors unless some were removed by discarding loops. If \(a=c\) for distinct vertices, they have no common neighbors. In \(J_{\mathrm{dis}}\) the full row shares three neighbors with each of the two deficient rows. Those two triples share the two full columns and have different third columns. This would give two distinct affine lines through the same two first coordinates, which is impossible. The graph is \(J_{\mathrm{dis}}\)-free, proving (2). ∎
+
+For fixed \(a>16/21\) and \(b<(21/16)^{1/3}\), with \(a\le1\le b\), the comparisons also hold for all sufficiently large \(n\) in \([a q^2/3,b q^2/3]\). Below the construction order, a uniformly chosen induced subgraph yields the coefficient \((\sqrt3/2)\sqrt{n/(q^2/3)}-o(1)\). Above it, padding with isolated vertices gives the coefficient \((\sqrt3/2)((q^2/3)/n)^{3/2}-o(1)\). Both exceed \(2/\sqrt7\) on the stated intervals.
+
+Theorem G below removes the restriction on \(n\).
+
+## Theorem F. Sharp upper coefficient for the two remaining ten-edge patterns
+
+For \(J=J_{\mathrm{dis}}\),
+\[
+\operatorname{ex}(n;J)\le \frac{\sqrt3}{2}n^{3/2}+O(n),
+\qquad
+\limsup_{n\to\infty}\frac{\operatorname{ex}(n;J)}{n^{3/2}}
+=\frac{\sqrt3}{2}.
+\]
+For each fixed \(s\ge4\), let \(F_s\) be \(K_{2,s}\) with one extra vertex on the two-vertex side adjacent to two vertices of the \(s\)-vertex side. Then
+\[
+\operatorname{ex}(n;F_s)=\left(\frac{\sqrt{s-1}}2+o(1)\right)n^{3/2}.
+\]
+In particular, \(F_4=J_{\mathrm{row}}\).
+
+### The disjoint deletions
+
+Let \(G\) be \(J\)-free, and put \(m=e(G)\) and \(c(x,y)=|N(x)\cap N(y)|\). For each pair \(\{x,y\}\) with \(c(x,y)\ge4\), put \(S=N(x)\cap N(y)\) and consider its incidences with unordered pairs \(\{a,b\}\subset S\). An incidence is good if \(c(a,b)=2\). Each pair of codegree two is the recipient of at most one good incidence, since its common neighbors identify the sending pair.
+
+Call an incidence exceptional if some \(z\in S\) is adjacent to \(a,b\). Then \(x,a,y,b\) form a 4-cycle in \(G[N(z)]\). For every root \(z\), the graph \(L=G[N(z)]\) is \(K_{2,4}\)-free, since a copy there together with \(z\) would give \(K_{3,4}\) in \(G\). Also \(L\) excludes a 4-cycle with a distinct external leaf attached to each of two opposite vertices. Such a pattern, together with \(z\) as the full row, gives \(J\).
+
+Every 4-cycle in \(L\) therefore has a vertex of degree at most four in \(L\). Otherwise two opposite vertices on it each have at least two neighbors off the cycle, so they can be given distinct external leaves. Each vertex of degree at most four lies in at most \(3\binom42\) 4-cycles, by choosing its two neighbors on the cycle and using that their codegree in \(L\) is at most three. Thus \(L\) contains \(O(|N(z)|)\) 4-cycles. A cycle rooted at \(z\) accounts for at most two exceptional incidences, according to which opposite pair sends the incidence. Summing over \(z\), the number of exceptional incidences is \(O(m)\).
+
+For a fixed sending pair \(\{x,y\}\), consider the sets \(T_z=S\cap N(z)\) for \(z\notin S\cup\{x,y\}\) with \(|T_z|\ge2\). Every \(T_z\) has size at most three, since four common neighbors of \(x,y,z\) give \(K_{3,4}\). If \(T_z,T_w\) intersect and their union has size at least three, choose \(a\) in their intersection and distinct \(b\in T_z\setminus\{a\}\) and \(d\in T_w\setminus\{a\}\). Then the three rows \(a,b,d\) and the four columns \(x,y,z,w\) give \(J\). Thus the distinct sets \(T_z\) are disjoint. They cover at most \(|S|\) unordered pairs of \(S\), since \(\binom{|T_z|}{2}\le |T_z|\) for each of their possible sizes. Every incidence that is neither good nor exceptional is covered by one of these sets.
+
+Writing \(s_2\) for the number of codegree-two pairs gives
+\[
+\sum_{\{x,y\}:c(x,y)\ge4}\left(\binom{c(x,y)}2-c(x,y)\right)\le s_2+O(m).
+\]
+For \(c\ge4\), \(c-3\le\binom c2-c\). Summing the codegrees with baseline three, and subtracting the unit deficit from each codegree-two pair, yields
+\[
+\frac{2m^2}{n}-m\le\sum_v\binom{\deg(v)}2
+=\sum_{\{x,y\}}c(x,y)\le 3\binom n2+O(m).
+\]
+Solving the quadratic gives the asserted upper bound. Theorem E gives the matching limit superior.
+
+### The same-row deletions and their extension
+
+Let \(G\) be \(F_s\)-free. This time use all sending pairs of codegree at least \(s\), with the same definition of good incidence. If an incidence from \(\{x,y\}\) to \(\{a,b\}\) is not good, take \(z\in N(a)\cap N(b)\setminus\{x,y\}\). If \(S=N(x)\cap N(y)\) has \(s\) vertices other than \(z\), including \(a,b\), they give \(F_s\) with rows \(x,y,z\). It follows that \(|S|=s\) and \(z\in S\). Again there is a 4-cycle in \(G[N(z)]\). This neighborhood cannot contain a 4-cycle with \(s-2\) distinct external leaves attached to one of its vertices. With \(z\) as one full row and the leaf-bearing vertex as the other, that pattern gives \(F_s\). Each vertex on a 4-cycle in \(G[N(z)]\) therefore has degree at most \(3+(s-3)=s\) in that graph. There are \(O_s(|N(z)|)\) such cycles, so the total number of incidences that are not good is \(O_s(m)\).
+
+We obtain \(\sum_{\{x,y\}:c(x,y)\ge s}\binom{c(x,y)}2\le s_2+O_s(m)\). Summing codegrees with baseline \(s-1\), each heavy pair contributes an excess of at most \(\binom{c(x,y)}2\) and each codegree-two pair has a deficit \(s-3\ge1\). Hence \(\sum_{\{x,y\}}c(x,y)\le(s-1)\binom n2+O_s(m)\). The same quadratic bound now gives \(\operatorname{ex}(n;F_s)\le(\sqrt{s-1}/2)n^{3/2}+O_s(n)\). The matching first-order lower bound follows from \(K_{2,s}\subset F_s\) and [Füredi's asymptotic](https://doi.org/10.1006/jcta.1996.0067).
+
+## Theorem G. The full seven-vertex monotonicity case
+
+The ten-edge pattern \(J=K_{3,4}\) with two disjoint edges removed satisfies
+\[
+\operatorname{ex}(n;J)=\left(\frac{\sqrt3}{2}+o(1)\right)n^{3/2}
+\quad(n\to\infty).
+\]
+Consequently \(f(n;7,10)=(\sqrt3/2+o(1))n^{3/2}\), and every step of the monotonicity question for \(k=7\) holds for all sufficiently large \(n\).
+
+### Construction at primes congruent to one modulo three
+
+Let \(p\equiv1\pmod 3\) be prime, choose a primitive cube root of unity \(\omega\in\mathbb F_p\), and work in \(\mathrm{PG}(2,p)\). Put \(T=\operatorname{diag}(1,\omega,\omega^2)\). Write \(L_u\) for the polar line of the projective point \(u\) under the nondegenerate symmetric bilinear form
+\[
+B(u,v)=u_0v_0+u_1v_2+u_2v_1 .
+\]
+Since \(B(Tu,Tv)=B(u,v)\), \(T L_u=L_{Tu}\). Restrict to the points with all three coordinates nonzero and use their \(T\)-orbits as vertices. Each orbit has size three, giving \(N_p=(p-1)^2/3\) vertices. Join two distinct orbits \(A,C\) if \(L_a\) meets \(C\) at exactly one point, for \(a\in A\). The condition is independent of the representative \(a\), by equivariance. It is symmetric since \(B(a,T^ic)=0\) if and only if \(B(c,T^{-i}a)=0\).
+
+For any representative \(a\), \(L_a\) has at least \(p-2\) points outside the coordinate axes. If \(L_a\) meets an orbit twice, each point in that intersection lies also on \(T L_a\) or \(T^2L_a\). These are lines distinct from \(L_a\), since a line fixed by this diagonal map has an equation supported on just one coordinate, whereas the equation of \(L_a\) has three nonzero coefficients. Their intersections with \(L_a\) eliminate at most two points. Discarding also the possible self-edge, the degree is at least \(p-5\). Thus the edge count is at least \(N_p(p-5)/2\).
+
+### Excluding the forbidden pattern
+
+Use uppercase letters for orbits and lowercase letters for their point representatives. Fix two different vertices \(P,Q\). For chosen \(p_0\in P\) and \(q_0\in Q\), every common neighbor of \(P,Q\) has a unique representative on \(L_{p_0}\). Its own polar line then passes through \(p_0\) and exactly one of \(q_0,Tq_0,T^2q_0\). There are therefore at most three common neighbors, corresponding to the lines \(\overline{p_0\,T^i q_0}\) for \(i=0,1,2\), with at most one neighbor for each line.
+
+Suppose a copy of \(J\) has \(P,Q\) as the two full columns and \(A,C,D\) as its rows, where \(A\) is the full row. We can take \(q_0\) to be the point of \(Q\) incident to the polar of the unique representative of \(A\) on \(L_{p_0}\), and label the other two rows so their polar lines are
+\[
+L_a=\overline{p_0\,q_0},\qquad
+L_c=\overline{p_0\,Tq_0},\qquad
+L_d=\overline{p_0\,T^2q_0}.
+\]
+The three polar lines of \(C\)'s representatives meet \(L_a\) at \(p_0\), \(q_0\), and the intersection with \(T L_c=\overline{Tp_0\,T^2q_0}\). Likewise, the three polar lines of \(D\)'s representatives meet \(L_a\) at \(p_0\), \(q_0\), and the intersection with \(T^2 L_d=\overline{T^2p_0\,Tq_0}\). All the intersections are defined because orbits \(A,C,D\) are distinct. Any common neighbor of \(A,C\) other than \(P,Q\) must be the orbit of the third intersection for \(C\), and likewise for \(A,D\).
+
+Those two third intersections are the same point. Indeed, using nonzero vector representatives and cross products as line coefficients, the three lines
+\(\overline{p_0\,q_0}\), \(\overline{Tp_0\,T^2q_0}\) and \(\overline{T^2p_0\,Tq_0}\) satisfy
+\[
+\sum_{i=0}^2 (T^i p_0)\mathbin{\times}(T^{-i}q_0)=0.
+\]
+Each coordinate is a difference of two terms involving distinct coordinate indices \(j,k\), and the corresponding coefficients sum to \(\sum_{i=0}^2\omega^{i(j-k)}=0\). This linear dependence makes the three lines concurrent. Hence the extra column adjacent to \(A,C\) and the extra column adjacent to \(A,D\) could not be distinct, as a copy of \(J\) requires.
+
+### All orders and the remaining comparisons
+
+The [prime number theorem for arithmetic progressions](https://kskedlaya.org/ant/chap-primes-in-ap.html) implies that the largest prime \(p\equiv1\pmod3\) with \(p\le 1+\sqrt{3n}\) satisfies \(p=(1-o(1))\sqrt{3n}\). Thus \(N_p=(1-o(1))n\) and \(N_p\le n\). Adding isolated vertices to the constructed graph gives the lower bound \((\sqrt3/2-o(1))n^{3/2}\) for \(\operatorname{ex}(n;J)\). The upper bound is Theorem F.
+
+By the classification after Theorem D, among ten-edge patterns the two types \(J_{\mathrm{row}}\) and \(J\) now both have leading coefficient \(\sqrt3/2\). The \(K_{2,5}\) candidate has coefficient \(1\), and all the other candidates have extremal numbers of order at least \(n^{5/3}\). This proves the formula for \(f(n;7,10)\). Theorem E gives the smaller coefficient \(2/\sqrt7<\sqrt3/2\) for the upper bound on \(f(n;7,9)\). Theorem D gives \(8\to9\), Corollary B gives \(10\to11\), and \(11\to12\) follows because the only bipartite twelve-edge pattern is \(K_{3,4}\), whose edges are equivalent under automorphisms. In an extremal \(K_{3,4}\)-free graph, adding any missing edge creates \(K_{3,4}\), so the old graph contains \(K_{3,4}-e\). Thus \(\operatorname{ex}(n;K_{3,4}-e)<\operatorname{ex}(n;K_{3,4})\), and \(f(n;7,11)\le\operatorname{ex}(n;K_{3,4}-e)\). The nonbipartite twelve-edge patterns have quadratic lower bounds, so \(f(n;7,12)=\operatorname{ex}(n;K_{3,4})\) for large \(n\).
+
+## Theorem H. The thirteen-to-fourteen step and estimates for eight vertices
+
+Let \(H=K_{4,4}-M_3\), where \(M_3\) is a three-edge matching. For all sufficiently large \(n\),
+\[
+f(n;8,13)=\operatorname{ex}(n;H)=O(n^{8/5}),\qquad
+f(n;8,14),\,f(n;8,15)=\Theta(n^{5/3}).
+\]
+In particular, \(f(n;8,13)=o(f(n;8,14))\). At the low end,
+\[
+ f(n;8,9)=\Theta(n^{4/3}),\qquad
+ f(n;8,10),\, f(n;8,11)=\Theta(n^{3/2}).
+\]
+More precisely,
+\[
+f(n;8,10)\le(1/\sqrt2+o(1))n^{3/2},\qquad
+(1/\sqrt2-o(1))n^{3/2}\le f(n;8,11)\le f(n;8,12)\le(1+o(1))n^{3/2}.
+\]
+
+**Thirteen through fifteen.** The Erdős–Simonovits bound for \(H\) gives \(\operatorname{ex}(n;H)=O(n^{8/5})\). The graph has one full row and one full column, with a \(C_6\) on the remaining rows and columns. This is the eight-vertex graph used to prove the cube upper bound in [Füredi–Simonovits, Theorem 7.2 and its application](https://www.renyi.hu/~miki/FurediSimW.pdf#page=65).
+
+A bipartite graph on eight vertices with thirteen edges has part sizes \(3,5\) or \(4,4\). With sizes \(3,5\), the two missing edges leave at least three full columns, giving a \(K_{3,3}\). With sizes \(4,4\), if two missing edges meet, delete the row or column that contains them and a column or row covering the remaining missing edge. The remaining \(3\)-by-\(3\) submatrix is full. The only remaining case is \(H\), where three disjoint missing edges cannot all be covered by one row and one column. At fourteen or fifteen edges, there are even fewer missing edges, so the same argument always gives a \(K_{3,3}\). The [Brown lower bound](https://www.renyi.hu/~miki/FurediSimW.pdf#page=35) is \(\Omega(n^{5/3})\) for every pattern containing \(K_{3,3}\). Nonbipartite patterns have a quadratic lower bound. This proves the equality for thirteen edges and the lower bounds for fourteen and fifteen. For those two upper bounds, use \(K_{3,5}-e\) and \(K_{3,5}\), respectively, and the Kővári–Sós–Turán theorem.
+
+**Nine through eleven.** The nine-edge upper bound follows from Theorem A with \(k=8,t=3\). A bipartite graph on eight vertices with nine edges has a cycle. If it has no \(C_4\) or \(C_6\), it has an eight-cycle, and the ninth edge is a chord that creates a \(C_4\), a contradiction. The known lower bounds for \(C_4\) and \(C_6\) therefore give \(\Omega(n^{4/3})\). A bipartite graph with ten edges has a \(C_4\): if its smaller side has size \(a\in\{2,3,4\}\), the sum of \(\binom{d(v)}{2}\) over the larger side is minimized when those degrees differ by at most one. At ten edges the respective minima are \(4,5,8\), each exceeding \(\binom a2\). For the upper bound at ten edges, attach three leaves to \(K_{2,3}\) and use Lemma 1.
+
+With eleven edges, the only bipartite pattern avoiding \(K_{2,3}\) is \(Q_3-e\). Indeed, sizes \(2,6\) give a \(K_{2,3}\) immediately. With sizes \(3,5\), write the three row hole counts as \(a\le b\le c\), with \(a+b+c=4\). Avoiding a \(K_{2,3}\) requires \(a+b\ge3\), giving \(c\ge b\ge2\) and contradicting the sum. With sizes \(4,4\), a full row requires each other row to have at most two entries, giving at most ten edges, and the same holds for columns. Thus the graph of missing positions has degree sequence \(2,1,1,1\) on each side. If its two degree-two vertices are nonadjacent, the two degree-one row vertices adjacent to the degree-two column vertex miss the same single column. They share three neighbors in the original graph. Hence the degree-two vertices are adjacent, and the missing positions form a \(P_4\) and two disjoint edges, exactly the complement of \(Q_3-e\) inside \(K_{4,4}\).
+
+The pattern \(Q_3-e\) contains \(Q_3-v\), by deleting an endpoint of the missing edge. Theorem D's blow-up construction supplies the lower coefficient \(1/\sqrt2\) for \(Q_3-e\), and the \(K_{2,3}\) asymptotic supplies it for the other patterns. The upper bound follows by taking \(Q_3-e\) as the pattern and using [Erdős–Simonovits, Corollary 7.4 of the survey](https://www.renyi.hu/~miki/FurediSimW.pdf#page=66).
+
+**The twelve-to-thirteen comparison.** The twelve-edge upper bound follows from \(F_5\) in Theorem F. Theorem A gives a lower bound \(c\,n^{3/2}(\log n)^\delta\) at thirteen edges, since \(2-(8-2)/(13-1)=3/2\). Thus \(f(n;8,12)=o(f(n;8,13))\). Equivalently this is Corollary B with \(t=12-8+2=6\). Here \(\delta=1/12\) is valid directly for \(H=K_{4,4}-M_3\), which is strictly two-balanced with two-density \(2\). Its proper subgraphs on \(3,\dots,8\) vertices have at most \(2,4,6,8,10,12\) edges, respectively. The bounds at six and seven use the absence of \(K_{3,3}\) and minimum degree three in \(H\), respectively. The [Bohman–Keevash bound](https://arxiv.org/abs/0908.0429) therefore applies to \(H\) with the stated logarithmic exponent.
+
+**The fourteen-to-fifteen comparison.** The only bipartite patterns with fifteen edges are \(K_{3,5}\) and \(K_{4,4}-e\). The deletion of any edge of \(K_{3,5}\) gives the same pattern. Adding any missing edge to an extremal \(K_{3,5}\)-free graph creates \(K_{3,5}\), so that graph already contains \(K_{3,5}-e\). Consequently \(f(n;8,14)\le\operatorname{ex}(n;K_{3,5}-e)<\operatorname{ex}(n;K_{3,5})\). The remaining comparison for this step is \(f(n;8,14)<\operatorname{ex}(n;K_{4,4}-e)\). The latter extremal number is itself \(\Theta(n^{5/3})\): use Brown for the lower bound, and for the upper bound apply the [Erdős–Simonovits extension theorem](https://www.renyi.hu/~miki/FurediSimW.pdf#page=65) to \(K_{1,1}*(K_{3,3}-e)\), using the \(O(n^{3/2})\) bound for \(K_{3,3}-e\) in Theorem E.
+
+There is also a uniform exact lower comparison with the smaller complete bipartite graph:
+\[
+ \operatorname{ex}(n;K_{4,4}-e)\ge \operatorname{ex}(n;K_{3,3})+n-O(n^{2/3}).
+\]
+Deleting any vertex of \(K_{4,4}-e\) leaves a \(K_{3,3}\), so a universal vertex can be added to any \((n-1)\)-vertex \(K_{3,3}\)-free graph while avoiding \(K_{4,4}-e\). The bound follows because deleting a minimum-degree vertex from a \(K_{3,3}\)-free extremal graph loses at most \(2\operatorname{ex}(n;K_{3,3})/n=O(n^{2/3})\) edges. This does not bound the difference between \(f(n;8,14)\) and \(\operatorname{ex}(n;K_{3,3})\).
+
+### A conditional extension to larger even orders
+
+For \(k=2s\) with \(s\ge4\), every bipartite pattern with \(s^2-2\) edges contains \(K_{s-1,s-1}\). With equal parts, one can cover both missing positions by removing one row and one column. The only possible unequal part sizes are \(s-1,s+1\), with at most one missing position, which can be avoided by the choice of columns. On the other hand, removing a three-edge matching from \(K_{s,s}\) gives \(K_{s-3,s-3}*C_6\) in the notation of Erdős and Simonovits. Their [Theorem 7.2](https://www.renyi.hu/~miki/FurediSimW.pdf#page=65) and the \(C_6\) bound give
+\[
+f(n;2s,s^2-3)=O\!\left(n^{\,2-1/(s-3/2)}\right).
+\]
+For \(s=4\) this is the strict step in Theorem H. For larger \(s\), the same proof gives \(f(n;2s,s^2-3)=o(f(n;2s,s^2-2))\) if \(\operatorname{ex}(n;K_{s-1,s-1})=\omega(n^{2-1/(s-3/2)})\). That lower bound is an additional hypothesis.
+
+## Theorem I. The ten-to-eleven step on eight vertices
+
+Let \(F\) consist of a path \(a_1b_1a_2b_2a_3b_3a_4\) and a vertex \(x\) adjacent to all four \(a_i\). Then
+\[
+\operatorname{ex}(n;F)\le\left(\frac1{1+1/\sqrt3}+o(1)\right)n^{3/2}.
+\]
+The graph \(F\) has eight vertices and ten edges. Since \(1/(1+1/\sqrt3)<1/\sqrt2\), Theorem H gives \(f(n;8,10)<f(n;8,11)\) for all sufficiently large \(n\).
+
+### Heavy common neighborhoods
+
+Let \(G\) be an \(F\)-free graph with \(n\) vertices and \(m\) edges. Write \(c(u,v)=|N(u)\cap N(v)|\) and \(d(v)=|N(v)|\). Fix an integer \(K\ge20\). A pair of distinct vertices is heavy if its codegree is greater than \(K\), and light otherwise. For a vertex \(x\) put
+\[
+Y_x=\{y\ne x:c(x,y)>K\},\quad
+T_x=\sum_{y\in Y_x}c(x,y),\quad
+U_x=\bigcup_{y\in Y_x}(N(x)\cap N(y)),\quad o_x=|U_x|.
+\]
+
+We have \(T_x\le 3d(x)\) and \(|Y_x|\le 3d(x)/(K+1)\). To see this, consider the bipartite incidence graph with sides \(N(x)\) and \(Y_x\), joining \(a\) to \(y\) when \(a\in N(y)\). This graph uses separate copies if a vertex belongs to both sides. Repeatedly delete vertices of degree at most two on the first side or at most seven on the second. If any edges survive, take a surviving \(y\) on the second side. Among its at least eight surviving neighbors, there are two nonadjacent vertices \(b,c\) of \(G\), since a clique on eight vertices contains \(F\). Each of \(b,c\) has at least two surviving neighbors on the second side other than \(y\). Choose distinct such neighbors \(y_b,y_c\). Because \(b,c\) are nonadjacent in \(G\), neither of these choices coincides with \(b\) or \(c\). Choose a surviving first-side neighbor \(a\) of \(y_b\) outside \(\{b,c,y,y_b,y_c\}\), and then a surviving first-side neighbor \(d\) of \(y_c\) outside that set and \(\{a\}\). These choices are possible by the minimum degree of eight on the second side. The path \(a,y_b,b,y,c,y_c,d\), together with root \(x\), gives \(F\) on eight distinct vertices. Thus all incidences are deleted, giving
+\[
+T_x\le2d(x)+7|Y_x|\le2d(x)+\frac7{K+1}T_x.
+\]
+This yields the stated bounds.
+
+### Edges supported in both directions
+
+For an edge \(xv\), call the direction from \(x\) to \(v\) supported if \(v\in U_x\). We show that
+\[
+\sum_x o_x\le m+\frac{62m}{K+1}.
+\tag{I.1}
+\]
+For fixed \(x\), let \(B_x\) be the graph on \(N(x)\) with an edge for every heavy pair. This graph has no (non-induced) path on four vertices. In such a path each of its three pairs would have more than \(K\) common neighbors in \(G\), so for each pair one could choose a different middle vertex outside the path and \(x\). That gives \(F\).
+
+Fix \(y\in Y_x\) and put \(S=N(x)\cap N(y)\). At most two vertices of \(S\) are incident to an edge of \(B_x\) with neither endpoint equal to \(y\). Otherwise there are distinct such edges with distinct chosen endpoints in \(S\). If the edges are disjoint, join their chosen endpoints by a middle step witnessed by \(y\). The two heavy edges supply the other two steps of a four-tip path, with witnesses chosen outside the tips and \(x,y\), and distinct from one another. If the two edges meet, their three vertices form a path with at least one outer endpoint in \(S\). Extend the path from that endpoint to a new tip in \(S\), again using witness \(y\) for the added step and distinct witnesses for the two heavy steps. In each case the four tips and three witnesses with \(x\) form \(F\). The fact that \(|S|>K\) provides the new tip in the intersecting case.
+
+If an edge \(xv\) is supported in both directions, take \(y\in Y_x\) with \(v\in S\). Reverse support means \(v\) has a heavy neighbor in \(B_x\). Cases where some such neighbor is different from \(y\) are covered by the preceding bound of two vertices per choice of \(x,y\). Over all \(x,y\) there are at most \(12m/(K+1)\) ordered edges of this type.
+
+In the other case, that heavy neighbor is \(y\). Now \(x,v\in N(y)\), with both \(c(y,x)\) and \(c(y,v)\) greater than \(K\), so the edge \(xv\) lies in the subgraph of \(G[N(y)]\) induced by vertices with degree greater than \(K\) in the neighborhood. Every \(G[N(y)]\) is \(P_7\)-free: any seven-vertex path in it, together with \(y\), gives \(F\). By the Erdős–Gallai path bound, it has at most \((5/2)d(y)\) edges and therefore at most \(5d(y)/(K+1)\) vertices of degree greater than \(K\). Its induced subgraph on those high-degree vertices is also \(P_7\)-free, so it has at most \(25d(y)/(2(K+1))\) edges. After summing over \(y\), there are at most \(50m/(K+1)\) ordered edges of this type. Since an edge contributes at most one to \(\sum_x o_x\) unless supported in both directions, these bounds give (I.1).
+
+### Counting light pairs
+
+There are \(O_K(m)\) incidences between opposite pairs of a four-cycle when both pairs are light. For a fixed root \(x\), make a simple graph on \(N(x)\) by joining \(a,b\) when \(c(a,b)\le K\) and they have a common neighbor \(y\ne x\) with \(c(x,y)\le K\). Mark each edge with one such \(y\). At any tip there are at most \(K\) edges with a given mark, since all endpoints of edges marked \(y\) lie in \(N(x)\cap N(y)\). If a subgraph has minimum degree at least \(10K\), we can greedily build a three-edge path whose tips and marks are all distinct: when extending, discard tips already used or used as marks, and discard edges with a mark already used as a tip or mark. At most five vertices have been used before any extension, and excluding any one consumes at most \(K+1\) choices. An edge's mark cannot equal either of its endpoints. Such a path yields \(F\), a contradiction. Thus this simple graph has at most \(10K d(x)\) edges. For each such edge there are at most \(K\) possible witnesses \(y\), by \(c(a,b)\le K\). Summing over \(x\) proves the incidence bound.
+
+Call a light pair exceptional if it lies in one of those four-cycles as an opposite pair. Its total codegree contribution, summed over exceptional pairs, is \(O_K(m)\). The sum over heavy pairs is \(O(m)\) by the bound on \(T_x\). For any other pair \(\{a,b\}\) of codegree \(c(a,b)\ge2\), all pairs of its common neighbors are heavy. The common neighbors form a clique in \(B_a\), so \(c(a,b)\le3\). Further, for every common neighbor \(v\) we have \(a,b\in U_v\), since some other common neighbor \(w\) forms a heavy pair with \(v\). Using baseline one for every pair and \(c-1\le 2c/3\) for \(c\in\{2,3\}\) gives
+\[
+\sum_v\binom{d(v)}2=\sum_{\{a,b\}}c(a,b)
+\le \binom n2+\frac23\sum_v\binom{o_v}2+O_K(m).
+\]
+
+Put \(t=1/\sqrt3\). Because \(0\le o_v\le d(v)\),
+\[
+d(v)^2-\tfrac23 o_v^2
+\ge\bigl(d(v)-(1-t)o_v\bigr)^2.
+\]
+After summing, the codegree bound gives an upper bound of \(n^2+O_K(m)\) on the left. For \(K\) large enough, Cauchy's inequality and (I.1) give a lower bound on the sum of the squares on the right of
+\[
+\left(1+t-\frac{62(1-t)}{K+1}\right)^2\frac{m^2}{n}.
+\]
+Thus \(m=O_K(n^{3/2})\) for fixed large \(K\). Taking the limit superior in \(n\) first and then letting \(K\) tend to infinity gives the claimed coefficient. \(\square\)
+
+## Theorem J. The eleven-to-twelve step on eight vertices
+
+\[
+f(n;8,11)=\left(\frac1{\sqrt2}+o(1)\right)n^{3/2},
+\qquad
+f(n;8,12)\ge\left(\frac{47}{14\sqrt{21}}-o(1)\right)n^{3/2}.
+\]
+Since \(47/(14\sqrt{21})>1/\sqrt2\), this proves the strict comparison for all sufficiently large \(n\).
+
+### An upper bound for a family of bipartite patterns
+
+For integers \(t,r\ge2\), define \(H_{t,r}\) with row vertices \(x,w_1,\dots,w_t\) and column vertices \(v\) and \(tr\) leaves, \(r\) assigned to each \(w_i\). Add all edges from \(x\) to the columns, all edges from \(v\) to the rows, and all edges from each \(w_i\) to its assigned leaves. Then for fixed \(t,r\),
+\[
+\operatorname{ex}(n;H_{t,r})
+\le \frac{\sqrt{L}}2 n^{3/2}+O_{t,r}(n),
+\qquad
+L=\begin{cases}
+t+r-2 &\text{if both \(t,r\) are even},\\
+t+r-1 &\text{otherwise}.
+\end{cases}
+\tag{J.1}
+\]
+The leading coefficient is sharp for \(t=2\) and even \(r\), since \(H_{2,r}\) contains \(K_{2,r+1}\). In particular, \(H_{2,2}\) has eight vertices, eleven edges, and coefficient \(1/\sqrt2\). Theorem H gives the same lower coefficient for \(f(n;8,11)\). Deleting one degree-two column other than \(v\) from \(H_{2,2}\) also gives a seven-vertex nine-edge pattern with upper coefficient \(1/\sqrt2\). Together with Theorem D this yields \(f(n;7,9)=(1/\sqrt2+o(1))n^{3/2}\).
+
+**Proof of (J.1).** Let \(G\) be \(H_{t,r}\)-free with \(m\) edges and fix \(K=(t+1)(r+1)\). A pair is heavy if its codegree exceeds \(K\). For each \(x\), each tip \(v\in N(x)\) belongs to \(N(x)\cap N(w)\) for at most \(t-1\) heavy pairs \(\{x,w\}\). If there were \(t\) such centers \(w\), choose \(r\) of their common neighbors with \(x\) for each center, avoiding \(v\), every center and the previously chosen leaves. The threshold \(K\) makes these choices possible, producing \(H_{t,r}\) with anchors \(x,v\). Consequently
+\[
+\sum_{\{x,w\}\ \mathrm{heavy}}c(x,w)
+\le \tfrac{t-1}{2}\sum_x d(x)=(t-1)m.
+\tag{J.2}
+\]
+
+Fix an ordered edge \((x,v)\). For each \(w\in N(v)\setminus\{x\}\) with \(c(x,w)\ge r+1\), consider every star given by \(w\) and \(r\) leaves in \(N(x)\cap N(w)\setminus\{v\}\). A vertex-disjoint family of \(t\) such stars gives \(H_{t,r}\). Pick a maximal vertex-disjoint family and let \(A\) be its union. Then \(|A|\le (t-1)(r+1)\) and every eligible star meets \(A\).
+
+Call the ordered path \(x,v,w\) exceptional for this ordered edge if \(w\in A\), or if \(w\) is adjacent to some \(z\in A\) with \(c(v,z)\le K\). Each \(z\) in the latter condition contributes at most \(K\) such \(w\), so over all ordered edges the number of exceptional paths is \(O_{t,r}(m)\). Consider any other path \(x,v,w\) with \(q=c(x,w)\ge r+1\). Among the \(q-1\) common neighbors of \(x,w\) other than \(v\), at most \(r-1\) lie outside \(A\); otherwise a star at \(w\) avoids \(A\). Each one in \(A\) forms a heavy pair with \(v\) by the definition of an exceptional path. Thus \(v\) has at least \(q-r\) heavy neighbors in \(N(x)\cap N(w)\).
+
+If a pair \(\{x,w\}\) with \(q\ge r+1\) has no exceptional path starting at \(x\), the graph of heavy pairs on its common neighbors has minimum degree at least \(q-r\). It has maximum degree at most \(t-1\), since \(x\) belongs to the common neighborhood of every heavy pair in that graph. Hence \(q\le t+r-1\). If equality holds, the heavy-pair graph is \((t-1)\)-regular on \(t+r-1\) vertices. When both \(t\) and \(r\) are even this is impossible by the degree-sum identity. This proves that every pair of codegree exceeding \(L\) has an exceptional path. Such pairs that are light contribute only \(O_{t,r}(m)\) to the total codegree, since there are \(O_{t,r}(m)\) exceptional paths and light codegrees are bounded by \(K\). Heavy pairs contribute \(O_{t,r}(m)\) by (J.2). It follows that
+\[
+\frac{2m^2}{n}-m\le \sum_{\{x,w\}} c(x,w)
+\le L\binom n2+O_{t,r}(m).
+\]
+Solving the quadratic proves (J.1). \(\square\)
+
+### The twelve-edge lower bound
+
+Each bipartite pattern on eight vertices and twelve edges either contains \(K_{2,4}\), \(K_{3,3}\) or \(J_{\mathrm{dis}}\), or is the cube \(Q_3\). Here is a direct classification.
+
+- If the parts have sizes \(2,6\), the graph is \(K_{2,6}\).
+- In parts of sizes \(3,5\), there are three missing positions. To avoid \(K_{2,4}\), the union of the missing positions in any two rows must use at least two columns. There cannot be a full row, since the other two would then each require at least two holes. The three rows therefore each miss one column, with distinct missing columns. Excluding the column missed by the first row gives \(J_{\mathrm{dis}}\).
+- In parts of sizes \(4,4\), there are four missing positions. Two full rows give \(K_{2,4}\). With exactly one full row, the other three row hole counts are \(1,1,2\). If the two single holes are in distinct columns, those two rows and the full row give \(J_{\mathrm{dis}}\). If they are in the same column, they give \(K_{3,3}\). The same argument applies after transposing if there is a full column. With neither a full row nor a full column, the holes form a perfect matching and the pattern is \(Q_3\).
+
+The \(K_{2,4}\) and \(J_{\mathrm{dis}}\) lower coefficients are \(\sqrt3/2\) by Füredi's theorem and Theorem G. The \(K_{3,3}\) and nonbipartite cases give larger exponents. For \(Q_3\), use the [construction in *A lower-bound construction for the cube*, Theorem 3](https://hexagonmath.org/pdf/2612.00032v1). The particular choice there with one third of the vertices tripled gives coefficient \(47/(14\sqrt{21})\) at all sufficiently large orders. This is smaller than \(\sqrt3/2\), giving the stated uniform lower bound.
+
+## Theorem K. A larger lower coefficient for the thirteen-edge pattern
+
+For \(H=K_{4,4}-M_3\),
+\[
+f(n;8,13)=\operatorname{ex}(n;H)
+\ge\left(\frac{\sqrt3}{2}\cdot
+\frac{47/36}{(7/6)^{3/2}}-o(1)\right)n^{3/2}.
+\]
+The coefficient is about \(0.897\), strictly above \(\sqrt3/2\). This is an explicit construction. The random-process lower bound in Theorem H is asymptotically larger and settles the strict comparison.
+
+**Proof.** Use as a base the projective quotient from Theorem G, with possible isolated vertices added to reach the desired order. In addition to being \(K_{2,4}\)-free it has the following property from the concurrence argument: if distinct \(A,B,C\) share two common neighbors \(P,Q\), any third common neighbor of \(A,B\) and any third common neighbor of \(A,C\) must be equal. This holds even when one of the putative third neighbors is another row vertex. In the proof of Theorem G, the representation of the two third neighbors as intersections of concurrent lines only uses that the rows are distinct and that \(P,Q\) are adjacent to all three.
+
+Choose some vertices of the base to double, leaving the others as singletons. Replace an edge with all possible edges between its fibers if at least one fiber is a singleton. Between two doubled fibers use a two-edge star, in either orientation. There are no edges within a fiber. Suppose the resulting graph contains \(H\), with its two sides called rows and columns. Two rows projecting to the same base vertex, together with two columns projecting to the same base vertex, would require a matching of size two in a two-by-two fiber block: each row and column misses at most one position, and the missing positions are disjoint. That is impossible in a star, and also impossible if the two fibers coincide. Thus one of the sides, say the columns, projects injectively.
+
+If any two rows are merged in the projection, their projected row is full, since their missing positions were different or one of them already was full. Two projected full rows would give \(K_{2,4}\), so there cannot be two merges. A single merge must involve the original full row, again to avoid two projected full rows. With a single such merge, the projected rows are a full row and two rows each missing a different column. With no merges, select the full row and any two deficient rows to get the same pattern. In either case the common columns and the two differing third columns contradict the base's concurrence property. This argument permits coincidences between a deficient row and its missed column. Hence the doubled graph is \(H\)-free.
+
+For \(N\) base vertices, double a uniformly random set of \(\lfloor pN\rfloor\) vertices. Relative to one edge of the base, the three possibilities contribute one, two, or two edges, according as zero, one, or both ends are doubled. The expected multiplier is \(1+2p-p^2+o(1)\). The order is \((1+p)N+O(1)\), and a choice of doubled vertices achieves at least the expected edge count. Set \(p=1/6\), take \(N=\lfloor 6n/7\rfloor\), and pad the resulting graph by isolated vertices to reach \(n\). Theorem H then gives the asserted lower bound on \(f(n;8,13)\). \(\square\)
+
+## Theorem L. Smaller upper bounds at twelve and fourteen edges
+
+\[
+ f(n;8,12)\le \frac{\sqrt{14}}4 n^{3/2}+O(n),
+ \qquad
+ f(n;8,14)\le \left(\frac{\sqrt[3]2}{2}+o(1)\right)n^{5/3}.
+\]
+The leading upper coefficients are approximately \(0.9354\) and \(0.6300\), respectively. Theorem M improves the latter further. The \(12\to13\) comparison follows from Theorem H, and the comparison \(14\to15\) remains open here.
+
+### Twelve edges
+
+Use \(F=K_{4,4}-E(K_{2,2})\). In an \(F\)-free graph \(G\) with \(m\) edges, write \(c(u,v)=|N(u)\cap N(v)|\) and let \(s_j\) be the number of unordered pairs of codegree \(j\). A heavy pair is one of codegree at least four. For each heavy pair \(\{x,y\}\), send an incidence to each pair \(\{a,b\}\subset N(x)\cap N(y)\). We first show that only \(O(m)\) incidences are sent from one heavy pair to another.
+
+Consider such an incidence, with both opposite pairs heavy. Put
+\[
+S=(N(x)\cap N(y))\setminus\{a,b\},\qquad
+T=(N(a)\cap N(b))\setminus\{x,y\}.
+\]
+Both sets have size at least two. If \(|S\cup T|\ge4\), two disjoint two-element sets, one in \(S\) and one in \(T\), extend the original four-cycle to \(F\). This choice follows from Hall's theorem, using two slots with allowed set \(S\) and two with allowed set \(T\). Thus \(S\cap T\ne\varnothing\). In particular any opposite pair of codegree at least six sending to a heavy pair would force \(F\).
+
+Take \(z\in S\cap T\). The four-cycle on \(x,a,y,b\) lies in \(G[N(z)]\), and all four vertices of the cycle have degree at most five in that neighborhood. For example, if \(x\) has at least six neighbors there, \(\{x,z\}\) has codegree at least six and sends to the heavy pair \(\{a,b\}\), a contradiction. The same argument applies to the other vertices. In the subgraph of \(G[N(z)]\) induced by its vertices of degree at most five there are \(O(d(z))\) four-cycles, by the degree bound. With \(z\) fixed, each such cycle accounts for at most two directed incidences. Summing over \(z\) proves the \(O(m)\) bound.
+
+Consequently
+\[
+\sum_{\{x,y\}:\,c(x,y)\ge4}\binom{c(x,y)}2
+\le s_2+3s_3+O(m).
+\]
+A pair of codegree two or three receives at most one or three incidences, respectively, since its common neighbors identify all possible sending pairs. For integers \(c\ge4\),
+\[
+c-\tfrac72\le\tfrac16\binom c2
+\]
+because the difference after multiplying by twelve is \((c-6)(c-7)\). At codegree two or three, the deficits from \(7/2\) are at least \(1/6\) and \(3/6\), respectively. Thus
+\[
+\frac{2m^2}{n}-m\le\sum_{\{u,v\}} c(u,v)\le\tfrac72\binom n2+O(m).
+\]
+Solving the quadratic gives \(\operatorname{ex}(n;F)\le(\sqrt{14}/4)n^{3/2}+O(n)\).
+
+### Fourteen edges and a more general neighborhood bound
+
+For fixed integers \(t\ge s\ge3\), let \(L_{s,t}\) be \(K_{s,t}\) with one extra vertex on the \(s\)-vertex side joined to two vertices on the other side. Then
+\[
+\operatorname{ex}(n;L_{s,t})
+\le\left(\frac{(t-2)^{1/s}}2+o(1)\right)n^{2-1/s}.
+\tag{L.1}
+\]
+In particular \(L_{3,4}\) is an eight-vertex fourteen-edge pattern. Also \(L_{3,3}=K_{3,4}-e\), so the Brown lower bound for \(K_{3,3}\) shows that \(\operatorname{ex}(n;K_{3,4}-e)=(1/2+o(1))n^{5/3}\). Since \(K_{3,4}-e\) is the only bipartite pattern on seven vertices with eleven edges, this gives \(f(n;7,11)\) to first order.
+
+To prove (L.1), let \(G\) be \(L_{s,t}\)-free. For each \(x\) let \(A=N(x)\) and \(B=V(G)\setminus(A\cup\{x\})\). In the bipartite graph between \(A\) and \(B\), discard vertices in \(B\) with at most \(s\) neighbors in \(A\). The remaining graph contains no complete bipartite graph on \(s\) vertices \(T\subset A\) and \(t-1\) vertices \(W\subset B\). Indeed \(T\) and \(W\cup\{x\}\) would give \(K_{s,t}\). Each \(y\in W\) would have a neighbor \(a\in A\setminus T\), and that \(a\) would be adjacent to \(x\) and \(y\), giving \(L_{s,t}\). Therefore in the retained cross graph every \(s\)-subset of \(A\) has at most \(t-2\) common neighbors. Counting such subsets through their neighbors in \(B\), followed by the usual convexity bound, gives
+\[
+e(A,B)\le (t-2)^{1/s}d(x)n^{1-1/s}+O_s(n).
+\]
+The error includes the discarded cross edges. To see the convexity bound directly, for every nonnegative integer \(b\) one has \(s!\binom bs\ge (b-s+1)_+^s\). Sum this over the retained degrees and use the upper bound \((t-2)\binom{d(x)}s\) on their binomial sum.
+
+The graph on \(A\) is \(K_{s,t}\)-free, since such a copy together with \(x\) gives \(L_{s,t}\). Hence \(e(G[A])=O_{s,t}(d(x)^{2-1/s})\). Let \(X=\sum_x d(x)^2\). Summing \(d(x)+2e(G[A])+e(A,B)=\sum_{a\in N(x)}d(a)\) over \(x\) gives
+\[
+X\le (t-2)^{1/s}n^{1-1/s}(2m)
+O_{s,t}\bigl(n^2+n^{1/(2s)}X^{1-1/(2s)}\bigr).
+\]
+Here the bound on the sum of the internal link terms follows from Hölder's inequality. Using \(2m\le\sqrt{nX}\) first yields \(X=O_{s,t}(n^{3-2/s})\): if \(X\) exceeds a sufficiently large constant times this quantity, each term on the right is at most a fixed small fraction of \(X\). Substituting this bound shows that the error is \(o(n^{3-2/s})\) because \(s\ge3\). Now apply \(X\ge(2m)^2/n\) to obtain (L.1). \(\square\)
+
+## Theorem M. A stronger upper coefficient at fourteen edges
+
+Let \(D\) be the domino and let \(F=K_{4,4}-M_2\), where \(M_2\) is a two-edge matching. Then
+\[
+ f(n;8,14)\le\operatorname{ex}(n;F)
+ \le \left(\frac12\left(\frac{2}{1+1/\sqrt2}\right)^{2/3}+o(1)\right)n^{5/3}.
+\]
+The leading upper coefficient is about \(0.556\). The graph \(F\) is obtained from \(D=K_{3,3}-M_2\) by adding one full row and one full column.
+
+### Bipartite domino bound
+
+For a bipartite \(D\)-free graph with parts \(A,B\) of sizes \(a,b\) and \(e\) edges, we claim
+\[
+(1+1/\sqrt2)e\le
+a\sqrt b+b\sqrt a+O\!\left(\sqrt{(a+b)e}\right).
+\tag{M.1}
+\]
+Call a pair in one part heavy if its codegree is at least three. At a vertex \(v\), let \(o_v\) count the union of the common neighborhoods of \(v\) and its heavy partners. These common neighborhoods are pairwise disjoint for fixed \(v\). If two intersect at a vertex \(u\), select a distinct second common neighbor from each, giving two four-cycles forming a domino at the edge \(uv\). Also an edge \(uv\) cannot be counted in both \(o_u\) and \(o_v\). If there are heavy pairs \(\{u,w\}\) and \(\{v,z\}\) with \(v\in N(u,w)\), \(u\in N(v,z)\), choose a second tip for each from the appropriate common neighborhood, avoiding \(z\) and \(w\), respectively. The two four-cycles again form a domino. These choices exist since the pairs have codegree at least three and the bipartition separates the remaining vertices. In particular \(\sum_v o_v\le e\).
+
+Consider pairs in \(A\). Heavy pairs contribute \(O(e)\) to the sum of codegrees, by disjointness of their common neighborhoods at each endpoint. A pair of codegree two for which the opposite pair is also of codegree two gives a four-cycle with no other four-cycle sharing an edge. Any such other cycle would either give a domino or increase one of the two codegrees. Thus there are \(O(e)\) such pairs. For all other pairs of codegree two, both endpoints are counted in \(o_v\) at each of their two common neighbors \(v\in B\), because those neighbors form a heavy pair. It follows that
+\[
+\sum_{v\in B}d(v)^2-\frac12\sum_{v\in B}o_v^2\le a^2+O(e).
+\]
+There is a corresponding bound with \(A,B\) reversed. Let \(t=1/\sqrt2\). The left side for \(B\) is at least \(\sum_{v\in B}(d(v)-(1-t)o_v)^2\), since \(0\le o_v\le d(v)\). Cauchy's inequality now gives
+\[
+e-(1-t)\sum_{v\in B}o_v\le a\sqrt b+O(\sqrt{be}).
+\]
+Adding the bounds for both sides and using \(\sum_v o_v\le e\) proves (M.1).
+
+### Applying the bound to the two full vertices
+
+Let \(G\) be \(F\)-free with adjacency matrix \(A_G\), \(m\) edges, degree vector \(\mathbf d\), and \(X=\sum_v d(v)^2\). Write \(T=\operatorname{tr}(A_G^4)\). For each edge \(uv\), form the bipartite cross graph \(L_{uv}\) with disjoint sides \(N(u)\setminus(N(v)\cup\{v\})\) and \(N(v)\setminus(N(u)\cup\{u\})\), taking the existing edges between these sides. Each \(L_{uv}\) is domino-free, as any domino in it together with \(u,v\) gives \(F\).
+
+Let \(C_4(G)\) be the number of four-cycles. Counting them at their edges gives
+\[
+4 C_4(G)-O(X)\le \sum_{uv\in E(G)} e(L_{uv})\le 4 C_4(G).
+\tag{M.2}
+\]
+Indeed a four-cycle at a given edge is lost from its cross graph only if there is a chord from a root to the other root's remaining neighbor on the cycle. Such a cycle has two triangles sharing an edge, so the number of losses is at most a constant times \(\sum_{uv\in E(G)}c(u,v)^2\). For each \(v\), the graph \(G[N(v)]\) is \(J_{\mathrm{dis}}\)-free, since adding \(v\) as a full row to that pattern gives \(F\). Theorem F's codegree inequality shows that the sum of squared degrees in \(G[N(v)]\) is \(O(d(v)^2)\). These neighborhood degrees are the \(c(u,v)\) over \(u\in N(v)\), which proves the error bound in (M.2). Also \(T=8C_4(G)+2X-2m\).
+
+The sum of the main terms in (M.1) is at most
+\[
+S=\sum_{u,v} (A_G)_{uv}\,d(u)\sqrt{d(v)}
+\le \sqrt{(\mathbf d^{\mathsf T}A_G\mathbf d)\,X}
+\le T^{1/8}X\le nT^{5/8}.
+\]
+The first inequality is Cauchy applied over ordered edges. The second uses \(\|A_G\|\le T^{1/4}\), and the last uses \(X=\|A_G\mathbf 1\|^2\le n T^{1/2}\). The error terms in (M.1) sum to \(O(\sqrt{XT})\) by Cauchy and (M.2). Combining the bounds yields
+\[
+\frac T2\le \frac{nT^{5/8}}{1+1/\sqrt2}
++O\!\left(n T^{1/2}+\sqrt n\,T^{3/4}\right).
+\]
+Along any sequence where \(T\ge\varepsilon n^{8/3}\) for a fixed \(\varepsilon>0\), the errors are \(o(T)\). Thus \(T^{3/8}\le(2/(1+1/\sqrt2)+o(1))n\). Along any sequence where \(T=o(n^{8/3})\), the average degree is at most \(T^{1/4}=o(n^{2/3})\). In either case, using \(2m/n\le T^{1/4}\) gives the asserted upper coefficient. \(\square\)
+
+## Corollary N. The first nine-vertex comparison
+
+For sufficiently large \(n\), \(f(n;9,10)<f(n;9,11)\). Theorem A bounds \(f(n;9,10)\) by \(O(n^{4/3})\). Every bipartite eleven-edge pattern on nine vertices contains a \(C_4\). In fact, for the possible part sizes \(2+7,3+6,4+5\), counting pairs of neighbors on the smaller side over vertices of the larger side gives at least \(4,5,7\), respectively. These are the minima when degrees on the larger side sum to eleven and differ by at most one. They exceed the respective numbers \(1,3,6\) of pairs on the smaller side. Thus each pattern contains \(C_4\), or is nonbipartite, and \(f(n;9,11)=\Omega(n^{3/2})\).
+
+## Theorem O. Turán bounds for two stars joined across an edge
+
+Let \(R_{r,s}\) be the pattern \(H_{2,r}\) of Theorem J with \(s\) leaves in the second star instead of \(r\), where \(2\le r\le s\) are fixed. Then
+\[
+\begin{aligned}
+\operatorname{ex}(n;R_{r,s})&=(\sqrt{s}/2+o(1))n^{3/2} &&(r<s),\\
+\operatorname{ex}(n;R_{r,r})&\le \tfrac12\sqrt{r+r/(2r+1)}\,n^{3/2}+O_r(n)
+&& (r\text{ odd}).
+\end{aligned}
+\]
+The first result yields \(f(n;9,13)\le(\sqrt3/2+o(1))n^{3/2}\), by using \(R_{2,3}\). For even \(r=s\), Theorem J already gives the sharp coefficient \(\sqrt r/2\).
+
+**Unequal stars.** In an \(R_{r,s}\)-free graph, take a pair to be heavy if its codegree is greater than \(K=2(r+s+4)\). Each root \(x\) and tip \(v\in N(x)\) have at most one heavy partner \(w\) of \(x\) adjacent to \(v\), since two such partners admit disjoint \(r\)- and \(s\)-leaf stars. Thus the sum of heavy codegrees is \(O(m)\), as in (J.2).
+
+At an ordered edge \((x,v)\), whenever there is an \(s\)-leaf star with center \(w\in N(v)\setminus\{x\}\) and leaves in \(N(x)\cap N(w)\setminus\{v\}\), fix one and call its vertex set \(A\). Any \(r\)-leaf star of the same form meets \(A\). There are only \(O_{r,s}(1)\) choices of \(w\in N(v)\setminus\{x\}\) for which \(w\in A\), or \(w\) is adjacent to a vertex \(z\in A\) with \(c(v,z)\le K\). Call these ordered paths \(x,v,w\) exceptional. This gives \(O_{r,s}(m)\) exceptional paths in total.
+
+If \(q=c(x,w)\ge s+1\), the chosen \(s\)-leaf star exists at each ordered edge \((x,v)\) with \(v\in N(x)\cap N(w)\). For a nonexceptional path, at most \(r-1\) of the \(q-1\) common neighbors other than \(v\) lie outside \(A\), as otherwise an \(r\)-leaf star at \(w\) avoids \(A\). Hence \(v\) has at least \(q-r\) heavy partners within \(N(x)\cap N(w)\). Each is adjacent to \(x\), so there is at most one. Since \(q-r\ge2\), all such paths are exceptional. Light pairs of codegree greater than \(s\) then contribute \(O_{r,s}(m)\). With the heavy-pair bound, \(\sum c(x,w)\le s\binom n2+O_{r,s}(m)\). This yields the upper bound by Cauchy's inequality. The lower bound follows from \(K_{2,s+1}\subset R_{r,s}\).
+
+**Equal odd stars.** Use the same choice of heavy threshold and exceptional paths, now with \(s=r\). A light pair of codegree greater than \(r+1\) has an exceptional path. A pair of codegree exactly \(r+1\) with no exceptional path has a perfect matching of heavy pairs on its common neighborhood \(S\): each vertex of \(S\) has at least one heavy partner there by the preceding argument, and at most one by the bound at \(x\). Pairs of codegree \(r+1\) with an exceptional path number \(O_r(m)\).
+
+For such a matching on \(S=N(x)\cap N(w)\), consider a nonmatching pair \(\{v,b\}\subset S\) with \(c(v,b)\ge r+1\). Let \(z\) be the mate of \(v\). Then \(z\in N(v)\cap N(b)\). Otherwise, at the ordered edge \((v,x)\), choose the \(r\)-leaf star at \(b\) from its common neighbors with \(v\) other than \(x\), automatically avoiding \(z\). The heavy pair \(\{v,z\}\) can then supply a disjoint \(r\)-leaf star centered at \(z\), giving \(R_{r,r}\).
+
+The incidence from \(\{x,w\}\) to \(\{v,b\}\) now gives the cycle \(x,v,w,b\) inside \(G[N(z)]\), with \(v\) having degree greater than \(K\) there. In that neighborhood graph two vertices of degree greater than \(K\) cannot share a neighbor \(u\). If they did, they would form the two centers of a tree with middle vertex \(u\) and \(r\) extra leaves at each center. Together with \(z\) as the full row this tree gives \(R_{r,r}\). So a cycle containing a high-degree vertex has a vertex of degree at most \(K\) opposite it. For each such opposite vertex, choose its two neighbors on the cycle. The first neighbor determines the high-degree vertex uniquely, since it has at most one high-degree neighbor. Thus there are \(O_r(d(z))\) of these cycles in \(G[N(z)]\), and each accounts for at most two directed incidences between its opposite pairs. Summing over \(z\) shows that only \(O_r(m)\) nonmatching incidences have recipient codegree at least \(r+1\).
+
+Each sender of codegree \(r+1\) with no exceptional path has \((r+1)(r-1)/2\) nonmatching incidences. A recipient of codegree \(c\le r\) can receive at most \(\binom c2\), as its common neighbors identify all possible senders. Let \(\beta=r+r/(2r+1)\); the excess \(r+1-\beta\) per sender is the number of its nonmatching incidences times \(2/((2r+1)(r-1))\). The deficit \(\beta-c\) for \(c\le r\) is at least \(\binom c2\) times this same amount. Cancelling in the codegree sum and allowing the \(O_r(m)\) error gives \(\sum c(x,w)\le\beta\binom n2+O_r(m)\). The quadratic edge bound follows. \(\square\)
+
+## Bounded-fiber constructions at the fifteen-edge target
+
+Let \(G\) be a \(K_{4,4}\)-free graph whose vertices are partitioned into \(N\) fibers of size bounded by a fixed \(b\). Let \(B\) be the simple graph on these fibers with a cross edge whenever \(G\) has any edge between the two fibers. For \(j\ge1\), let \(V_j\) be the set of fibers of size at least \(j\). Then
+\[
+e(G)\le \sum_{j=1}^b e(B[V_j])+O_b(N^{3/2}).
+\]
+In particular, if \(B\) is \(K_{3,3}\)-free then \(e(G)\le(1/2+o(1))|V(G)|^{5/3}\). Thus fixed-size replacements of vertices of Brown's graph, even with arbitrary bipartite blocks replacing its edges, cannot improve the \(0.5\) lower coefficient at the fifteen-edge target.
+
+Label the vertices inside each fiber in \(\{1,\dots,b\}\). Whenever a cross block has a vertex incident to at least two edges, it contributes an arc to a directed auxiliary graph of one of finitely many types \((i,j,\ell)\). The arc goes from the fiber containing the two neighbors of labels \(i,j\) to the fiber containing their common neighbor of label \(\ell\). Restrict each type to arcs directed from one part of a cut of the fibers to the other. A cut exists retaining at least a quarter of the arcs of that type, by averaging a random cut with labeled parts. Two vertices on the tail side having four common neighbors on the head side would give \(K_{4,4}\) in \(G\), by taking the prescribed pair from each of the two tail fibers. Hence each type has \(O_b(N^{3/2})\) arcs by the bipartite codegree count. The corresponding cross blocks and the edges inside fibers contribute at most \(O_b(N^{3/2})\) edges.
+
+Every remaining block is a matching and contributes at most the size of its smaller fiber. Summing those sizes gives the displayed sum over \(j\). If \(B\) is \(K_{3,3}\)-free, the Brown–Füredi asymptotic bounds the sum by \(\tfrac12\sum_j |V_j|^{5/3}+o(N^{5/3})\). Finally \(\sum_j |V_j|=|V(G)|\) and \(\sum_j |V_j|^{5/3}\le(\sum_j |V_j|)^{5/3}\). These inequalities give the claimed bound.
+
+## Nine vertices at fifteen through seventeen edges
+
+There is a strict jump across these two steps jointly:
+\[
+f(n;9,15)=O(n^{8/5})=o(f(n;9,17)),\qquad f(n;9,17)=\Theta(n^{5/3}).
+\]
+Use a six-cycle with a pendant leaf as the starting graph in the Erdős–Simonovits construction \(K_{1,1}*L\) cited in Theorem H. By Lemma 1 and the six-cycle bound it has \(\operatorname{ex}(n;L)=O(n^{4/3})\). Its extension has nine vertices, fifteen edges, and Turán number \(O(n^{8/5})\).
+
+At seventeen edges, the only possible bipartition sizes are \(3+6\) and \(4+5\). In the first case there is at most one missing edge, so the pattern contains \(K_{3,3}\). In the second case there are three holes. Remove a row covering at least one and then at most two columns covering the others. The remaining entries contain \(K_{3,3}\). This gives the Brown lower bound, and \(K_{3,6}-e\) gives the upper bound by Kővári–Sós–Turán.
+
+At sixteen edges, the same argument leaves just one bipartite pattern without \(K_{3,3}\), namely \(K_{4,5}-M_4\) with a matching of four edges removed. Indeed, in sizes \(4+5\), if two of the four holes share a row, delete that row and at most two columns. If no holes share a row but two share a column, delete a row outside that column's holes, then cover the remaining three holes with at most two columns. A matching of four holes cannot be covered by one row and two columns. In sizes \(3+6\), the two holes leave at least four full columns. These facts identify the exceptional pattern without individually resolving the two adjacent steps.
+
+## Theorem P. The fourteen-edge upper coefficient can be lowered
+
+Let \(F=K_{4,4}-M_2\) and \(c_*=\frac12(2/(1+1/\sqrt2))^{2/3}\), as in Theorem M. There is an absolute \(\varepsilon>0\) such that, for all sufficiently large \(n\),
+\[
+ f(n;8,14)\le\operatorname{ex}(n;F)\le(c_*-\varepsilon)n^{5/3}.
+\]
+The proof gives a strict improvement at the top of the interval of possible coefficients. It does not make the upper bound smaller than the known lower bound \(1/2\) for the remaining fifteen-edge pattern.
+
+### A strict improvement for balanced domino-free bipartite graphs
+
+Write \(t=1/\sqrt2\) and let \(D\) be the domino. There is a fixed \(\eta>0\) such that for all sufficiently large \(a,b\) with \(2/3\le a/b\le3/2\), a \(D\)-free bipartite graph with parts \(A,B\) of sizes \(a,b\) has at most
+\[
+\left(\frac{1}{1+t}-\eta\right)(a\sqrt b+b\sqrt a)
+\tag{P.1}
+\]
+edges. Use the notation of the bipartite lemma in Theorem M. An edge counted in \(o_v\) is called supported from \(v\). Each edge is supported from at most one endpoint. At each vertex set \(u_v=d(v)-(1-t)o_v\). For the part \(A\) the codegree bound in Theorem M gives
+\[
+\sum_{v\in A}u_v^2+2(1-t)\sum_{v\in A}o_v(d(v)-o_v)\le b^2+O(e).
+\tag{P.2}
+\]
+The first two terms on the left add up to \(\sum_{v\in A}(d(v)^2-o_v^2/2)\). There is a symmetric bound for \(B\).
+
+If (P.1) failed for every \(\eta>0\), there would be a sequence with \(h=\max(a,b)\to\infty\) and \((1+t)e=a\sqrt b+b\sqrt a+o(h^{3/2})\). Here the upper direction of this asymptotic follows from (M.1), or from (P.2) and Cauchy. Since \(\sum_v o_v\le e\) and \(\sum_v u_v=2e-(1-t)\sum_v o_v\), Cauchy in (P.2) on each part gives
+\[
+ e-\sum_v o_v=o(h^{3/2}),\quad
+ \sum_{v\in A}u_v=b\sqrt a+o(h^{3/2}),\quad
+ \sum_{v\in B}u_v=a\sqrt b+o(h^{3/2}).
+\]
+Indeed each part sum is at most its respective main term plus \(o(h^{3/2})\), and the two part sums together are at least \((1+t)e\). Consequently the variances \(\sum_{v\in A}(u_v-\overline u_A)^2\) and \(\sum_{v\in B}(u_v-\overline u_B)^2\) are \(o(h^2)\), and (P.2) gives \(\sum_v o_v(d(v)-o_v)=o(h^2)\).
+
+In each part label a vertex outgoing if \(o_v\ge d(v)/2\), and incoming otherwise. The total of \(\min(o_v,d(v)-o_v)\) over all vertices is \(o(h^{3/2})\), by Cauchy and the last bound. An edge joining two outgoing vertices is unsupported at one of them, and an edge joining two incoming vertices either is unsupported at both or is supported from an incoming endpoint. Thus edges with endpoints of the same label total \(o(h^{3/2})\).
+
+The variances also imply that the sum of \(d(v)^2\) over vertices with \(d(v)>C\sqrt h\) is \(o(h^2)\) for a sufficiently large fixed \(C\): \(u_v\ge t\,d(v)\) and both part means are \(O(\sqrt h)\). A wedge with endpoints of distinct labels in \(A\) uses a same-label edge at its center in \(B\). The wedges centered at degree at most \(C\sqrt h\) thus total \(o(h^2)\), and the higher-degree centers contribute \(o(h^2)\) by the tail bound. This argument also applies with the parts interchanged.
+
+In the codegree count proving (M.1), the baseline counts every pair in \(A\) once. Among pairs with distinct labels, all but \(o(h^2)\) have zero codegree by the wedge count. Thus one can subtract \(2|A_{\rm out}|\,|A_{\rm in}|\) from the right side \(a^2+O(e)\) of the squared-degree inequality on \(B\), up to an added \(o(h^2)\). The left side is already at least \(\sum_{v\in B}u_v^2=a^2+o(h^2)\). Therefore \(|A_{\rm out}|\,|A_{\rm in}|=o(h^2)\), and likewise in \(B\). Along a subsequence there is a dominant label in each part. Minority vertices meet only \(o(h^{3/2})\) edges, by Cauchy and \(\sum_v d(v)^2=O(h^2)\). Hence the two dominant labels must be opposite.
+
+For instance, if \(A\) is mainly outgoing and \(B\) mainly incoming, \(\sum_{v\in B}o_v=o(h^{3/2})\) and \(\sum_{v\in A}o_v=e+o(h^{3/2})\). The two equations for the part sums give \(t e=b\sqrt a+o(h^{3/2})\) and \(e=a\sqrt b+o(h^{3/2})\). They imply \(b/a\to t^2=1/2\). Reversing the labels implies \(a/b\to1/2\), also excluded. This proves (P.1).
+
+The excluded ratios \(2:1\) and \(1:2\) can attain (M.1) to first order. Start with the point-line incidence graph on two parts of size \(h=q^2+q+1\) in a projective plane of order \(q\), and double the vertices on one side. Every four-cycle uses both copies of one vertex, because the incidence graph is \(C_4\)-free. Two four-cycles sharing an edge therefore share at least three vertices, so the graph is domino-free. Its \((2+o(1))h^{3/2}\) edges attain the main term of (M.1) at \(a=2h,b=h\).
+
+### Using the balanced improvement in cross neighborhoods
+
+If Theorem P failed, Theorem M would give a sequence of \(F\)-free graphs with \(m/n^{5/3}\to c_*\). Use the notation \(T=\operatorname{tr}(A_G^4)\), \(X=\sum_v d(v)^2\), and \(\overline d=2m/n\). Theorem M gives \(T^{3/8}\le(2/(1+t)+o(1))n\) on this sequence, while \(T^{1/4}\ge\overline d\). Therefore \(\overline d/T^{1/4}\to1\) and \(X\le n\sqrt T=n\overline d^{\,2}+o(n^{7/3})\). In particular \(\sum_v(d(v)-\overline d)^2=o(n^{7/3})\).
+
+All but \(o(m)\) edges have both endpoint degrees within \(0.1\overline d\) of \(\overline d\). The exceptional vertices are \(o(n)\) in number by the variance bound and meet \(o(m)\) edges by Cauchy. Also \(\sum_{uv\in E(G)}c(u,v)^2=O(X)\) from the proof of (M.2), so only \(o(m)\) edges have \(c(u,v)>0.05\overline d\). Thus on \(m-o(m)\) edges the disjoint cross neighborhoods \(L_{uv}\) have sides of sizes \(a,b=\Theta(n^{2/3})\) with \(2/3\le a/b\le3/2\). Apply (P.1) to these and the original (M.1) to the other edges. This saves \(\eta\sum (a\sqrt b+b\sqrt a)=\Omega(n^{8/3})\) over the right side of the summed bound in Theorem M, since each of the \(m-o(m)\) terms is \(\Theta(n)\). The error sum in that theorem is \(o(n^{8/3})\). We obtain
+\[
+\frac T2\le\frac{nT^{5/8}}{1+t}-\Omega(n^{8/3}).
+\]
+This contradicts \(T^{3/8}=(2/(1+t)+o(1))n\). \(\square\)
+
+## An improved unconditional coefficient from the domino cut limit
+
+For \(a,b\to\infty\) with \(a/b\) bounded away from zero and infinity, a domino-free bipartite graph on parts of sizes \(a,b\) satisfies
+\[
+ e\le (\sqrt{2/3}+o(1))\sqrt{ab(a+b)}.
+\tag{DC.1}
+\]
+The coefficient \(\sqrt{2/3}\) can be decreased by a fixed positive amount if \(2/3\le a/b\le3/2\). As a consequence there is an absolute \(\epsilon>0\) such that
+\[
+ f(n;8,14)\le \operatorname{ex}(n;K_{4,4}-M_2)
+ \le (6^{-1/3}-\epsilon)n^{5/3}
+\]
+for all sufficiently large \(n\).
+
+### Weighted pair inequalities
+
+Use the supports of Theorem M, so an edge can be supported from at most one endpoint. Let \(A,B\) be the two parts, \(W\) the adjacency, \(P\) the edges supported from \(A\), and \(Q\) the edges supported from \(B\), all viewed as matrices on \(A\times B\). For weights \(0\le s_i\le1\) of the vertices of \(A\), the weighted version of the pair count in (M.1) is
+\[
+ \sum_{j\in B}\left[\left(\sum_i s_i W_{ij}\right)^2-
+        \frac12\left(\sum_i s_i Q_{ij}\right)^2\right]
+ \le \left(\sum_i s_i\right)^2+O(e).
+\tag{DC.2}
+\]
+Indeed, weight each pair of vertices of \(A\) by the product of their weights. The diagonal, heavy pairs and isolated squares give \(O(e)\) as in (M.1), because the weights are at most one. Each remaining pair with two witnesses has both edges supported from each witness, so the subtraction pays for its excess. Symmetrically use column weights and subtract half the squared \(P\)-degrees.
+
+### Passing to kernels
+
+Put \(h=\max(a,b)\) and represent the three matrices as step kernels on two unit intervals, giving equal measures to the vertices within each part and multiplying all matrix values by \(\sqrt h\). Consider any sequence in the given ratio range and pass to a subsequence so \(h/a\to\alpha\) and \(h/b\to\beta\). In this normalization (DC.2) gives, for each measurable row set \(S\),
+\[
+ \int_0^1\left[d_W(S,y)^2-\tfrac12 d_Q(S,y)^2\right]\,dy
+ \le (h/b)|S|^2+o(1),\qquad
+ d_W(S,y)=\int_S W(x,y)\,dx ,
+\tag{DC.3}
+\]
+with an error uniform over \(S\), since \(e=O(h^{3/2})\). Likewise the column inequality uses \(h/a\) and \(P\).
+
+The three kernels have a joint cut-convergent subsequence up to relabelings within the two parts. Here are the compactness details. Dropping the subtraction at the expense of a factor two in (DC.3) and applying Cauchy to the columns of each partition cell shows that all step averages along partitions of minimum cell measure at least any fixed \(\eta>0\) have \(L^2\) bounded by a constant independent of \(\eta\), for large enough \(h\). This also applies to \(P,Q\) by domination. One can view each kernel as symmetric on the union of two half-intervals by filling the transpose block and putting zeros within the parts. For partitions mixing the two parts, apply the squared-degree bound to each half of a cell, add the bounds and use Cauchy as before. Thus the kernels satisfy the upper-\(L^2\) hypothesis of the [Borgs–Chayes–Cohn–Zhao sparse weak regularity theorem](https://arxiv.org/abs/1401.2906).
+
+For each fixed cut error tolerance, apply the theorem to each kernel and refine their three partitions with the partition into two parts. The resulting tuple of approximants has bounded values and a bounded number of steps. Such tuples are totally bounded up to common relabelings within the parts, by discretizing the step values and measures of the joint cells. This gives a joint cut-Cauchy subsequence with consistent relabelings. The limiting averages on fixed dyadic partitions of the two intervals form \(L^2\)-bounded martingales, giving three limit kernels in \(L^2\). The cut-Cauchy property identifies these kernels with the cut limits: first check rectangle integrals on dyadic rectangles and then approximate each measurable rectangle by such rectangles, using the uniform cut-Cauchy bound against a fixed integrable member of the subsequence. In particular, \(P,Q\ge0\) and \(P+Q\le W\) in the limit.
+
+For each fixed dyadic row set \(S\), the cut limits give \(L^1\) convergence of the functions \(d_W(S,\cdot)\) and \(d_Q(S,\cdot)\), hence almost-everywhere convergence along a further subsequence. Fatou's lemma in (DC.3) gives the inequality with \(\beta\), since the integrand is nonnegative. This also holds for the whole interval, and similarly for columns with \(\alpha\). Divide by \(|S|^2\) and shrink dyadic intervals to a row point, applying differentiation and Fatou once more. We obtain the pointwise bounds
+\[
+ \int_0^1(W(x,y)^2-Q(x,y)^2/2)\,dy\le\beta,\qquad
+ \int_0^1(W(x,y)^2-P(x,y)^2/2)\,dx\le\alpha .
+\]
+Add their integrals and use \(P^2+Q^2\le W^2\). It follows that \((\int W)^2\le\int W^2\le 2(\alpha+\beta)/3\). Undoing the normalization proves (DC.1).
+
+If equality holds for a limiting ratio strictly between \(1/2\) and \(2\), \(W\) is a positive constant \(w\), \(P+Q=w\), and \(PQ=0\). Both pointwise inequalities must be equalities almost everywhere. Thus the squared norm of a row of \(Q\) is \(2(w^2-\beta)\), and the squared norm of a column of \(P\) is \(2(w^2-\alpha)\). Applying (DC.3) to the whole interval gives a lower bound \(2(w^2-\beta)\) for the squared norm of the average row of \(Q\). Equality in Jensen forces all its rows to agree. Similarly all columns of \(P\) agree. The identity \(P+Q=w\) then makes both kernels constant, whereas \(PQ=0\) and the two positive squared norms forbid this. The same compactness argument on the ratio interval \([2/3,3/2]\) yields a uniform strict improvement.
+
+### Summing the link bounds
+
+Outside the ratio interval \([1/2,2]\), the main term of (M.1) is at most the main term of (DC.1), as follows by squaring their ratio. Within the interval, (DC.1) applies with a uniform \(o(1)\), and bounded part sizes can be covered by a constant error. For the cross graphs \(L_{uv}\) of Theorem M, with the notation \(T,X,\mathbf d\) used there, the sum of the new main terms is at most
+\[
+ \sqrt{\frac23}\sum_{uv\in E(G)}\!\sqrt{d(u)d(v)(d(u)+d(v))}
+ \le \sqrt{\frac{\mathbf d^{\mathsf T}A_G\mathbf d\,X}{3}}
+ \le \frac{nT^{5/8}}{\sqrt3}.
+\]
+The first inequality uses Cauchy and \(\sum_{uv\in E(G)}(d(u)+d(v))=X\). The errors from (M.1) and bounded sizes are lower order as in Theorem M, and the remaining uniform \(o(1)\) term sums to \(o(nT^{5/8})\). Combining with (M.2) gives the unconditional limiting coefficient \(6^{-1/3}\). If a sequence attained that coefficient, the same argument as at the end of Theorem P would give degree variance \(o(n^{7/3})\). All but \(o(e(G))\) links would then have side ratios in \([2/3,3/2]\) and both sizes of order \(n^{2/3}\), using the same bound on adjacent pair codegrees. The strict improvement in (DC.1) saves \(\Omega(n^{8/3})\) across these links, excluding equality in the limiting coefficient. \(\square\)
+
+### An explicit bound from the imbalance of the two sides
+
+The same cut-limit inequalities give
+\[
+\limsup_{n\to\infty}\frac{\operatorname{ex}(n;K_{4,4}-M_2)}{n^{5/3}}
+\le \frac12 A_0^{2/3}\exp\!\left(\frac{2B_0^2}{9A_0^2}\right)
+<0.545258,\qquad
+A_0=\frac{2+\sqrt2}{3},\quad B_0=2\sqrt3-2-\sqrt2.
+\tag{DC.4}
+\]
+In the bipartite cut limit, add any unsupported mass \(W-P-Q\) to \(P\), which preserves the inequalities. Write \(t=1/\sqrt2\), \(d(x)=\int W(x,y)\,dy\) and \(p(x)=\int P(x,y)\,dy\). The row bound on the squared kernel implies
+\[
+ t d(x)+(1-t)p(x)\le\sqrt\beta ,
+\]
+because \(W^2-Q^2/2\ge (P+tQ)^2\) and by Cauchy. In particular \(d(x)\le\sqrt{2\beta}\). Put \(s=d(x)/\sqrt\beta\). Since \(p\le d\) and \(p\le(\sqrt\beta-td)/(1-t)\), we have
+\[
+ \frac{d(x)^2-p(x)^2/2}{\beta}\ \ge\
+ \phi(s),\qquad
+ \phi(s)=
+ \begin{cases}
+ s^2/2,&0\le s\le1,\\[2pt]
+ 1/2+\dfrac{3(s-1)}{2(\sqrt2-1)},&1\le s\le\sqrt2 .
+ \end{cases}
+\]
+In the second interval, the quadratic lower bound obtained by taking the maximum permitted \(p\) is concave and lies above its chord, which is the displayed line. The column version of (DC.3) on the whole interval gives \(\int(d^2-p^2/2)\le\alpha\). Jensen with the convex function \(\phi\) bounds \(\int W=\int d\). For \(a\ge b\ge a/2\), so \(1/2\le\alpha/\beta\le1\), it gives
+\[
+ e\le a\sqrt b\,\left[1+c\left(\frac ba-\frac12\right)\right]
+       +o\bigl(a\sqrt b+b\sqrt a\bigr),
+ \qquad c=\frac{2(\sqrt2-1)}3 .
+\]
+Dividing the main term by \(g=\sqrt{ab(a+b)}\) and putting \(z=|a-b|/(a+b)\) yields
+\[
+ \frac{A_0+(2-\sqrt2)z}{\sqrt{2(1+z)}} .
+\]
+This is convex on \(0\le z\le1/3\), by differentiating twice. The endpoints are \(A_0/\sqrt2\) and \(\sqrt{2/3}\). Hence an upper bound for the ratio is \((A_0+B_0 z)/\sqrt2\) in this interval. Outside it, (M.1) has main term at most \(\sqrt{2/3}\,g\), which also lies below the displayed affine bound on the ratio.
+
+When summing the links at edges \(uv\) of \(G\), their sizes equal \(d(u),d(v)\) minus the same quantity \(1+c(u,v)\). Both \(g\) and the factor \(\sqrt{ab/(a+b)}\) of \(|a-b|\) in \(zg\) can be upper bounded using the original degrees. Moreover, if \(\overline d=2e(G)/n\), then
+\[
+ \sum_{uv\in E(G)}\frac{(d(u)-d(v))^2}{d(u)+d(v)}
+ \le \sum_v (d(v)-\overline d)^2=X-n\overline d^{\,2}.
+\]
+This follows by applying Cauchy to the difference of \(d(u)-\overline d\) and \(d(v)-\overline d\), with denominators \(d(u),d(v)\), and summing over edges. A second Cauchy bound on the \(zg\) terms, together with the bound on the \(g\) terms and (M.2), gives
+\[
+ \frac T2\le \frac12 \sqrt{\mathbf d^{\mathsf T}A_G\mathbf d}\,
+       \bigl(A_0\sqrt X+B_0\sqrt{X-n\overline d^{\,2}}\bigr)+o(T).
+\]
+As before it suffices to use sequences with \(T\) bounded below by a positive constant times \(n^{8/3}\); the errors are lower order there. Define \(u=\sqrt{1-\overline d^{\,2}/\sqrt T}\). Using \(X\le n\sqrt T\) and \(\mathbf d^{\mathsf T}A_G\mathbf d\le T^{1/4}X\) yields
+\[
+ \frac{\overline d}{n^{2/3}}\le
+ \sqrt{1-u^2}(A_0+B_0u)^{2/3}+o(1)
+ \le A_0^{2/3}\exp\!\left(\frac{2B_0^2}{9A_0^2}\right)+o(1).
+\]
+The last inequality follows from \(\tfrac12\log(1-u^2)\le -u^2/2\), \(\log(1+B_0u/A_0)\le B_0u/A_0\), and the maximum of the resulting quadratic. This proves (DC.4). \(\square\)
+
+## A saturation obstruction for the final eight-vertex step
+
+There are arbitrarily large \(K_{4,4}-M_2\)-free graphs for which adding any missing edge creates \(K_{4,4}-e\). To see this, take a common two-vertex clique and join it to each of \(m\) vertex-disjoint five-vertex cliques. The two patterns are 3-vertex-connected. Deleting any two vertices leaves either a \(3+3\) bipartition with minimum degree two, or a \(2+4\) bipartition in which the two vertices on the smaller side have a common neighbor and the four on the larger side each have a neighbor. The remaining graph is connected in both cases. Hence any copy would lie within one seven-vertex block, which is too small.
+
+The only missing edges join two different five-vertex blocks. After adding \(xy\) between different blocks, place \(x\) as the deficient row, with the two common-clique vertices and \(y\) as its three adjacent columns. Use the remaining four vertices of \(y\)'s block as the other three rows and the column missed by \(x\). This creates \(K_{4,4}-e\). The example has only \(O(n)\) edges, so it rules out an unrestricted one-edge saturation argument and leaves the extremal-density version open.
+
+### Augmentation at three vertices with identical neighborhoods
+
+Let \(G\) be \(K_{4,4}-M_2\)-free. If three distinct vertices \(x,y,z\) have identical open neighborhoods, then adding \(xy\) is safe for \(K_{4,4}-e\). The three vertices are pairwise nonadjacent before the addition. In a copy using \(xy\), the new edge must share an endpoint with the missing edge. Otherwise removing \(xy\) leaves \(K_{4,4}-M_2\) in \(G\). After interchanging the parts and names, let \(x\) be the deficient row, \(A\) the other three rows, and \(y,p,q\) the columns adjacent to \(x\). The set \(A\cup\{p,q\}\) lies in the common neighborhood of \(x,y,z\): the edge requirements give \(A\subseteq N_G(y)\) and \(p,q\in N_G(x)\). Moreover \(p\) is adjacent in \(G\) to all of \(A\). The rows \(\{x,y,z,p\}\) and columns \(A\cup\{q\}\) therefore give \(K_{4,4}-e\) already in \(G\), a contradiction.
+
+The same proof works for a nonedge \(xy\) with identical open neighborhoods if every four-set \(D\subseteq N_G(x)\) has at least three common neighbors. In the proof take \(D=A\cup\{p\}\), choose a common neighbor \(z\) distinct from \(x,y\), and use \(q\) as the fourth row and \(D\) as the columns. If the only available \(z\) equals \(q\), use the column missed by \(x\) as the fourth row instead. That column is adjacent to all of \(A\) and is distinct from \(D\cup\{x,y,z\}\). In particular, an extremizer for the matching deletion with three vertices having identical open neighborhoods would settle \(14\to15\) at its order. A structural argument giving such an extremizer has not been established.
+
+For the adjacent deletion \(F'=K_{4,4}-S_2\), two distinct vertices \(x,y\) with identical open neighborhoods suffice. Otherwise a fifteen-edge copy after adding \(xy\) must have its missing edge disjoint from \(xy\), since an incident missing edge would leave \(F'\) before the addition. Write the rows as \(\{x\}\cup A\) and columns as \(\{y\}\cup P\), with the missing edge incident to \(r\in P\). All vertices of \(A\cup P\) were adjacent to both \(x\) and \(y\) by equality of their neighborhoods. Thus the three rows \(A\) are complete to the four columns \(\{x,y\}\cup(P\setminus\{r\})\). The additional row \(r\) is adjacent to both \(x\) and \(y\), giving \(F'\) before the addition.
+
+## Theorem Q. The fourteen-edge problem at Brown's coefficient
+
+Put \(F=K_{4,4}-M_2\). Let \(G\) be an \(F\)-free graph on \(n\) vertices, and for a set \(A\) let \(c(A)=|\bigcap_{v\in A}N(v)|\). If \(\max_{|A|=3}c(A)=o(n^{1/3})\) along a sequence, then
+\[
+e(G)\le(1/2+o(1))n^{5/3}.
+\]
+More generally, for every fixed \(\epsilon>0\) there are \(\delta,\gamma>0\) such that \(e(G)\ge(1/2+\epsilon)n^{5/3}\) implies, for all sufficiently large \(n\),
+\[
+\sum_{\substack{|A|=3\\c(A)\ge\delta n^{1/3}}}\binom{c(A)}3
+\ge\gamma n^3.
+\]
+Thus a positive proportion on the \(n^3\) scale of the \(K_{3,3}\) copies must extend on at least one side to triples with large common neighborhoods.
+
+### Supersaturation at the \(K_{3,3}\) coefficient
+
+Write \(m=e(G)\), and for each vertex \(v\) put
+\[
+b_v=\sum_{x\ne v}c(\{x,v\}),\qquad
+t_v=\sum_{\substack{A\subseteq N(v)\\|A|=3}}\binom{c(A)-1}{2}.
+\]
+Thus \(\sum_v t_v\) counts copies of \(K_{3,3}\) with a specified root on either side, six per copy with its edges specified. For every integer \(j\ge0\), \(j\le 1+\binom j2\). Counting triples of neighbors of \(v\) through their other common neighbors gives
+\[
+\sum_{x\ne v}\binom{c(\{x,v\})}{3}
+\le \binom{d(v)}3+t_v.
+\]
+Also \(6\binom j3\ge (j-2)_+^3\). Convexity therefore gives \((b_v-2n)_+^3/n^2\le d(v)^3+6t_v\). Taking cube roots, summing, and using Hölder yields
+\[
+\frac{(2m)^2}{n}-2m
+\le \sum_v b_v
+\le 2m n^{2/3} + 6^{1/3} n^{4/3}\left(\sum_v t_v\right)^{1/3}+2n^2.
+\tag{Q.1}
+\]
+The left inequality follows from \(\sum_v b_v=\sum_v d(v)(d(v)-1)\). In particular, any graph with at least \((1/2+\epsilon)n^{5/3}\) edges has at least \(c_\epsilon n^3\) copies of \(K_{3,3}\) for large \(n\), where \(c_\epsilon>0\); this part needs no forbidden-pattern hypothesis.
+
+### Four-cycle extensions
+
+For a four-cycle with opposite pairs \(\{a,b\}\) and \(\{x,y\}\), its extensions to a \(K_{3,3}\) are ordered choices \(u\in N(x)\cap N(y)\), \(w\in N(a)\cap N(b)\) such that the four old vertices and \(u,w\) are distinct and \(uw\) is an edge. Regard each extension as an undirected auxiliary edge \(\{u,w\}\), with at most two possible orders. Two disjoint auxiliary edges would give \(F\), with \(\{a,b\}\) and \(\{x,y\}\) as the two full rows and two full columns. Thus the auxiliary edges form a star or have at most three edges. The assertion about intersecting edges follows because two incident edges \(uv,uw\) can only be met by \(uv'\) through \(u\), or by \(vw\); if \(vw\) is present the family is contained in that triangle.
+
+Fix \(\lambda\ge1\) and count only extensions in which the two resulting triples both have codegree at most \(\lambda\). At a star centered at \(u\), extensions with \(u\) on the row side use the single triple \(\{a,b,u\}\) and give at most \(\lambda\) choices. Extensions in the other order use the single triple \(\{x,y,u\}\) and likewise give at most \(\lambda\) choices. The small triangle case has at most six ordered extensions. Hence the number of copies of \(K_{3,3}\) with both triple codegrees at most \(\lambda\) is \(O(\lambda C_4(G))\). Each copy is counted by at least one of its four-cycles. Theorem M gives \(C_4(G)=O(n^{8/3})\) for \(F\)-free graphs.
+
+Taking \(\lambda=\max_{|A|=3}c(A)\) gives the first conclusion by (Q.1), with the case \(C_4(G)=0\) immediate. For the second conclusion, choose \(\lambda=\lfloor\delta n^{1/3}\rfloor\) with \(\delta\) small enough that \(O(\lambda n^{8/3})\le(c_\epsilon/2)n^3\). At least \((c_\epsilon/2)n^3\) copies then have one side of codegree greater than \(\lambda\), and counting through these triples proves the claim. \(\square\)
+
+## Theorem R. Two-sided bounds for the domino
+
+For the domino \(D\), there is an absolute \(\eta>0\) such that
+\[
+\left(\frac{47}{72(7/6)^{3/2}}-o(1)\right)n^{3/2}
+\le \operatorname{ex}(n;D)
+\le \left(\frac1{1+1/\sqrt2}-\eta\right)n^{3/2}
+\]
+for all sufficiently large \(n\). The explicit coefficients before the strict upper improvement are about \(0.518\) and \(0.586\). For large \(n\), \(f(n;6,7)=\operatorname{ex}(n;D)\), since the other seven-edge bipartite patterns on six vertices contain \(K_{2,3}\). Attaching one leaf to \(D\) also transfers the upper bound, with an added \(O(n)\), to \(f(n;7,8)\).
+
+**Lower bound.** This is the partial-doubling construction of [Zhao, Cheng, Chi, Győri, Tompkins and Wang](https://arxiv.org/abs/2604.11366), with the fraction fixed at \(1/6\). They optimize the fraction to \(\sqrt{10}-3\). Start with a \(C_4\)-free polarity graph on \(N\) vertices with \((1/2-o(1))N^{3/2}\) edges. Double a set of \(\lfloor N/6\rfloor\) vertices, replace each edge with all possible edges between its fibers except when both ends are doubled, and use a two-edge star in that case. As in Theorem K, the average edge multiplier for a uniformly sampled doubled set is \(47/36+o(1)\). With \(N=\lfloor6n/7\rfloor\) the construction has at most \(n\) vertices, and isolated vertices give order \(n\). Every four-cycle must identify at least one opposite pair in its projection, since no edge lies within a fiber and the base is \(C_4\)-free. For any given edge of the new graph, at most one of its endpoints has a twin adjacent to its other endpoint. This follows from the use of stars between doubled fibers. Consequently all four-cycles through that edge also contain the same twin, making a domino impossible.
+
+**Upper bound.** Use the setup of Lemma 3 with a fixed integer \(K\ge4\), calling a pair heavy when its codegree is greater than \(K\). The disjointness argument there still applies to the common neighborhoods of heavy partners at a fixed vertex. Write \(o_v\) for the size of their union. The argument in Lemma 3(b) still shows that for a fixed vertex \(v\) and fixed heavy partner \(c\) of \(v\), at most one edge counted from both ends has witness \(c\). There are at most \(d(v)/(K+1)\) such partners at \(v\). Thus all heavy codegrees sum to \(O(m)\) and \(\sum o_v\le m+m/(K+1)\).
+
+There are \(O_K(m)\) four-cycles in which both pairs of opposite vertices are light. To count these at an edge \(uv\), use the intersecting family \(B(uv)\) from Lemma 3. If the family has at most three members, there are at most six orders of the remaining two vertices. Otherwise it is a star with center \(c\). If the center lies in the opposite pair with \(u\), there are at most \(K\) choices of the fourth vertex by \(c(\{u,c\})\le K\), and the same bound holds with \(v\) in place of \(u\). This proves the count.
+
+All other light pairs of codegree at least two have only heavy pairs among their common neighbors. They have codegree exactly two, since three common neighbors \(v,w,w'\) with both \(\{v,w\}\) and \(\{v,w'\}\) heavy would violate disjointness at \(v\). For each witness \(v\) of such a pair, both endpoints are counted in \(o_v\). Using a baseline of one for each pair, and counting its excess of one at half weight through each witness, gives
+\[
+\sum_v d(v)^2-\frac12\sum_v o_v^2\le n^2+O_K(m).
+\tag{R.1}
+\]
+Set \(t=1/\sqrt2\) and \(u_v=d(v)-(1-t)o_v\). As in (P.2), the left side of (R.1) is \(\sum_v u_v^2+2(1-t)\sum_v o_v(d(v)-o_v)\). Using Cauchy and \(\sum o_v\le m+m/(K+1)\) on the first sum gives \(\limsup m/n^{3/2}\le1/(1+t)\) by taking \(n\) to infinity first and then \(K\) to infinity.
+
+To exclude equality in that limit superior, suppose there is a sequence with \(m/n^{3/2}\to1/(1+t)\). On a subsequence take \(K\to\infty\) slowly enough that the error in (R.1) stays \(o(n^2)\). This is possible by choosing the successive graph orders for each fixed \(K\) beyond the corresponding error threshold. The preceding bounds then give \(\sum o_v=m+o(m)\), \(\sum_v (u_v-\overline u)^2=o(n^2)\), \(\sum_v o_v(d(v)-o_v)=o(n^2)\), and \(\sum u_v^2=n^2+o(n^2)\). Label a vertex outgoing when \(o_v\ge d(v)/2\) and incoming otherwise. The total count of edges supported from both ends is \(o(m)\), and the count supported from neither end is \(o(m)\) as well, since \(\sum o_v=m+o(m)\). The minority incident count \(\sum_v\min(o_v,d(v)-o_v)\) is \(o(m)\) by Cauchy. Hence only \(o(m)\) edges join vertices of the same label.
+
+The variance estimate and \(u_v\ge t d(v)\) give \(\sum_{d(v)>C\sqrt n}d(v)^2=o(n^2)\) at sufficiently large fixed \(C\). A wedge with endpoints of different labels uses an edge between vertices of the same label. Thus there are \(o(n^2)\) mixed-label wedges, by counting the same-label edges at degrees at most \(C\sqrt n\) and the remaining wedges by the tail bound. In (R.1) one can therefore subtract \(2|V_{\mathrm{out}}|\,|V_{\mathrm{in}}|\) from the right with error \(o(n^2)\), since all but \(o(n^2)\) mixed pairs have codegree zero. The left side is at least \(\sum u_v^2=n^2+o(n^2)\), forcing one label class to have size \(o(n)\). It meets \(o(m)\) edges by Cauchy and \(\sum d(v)^2=O(n^2)\), so all but \(o(m)\) edges would join vertices of the same label. This is a contradiction. \(\square\)
+
+## A bound with uniform pair codegrees
+
+Suppose a sequence of \(F=K_{4,4}-M_2\)-free graphs satisfies \(d(v)=(x+o(1))n^{2/3}\) for every vertex and \(c(\{v,w\})=(x^2+o(1))n^{1/3}\) for every distinct pair, uniformly, where \(x>0\) is fixed. Then \(x^3\le5/4\), so the edge coefficient is at most \(\tfrac12(5/4)^{1/3}=0.5386\ldots\).
+
+Write \(q=n^{1/3}\), and let \(S=N(a)\cap N(b)\cap N(c)\) for three distinct roots. If \(|S|\ge5\), a vertex \(w\notin\{a,b,c\}\) can have at most two neighbors in \(S\). Three such neighbors and a fourth vertex of \(S\) distinct from \(w\) would make \(K_{4,4}-e\), which contains \(F\). Thus
+\[
+ \sum_{\{p,r\}\subseteq S}c(\{p,r\})
+ \le 3\binom{|S|}{2}+\frac12\sum_{v\in S} d(v).
+\]
+Indeed the three roots contribute \(3\binom{|S|}{2}\), and every other vertex contributes at most half its degree into \(S\). The degree and codegree hypotheses give \(|S|\le (1/x+o(1))q\), uniformly, including \(|S|\le4\).
+
+Fix an edge \(uv\), and form the clean cross graph \(L_{uv}\) from Theorem M. Its two side sizes are \((x+o(1))q^2\). Before removing the neighbors shared by \(u,v\), each vertex on a side has cross degree \((x^2+o(1))q\). The total loss of degree in either side from that removal is \(O(q^2)\): there are \(O(q)\) shared neighbors, each having degree \(O(q)\) into either neighborhood because it is distinct from each root. Thus \(L_{uv}\) has \((x^3+o(1))q^3\) edges, maximum degree \((x^2+o(1))q\), and its sum of squared degrees is \((2x^5+o(1))q^4\), the latter by Cauchy and the maximum degree bound.
+
+Use the proof of (M.1) before replacing the support terms by the squares of their sums. In a domino-free bipartite link, all heavy pairs have common neighborhoods disjoint for a fixed endpoint, and an edge can be supported from at most one endpoint. For a heavy pair \(a,b\) in the side \(N(v)\), its number \(s_{ab}\) of common neighbors in the link is bounded by \(c(\{u,a,b\})\), and likewise on the other side. Therefore every \(s_{ab}\le(1/x+o(1))q\) and \(\sum s_{ab}\le e(L_{uv})/2\), summing over both sides. Heavy endpoint pairs and isolated four-cycles contribute \(O(e(L_{uv}))\) to the squared-degree bound. Each other pair of codegree two is counted via the heavy opposite pair, so its excess above the baseline one is charged at half weight per common neighbor. A heavy block of width \(s_{ab}\) supplies the two choices of common neighbor for its \(\binom{s_{ab}}2\) recipient pairs. Hence, writing \(a_L,b_L\) for the side sizes,
+\[
+\sum_{w\in L_{uv}}d_L(w)^2
+\le a_L^2+b_L^2+\sum s_{ab}^2+O(e(L_{uv}))
+\le (2x^2+\tfrac12 x^2+o(1))q^4.
+\]
+Comparing with the lower bound \((2x^5+o(1))q^4\) proves the claim. The uniform codegree hypothesis has not been proved for extremal hosts. \(\square\)
+
+### A sharper bound from the three pair neighborhoods of a triple
+
+Under the same uniform degree and codegree hypotheses,
+\[
+ x^3\le 1+\frac{22-\sqrt{239}}{49},\qquad
+ \limsup_{n\to\infty}\frac{e(G)}{n^{5/3}}\le 0.521323835.
+\]
+
+For a triple \(A=\{a,b,c\}\) write \(S=N(A)\) and
+\[
+ T=\bigl(N(\{a,b\})\cup N(\{a,c\})\cup N(\{b,c\})\bigr)\setminus(S\cup A),
+\]
+where \(N(P)\) denotes the common neighborhood of a set \(P\). If \(|S|\ge5\), every \(w\notin A\) has at most two neighbors in \(S\). Moreover, if it has two, it has no neighbor in \(T\). Indeed, let \(p,r\) be its two neighbors in \(S\). If \(w\) is adjacent to \(t\in T\), relabel \(A\) so \(t\in N(\{a,b\})\). Choose a vertex \(s\in S\setminus\{p,r,w\}\). The rows \(a,b,c,w\) and columns \(p,r,s,t\) give \(F\), with the possible missing edges \(ct,ws\).
+
+Suppose \(x^3=1+y\) with \(y>0\). Choose a triple along the sequence with maximum common neighborhood size, and pass to a subsequence on which \(x|S|/q\) tends to a limit \(\mu\). The preceding bound on \(|S|\) gives \(\mu\le1\). In the link argument above, retaining this actual maximum in \(\sum s_{ab}^2\le(\max_A|N(A)|)\,e(L_{uv})/2\) gives \(2x^5\le 2x^2+\mu x^2/2\), so \(\mu\ge4y\). In particular \(|S|\ge5\) for large \(n\).
+
+Outside \(S\cup A\) the three pair neighborhoods in the definition of \(T\) are disjoint. Uniformity therefore gives \(x|T|/q\to \nu=3(1+y-\mu)\). Choose a uniformly random vertex outside \(A\), and let \(X,Y\) be its degrees into \(S,T\), respectively. Counting neighbors and ordered pairs of neighbors using the uniform hypotheses yields
+\[
+ \mathbb E X=\mu+o(1),\quad
+ \mathbb E X(X-1)=\mu^2+o(1),\quad
+ \mathbb E Y=\nu+o(1),\quad
+ \mathbb E Y(Y-1)=\nu^2+o(1),\quad
+ \mathbb E XY=\mu\nu+o(1).
+\]
+Removing the three roots contributes only \(O(q^2)=o(n)\) to any of these sums before division by \(n\). Since \(X\le2\) and \(X=2\) forces \(Y=0\), the masses of \(X=1,0\) tend to \(p_1=\mu-\mu^2\), \(p_0=1-\mu+\mu^2/2\), and the contributions to \(\mathbb E Y\) on those events tend to \(\mu\nu\), \((1-\mu)\nu\).
+
+For nonnegative integer \(j\), both \(j(j-1)\ge 6j-12\) and \(j(j-1)\ge 2j-2\). Apply the first when \(X=1\), the second when \(X=0\), and take limits. This gives
+\[
+ \nu^2\ge 6\mu\nu-12p_1+2(1-\mu)\nu-2p_0.
+\]
+The right side minus the left, after inserting \(\nu=3(1+y-\mu)\), is a concave quadratic in \(\mu\). At \(\mu=4y\) it equals \(-49y^2+44y-5\), and at \(\mu=1\) it equals \(18y-1-9y^2\). If \((22-\sqrt{239})/49<y\le1/4\), both endpoint values are positive, so the quadratic is positive throughout \([4y,1]\). This contradicts the inequality and proves the bound. \(\square\)
+
+The exclusion used here has a version without any uniformity assumption. Write \(p_i\) for the fraction of vertices outside \(A\) with \(i\) neighbors in \(S\), let \(\nu\) be their average degree into \(T\), and let \(J\) be their average product of degrees into \(S\) and \(T\). Then their average \(Y(Y-1)\) is at least \(4J+2\nu-12p_1-2p_0\). All these moments can be computed from degrees and pair codegrees on \(S\cup T\). The remaining obstacle is to relate the resulting inequalities across triples without assuming that the pair codegrees concentrate.
+
+### The three pair neighborhoods counted separately
+
+The same uniform hypotheses in fact give
+\[
+ x^3\le 2-\frac{2\sqrt5}{5},\qquad
+ \limsup_{n\to\infty}\frac{e(G)}{n^{5/3}}\le 0.517010212 .
+\]
+Use \(A,S,T,\mu,y\) as above. Write \(T_1,T_2,T_3\) for the three disjoint pieces of \(T\), corresponding to the pairs of \(A\). For \(p\in S\) write \(W_p\) for the vertices outside \(A\cup T\) whose only neighbor in \(S\) is \(p\). Write \(Y_i(w)=|N(w)\cap T_i|\) and \(Y(w)=\sum_iY_i(w)\).
+
+For any \(i\) and fixed \(p\), the sets \(N(w)\cap T_i\) of size at least two for \(w\in W_p\) are disjoint except for repeats of identical two-sets. Indeed, suppose \(w,w'\in W_p\) have a shared neighbor \(t\in T_i\) and have distinct additional neighbors \(u\in N(w)\cap(T_i\setminus\{t\})\) and \(u'\in N(w')\cap(T_i\setminus\{t\})\). The two base rows for \(T_i\) together with \(w,w'\) and the columns \(p,t,u,u'\) give \(F\). Thus an intersecting pair with both sets of size at least two must consist of identical two-sets. In particular, the total of \(Y_i(w)\) over \(w\in W_p\) with \(Y_i(w)\ge3\) is at most \(|T_i|\). Discarding all vertices with any \(Y_i(w)\ge3\) loses only \(O(|S||T|)\) from the sum of their \(Y(w)\) over the classes \(W_p\), since for every other piece their contribution is at most two.
+
+Fix distinct \(i,j\). If \(w\in W_p\) has \(Y_i(w)=2\) and is adjacent to \(t\in T_i,t'\in T_j\), no other \(w'\in W_p\) is adjacent to both \(t,t'\). Otherwise take the two base rows for \(T_i\) and rows \(w,w'\), and use columns \(p,t,t',u\), where \(u\ne t\) is the other \(T_i\)-neighbor of \(w\). The columns \(p,t\) are full. The column \(t'\) misses one of the base rows and the only possible miss at \(u\) is \(w'\), so these edges give \(F\). The same exclusion holds interchanging \(i,j\). Therefore the remaining rows in \(W_p\) satisfy
+\[
+ \sum_{w\in W_p}\sum_{i<j} Y_i(w)Y_j(w)\mathbf1_{\max\{Y_i(w),Y_j(w)\}=2}
+ \le\sum_{i<j}|T_i||T_j|,
+\]
+where the sum over \(w\) excludes the discarded vertices. For three integers in \(\{0,1,2\}\), the inner sum is at least \(4(Y(w)-3)_+\), by checking \(Y=4,5,6\); it is nonnegative at the other totals. This proves the deterministic inequality
+\[
+ 4\sum_{w\notin A:\ |N(w)\cap S|=1} (Y(w)-3)_+
+ \le |S|\sum_{i<j}|T_i||T_j|+O(|S||T|+|T|^2).
+\]
+The extra \(O(|T|^2)\) accounts for the vertices of \(T\) omitted from the classes, which are each of degree at most \(|T|\) into \(T\).
+
+Under uniformity, all \(|T_i|/q\) tend to \((1+y-\mu)/x\). The left side divided by \(n\) has lower limit at least \(4(\mu\nu-3p_1)=12\mu y\), by the moment identities above. The right side divided by \(n\) tends to \(3\mu(1+y-\mu)^2/x^3\). Since \(\mu\ge4y>0\) and \(\mu\le1\), this gives \(4y(1+y)\le (1+y-\mu)^2\le (1-3y)^2\). For \(y\le1/4\) it forces \(y\le1-2\sqrt5/5\), as claimed. \(\square\)
+
+### Concentration in average suffices
+
+The upper coefficient \(0.517010212\) also holds if the average degree is \((x+o(1))n^{2/3}\) and the pair codegrees satisfy only
+\[
+ \sum_{\{u,v\}}\big|c(\{u,v\})-x^2n^{1/3}\big|=o(n^{7/3}).
+ \tag{1}
+\]
+In particular, individual exceptional vertices or pairs can be present. Here \(x>0\) is fixed and the hosts are still assumed to avoid \(F=K_{4,4}-M_2\).
+
+Write \(q=n^{1/3}\), and assume \(y=x^3-1>0\). The identity \(2\sum_{\{u,v\}}c(\{u,v\})=\sum_v d(v)(d(v)-1)\) and (1) give \(\sum_v(d(v)-xq^2)^2=o(nq^4)\). Remove vertices of degree greater than \(2xq^2\), then prune while a vertex has degree less than \(xq^2/4\). In the first step only \(o(n)\) vertices and \(o(nq^2)\) edges are lost. If the pruning step removed a positive fraction of the original vertices, the set of all removed vertices would have original degree sum \((x+o(1))q^2\) times its size by Cauchy's inequality and the degree variance bound. Its degree sum divided by two is a lower bound on the edges lost, contradicting the pruning threshold and the negligible first step. Thus in total only \(o(n)\) vertices are removed. The losses in the sum of the codegrees are at most \(\sum_v\binom{d(v)}2\) over the removed vertices, which is \(o(nq^4)\) by the variance bound. Relabel the remaining order as \(n\). Condition (1) and the degree variance bound continue to hold, and all degrees are now \(\Theta(q^2)\).
+
+The argument in *Large common neighborhoods force dense linear triple systems* gives \(c(A)=O(q)\) for every triple \(A\) after this pruning and \(\sum_P c(P)^3=O(n^3)\) for pairs \(P\). It follows from (1) by Cauchy's inequality on the first and third powers of the absolute deviations that \(\sum_P(c(P)-x^2q)^2=o(n^2q^2)\).
+
+**Many triples with large common neighborhoods.** Fix \(0<\varepsilon<4y\). For each edge use the cross graph \(L_{uv}\) and the heavy pair widths \(s_{ab}\) from the uniform-degree proof. Equations (M.2) and \(8C_4(G)=\operatorname{tr}A_G^4-O(\sum_v d(v)^2)\) give \(\sum_{uv}e(L_{uv})=(x^4/2+o(1))q^8\) by the pair-codegree second moment. The sum of the link vertex counts is at most \(\sum_v d(v)^2=(x^2+o(1))q^7\). Cauchy's inequality over all link vertices then gives \(\sum_{uv}\sum_{w\in L_{uv}}d_{L_{uv}}(w)^2\ge(x^6-o(1))q^9\). The sum of the squared part sizes in the links is at most \(\sum_v d(v)^3=(x^3+o(1))q^9\). Applying the heavy-width inequality from that proof therefore yields
+\[
+ \sum_{uv}\sum_{ab}s_{ab}^2\ge (x^3y-o(1))q^9,\qquad
+ \sum_{uv}\sum_{ab}s_{ab}\le (x^4/4+o(1))q^8.
+\]
+Here each inner sum runs over the heavy pairs on both sides. Widths below \((4y-\varepsilon)q/x\) can supply only \((x^3(y-\varepsilon/4)+o(1))q^9\) of the square sum. Each larger width arises from a triple \(A\) with \(s_A=c(A)\ge(4y-\varepsilon)q/x\), by taking one of its members as the root of a link and one of its common neighbors as the other root. Such a triple occurs in at most \(3s_A=O(q)\) link counts, each of weight \(O(q^2)\). There are consequently \(\Omega_{x,\varepsilon}(n^2)\) qualifying triples.
+
+For a fixed pair \(P\), the qualifying triples containing \(P\) have common neighborhoods whose intersections have size at most one, as in the linear triple system argument. Their number is at most \(O_{x,\varepsilon}(c(P)^2/q^2)\). By the pair-codegree second moment, only \(o(n^2)\) qualifying triples touch a pair for which \(c(P)\) differs from \(x^2q\) by more than \(o(q)\), choosing the tolerance to tend to zero sufficiently slowly. After discarding them, each pair occurs in only \(O_{x,\varepsilon}(1)\) qualifying triples. Take a linear subset \(\mathcal H\) of \(\Omega_{x,\varepsilon}(n^2)\) triples by greedily removing conflicts.
+
+**Choosing a triple with representative local moments.** For each \(A\in\mathcal H\), let \(S_A,T_A\) be its triple and remaining pair neighborhoods as before. All these sets have size \(O(q)\). A vertex \(v\) belongs to \(S_A\cup T_A\) only if at least two vertices of \(A\) belong to \(N(v)\). By linearity it belongs to at most \(\binom{d(v)}2=O(q^4)\) such unions. Summing degree errors over all these unions gives \(O(q^4)\sum_v|d(v)-xq^2|=o(q^9)\).
+
+A fixed pair \(\{p,t\}\) belongs to \(O(c(\{p,t\})^2)\) of the required local pair sums, namely pairs both in \(S_A\) or one in \(S_A\) and one in \(T_A\). In either case at least two vertices of \(A\) are adjacent to both \(p,t\), and that pair determines at most one selected triple. Only deficits of codegrees below \(x^2q\) need be controlled. On such pairs the multiplicity is \(O(q^2)\), so the sum of these deficits in the local counts is \(O(q^2)\sum_P(x^2q-c(P))_+=o(q^9)\). Choose a triple in \(\mathcal H\) for which the total degree error and the total pair deficit in these sums are both \(o(q^3)\), which is possible by averaging.
+
+For this triple, pass along a subsequence on which \(x|S_A|/q\to\mu\). The lower bound on its width gives \(\mu\ge4y-\varepsilon\). The upper bound on the off-root pair count in \(S_A\), together with the lower pair-codegree sum and the degree estimates just obtained, gives \(\mu\le1\), as in the uniform proof. The good pair codegrees in \(A\) give \(x|T_i|/q\to1+y-\mu\) for each piece \(T_i\). For the random vertex outside \(A\), the preceding estimates give \(\mathbb E X=\mu+o(1)\), \(\mathbb E X(X-1)\ge\mu^2-o(1)\) and \(\mathbb E XY\ge3\mu(1+y-\mu)-o(1)\). Since \(X\le2\) and \(X=2\) implies \(Y=0\), these yield \(\Pr(X=1)\le\mu-\mu^2+o(1)\) and
+\[
+ \mathbb E[\mathbf1_{X=1}(Y-3)_+]\ge 3\mu y-o(1).
+\]
+The deterministic packing inequality for the three pieces of \(T_A\) now gives \(4y(1+y)\le(1+y-\mu)^2\). Use \(\mu\ge4y-\varepsilon\) and \(\mu\le1\), then send \(\varepsilon\) to zero. This gives \(y\le1/4\) and \(4y(1+y)\le(1-3y)^2\), yielding the same coefficient. \(\square\)
+
+## Theorem S. The twelve-to-thirteen step on nine vertices
+
+For every sufficiently large \(n\),
+\[
+ f(n;9,12)\le\left(\frac{1+3\sqrt5}{11}+o(1)\right)n^{3/2}
+ < f(n;9,13),\qquad
+ f(n;9,13)\ge(1/\sqrt2-o(1))n^{3/2}.
+\]
+The upper coefficient is \(0.70075\ldots\). The proof applies triangle removal to a graph of pairs with at least two common neighbors.
+
+### Upper bound at twelve edges
+
+Let \(W\) have three vertices \(a,b,c\) and two distinct new vertices joined to both ends of each of \(\{a,b\},\{a,c\},\{b,c\}\). The six new vertices are all distinct. This is a nine-vertex, twelve-edge bipartite graph. Work in a \(W\)-free graph, write \(c(u,v)=|N(u)\cap N(v)|\), and fix a constant \(K\ge8\). Call a pair heavy if \(c(u,v)>K\).
+
+For any \(u,v\), the heavy-pair graph on \(S=N(u)\cap N(v)\) is a matching. A path \(a,b,c\) of two heavy edges inside \(S\) gives \(W\): use \(u,v\) as the witnesses for \(\{a,c\}\), and choose two fresh witnesses for each heavy edge. Avoiding \(a,b,c,u,v\) and previously chosen witnesses costs at most seven choices at each heavy edge.
+
+Each heavy pair sends \(\binom{c(u,v)}2\) incidences to unordered pairs of its common neighbors. The matching bound shows that a recipient of codegree \(j\) receives at most \(j/2\). Therefore
+\[
+K\sum_{\mathrm{heavy}}c(u,v)
+\le 2\sum_{\mathrm{heavy}}\binom{c(u,v)}2
+\le\sum_{\{u,v\}}c(u,v).
+\tag{S.1}
+\]
+Using \(K=8\) first gives \(\sum_{\{u,v\}}c(u,v)=O(n^2)\) and \(\sum_v d(v)^2=O(n^2)\), with absolute constants. Discard edges incident to vertices with \(d(v)>n^{3/4}\); this loses \(O(n^{5/4})\) edges. Thus we may assume maximum degree \(o(n)\) and use an arbitrary fixed \(K\ge8\). By (S.1) the heavy pairs then contribute \(O(n^2/K)\) to the codegree sum.
+
+Let \(R\) be the graph on the same vertices with an edge at each pair of codegree between \(2\) and \(K\). Each triangle of \(R\) either has a common neighbor in \(G\), or contains a two-edge path of \(G\) on its three vertices. Otherwise its three witness sets are pairwise disjoint and avoid the three vertices themselves, giving \(W\). The two cases account for at most \(\sum_v\binom{d(v)}3=o(n^3)\) and \(\sum_v\binom{d(v)}2=O(n^2)\) triangles, respectively. The [triangle removal lemma](https://arxiv.org/abs/1006.1300) gives a set of \(o(n^2)\) edges whose removal makes \(R\) triangle-free.
+
+If a light sender pair has codegree at least five, choose three of its common neighbors with no heavy pairs among them, using the matching bound. They form a triangle of \(R\), so at least one of its pairs belongs to the removed set. A removed edge of \(R\) can receive from at most \(\binom K2\) senders. Hence for fixed \(K\) such light pairs have total codegree \(o(n^2)\). Delete them also from the triangle-free graph, leaving a triangle-free graph \(R'\) consisting of codegrees \(2,3,4\). All pairs outside \(R'\) have codegree at most one, except for pairs contributing \(O(n^2/K)+o(n^2)\).
+
+Let \(m=e(G)\), \(x=2m/n^{3/2}\), and \(r=2e(R')/n^2\). Comparing \(\sum \binom{d(v)}2\) to the codegree sum using a baseline of one and an excess of at most three per edge of \(R'\) yields
+\[
+x^2\le 1+3r+O(1/K)+o(1).
+\tag{S.2}
+\]
+Let \(P\) be the neighborhood of a maximum-degree vertex in \(R'\), \(Q=V\setminus P\), and \(p=|P|/n\). The set \(P\) is independent in \(R'\), and the sum of degrees on \(Q\) is at most \(|P||Q|\). Thus \(e(R'[Q])\le |P||Q|-e(R')\). Write \(d_P(v)=|N_G(v)\cap P|\), and define \(d_Q(v)\) similarly. Counting wedges in \(G\) with endpoints in the same part gives
+\[
+\begin{aligned}
+ \sum_v d_P(v)^2 &\le |P|^2+O(n^2/K)+o(n^2),\\
+ \sum_v d_Q(v)^2 &\le |Q|^2+6\bigl(|P||Q|-e(R')\bigr)+O(n^2/K)+o(n^2).
+\end{aligned}
+\]
+Here each retained internal pair of \(R'\) adds at most three to the codegree sum, and the other exceptional pairs are covered by the error. Cauchy's inequality, applied to the two degree sums, now yields
+\[
+x\le p+\sqrt{(1-p)^2+6p(1-p)-3r+O(1/K)+o(1)}
++O(1/\sqrt K)+o(1).
+\]
+Take a subsequence approaching the limit superior of \(x\), with \(K\to\infty\) slowly enough to preserve the errors, and with \(p,r\) convergent. The limit values obey the inequalities with zero error. If \(x\le1\) the desired bound holds. Otherwise substitute \(3r\ge x^2-1\) from (S.2), subtract \(p\) and square to get
+\[
+2x^2-2\le (2x+4)p-6p^2\le (x+2)^2/6.
+\]
+Hence \(11x^2-4x-16\le0\), so \(m/n^{3/2}=x/2\le(1+3\sqrt5)/11\) in the limit. This upper bounds \(f(n;9,12)\).
+
+### Lower bound at thirteen edges
+
+A nonbipartite thirteen-edge pattern has a quadratic lower bound, and one containing \(K_{2,3}\) has the lower bound from Füredi's theorem. Consider a bipartite pattern avoiding \(K_{2,3}\). The smaller part cannot have size two. With parts \(3+6\), counting neighbor pairs in the three-vertex part gives at least \(5\binom22+\binom32=8\) from the degrees on the other side. But the three pairs can have total codegree at most six. Thus the parts have sizes \(4+5\).
+
+The five column degrees cannot include four: the other four columns would have degree at most two to avoid a \(K_{2,3}\) with the full column, making the total at most twelve. They cannot include zero for the same total-edge reason. If a column has degree one, all others have degree three and miss four different rows to avoid \(K_{2,3}\) in the opposite orientation. The graph is then the cube with a leaf and contains \(Q_3-v\). Otherwise the column degrees are \(3,3,3,2,2\). The three degree-three columns miss different rows, so after relabeling they are \(X_{ab},X_{ac},X_{bc}\), where \(X_{ij}\) is adjacent to \(i,j,d\) among the rows \(\{a,b,c,d\}\). Any pair involving \(d\) already has codegree two. The two degree-two columns must therefore use different pairs among \(\{a,b,c\}\), say \(Y_{ab}\) and \(Y_{ac}\).
+
+Both patterns are avoided by the double blow-up of a \(C_4\)-free graph. For the first this follows from Theorem D. For the second, use the fact that in any four-cycle with distinct row projections the two columns must project to the same vertex. If \(d,a\) projected to distinct vertices, the columns \(X_{ab},X_{ac}\) would merge. Then if \(a,b\) projected to distinct vertices, \(X_{ab},Y_{ab}\) would merge as well, giving three vertices in one fiber. So \(a,b\) must merge, and likewise \(a,c\) must merge, also impossible. Thus \(a,d\) merge. Now \(d\) projects apart from both \(b\) and \(c\), so \(X_{ab}\) merges with \(X_{bc}\), and \(X_{ac}\) also merges with \(X_{bc}\), again impossible. The doubled polarity construction of Theorem D gives the uniform \(1/\sqrt2\) lower coefficient. Comparing the two coefficients proves the strict step. \(\square\)
+
+## Theorem T. Doubling the paths in a bipartite graph's subdivision
+
+Let \(B\) be any fixed bipartite graph with at least one edge. Replace each edge by two paths of length two, with all new internal vertices distinct, and write \(W(B)\) for the resulting graph. Then
+\[
+\operatorname{ex}(n;W(B))=(1/2+o(1))n^{3/2}.
+\]
+The same asymptotic holds when some edges of \(B\) give one path of length two instead of two, provided at least one edge still gives two paths. In the notation of #766, if \(v(B)=h\) and \(e(B)=s\), this supplies patterns with leading upper coefficient \(1/2\) at \((k,l)=(h+s+j,2s+2j)\) for each \(1\le j\le s\), as well as at parameters obtained by adding leaves or isolated vertices. In particular \(f(n;7,8)=(1/2+o(1))n^{3/2}\). For the upper bound take \(B=P_3\); for the lower bound, any bipartite pattern on seven vertices with eight edges has a four-cycle. In part sizes \(2+5\) this follows from two columns of degree two. In sizes \(3+4\) the four column degrees summing to eight yield at least four neighbor pairs on the three-vertex side, and there are only three distinct pairs.
+
+**Proof.** Work in a \(W(B)\)-free graph \(G\). Put \(h=v(B)\), \(s=e(B)\), and choose a fixed threshold \(K_0>h+2s\). Fix an edge \(e_0\) of \(B\). A pair of vertices of \(G\) is heavy if it has codegree greater than \(K_0\). For any common neighborhood \(S=N(u)\cap N(v)\), the heavy-pair graph on \(S\) is \((B-e_0)\)-free, with the vertex set of \(B\) retained in this deletion. Indeed a copy of \(B-e_0\) via heavy pairs could use \(u,v\) as the two middle vertices for the missing edge, and choose two fresh middle vertices for every other edge from its heavy common neighborhood. The threshold allows the choices to avoid all branch and previously chosen middle vertices.
+
+For some fixed \(\xi>0\) and \(C\), the number of heavy-pair edges on \(S\) is at most \((1-\xi)\binom{|S|}{2}+C\). This follows even for nonbipartite \(B\), by excluding a complete graph on \(h\) vertices and using Turán's theorem. Count incidences from each heavy pair to all pairs of its common neighbors. This gives
+\[
+\sum_{\mathrm{heavy}}\binom{c(u,v)}2
+\le(1-\xi)\sum_{\{u,v\}}\binom{c(u,v)}2+C\binom n2.
+\]
+Pairs of codegree at most \(K_0\) contribute \(O_{K_0}(n^2)\), so the whole binomial sum is \(O_B(n^2)\). In particular \(\sum_{\{u,v\}}c(u,v)^2=O_B(n^2)\), by also counting the pairs of codegree one. For a larger fixed \(K\), the total codegree of pairs with codegree greater than \(K\) is therefore \(O_B(n^2/K)\).
+
+The sum of squared degrees is \(O_B(n^2)\) as well, since \(\sum_{u<v}c(u,v)=\sum_v\binom{d(v)}2\). Discard edges at vertices of degree exceeding \(n^{3/4}\), losing \(o(n^{3/2})\) edges. On the remaining vertex set let \(R\) have edges at pairs with codegree between two and \(K\). An apparent copy of \(B\) in \(R\) could be turned into a copy of \(W(B)\) unless some witness for one of its edges is a branch vertex, or the same witness is available for two different edges. The first event requires a two-edge path among three chosen branch vertices, and the second requires three of the branch vertices to have a common neighbor. The two numbers of such triples are \(O(n^2)\) and \(\sum_v\binom{d(v)}3=o(n^3)\), respectively. With the other branch vertices chosen in at most \(n^{h-3}\) ways, there are \(o(n^h)\) copies of \(B\) in \(R\). If \(h=2\), \(W(B)=C_4\) directly.
+
+By the [graph removal lemma](https://arxiv.org/abs/1006.1300), deleting \(o(n^2)\) edges makes \(R\) \(B\)-free. Since \(B\) is bipartite, \(\operatorname{ex}(n;B)=o(n^2)\), so \(R\) already has only \(o(n^2)\) edges. Pairs of codegree at most one contribute at most \(\binom n2\), those in \(R\) contribute \(o(n^2)\) for fixed \(K\), and the remaining codegree contribution is \(O_B(n^2/K)\). Cauchy on the degree sum, followed by \(n\to\infty\) and then \(K\to\infty\), proves the upper bound. Every pattern in the statement contains a four-cycle and is a subgraph of \(W(B)\), so the polarity lower bound gives the matching coefficient. \(\square\)
+
+### A smaller coefficient for the nine-vertex doubly subdivided triangle
+
+The upper coefficient in Theorem S improves to
+\[
+\frac{17+\sqrt{15903}}{211}=0.6782\ldots.
+\]
+Use its light-pair graph \(R\), deleted edge set, and heavy threshold. A sender of codegree four either is charged to a deleted edge as in Theorem S, or the heavy graph on its four common neighbors is a perfect matching. In the latter case, write the sender as \(\{a,b\}\), and the heavy edges on its common neighbors as \(\{x,y\},\{z,w\}\).
+
+If a nonmatching recipient \(\{x,z\}\) has codegree at least four, it must have codegree exactly four with common neighbors \(\{a,b,y,w\}\). Otherwise \(W\) can be built with branches \(x,y,z\) by using \(a,b\) for \(\{y,z\}\) and two witnesses outside \(\{a,b,y\}\) for \(\{x,z\}\), followed by two fresh witnesses for the heavy \(\{x,y\}\). This gives \(c(x,z)=4\) and \(y\in N(x)\cap N(z)\); the same argument with \(w\) in the branch triple gives \(w\in N(x)\cap N(z)\). The pair \(\{y,w\}\) then has four common neighbors \(a,b,x,z\). A fifth would give \(W\) on branches \(x,y,w\) by using \(a,b\) for \(\{x,w\}\), and \(z\) and the fifth common neighbor for \(\{y,w\}\), then filling the heavy pair \(\{x,y\}\). Thus the six vertices form a \(K_{2,2,2}\) with each of its three within-part pairs of codegree exactly four.
+
+There are \(o(n^2)\) such copies for fixed \(K\). Indeed every pair on these six vertices has codegree at least two. The heavy graph has no triangle, since one could select two distinct witnesses for each of its three edges, giving \(W\). By \(R(3,3)=6\), the six vertices therefore contain a light triangle. At least one pair of this triangle was deleted in the triangle removal step of Theorem S. For a fixed deleted pair of codegree at most \(K\), a within-part occurrence in such a copy determines the other four vertices. A cross-part occurrence gives at most \(\binom K2\) choices for the third part, and that pair determines the rest. In either case the number of copies through the deleted edge is bounded in terms of \(K\). This proves the claim.
+
+Write \(r_i=2|\{uv\in E(R'):c(u,v)=i\}|/n^2\). All but \(o(n^2)\) of the retained codegree-four senders each give four incidences to codegree-two or codegree-three recipients. Each such recipient receives at most one or three incidences, respectively. Losing recipients deleted from \(R'\) costs \(o(n^2)\) incidences for fixed \(K\). Hence \(4r_4\le r_2+3r_3+o(1)\), and, with \(r=r_2+r_3+r_4\),
+\[
+r_2+2r_3+3r_4\le(17/7)r+o(1).
+\]
+This replaces (S.2) by \(x^2\le1+(17/7)r+O(1/K)+o(1)\). The other inequality in that proof remains valid. At a limit with \(x>1\), substituting \(r\ge(7/17)(x^2-1)\) and squaring now gives
+\[
+(38/17)(x^2-1)\le (2x+4)p-6p^2\le(x+2)^2/6 .
+\]
+Thus \(211x^2-68x-296\le0\). Dividing the upper root by two gives the stated coefficient. \(\square\)
+
+## Theorem U. The sharp coefficient for arbitrary doubled subdivisions
+
+Theorem T holds for every fixed simple graph \(B\) with at least one edge, including nonbipartite \(B\). In particular the coefficient in Theorem S at twelve edges is \(1/2\). More precisely,
+\[
+ f(n;8,10)=(1/2+o(1))n^{3/2},
+ \qquad
+ f(n;9,11),\ f(n;9,12)=(1/2+o(1))n^{3/2},
+ \qquad
+ f(n;10,13)=(1/2+o(1))n^{3/2}.
+\]
+The equal leading coefficients at \(k=9,l=11,12\) require an exact comparison. This is proved below using the classification at twelve edges and edge transitivity.
+
+### A weighted partition lemma
+
+For fixed \(r\ge2\), \(C>0\), and \(\epsilon>0\), let \(H\) be a \(K_r\)-free graph on \(N\) vertices with nonnegative edge weights satisfying \(\sum_{e\in E(H)}w(e)^2\le C N^2\). Its vertices have a partition into a bounded number of parts \(P_i\), with the bound depending only on \(r,C,\epsilon\), such that
+\[
+ \sum_i\sqrt{w(E(H[P_i]))}\le\epsilon N.
+\]
+For \(r=2\) the graph is edgeless. For the induction, choose a small \(\delta>0\) with \((C\delta/2)^{1/4}\le\epsilon/2\). As long as the graph on the remaining vertices has a vertex of degree at least \(\delta N\), take its whole neighborhood in that graph as a block and remove the block from consideration. These are at most \(1/\delta\) disjoint \(K_{r-1}\)-free blocks, and in a block of size \(b\ge\delta N\) the sum of squared weights is at most \((C/\delta^2)b^2\). Apply the induction statement to each block with tolerance \(\epsilon/2\) and add their bounds. On the leftover part there are at most \(\delta N^2/2\) edges, so Cauchy gives weighted edge sum at most \((C\delta/2)^{1/2}N^2\). The square root of this contribution is at most \(\epsilon N/2\). This proves the lemma.
+
+### Applying the lemma to codegrees
+
+Use the heavy-pair argument of Theorem T, which already gives \(\sum_{\{u,v\}}c(u,v)^2=O_B(n^2)\) for arbitrary \(B\). After discarding edges at vertices of degree greater than \(n^{3/4}\), form the graph \(R\) of **all** pairs of codegree at least two. As in Theorem T, a copy of \(B\) in \(R\) either gives \(W(B)\), has a witness among its branch vertices, or has two edges with a shared witness. The last two events account for \(o(n^h)\) copies, with \(h=v(B)\). Thus there is a set of \(o(n^2)\) edges whose deletion makes \(R\) \(B\)-free and hence \(K_h\)-free. The case \(h=2\) follows directly from the four-cycle bound.
+
+Put weight \(c(u,v)-1\) on every edge of \(R\). The sum of squared weights is \(O_B(n^2)\), and the total weight of the removed edges is \(o(n^2)\) by Cauchy. Apply the weighted partition lemma to the graph after removal. The number of parts is fixed as \(n\to\infty\), so restoring the removed edges to the weight calculation changes the sum of square roots by at most \(o(n)\). Thus for each fixed \(\epsilon>0\) there is a partition with
+\[
+ \sum_i \sqrt{W_i}\le\epsilon n+o(n),\qquad
+ W_i=\sum_{\{u,v\}\subseteq P_i}(c(u,v)-1)_+ .
+\]
+
+Let \(d_i(v)=|N(v)\cap P_i|\) and \(D_i=\sum_v d_i(v)\). Counting common neighbors of pairs inside \(P_i\) gives \(\sum_v d_i(v)^2\le |P_i|^2+2W_i+D_i\), whence
+\[
+D_i\le \sqrt n\bigl(|P_i|+\sqrt{2W_i}+\sqrt{D_i}\bigr).
+\]
+Since \(e(G)=O(n^{3/2})\) by the codegree bound and there are a bounded number of parts, \(\sum_i\sqrt{D_i}=O(n^{3/4})\) for fixed \(\epsilon\). Summing and letting \(\epsilon\to0\) gives \(2e(G)\le (1+o(1))n^{3/2}\). The ignored edges have lower order. The four-cycle lower bound proves the claimed asymptotic, also for patterns obtained by retaining only one of the two paths for certain edges.
+
+For the displayed values of \(f\), use \(B=K_3\), with two doubled edges for \((k,l)=(8,10)\), all three for \((9,12)\), a pendant leaf for \((10,13)\), and a spanning edge deletion for \((9,11)\). For the lower bounds it suffices to check that every bipartite graph with the specified sizes contains \(C_4\). If its smaller part has size \(a\), then \(\sum_{v\text{ on larger side}}\binom{d(v)}2\) must be at most \(\binom a2\) in a \(C_4\)-free graph. The lower bound on this sum with degrees differing by at most one exceeds that capacity for each possible part size in all four cases. For \((10,13)\) and \(a=5\), the minimum is \(3\binom32+2\binom22=11>\binom52\). The other cases give the strict inequality with smaller part sizes, as in Theorems H and N. \(\square\)
+
+## Theorem V. A sharp coefficient for a bipartite pattern with one side of maximum degree two
+
+Let \(F\) be a fixed bipartite graph with parts \(A,D\), with \(d_F(z)\le 2\) for \(z\in D\). Let \(t=\max_{\{x,y\}\subseteq A}|N_F(x)\cap N_F(y)|\), and assume \(t\ge2\). Then
+\[
+ \operatorname{ex}(n;F)=\left(\frac{\sqrt{t-1}}2+o(1)\right)n^{3/2}.
+\]
+If \(t\le1\), the same method gives \(\operatorname{ex}(n;F)=o(n^{3/2})\). The upper bound for \(t\ge2\) in particular applies to the graph obtained by replacing each edge of an arbitrary fixed simple graph by \(t\) internally disjoint paths of length two.
+
+**Proof.** Start with this last graph, denoted \(W_t(B)\), for a fixed graph \(B\) on \(h\) vertices with \(s\ge1\) edges. Work in a \(W_t(B)\)-free graph \(G\). The graph \(P\) of pairs with codegree greater than \(K_0=h+ts\) is \(B\)-free. Indeed, for a copy of \(B\) in \(P\), choose \(t\) fresh common neighbors for each branch pair, avoiding branch vertices and all previously chosen neighbors. In particular \(P\) is \(K_h\)-free. Thus on any common neighborhood \(S\), at most \((1-\xi)\binom{|S|}{2}+C\) pairs belong to \(P\), where \(\xi>0\) and \(C\) depend only on \(h\). Count ordered pairs of opposite pairs of four-cycles in \(G\), with the first pair belonging to \(P\). By summing over the second pair this gives
+\[
+ \sum_{uv\in E(P)}\binom{c(u,v)}2
+ \le (1-\xi)\sum_{u<v}\binom{c(u,v)}2+C\binom n2.
+\]
+The pairs outside \(P\) contribute \(O_{B,t}(n^2)\) to the sum on the right, so \(\sum_{u<v}c(u,v)^2=O_{B,t}(n^2)\).
+
+Discard the edges incident to vertices of degree greater than \(n^{3/4}\), as in Theorem T. The lost edges number \(o(n^{3/2})\). Let \(R\) consist of pairs of codegree at least \(t\), with weight \(w(u,v)=c(u,v)-(t-1)\) on those pairs. Every copy of \(B\) in \(R\) fails to yield \(W_t(B)\) only if a witness is a branch vertex, or some witness belongs to two distinct pairs. The same two exceptional triple counts as in Theorem U apply regardless of \(t\). So for \(h\ge3\), \(R\) has \(o(n^h)\) copies of \(B\), and the graph removal lemma deletes \(o(n^2)\) edges to make it \(K_h\)-free. For \(h=2\) the graph \(R\) is already edgeless. The weights have square sum \(O_{B,t}(n^2)\), so the removed weight is \(o(n^2)\). Apply the weighted partition lemma of Theorem U, restoring the removed weight afterward. Given any fixed \(\epsilon>0\), this gives a bounded partition \(P_i\) for which \(\sum_i\sqrt{W_i}\le\epsilon n+o(n)\), now with \(W_i=\sum_{\{u,v\}\subseteq P_i}(c(u,v)-(t-1))_+\). With the same notation for \(d_i,D_i\), the second moment becomes
+\[
+ \sum_v d_i(v)^2\le (t-1)|P_i|^2+2W_i+D_i .
+\]
+By Cauchy and \(\sqrt{a+b+c}\le\sqrt a+\sqrt b+\sqrt c\), summing over \(i\) gives \(2e(G)\le(\sqrt{t-1}+\sqrt2\,\epsilon+o(1))n^{3/2}\). Let \(\epsilon\) decrease to zero. This argument includes \(t=1\).
+
+For a general \(F\) as in the statement, the vertices of degree two on \(D\) define a graph \(B\) of distinct neighbor pairs on \(A\). After removing vertices of degree at most one on \(D\), the remaining graph is a subgraph of \(W_t(B)\). The removed vertices can be restored as leaves or isolated vertices at a cost of \(O_F(n)\) in the upper bound by Lemma 1. If \(t=0\), the original graph is a forest and has extremal number \(O_F(n)\). For \(t\ge2\), \(F\) contains \(K_{2,t}\), so Füredi's asymptotic for \(\operatorname{ex}(n;K_{2,t})\) gives the matching lower bound. \(\square\)
+
+### A higher-degree extension for partite hypergraph cores
+
+For \(r\ge2\), let \(B\) be a fixed \(r\)-partite \(r\)-uniform hypergraph with an edge. Replace each edge \(E\) by \(t\) distinct new vertices joined to every vertex of \(E\), using different vertices for different edges. For the resulting bipartite graph \(F\) and every fixed \(t\ge1\),
+\[
+ \operatorname{ex}(n;F)\le \left(\frac{(t-1)^{1/r}}{2}+o(1)\right)n^{2-1/r}.
+\]
+Indeed define codegree \(c(U)\) for \(r\)-sets \(U\), and use the same heavy threshold \(h+t e(B)\). The heavy \(r\)-graph excludes the complete \(r\)-graph on \(h\) vertices by the greedy embedding. Its induced density on sufficiently large subsets is bounded below one, by averaging over the \(h\)-subsets. Counting ordered opposite \(r\)-sets of \(K_{r,r}\), with the first set heavy, gives \(\sum_U\binom{c(U)}r=O(n^r)\) as above. This implies both \(\sum_U c(U)^r=O(n^r)\) and \(\sum_v d(v)^r=O(n^r)\). Delete the edges at vertices of degree greater than \(n^{1-1/(2r)}\), losing \(o(n^{2-1/r})\) by the degree moment.
+
+Let \(R\) consist of all \(r\)-sets of codegree at least \(t\) after the deletion. An obstructed branch embedding either contains \(r+1\) branch vertices with a common neighbor, or contains a branch vertex adjacent to \(r\) other branch vertices. The former configurations have count at most \(\sum_v d(v)^{r+1}=o(n^{r+1})\), and the latter have count \(O(\sum_v d(v)^r)=O(n^r)\). Hence \(R\) has \(o(n^{v(B)})\) copies of \(B\), with the case \(v(B)=r\) immediate. Since \(B\) is \(r\)-partite, positive \(r\)-graph density would give \(\Omega(n^{v(B)})\) copies by the complete-partite hypergraph bound and averaging on fixed-size subsets. Thus \(R\) has \(o(n^r)\) edges. By the codegree moment and Hölder, its total codegree is \(o(n^r)\). The other \(r\)-sets contribute at most \((t-1)\binom nr\). A last use of convexity in \(\sum_v\binom{d(v)}r=\sum_U c(U)\) gives the bound. \(\square\)
+
+## Theorem W. The fourteen-to-fifteen step on eleven vertices
+
+For positive integers \(a,b\), define \(T_{a,b}\) as follows. Start with a two-edge path \(y x z\). Give \(y\) a set of \(a\) additional neighbors and \(z\) a disjoint set of \(b\) additional neighbors. Join each cross pair of these two sets by a path of length two, using \(ab\) new internal vertices. Then
+\[
+ \operatorname{ex}(n;T_{a,b})=o(n^{3/2}).
+\]
+The graph \(T_{2,2}\) has eleven vertices and fourteen edges. Every bipartite graph on eleven vertices with fifteen edges contains \(C_4\). Consequently
+\[
+ f(n;11,14)=o(f(n;11,15)).
+\]
+
+### Codegree moments
+
+Let \(G\) be a \(T_{a,b}\)-free graph. A pair is heavy if its codegree exceeds \(K_0=a+b+ab+3\). For any heavy pair \(y,z\) let \(S=N(y)\cap N(z)\). The graph on \(S\) whose edges are heavy pairs is \(K_{a,b}\)-free. If it contained \(K_{a,b}\), take its two parts as the additional neighbors of \(y,z\), take \(x\) as another vertex of \(S\), and fill all \(ab\) paths greedily from the heavy codegrees. Thus for a heavy sender \(\{y,z\}\) of codegree \(s\), at most \(o(s^2)\) of the pairs in its common neighborhood are heavy, uniformly as \(s\to\infty\). In particular this number is at most \(\tfrac12\binom s2+C_{a,b}\). For a nonheavy sender it is \(O_{a,b}(1)\). Counting incidences from all senders to heavy opposite pairs of four-cycles gives
+\[
+ \sum_{\{u,v\}\,\mathrm{heavy}}\binom{c(u,v)}2
+ \le \frac12\sum_{\{u,v\}\,\mathrm{heavy}}\binom{c(u,v)}2+O_{a,b}(n^2).
+\]
+Thus \(\sum_{u<v}c(u,v)^2=O_{a,b}(n^2)\), and \(\sum_v d(v)^2=O_{a,b}(n^2)\) by counting wedges.
+
+### Using six-cycles to find a dense graph on two neighborhoods
+
+Suppose there are such graphs \(G\) with \(e(G)\ge\epsilon n^{3/2}\) for a fixed \(\epsilon>0\) and arbitrarily large \(n\). Pass to a bipartite subgraph keeping at least half the edges. Now delete the edges incident to vertices with degree greater than \(C\sqrt n\), losing at most \(\sum_v d(v)^2/(C\sqrt n)\). Choose \(C\) large enough that the loss is at most \(\epsilon n^{3/2}/8\). Next delete the edges at vertices \(u\) with \(\sum_{v\ne u}c(u,v)^2>C'n\). The moment bound limits their count to \(O_{a,b}(n/C')\), so by the new maximum degree, this loss is at most \(\epsilon n^{3/2}/8\) for a sufficiently large fixed \(C'\). With \(c(u,u)=d(u)\), the resulting graph satisfies
+\[
+ e(G)\ge\frac{\epsilon}{4}n^{3/2},\qquad
+ \max_u d(u)\le C\sqrt n,\qquad
+ \max_u\sum_v c(u,v)^2\le (C'+C^2)n.
+\]
+Write \(A\) for its adjacency matrix. It has at least \((2e(G)/n)^6=\Omega_\epsilon(n^3)\) closed walks of length six, by \(\operatorname{tr} A^6\ge\lambda_{\max}(A)^6\). Walks with a repeated vertex have a repetition at cyclic distance two, since there are no loops and the graph is bipartite. Their number is at most \(6\max_u d(u)\operatorname{tr} A^4=O(n^{5/2})\). Here \(\operatorname{tr} A^4=\sum_{u,v}c(u,v)^2=O(n^2)\).
+
+For fixed distinct endpoints \(u,v\), the number of length-four walks between them is \(\sum_w c(u,w)c(v,w)=O(n)\) by Cauchy and the row square-sum bound. The number of closed walks of length six with some distance-two pair having codegree greater than \(K\) is therefore at most
+\[
+ O(n)\sum_{\substack{u\ne v\\c(u,v)>K}}c(u,v)=O(n^3/K).
+\]
+Choose a sufficiently large fixed \(K\). This leaves \(\Omega(n^3)\) oriented six-cycles \((y,x,z,c,w,d)\) in which every distance-two pair has codegree at most \(K\). Reverse or rotate cycles if needed so that \(y,z,w\) lie in the same fixed part. There are \(O(n^2)\) possibilities for \((y,x,z)\), by the maximum-degree bound. Thus one triple has \(\Omega(n)\) six-cycles of this form.
+
+For that triple, build a bipartite auxiliary graph on two copies of \(N(y)\setminus\{x\}\) and \(N(z)\setminus\{x\}\), with an edge \(dc\) for each pair occurring in one of the retained cycles. Each pair accounts for at most \(K\) cycles because \(c(d,c)\le K\). Thus there are \(\Omega(n)\) distinct edges. Partition the underlying vertices into two classes and restrict the sides of the auxiliary graph to different classes. By a random partition one can keep at least a quarter of its edges, and now the two sides are disjoint. They each have sizes between a positive constant times \(\sqrt n\) and \(C\sqrt n\).
+
+Choose for each retained auxiliary edge one six-cycle witness \(w\), so its endpoints lie in \(N(w)\) and \(c(y,w),c(z,w)\le K\). A fixed \(w\) can label at most \(K^2\) edges. The number of unordered pairs of auxiliary edges carrying the same label is therefore \(O(n)\). Since the auxiliary graph has positive density and two sides of order \(\sqrt n\), it has \(\Omega(n^{(a+b)/2})\) copies of \(K_{a,b}\) with its specified parts, by the bipartite complete-graph bound and averaging on constant-sized subsets. Two distinct edges cover at least three vertices. Hence at most \(O(n\cdot n^{(a+b-3)/2})\) of these copies have a repeated label, with no repetition possible when \(ab=1\). Some copy has pairwise distinct labels, all different from \(y,z\). Its vertices and labels, together with the path \(y x z\), form \(T_{a,b}\). This contradicts the assumption and proves the bound.
+
+For the eleven-vertex comparison, if the smaller part has size \(s\le5\), the sum of \(\binom{d(v)}2\) over the larger part is at most \(\binom s2\) in a \(C_4\)-free graph. At fifteen edges the minimum in each possible split exceeds this. For \(s=5\) it is \(3\binom32+3\binom22=12>10\), for \(s=4\) it is \(\binom32+6\binom22=9>6\), and for \(s=2,3\) the same balancing bound gives at least six, more than \(\binom s2\). The split \(1+10\) cannot have fifteen edges. The \(C_4\)-free polarity construction therefore supplies a lower bound \((1/2-o(1))n^{3/2}\) at fifteen edges, as does the bipartite host for any nonbipartite forbidden pattern. This proves the strict step. \(\square\)
+
+For ten vertices there is also a strict step \(12\to13\). The simple one-subdivision of \(K_4\) has ten vertices and twelve edges, and Theorem V at \(t=1\) bounds its Turán number by \(o(n^{3/2})\). At thirteen edges every bipartite ten-vertex pattern contains \(C_4\), as in Theorem U.
+
+### Multiple paths between the two sets of leaves
+
+Let \(T_{a,b}^{(t)}\) be the same pattern with \(t\) internally disjoint paths of length two between each pair of leaves in opposite sets. For \(t\ge2\),
+\[
+ \operatorname{ex}(n;T_{a,b}^{(t)})=
+ \left(\frac{\sqrt{t-1}}{2}+o(1)\right)n^{3/2}.
+\]
+The lower bound is supplied by \(K_{2,t}\) as a subgraph. For the upper bound use the codegree-moment argument of Theorem W with \(K_0=a+b+tab+3\), so that each greedy choice can supply all \(t\) fresh witnesses. Suppose a sequence of forbidden-pattern-free graphs has \(2e(G)/n^{3/2}\ge\sqrt{t-1}+\epsilon\) for some fixed \(\epsilon>0\). Apply the degree and codegree row-moment trimming of Theorem W directly to \(G\), without a bipartite cut. Choose the constants so that the remaining average degree \(d\) is at least \((\sqrt{t-1}+\epsilon/2)\sqrt n\). Write \(\lambda_i\) for the adjacency eigenvalues, \(u_i\) for an orthonormal eigenbasis, and \(\mu_i=(\mathbf 1^{\mathsf T}u_i)^2/n\). These \(\mu_i\) sum to one and \(\sum_i\mu_i\lambda_i=d\). The moment inequality \(\sum_i\mu_i\lambda_i^6\ge(\sum_i\mu_i\lambda_i^4)(\sum_i\mu_i\lambda_i^2)\) follows by taking the covariance of two increasing functions of \(|\lambda_i|\), and \(\sum_i\mu_i\lambda_i^2\ge d^2\). Thus
+\[
+ \operatorname{tr} A^6
+  \ge \sum_i\mu_i\lambda_i^6
+  \ge \frac{d^2}{n}\,\mathbf 1^{\mathsf T}A^4\mathbf 1.
+\]
+The total number of four-walks, \(\mathbf 1^{\mathsf T}A^4\mathbf 1\), is at least \(nd^4=\Omega(n^3)\) by Jensen. For the designated closing pair \(\{d_0,c_0\}\) in a walk \(y,x,z,c_0,w,d_0,y\), the walks with \(c(d_0,c_0)\le t-1\) number at most \((t-1)\mathbf 1^{\mathsf T}A^4\mathbf 1\). Therefore \(\Omega(n^3)\) of the closed walks have \(c(d_0,c_0)\ge t\). The degree and moment bounds show that at most \(O(n^{5/2})\) walks have a repetition at distance two, as above. A repetition at distance three gives at most \(3\sum_v((A^3)_{vv})^2\) walks. Since \((A^3)_{vv}\le (A^2)_{vv}^{1/2}(A^4)_{vv}^{1/2}=O(n^{3/4})\) by the maximum degree and the row-moment bound, and \(\operatorname{tr}A^3\le\sqrt{2e(G)\operatorname{tr}A^4}=O(n^{7/4})\), that count is \(O(n^{5/2})\) as well.
+
+By the four-walk bound in Theorem W, restricting to \(t\le c(d_0,c_0)\le L\) still leaves \(\Omega(n^3)\) walks for a sufficiently large fixed \(L\). Hence there are \(\Omega(n^3)\) tuples \((y,x,z,c_0,d_0)\) of distinct vertices after forgetting the closing witness \(w\). Discard tuples in which \(y,x\), or \(z\) is a common neighbor of \(c_0,d_0\), since each such tuple supplies a repeated closed walk and there are \(o(n^3)\) of those. Next discard tuples having even one witness \(w\) with \(c(y,w)>K\) or \(c(z,w)>K\). Each such tuple supplies a closed walk with a distance-two pair of codegree greater than \(K\), so their number is \(O(n^3/K)\). Choose \(K\) after \(L\) to keep \(\Omega(n^3)\) tuples.
+
+As before some triple \((y,x,z)\) supports \(\Omega(n)\) distinct cross pairs. Designate \(t\) witnesses for every pair. Randomly assign every vertex outside the fixed triple to one of three classes. Keep an ordered cross pair when its endpoints are in the first and second classes respectively and its \(t\) witnesses are in the third class. A fraction at least \(3^{-(t+2)}\) survives for some assignment, by averaging, so the auxiliary graph still has positive density on two disjoint sets of order \(\sqrt n\). Each witness can be designated at at most \(K^2\) retained edges. The \(O(n)\) pairs of edges with a common witness label cannot meet every copy of \(K_{a,b}\), by the final count of Theorem W. A copy without a repeated witness supplies \(T_{a,b}^{(t)}\). \(\square\)
+
+If the roots \(y,z\) are required to have \(u\) distinct shared vertices in place of the single \(x\), the same proof gives the upper coefficient \(\sqrt{u+t-2}/2\), which is sharp when either \(u=1<t\) or \(t=1<u\). Indeed, raise the fixed heavy threshold to allow all \(u\) shared vertices in the moment proof. In the six-walk count, also exclude walks with \(c(y,z)<u\), costing at most \((u-1)\mathbf 1^{\mathsf T}A^4\mathbf 1\). Remove the walks with \(c(y,z)>L\) by the same tail estimate. Instead of the single \(x\), designate \(u\) distinct witnesses for each root pair, dropping tuples where any witness is a leaf or a cross witness. Each such tuple would supply a repeated six-walk, so the error is lower order. More explicitly, first discard any quadruple \((y,z,c_0,d_0)\) for which the two witness sets intersect, a witness equals an endpoint, or a cross witness has codegree greater than \(K\) with a root. Each discarded quadruple has a witnessing closed walk of length six with a repetition or an over-threshold distance-two pair. With \(u\le c(y,z)\le L\) and \(t\le c(d_0,c_0)\le L\), each quadruple contributes at most \(L^2\) original walks. Choose \(L\) first and then \(K\) large enough that the surviving quadruples still number \(\Omega(n^3)\). Some ordered root pair supports \(\Omega(n)\) such cross pairs. For those cross pairs all designated shared vertices of \(y,z\) are available and avoid the other vertices. Proceed as above. For example, \(a=b=2,u=2,t=1\) gives \(f(n;12,16)\le(1/2+o(1))n^{3/2}\).
+
+### A power saving with one path per pair
+
+The first bound in Theorem W can be strengthened to
+\[
+ \operatorname{ex}(n;T_{a,b})=O_{a,b}(n^{3/2-\xi}),\qquad
+ \xi=\frac{1}{1000(ab+a+b+1)}.
+\]
+Suppose the host has at least \(n^{3/2-\xi}\) edges. As before use a bipartite cut, then trim to maximum degree \(n^{1/2+\xi}\) and maximum row square sum \(O(n^{1+2\xi})\), using sufficiently large constant factors in the two thresholds. The two trimmings together can lose at most a quarter of the original edges by the moment bound, leaving a constant times \(n^{3/2-\xi}\) edges. There are \(\Omega(n^{3-6\xi})\) closed six-walks, and the \(O(n^{5/2+\xi})\) repeated walks are lower order. With \(K=n^{9\xi}\), the walk count with an over-threshold distance-two pair is \(O(n^{3+2\xi}/K)=O(n^{3-7\xi})\). As each auxiliary edge supplies at most \(K\) walks for a fixed root triple, and there are \(O(n^{2+2\xi})\) root triples, some auxiliary graph has \(\Omega(n^{1-17\xi})\) edges, also after making the sides disjoint. Its side sizes are each \(\Omega(n^{1/2-18\xi})\) and \(O(n^{1/2+\xi})\), and its density is \(\Omega(n^{-19\xi})\).
+
+In such a bipartite graph with side sizes \(A_0,B_0\) and edge density \(p\), convexity applied first to common neighborhoods of \(a\)-sets and then to their degrees gives \(\Omega(p^{ab}A_0^a B_0^b)\) copies of \(K_{a,b}\), as \(pA_0\) and \(p^a B_0\) both tend to infinity. This counts at least a constant times \(n^{(a+b)/2-(19ab+18a+18b)\xi}\) copies. The number of pairs of edges with a common witness is at most \(K^2\) times the edge count, hence \(O(n^{1+20\xi})\). The number of copies using such pairs is at most \(O(n^{(a+b-1)/2+(a+b+17)\xi})\) when \(ab>1\), since each pair specifies at least three vertices. The choice of \(\xi\) makes the first exponent strictly larger. The same construction of \(T_{a,b}\) now gives a contradiction for large \(n\). \(\square\)
+
+## Theorem X. Forbidding both fourteen-edge deletions of the fifteen-edge pattern
+
+Let \(F=K_{4,4}-M_2\) and \(F'=K_{4,4}-S_2\), where \(S_2\) consists of two incident edges. Then the joint extremal number satisfies
+\[
+ \operatorname{ex}(n;\{F,F'\})\le \tfrac12 n^{5/3}+O(n^{4/3}),
+ \qquad
+ \operatorname{ex}(n;\{F,F'\})=(\tfrac12+o(1))n^{5/3}.
+\]
+In particular the two deletion types together have Brown's leading coefficient. This is an upper bound for the joint extremal number of the two patterns.
+
+**Proof.** In a graph avoiding both, let \(S\) be the common neighborhood of a triple \(A\) with \(|S|\ge5\). Every vertex outside \(A\) has at most one neighbor in \(S\), since two such neighbors together with two more vertices of \(S\) would give \(F'\). Even if the outside vertex lies in \(S\), there are enough choices to keep all vertices distinct. Thus every pair in \(S\) has codegree exactly three, with \(A\) as its common neighborhood. Over all such triples this gives
+\[
+ \sum_{A:\, c(A)\ge5}\binom{c(A)}2\le\binom n2.
+\]
+
+Prune vertices of degree less than \(n^{2/3}/4\) successively, with this threshold fixed at the original order \(n\), and let the remaining graph have \(N\) vertices. If it is nonempty then each such \(S\) satisfies \(|S|n^{2/3}/4\le 3|S|+N\), by the same neighborhood restriction. Hence \(|S|=O(n^{1/3})\). The number of \(K_{3,3}\) copies in the remaining graph with at least one triple side of codegree at least five is at most \(\sum_{A:c(A)\ge5}\binom{c(A)}3=O(n^{7/3})\). Theorem Q's four-cycle extension argument bounds the other copies by \(O(C_4)=O(N^{8/3})\). Thus in its notation \(\sum_v t_v=O(n^{8/3})\).
+
+In the pointwise argument of Theorem Q, use \((d(v)^3+6t_v)^{1/3}\le d(v)+2t_v/d(v)^2\) before summing. If \(m_0\) is the remaining edge count, then
+\[
+ \frac{(2m_0)^2}{N}-2m_0
+ \le 2m_0 N^{2/3}+2N^2+2N^{2/3}\sum_v\frac{t_v}{d(v)^2}
+ \le 2m_0 N^{2/3}+O(n^2).
+\]
+The error can be retained as \(O(N^2)\): in the \(K_{3,3}\) count use \(\sum_{A:c(A)\ge5}\binom{c(A)}2\le\binom N2\) and \(c(A)=O(N/n^{2/3})\) for \(c(A)\ge5\), so \(\sum_v t_v=O(N^{8/3})\). Then \(N^{2/3}\sum_v t_v/d(v)^2=O(N^2)\) because \(N\le n\). Solving the quadratic gives \(m_0\le\tfrac12 N^{5/3}+O(N^{4/3})\), with the same assertion immediate for the empty remainder. The lost edges number at most \((n-N)n^{2/3}/4\), which is absorbed by \(\tfrac12(n^{5/3}-N^{5/3})\). For the matching leading lower coefficient, Brown's graphs avoid both patterns since both contain \(K_{3,3}\). \(\square\)
+
+## A lower bound with a second term for \(K_{4,4}-e\)
+
+For every prime power \(q>5\), at \(n=q^3\) there is a \(K_{4,4}-e\)-free graph with
+\[
+ \frac12 q^5+\frac12 q^4-\frac32 q^3+\frac32 q^2-q
+\]
+edges. In particular the construction gives a positive term of order \(n^{4/3}\) beyond \(n^{5/3}/2\) at those orders.
+
+Work on \(\mathbb F_q^2\times\mathbb F_{q^2}\) with quadratic form \(Q(a,b,z)=ab-\mathrm{N}(z)\) and its symmetric polar form
+\[
+ B((a,b,z),(a',b',z'))=ab'+a'b-\mathrm{Tr}(z(z')^q).
+\]
+Here \(\mathrm N,\mathrm{Tr}\) are the norm and trace to \(\mathbb F_q\). Start with \(U_0=\{x\ne0:Q(x)=0\}\), and join distinct vertices when \(B(x,y)=1\). Its isotropic directions are \(u=(1,0,0)\) and \((\mathrm{N}(w),1,w)\) for \(w\in\mathbb F_{q^2}\). Distinct such directions have nonzero pairing, since the pairing of two normalized directions indexed by \(w,w'\) is \(\mathrm N(w-w')\). Thus there are \(q^2+1\) directions and each vertex of \(U_0\) has exactly one neighbor in each other direction, for degree \(q^2\). An affine line avoiding the origin meets \(U_0\) in at most two points. Otherwise the quadratic vanishes on the line and two of its points would be distinct isotropic directions with zero pairing.
+
+Let \(\xi\in\mathbb F_q^\times\) satisfy \(\xi\ne\pm1\) and \(\xi+\xi^{-1}\ne0\). Such a choice exists since at most four nonzero values are excluded. Put \(s=-1/(\xi+\xi^{-1})\), and take \(D\) to consist of \(q^2-q+1\) points from
+\[
+ \{(a,0,z):a\in\mathbb F_q,\ \mathrm N(z)=s\}.
+\]
+There are \(q(q+1)\) choices before restricting. Use the same rule \(B(x,y)=1\) on all of \(U_0\cup D\). There are no edges within \(D\). Indeed \(B((a,0,z),(a',0,z'))=1\) would give \(-s(\lambda+\lambda^{-1})=1\) for \(\lambda=z'/z\), which has norm one. The equation has roots \(\xi,\xi^{-1}\), neither of which has norm one, since the norm on \(\mathbb F_q^\times\) is the square. Each point of \(D\) has \(q^2-q\) neighbors in \(U_0\). The direction \(u\) is orthogonal to it, and among the other directions indexed by \(w\), exactly \(q\) have zero pairing by the nonzero linear trace equation \(a-\mathrm{Tr}(zw^q)=0\). Every remaining direction supplies one neighbor.
+
+It remains to exclude \(K_{4,4}-e\). Let \(W=\{(a,0,z)\}\). An affine line avoiding the origin and containing four points of \(U_0\cup D\) must be contained in \(W\), since a line outside \(W\) meets \(D\) at most once and \(U_0\) at most twice. A line in \(W\) not parallel to \(u\) projects injectively to a line in its \(z\)-coordinate. The norm prescription gives at most two \(D\) points on it, and \(U_0\cap W=\mathbb F_q^\times u\) gives at most one other point. Consequently any line avoiding zero with four selected points is in \(W\) and parallel to \(u\). No point of \(U_0\) is adjacent to two distinct points of such a line: it would pair to zero with \(u\), putting it in \(\mathbb F_q^\times u\), where the pairing with \(W\) vanishes.
+
+In a putative \(K_{4,4}-e\), take its \(K_{3,3}\) on the six vertices of degree four. One triple is collinear. Indeed, if one triple is affinely independent, its common neighbors for the equation \(B=1\) are contained in an affine line, or are empty. This follows by imposing the two independent difference equations and the equation with right side one, which is independent of them whenever the system is consistent. The collinear triple lies on a line avoiding zero and contains a vertex of \(D\). Thus the opposite four vertices all belong to \(U_0\), because all four are adjacent to that \(D\) vertex. Their three degree-four vertices cannot be collinear, since a collinear triple avoiding the origin requires a vertex of \(D\). Their dual line therefore contains the four vertices on the first side, and is a line of the kind just excluded. This proves the avoidance property. Finally \(U_0\) has \((q^2+1)(q-1)\) vertices. Adding \(D\) gives order \(q^3\), and the degree counts above give the claimed edge count. \(\square\)
+
+## Adding edges inside the scalar fibers of the elliptic cone
+
+Let \(q>3\) be an odd prime power with \(-3\) a square in \(\mathbb F_q\), for example a prime \(q\equiv1\pmod3\). Take the elliptic cone \(U_0\) and original relation \(B=1\) from the preceding construction, with \(n_0=(q^2+1)(q-1)\). Inside each nonzero scalar fiber add any \(K_{4,4}-e\)-free graph. The resulting graph is still \(K_{4,4}-e\)-free. Conversely, adding even one edge inside a fiber creates \(K_{4,4}-M_2\). In particular, the following lower bound holds at these orders:
+\[
+ \operatorname{ex}(n_0,K_{4,4}-e)
+ \ge \frac12 q^2n_0+(q^2+1)\operatorname{ex}(q-1,K_{4,4}-e).
+\]
+
+**Avoiding the fifteen-edge pattern.** Every vertex has at most one neighbor in any other scalar fiber. If two rows of an occurrence of \(K_{4,4}-e\) lie in the same fiber, at least three of their common columns must belong to that fiber. Every row is adjacent to at least two of those columns, so all rows are in the fiber, then so are all columns. The same holds with rows and columns exchanged. Thus an occurrence spanning several fibers uses at most one row and one column in each, and its added edges form a matching. At least two edges of that matching are needed, because the old relation is \(K_{3,3}\)-free and deleting any one edge from \(K_{4,4}-e\) leaves a \(K_{3,3}\).
+
+Write matched rows as \(x_i\) and matched columns as \(a_i x_i\), with \(a_i\ne0,1\). If both cross edges between two matched pairs are required, they are old edges. Symmetry of \(B\) gives \(a_i=a_j\) and \(B(x_i,x_j)=1/a_i\). No four nonzero isotropic vectors have all pairings equal to the same nonzero \(L\). Their Gram matrix would be \(L(J-I)\) with nonzero square determinant \(-3L^4\), whereas the ambient elliptic form has nonsquare determinant. The nonsingular Gram matrix would make the four vectors a basis, which is impossible by the change-of-basis formula for determinants.
+
+If there are exactly two added edges, both must have full rows and full columns in the occurrence. For example, if an added edge uses the deficient row, choose the three full rows and three columns avoiding the other added edge, obtaining an old \(K_{3,3}\). The case of an added edge using the deficient column is symmetric. Thus the two ratios coincide, say with value \(a\), and both cross edges between the pairs are present. Let \(x\) be the remaining full row, and \(y\) the remaining full column. The four vectors \(x_1,x_2,x,y/a\) have all pairings \(1/a\), a contradiction.
+
+If there are at least three added edges, the pairs with both required cross edges form a complete graph on the matched pairs with at most one edge removed. This is connected, so all ratios are equal to \(a\). Even across the possible exception, at least one of its cross edges is required, and it gives the same pairing \(1/a\) of its matched rows. Four matched pairs contradict the Gram condition immediately. With three matched pairs, at least one unmatched vertex is adjacent to all three matched vertices of the opposite side. If the unmatched row fails this condition, it is the deficient row and the deficient column is matched, so the unmatched column is full. The unmatched row, or the unmatched column divided by \(a\), now gives the fourth isotropic vector with all pairings \(1/a\). This excludes the occurrence.
+
+**Creating the fourteen-edge pattern.** Fix full row \(x_0=(1,0,0)\) and full column \(y_0=(0,1,0)\). For \(i=1,2,3\) choose nonzero points \(u_i\) of the affine plane \(\mathbb F_{q^2}\), forming a noncollinear triangle whose side lines avoid zero. Put \(w_i=u_i/\mathrm N(u_i)\) and \(x_i=(1,\mathrm N(w_i),w_i)\). The side line opposite \(u_j\) has an equation \(\mathrm{Tr}(u z_j^q)=\mathrm N(z_j)\) for a unique nonzero \(z_j\), obtained by scaling a normal to its nonzero constant term. Use \(y_j=(\mathrm N(z_j),1,z_j)\). Then
+\[
+ B(x_i,y_j)=1+\mathrm N(w_i)\bigl(\mathrm N(z_j)-\mathrm{Tr}(u_i z_j^q)\bigr),
+\]
+so the old cross edges among these three rows and columns are exactly those off the diagonal. Each of them also has the required edge to the opposite root \(x_0\) or \(y_0\).
+
+To realize a specified ratio \(a\ne0,1\), choose \(u_1\) of norm \(a\) and let \(u_2,u_3\) be distinct points of the line \(\mathrm{Tr}(u u_1^q)=\mathrm N(u_1)\), avoiding \(u_1/2\) and the at most two points of norm one. These exclusions ensure that the other side lines avoid zero and that all eight vertices are distinct. In particular an off-diagonal coincident row and column is excluded by their pairing one, and a diagonal coincidence requires the associated \(u_i\) to have norm one. Now \(z_1=u_1\), so \(y_1=a x_1\). Any given nonzero isotropic vector can be sent to any other by an isometry. Explicitly, if its second coordinate \(b\) is nonzero, the isometry \((a',b,z)\mapsto(a'-\mathrm{Tr}(z c^q)+b\mathrm N(c),b,z-bc)\) with \(c=z/b\) sends it to \((0,b,0)\). Rescale the two hyperbolic coordinates inversely, using a swap first if \(b=0\). Thus the indicated diagonal pair can be any specified added edge of ratio \(a\). Filling it leaves two disjoint missing edges in the cross block, giving \(K_{4,4}-M_2\). \(\square\)
+
+## Arbitrary edge additions to the full elliptic cone
+
+Let \(q\) grow through odd prime powers. Put \(U_0=\{v\ne0:Q(v)=0\}\) for the elliptic form above, and keep all the old edges \(B(x,y)=1\). If adding a set \(M\) of edges gives a \(K_{4,4}-e\)-free graph, then
+\[
+ |M|=O(q^4\log q)=o(|U_0|^{5/3}).
+\]
+If there is a single fixed \(\tau\ne0,1\) such that all added edges satisfy \(B(x,y)=\tau\), the bound is \(O(q^4)\), uniformly in \(\tau\). Thus no extension retaining every old edge raises the leading coefficient.
+
+### Two compatible added edges
+
+Suppose \(xy,uv\) are two added edges with \(B(x,y)=\tau\ne1\), \(B(u,v)=\sigma\ne1\) and \(B(x,v)=B(u,y)=1\). Assume the four vectors are linearly independent. Write \(\alpha=B(x,u)\), \(\beta=B(y,v)\), both nonzero by ellipticity. We show that the old graph together with these two added edges contains \(K_{4,4}-e\) for all sufficiently large \(q\), unless
+\[
+ \sigma=\tau,\qquad \alpha\beta=1-\tau.
+ \tag{1}
+\]
+
+Let \(R=N(y)\cap N(v)\), \(C=N(x)\cap N(u)\), where \(N\) refers to old edges. Each is the affine part of a smooth conic with \(q+1\) points and no rational point at infinity. For instance the projective conic for \(R\) is \(Q=0\) on \(E=(y-v)^\perp\), with affine chart \(t=B(a,y)=B(a,v)=1\). Its two points at infinity lie in the anisotropic plane \(\langle y,v\rangle^\perp\). The old bipartite adjacency between \(R,C\) has degree at most two on either side, because an affine line avoiding zero meets the elliptic cone at most twice. A constraint \(B(a,b)=1\) can only be constant on the plane giving \(C\) if \(a\) is in \(\langle x,u\rangle\). No such \(a\) lies in \(R\), since its isotropic directions would have to be multiples of \(x\) or \(u\), and \(\tau,\sigma\ne1\). The corresponding constant case on \(R\) is excluded in the same way.
+
+For \(a\in R\), put \(X=B(a,x)\), \(U=B(a,u)\). To have two neighbors in \(C\), it suffices that
+\[
+ \chi\bigl((\alpha-X-U)^2-4XU\bigr)=-1 ,
+ \tag{2}
+\]
+where \(\chi\) is the quadratic character of \(\mathbb F_q\). Indeed \(b=(x+u)/\alpha+b_\perp\) with \(Q(b_\perp)=-1/\alpha\) in the anisotropic plane \(\langle x,u\rangle^\perp\). The new constraint there is \(B(a_\perp,b_\perp)=1-(X+U)/\alpha\), and \(Q(a_\perp)=-XU/\alpha\). In an anisotropic binary quadratic form, requiring the pairing with \(a_\perp\ne0\) to equal \(s\) leaves a line whose intersection with the level \(Q(b_\perp)=-1/\alpha\) has two points when \(s^2+4Q(a_\perp)/\alpha\) has quadratic character \(-1\). To see the sign, split \(b_\perp\) into its multiple of \(a_\perp\) with coefficient \(s/(2Q(a_\perp))\), and its component in the orthogonal line. The product of the quadratic coefficients for the two orthogonal directions has negative quadratic character after multiplication by \(-1\), by anisotropy. Multiplying the discriminant by the square \(\alpha^2\) gives (2).
+
+The homogeneous discriminant on \(E\) is \(D=(\alpha t-X-U)^2-4XU\). In the coordinates \((t,X,U)\) it is nonzero at both points at infinity of the projective conic \(R\), since its sole projective zero on \(t=0\) is rational. Unless \(D/t^2\) is a square in the function field of that conic over \(\overline{\mathbb F}_q\), the Weil character-sum bound shows that \(q/2+O(\sqrt q)\) of its affine points satisfy (2). Here one can parametrize the smooth conic by \(\mathbf P^1\) over \(\mathbb F_q\), substituting homogeneous quadratics for \((t,X,U)\). The character sum is then that of a nonsquare polynomial of degree at most four, since the denominator is a square.
+
+If \(D/t^2\) is a square, a square root has poles of order at most one at the two points at infinity and is regular elsewhere. On a smooth projective conic these functions have dimension three, and are spanned by \(1,X/t,U/t\). Thus \(D-\ell^2\) must be a multiple of the conic equation for some homogeneous linear form \(\ell\). In matrix notation this requires \(M_E-\lambda D^{-1}\) to have rank at most one for some \(\lambda\ne0\), where \(M_E\) is the inverse Gram matrix of the polar form on \(E\). This follows by multiplying the corresponding rank-one difference on the left and right by the invertible inverse matrices. The three coordinate functionals are represented by the projections onto \(E\) of \(y,x,u\). Their pairings give
+\[
+ M_E=\begin{pmatrix}
+ \beta/2&(\tau+1)/2&(1+\sigma)/2\\
+ (\tau+1)/2&(\tau-1)^2/(2\beta)&\alpha+(\tau-1)(1-\sigma)/(2\beta)\\
+ (1+\sigma)/2&\alpha+(\tau-1)(1-\sigma)/(2\beta)&(1-\sigma)^2/(2\beta)
+ \end{pmatrix},
+ \qquad
+ D^{-1}=\begin{pmatrix}
+ 0&-1/(2\alpha)&-1/(2\alpha)\\
+ -1/(2\alpha)&0&-1/2\\
+ -1/(2\alpha)&-1/2&0
+ \end{pmatrix}.
+\]
+All diagonal entries of \(M_E-\lambda D^{-1}\) are nonzero. Rank one forces its off-diagonal entries in positions \((1,2),(1,3),(2,3)\) to be
+\[
+ \epsilon(\tau-1)/2,\quad \eta(1-\sigma)/2,\quad
+ \epsilon\eta(\tau-1)(1-\sigma)/(2\beta)
+\]
+for \(\epsilon,\eta\in\{1,-1\}\). The first two equations give
+\[
+ \lambda/\alpha=\epsilon(\tau-1)-(\tau+1)=\eta(1-\sigma)-(1+\sigma).
+\]
+When \((\epsilon,\eta)=(1,1)\) or \((-1,-1)\) they force \(\sigma=1\) or \(\tau=1\). For \((1,-1)\) they give \(\lambda=-2\alpha\) and contradict the third equation, since \((\tau-1)(1-\sigma)\ne0\). For \((-1,1)\) they give \(\sigma=\tau\), \(\lambda=-2\alpha\tau\), and the third equation gives \(\alpha\beta=1-\tau\). This proves that the square case requires (1).
+
+Outside (1) there are \(\Omega(q)\) vertices of degree two in \(R\). All but at most four vertices in \(C\) that have a neighbor in \(R\) also have degree two: otherwise the line is tangent, and the symmetric quadratic discriminant vanishes. It has at most four zeros on the conic, by the same nonvanishing at infinity. There is at most one vector in \(R\cap C\), since the four roots form a basis. Exclude this vector and its at most four neighbors in the two conics. We may choose an old edge \(ab\) with \(a\in R,b\in C\), both of degree two, such that neither its endpoints nor their other neighbors lie in \(R\cap C\). Let \(c\in R\) be the other neighbor of \(b\) and \(d\in C\) the other neighbor of \(a\). All four are distinct from one another and from \(x,u,y,v\). The rows \(x,u,a,c\) and columns \(y,v,b,d\) give the desired graph, with \(cd\) the only potentially missing edge.
+
+### The case of three-dimensional span
+
+Discard the \(O(q^4)\) possible added edges within scalar directions. Thus \(\tau,\sigma\ne0,1\). Fix an ordered added edge \(xy\) and choose \(u\in N(y)\). If \(u\) is proportional to \(x\), it is determined by \(B(u,y)=1\). If \(v\) is proportional to \(y\), it is determined by \(B(x,v)=1\). These cases give \(O(q^2)\) compatible pairs for the fixed \(xy\). Otherwise \(x,u,y\) are independent: the only isotropic directions of the hyperbolic plane \(\langle x,u\rangle\) are those of \(x,u\), and \(B(x,y)=\tau\ne0\), \(B(u,y)=1\). In the rank-three case write
+\[
+ y=(x+\tau u)/\alpha+w,\qquad
+ v=(\sigma x+u)/\alpha+\kappa w ,
+ \qquad w\perp x,u .
+\]
+Then \(Q(w)=-\tau/\alpha\), \(\sigma=\tau\kappa^2\), and \(\beta=(1-\tau\kappa)^2/\alpha\ne0\). For each \(\kappa\) the vector \(v\) is determined.
+
+For \(a\in R\), put \(s=B(a,x)/\alpha\), \(t=B(a,u)/\alpha\). The two defining pairings of \(R\) give
+\[
+ t=\kappa s+c_0,\qquad c_0=\frac{1-\kappa}{1-\tau\kappa}.
+\]
+For a fixed \(s\) the conic equation reduces to the choice of the component of \(a\) in the one-dimensional space \(\langle x,u,w\rangle^\perp\). Writing this component as \(rj\) for a fixed nonzero \(j\), the equation is
+\[
+ r^2=\frac{\alpha}{4\tau Q(j)}E(s),\qquad
+ E(s)=(1-s-\tau t)^2-4\tau st .
+\]
+Indeed \(a=t x+s u+z w+rj\), with \(z=\alpha(\tau t+s-1)/(2\tau)\). The tangent discriminant (2), divided by \(\alpha^2\), is \(D_0(s)=(1-s-t)^2-4st\).
+
+The polynomial \(E\) is quadratic with leading coefficient \((1-\tau\kappa)^2\) and discriminant \(16\tau\). If \(\kappa=1\), \(D_0=1-4s\); otherwise \(D_0\) is quadratic with leading coefficient \((1-\kappa)^2\) and discriminant \(16(\kappa^2\tau-\kappa^2+\kappa-1)/(\tau\kappa-1)\). This is nonzero outside at most two choices of \(\kappa\). For the two quadratics to be proportional, comparing their linear and leading coefficients requires
+\[
+ (1-\tau\kappa)^2(1+\kappa)+(1-\tau\kappa)(1-\kappa)^2
+  -(1+\tau)(1-\kappa)^2=0 ,
+\]
+a cubic with nonzero leading coefficient \(\tau(\tau-1)\). Apart from these boundedly many choices, \(D_0,E,D_0E\) are all nonsquares over \(\overline{\mathbb F}_q\). The character-sum bound therefore gives \(q/4+O(\sqrt q)\) values of \(s\) for which \(D_0(s)\) is nonsquare and \(\alpha E(s)/(4\tau Q(j))\) is a nonzero square. This again gives \(\Omega(q)\) vertices of degree two in \(R\).
+
+The at-most-two degree bound in the two conics still holds by the same constant-constraint exclusion. For tangencies from \(C\) to \(R\), the two pairing coordinates map the affine plane of \(C\) onto a line, since the four roots span a three-space and \(y,v\) do not lie in \(\langle x,u\rangle\). The symmetric discriminant is a nondegenerate parabola in these coordinates, so it has at most two zeros on the line. Each has at most two preimages on \(C\). Also \(R\cap C\) lies on an affine line avoiding zero, and has at most two vertices. The degree-two edge argument now gives \(K_{4,4}-e\) as before. Thus all but \(O(q^2)\) rank-three or proportional compatible pairs for each fixed \(xy\) create the forbidden graph.
+
+### Counting compatible pairs
+
+Write \(A\) for the old adjacency matrix, \(\nu=|U_0|\), and \(p=q^2/\nu\). Then \(A=pJ+Z\) with \(\|Z\|\le q\). Indeed, on functions constant in each scalar fiber, \(A\) acts as the complete graph on \(q^2+1\) directions. On a nontrivial multiplicative character \(\chi_0\) of the scalar, \(A\) exchanges the character and its inverse, via the matrix of inverse characters of the pairings of normalized directions. On the finite directions this matrix is convolution by the nontrivial multiplicative character \(\chi_0^{-1}\circ\mathrm N\) of \(\mathbb F_{q^2}\), extended by zero at zero. The eigenvalues on nontrivial additive characters have magnitude \(q\) by the Gauss sum identity. Its finite constant vector couples only to the remaining direction, giving singular values \(q\) on this two-dimensional space as well.
+
+Partition the vertices by dyadic added degree after discarding edges within a scalar direction. For one such class of \(a\) vertices, with degrees in \((D/2,D]\), let \(P\) be the \(0,1\) matrix of added edges directed from vertices of the class to every possible endpoint. Write \(S\) for its number of ones. The number of ordered compatible pairs from \(P\) is \(\operatorname{tr}(PAPA)\). If \(d_{\rm out},d_{\rm in}\) are the row and column sums, then
+\[
+ \operatorname{tr}(PAPA)
+ \ge p^2 S^2-2pq\|d_{\rm out}\|_2\|d_{\rm in}\|_2-q^2 S
+ \ge p^2 S^2-O(S^{3/2}+q^2 S).
+\]
+The quadratic error follows from \(|\operatorname{tr}((PZ)^2)|\le\|PZ\|_F^2\le q^2S\). For the linear error the row bound \(D\) and column bound \(a\) satisfy \(Da\le2S\).
+
+For (1) at full rank, choosing \(u\in N(y)\) gives at most \(q^2\) possibilities, and \(B(x,v)=1\), \(B(u,v)=\tau\), \(B(y,v)=(1-\tau)/\alpha\) then put \(v\) on an affine line avoiding zero. This gives \(O(q^2)\) exceptions per \(xy\), along with the \(O(q^2)\) exceptions of rank at most three. All compatible pairs must be exceptional in a \(K_{4,4}-e\)-free extension. Thus \(p^2 S^2\le O(S^{3/2}+q^2S)\), which implies \(S=O(q^4)\), since \(p=\Theta(q^{-1})\). Summing over \(O(\log q)\) classes proves the asserted bound. For a single level take both directions of every added edge in \(P\) at once, as all row and column sums are at most \(q^2\). The trace error is \(O(q^2 S)\), which gives \(S=O(q^4)\). \(\square\)
+
+### Stability under a small number of deletions
+
+The preceding obstruction still holds at the leading scale under deletions. If a \(K_{4,4}-e\)-free graph on \(U_0\) omits \(o(q^5)\) old edges, then it has only \(o(q^5)\) edges outside the old graph.
+
+**Degree truncation.** For any bipartite \(K_{4,4}-e\)-free graph with side sizes \(1\le a\le b\), one has \(m=O(a^{2/3}b)\). To see this, first take a bipartite \(K_{3,3}-e\)-free graph with sizes \(s,t\). Every pair in the common neighborhood of a left-side pair of codegree at least three has codegree exactly two on the other side. Each recipient pair determines its sending pair. Thus the sum of \(\binom{c}{2}\) over these heavy left-side pairs is at most \(\binom{t}{2}\). Cauchy and the remaining codegrees, which are at most two, give \(\sum_{y\in Y}d(y)^2=O(s^2+st)\), and there are \(O(s\sqrt{t}+t\sqrt{s})\) edges.
+
+Return to \(K_{4,4}-e\) and let \(T=\operatorname{tr}((L L^{\mathsf T})^2)\) for the \(a\)-by-\(b\) adjacency matrix \(L\). If \(u,v\) form an edge, the bipartite graph between their neighborhoods after removing \(u,v\) avoids \(K_{3,3}-e\). Summing its edge bound over root edges counts each four-cycle four times. Row degree squares sum to at most \(b\sqrt T\), column degree squares to at most \(a\sqrt T\), and \(m\le\sqrt{ab}T^{1/4}\). Thus
+\[
+ \sum_{uv\in E}d(u)\sqrt{d(v)}
+ \le T^{1/4}\sqrt{b\sqrt T}\sqrt m
+ \le a^{1/4}b^{3/4}T^{5/8}.
+\]
+The other orientation gives \(a^{3/4}b^{1/4}T^{5/8}\). Since \(T\) equals four times the four-cycle count plus both degree-square sums minus \(m\), we obtain \(T=O(b\sqrt T+a^{1/4}b^{3/4}T^{5/8})\), hence \(T^{1/4}=O(a^{1/6}\sqrt b)\) and \(m=O(a^{2/3}b)\).
+
+In an arbitrary \(K_{4,4}-e\)-free graph of order \(\nu\), at most \(O(\nu h^{2/3})\) edges meet any \(h\)-vertex set. Apply the bipartite bound to its cut and use the balanced bound on its induced graph. Thus edges meeting vertices of degree above \(D\nu^{2/3}\) number \(O(D^{-2}\nu^{5/3})\).
+
+**Counting surviving certificates.** Suppose the graph has \(\Omega(q^5)\) added edges. By taking \(D\) large and fixed, discarding those incident with high added-degree vertices and those inside scalar directions leaves an added adjacency matrix \(M_0\) with \(\Omega(q^5)\) edges and maximum degree \(O(q^2)\). Let \(J_0\) be the set of omitted old edges, with \(r=|J_0|=o(q^5)\). Count compatible pairs relative to the full old matrix \(A\). The trace bound gives \(\Omega(q^8)\) of them, since its error is \(O(q^7)\). At most \(O(q^7)\) of them are exceptions from the two preceding arguments. Each remaining pair has \(\Omega(q)\) distinct choices of the conic edge \(ab\) with two admissible other neighbors \(c,d\). This gives \(\Omega(q^9)\) certificates with both new edges in \(M_0\) and the other required edges old.
+
+For vertices \(x,u\), set
+\[
+ g_x(u)=|N_{M_0}(u)\cap N_A(x)|,\qquad
+ f_x(u)=|N_{M_0}(x)\cap N_A(u)| .
+\]
+The matrix of the \(g_x(u)\) is \(M_0A\) with rows indexed by \(u\). Its deviation from \(p\,d_{M_0}(u)\) has squared Frobenius norm at most \(q^2\|M_0\|_F^2=O(q^7)\). The old codegree between distinct vertices is at most \(q+1\), by the two-root conic description, or is zero for distinct proportional vertices. Also \(g_x(x)=0\). Consequently
+\[
+ W=\sum_{(x,b)\in\overrightarrow{J_0}}\ \sum_{u\in N_A(b)}g_x(u)^2
+   =O(q^4r+q^8).
+ \tag{3}
+\]
+Indeed the coefficient of \(g_x(u)^2\) on the left is \(|N_{J_0}(x)\cap N_A(u)|\). The sum of the coefficients is \(2q^2 r\). Each contributing coefficient with \(x\ne u\) is at most \(q+1\), while the square of the mean term \(p\,d_{M_0}(u)\) is \(O(q^2)\). For the reverse codegrees, the spectral bound gives \(\sum_{u\in N_A(b)} f_x(u)^2=O(q^4)\) uniformly in \(x,b\), by bounding the mean over \(q^2\) vertices and the deviation by \(q^2d_{M_0}(x)\).
+
+An omitted cross edge \(xv\) or \(uy\) rules out \(O(q^4)\) certificates per edge. For \(xv\), there are \(O(q^3)\) old edges between the \(M_0\)-neighborhoods of \(x\) and \(v\), by the spectral bound and their sizes \(O(q^2)\). These edges are the other cross edges \(uy\), and each allows \(O(q)\) choices of \(ab\).
+
+An omitted edge from one of \(x,u,y,v\) to one of \(a,b,c,d\) rules out at most \(O(\sum_{u\in N_A(b)} f_x(u)g_x(u))\) certificates if its role is \(xb\). In fact, choose \(u\in N_A(b)\), \(y\in N_{M_0}(x)\cap N_A(u)\), \(v\in N_{M_0}(u)\cap N_A(x)\), then \(a\) is a common old neighbor of \(b,y,v\). Such three distinct isotropic roots are independent if they have any common old neighbor: two proportional ones have none, and a hyperbolic plane spanned by two independent roots has no third isotropic direction. There are at most two choices of \(a\). The other vertices \(c,d\) are then determined by the other link neighbors. For the role \(xd\), the same count first determines \(a\) from \(d,y,v\), then determines \(b,c\) from the link. The interchanged roles have the same bound. By (3) and Cauchy all these omitted edges rule out \(O(\sqrt{r q^4 W})=o(q^9)\) certificates.
+
+For a fixed omitted \(ab\), restrict the matrices \(M_0,A\) to rows \(N_A(b)\setminus\{a,b\}\) and columns \(N_A(a)\setminus\{a,b\}\), obtaining \(P,L\). The number of candidates for \(x,u,y,v\) is \(\operatorname{tr}((PL^{\mathsf T})^2)\le\|PL^{\mathsf T}\|_F^2\). Distinct columns of \(L\) have at most one common row, as two such rows would give an old \(K_{3,3}\) with \(a,b\). Column degrees of \(L\) are at most \(q+1\). Therefore this number is at most \((q+1)\sum P_{xy}+\sum_{x\in N_A(b)}g_a(x)^2\). The other two vertices are determined. For \(ad\) (or \(cb\)), restrict in the same manner to the neighborhoods of \(d,a\) (or \(b,c\)), and recover the other two vertices using the link. Summing the displayed bound over omitted edges gives \(O(q^2\sqrt{rW}+W)=o(q^9)\), since \(\sum P_{xy}\le q(\sum_{x\in N_A(b)}g_a(x)^2)^{1/2}\). Together the three categories rule out only \(o(q^9)\) certificates. Some copy therefore survives all omissions, a contradiction. \(\square\)
+
+### Identifying vertices of the cone
+
+Partition \(U_0\) into classes of size at most a fixed \(b_0\), and join two distinct classes whenever the old graph has any edge between them. If the resulting quotient avoids \(K_{4,4}-e\), then all but \(o(q^3)\) vertices of \(U_0\) are in singleton classes. In particular, contracting a positive proportion of vertices in bounded-size classes cannot improve the lower coefficient.
+
+To prove this, complete the old bipartite block between every adjacent pair of classes, and add no edges within classes. There are only \(O(q^3)\) omitted old edges, and the expanded host has maximum degree \(O_{b_0}(q^2)\). Its additional edges number \(\Omega(q^5)\) if \(\Omega(q^3)\) vertices are in nonsingleton classes: for each such \(x\), choose another vertex \(z\) in its class. All but \(O_{b_0}(q)\) of the \(q^2\) old neighbors of \(z\) give new neighbors of \(x\), since \(|N_A(x)\cap N_A(z)|\le q+1\). Edges added within a scalar direction, if any, likewise number only \(O(q^4)\) in total and can be ignored.
+
+The compatible-pair count then gives \(\Omega(q^9)\) certificates for \(K_{4,4}-e\), and only \(o(q^9)\) use omitted old edges. The certificate argument uses bounded maximum added degree and the old cone throughout and does not require that the expanded graph avoids \(K_{4,4}-e\). We show that only \(O_{b_0}(q^8)\) certificates repeat a class. Only pairs of vertices with no edge requirement can share a class once the omitted edges have been excluded. Among the four core vertices \(x,u,y,v\), repetition in one class forces \(u\) to be one of boundedly many choices for fixed \(x,y\), or forces \(v\) to be one of boundedly many choices. The remaining vertex has \(O(q^2)\) choices and the conic edge \(ab\) has \(O(q)\) choices. A repetition involving one core vertex and one vertex of the conic path \(c,b,a,d\) restricts that path vertex to a bounded set. In two conics of degree at most two it is on only a bounded number of those paths. Since the total number of compatible pairs is \(O(q^8)\) by the trace expansion, these repetitions rule out \(O_{b_0}(q^8)\) certificates.
+
+For a repetition between \(a,c\), fix the two distinct vertices in their common class. Then \(y,v,b\) belong to \(N_A(a)\cap N_A(c)\), giving \(O(q^3)\) choices. The pairings with \(b,v\) put \(x\) in a two-root conic, and those with \(b,y\) put \(u\) in another, for \(O(q^2)\) choices together. The remaining \(d\) is determined. Sum over \(O_{b_0}(q^3)\) pairs in common classes, and argue symmetrically for \(b,d\).
+
+Finally fix a possible collision \(c,d\) in one class. There are \(O(q^3)\) old paths \(c,b,a,d\), since \(a\in N_A(d)\) and for every \(a\ne c\) the choices of \(b\) are in \(N_A(a)\cap N_A(c)\). For fixed \(a,b,c,d\), the roots \(x,u\) lie in \(N_A(b)\cap N_A(d)\) and \(y,v\) in \(N_A(a)\cap N_A(c)\), two sets of size \(O(q)\). Exclude the four path vertices, and regard old edges between the sets as bipartite, with copies if the sets overlap. The cross graph contains no path of length three on four distinct original vertices. Otherwise \(a,b,c,d\) and the new four path vertices give \(K_{4,4}-M_2\) already in the old cone: all eight edges joining the two four-vertex groups in opposite parts are present by the two common-neighborhood conditions, and the potentially missing pair in each path is disjoint from that in the other. The only possible identification in a length-three path in the bipartite copies is between its endpoints. For a fixed middle edge, if there is a choice of an additional neighbor at both ends, every such choice must give coinciding endpoints. This forces a unique choice at each end. Hence each cross edge meets a vertex of degree at most two, and there are \(O(q)\) cross edges. The required old edges \(xv,uy\) give \(O(q^2)\) choices. This again leaves \(O(q^5)\) certificates per fixed same-class pair and \(O_{b_0}(q^8)\) in total.
+
+The remaining certificate uses eight distinct classes, and therefore projects to the forbidden subgraph. \(\square\)
+
+### Quantitative deletion and quotient bounds
+
+With maximum added degree \(O(q^2)\), the deletion argument in fact gives \(m=O(q^4+q^{5/2}\sqrt r)\), where \(m\) counts all added edges and \(r\) counts omitted old edges. In the bounded-size quotient the number of vertices in nonsingleton classes is \(O_{b_0}(q^2)\).
+
+Keep \(m\) in the certificate count and discard within-direction additions, of which there are only \(O(q^4)\). If \(m\) is sufficiently large compared with \(q^4\), the trace estimate gives \(\Omega(m^2/q^2)\) admissible compatible pairs, since both the spectral error and the exceptional pairs are \(O(q^2m)\). There are \(\Omega(m^2/q)\) certificates. In (3) the squared Frobenius error is \(O(q^2m)\), giving \(W=O(q^4r+q^3m)\). The three omission bounds are
+\[
+ O(q^4r),\qquad O(q^2\sqrt{rW}),\qquad O(q^2\sqrt{rW}+W).
+\]
+Their sum is \(O(q^4r+q^3m)\), using \(q^{7/2}\sqrt{rm}\le(q^4r+q^3m)/2\). If no certificate survives, then \(m^2=O(q^5r+q^4m)\), yielding the stated trade.
+
+For the quotient suppose along a sequence that \(h/q^2\to\infty\), with \(h\) its number of vertices in nonsingleton classes. The completed-block construction gives \(m=\Omega(hq^2)\) even after discarding within-direction edges, and \(r=O(h)\). Thus \(m/q^4\to\infty\) and the omissions eliminate \(O(q^3m)=o(m^2/q)\) certificates. Repeating a class among the four core vertices accounts for \(O(mq^3)\), by fixing one new edge, the repeated class, the remaining core vertex, and then the path. Repeating a class between a core and a path vertex costs \(O(1)\) paths per compatible pair, hence \(O(m^2/q^2+q^2m)\) in total by the expanded trace bound. The repetitions among the path vertices contribute \(O_{b_0}(hq^5)\), by the per-collision estimates above and the \(O_{b_0}(h)\) pairs in common classes. Each of these bounds is \(o(m^2/q)\), so a certificate projects to the forbidden graph. \(\square\)
+
+## Local maximality of the elliptic cone for the matching deletion
+
+Let \(F=K_{4,4}-M_2\). On the full elliptic cone \(U_0\) over an odd field, delete \(r\) old edges \(R\) and insert a set \(M\) of previously absent edges. There are absolute constants \(\delta,C>0\) such that the following holds for large \(q\). If \(r\le\delta q^5\) and the resulting graph avoids \(F\), then
+\[
+ \bigl|\{xy\in M:d_R(x),d_R(y)\le\delta q^2\}\bigr|\le C r/q .
+\]
+In particular, when every vertex loses at most \(\delta q^2\) of its old neighbors, a nontrivial edit preserving \(F\)-avoidance strictly decreases the edge count. Taking \(r=0\) gives \(F\)-saturation of the old cone.
+
+**Certificates with one new edge.** Count only new edges whose two endpoints satisfy the local bound, and denote their number by \(m\). For each oriented new edge \(xy\), choose an old edge \(ab\) with \(a\in N_A(y)\) and \(b\in N_A(x)\), where \(A\) is the old adjacency. There are \(q^2\) choices of \(b\), at most one of which is proportional to \(y\). All other choices have \(q+1\) old common neighbors with \(y\). The four roots \(a,b,x,y\) are distinct because \(xy\) is absent and \(A\) has no loops.
+
+Normalize \(a,b\) to \((1,0,0),(0,1,0)\) by an isometry. The old cross graph on the other neighbors of \(b,a\) can be written as the incidence graph of nonzero points and lines avoiding zero in \(\mathbb F_{q^2}\). Explicitly, for a row \((1,\mathrm N(w),w)\) with \(w\ne0\) take the point \(w/\mathrm N(w)\), and for a column \((\mathrm N(z),1,z)\) with \(z\ne0\) take the line \(\mathrm{Tr}(u z^q)=\mathrm N(z)\). The two roots \(x,y\) thus give a nonincident point \(u_1\) and line \(\ell_1\). Choose distinct \(u_2,u_3\in\ell_1\) so the other sides of the resulting triangle avoid zero, and take the three columns from the sides of this triangle, indexed opposite their corners. To ensure distinct original vertices, exclude \(u_2,u_3\) of norm one. The line \(\ell_1\) meets the norm-one conic at most twice, and at most one point of \(\ell_1\) lies on the line from zero to \(u_1\). This leaves \(\Omega(q^2)\) choices. Row and column vertices across an off-diagonal pair cannot coincide by their pairing one, while coincidence on the other two diagonal pairs would force the corresponding point to have norm one.
+
+Write the two additional rows as \(u,w\) and the two additional columns as \(v,z\), respectively. The new edge \(xy\) and the thirteen old edges
+\[
+ ab,\ ay,\ av,\ az,\ xb,\ ub,\ wb,\ xv,\ xz,\ uy,\ wy,\ uz,\ wv
+\]
+give \(F\). Thus the number of certificates is \(\Omega(mq^5)\).
+
+**Charging deleted edges.** In the following matrix counts \(M\) denotes the symmetric adjacency of the \(m\) selected new edges, and \(R\) the adjacency of all deleted edges. The old graph satisfies \(A=p\mathbf1\mathbf1^{\mathsf T}+Z\), where \(p=\Theta(q^{-1})\) and \(\|Z\|\le q\). Write \(d_M,d_R\) for the two degree vectors and
+\[
+ \mathcal E=p^2mr+pq\|d_M\|_2\|d_R\|_2+q^2\sqrt{mr}.
+\]
+Expansion using \(A=p\mathbf1\mathbf1^{\mathsf T}+Z\), Cauchy and the Frobenius norms of \(M,R\) gives both \(\langle R,AMA\rangle=O(\mathcal E)\) and \(\langle RA,AM\rangle=O(\mathcal E)\).
+
+- A deleted edge at \(x\) or \(y\) rules out \(O(q^3)\) certificates per incident pair of an added edge and a deleted edge. Fixing \(xb\) or \(ay\) fixes one root and leaves \(O(q)\) choices of the other and \(O(q^2)\) triangle choices. For \(xv\), the root \(a\) is in \(N_A(y)\cap N_A(v)\), and then \(b\) is in \(N_A(x)\cap N_A(a)\). This gives \(O(q^2)\) root choices. The fixed \(v\) prescribes a triangle side through \(u_1\), determining its intersection with \(\ell_1\) and leaving at most \(q\) choices of the other point. The remaining incident positions are symmetric. This category costs \(O(q^3\sum_t d_M(t)d_R(t))\).
+- Deleting \(ab\) rules out \(O(q^2\langle R,AMA\rangle)\) certificates, by counting the four roots before the triangle.
+- For deletion at \(av\), fix \(a,x\), choose \(v\) from \(N_R(a)\cap N_A(x)\) and \(y\) from \(N_A(a)\cap N_M(x)\). There are \(O(q)\) choices of \(b\) from \(N_A(a)\cap N_A(x)\). The fixed \(v\) leaves at most \(q\) triangle choices as above. Including the symmetric positions gives \(O(q^2\langle RA,AM\rangle)\).
+- For deletion at \(uz\), the edges \(xz,uy\) are old, so the number of choices of \(x,y,u,z\) is \(O(\langle R,AMA\rangle)\). For a fixed choice the root pair \(a,b\) is an edge between \(N_A(y)\cap N_A(z)\) and \(N_A(x)\cap N_A(u)\). There are only \(O(q)\) such eligible edges. The second common neighborhood is a conic, and adjacency to \(a\) restricts it to a line except if \(a\in\langle x,u\rangle\). In that case \(a\) would be proportional to \(x\) or \(u\). The required edges \(ay,az,xz,uy,uz\) rule out the first possibility since \(xy\) is absent, and the second would give \(a=u\), which is excluded. Thus each eligible \(a\) has at most two partners. For fixed roots, \(u\) fixes its triangle point and leaves at most \(q\) choices of the remaining point. The same bound holds for \(wv\), giving \(O(q^2\langle R,AMA\rangle)\) for this category.
+
+Every certificate must use a deleted old edge. The incident loss term is \(O(\delta m q^5)\), and the first term of \(q^2\mathcal E\) is \(O(mr)=O(\delta m q^5)\). Also \(\|d_R\|_2=O(q\sqrt r)\), since an old degree is \(q^2\), and \(\|d_M\|_2=O(q^{3/2}\sqrt m)\) by the order of the cone. Thus the remaining terms of \(q^2\mathcal E\) are \(O(q^{9/2}\sqrt{mr})\). After choosing \(\delta\) small enough, the certificate count gives \(mq^5=O(q^{9/2}\sqrt{mr})\), hence \(m=O(r/q)\). For the local maximality assertion, choose \(q\) large and decrease the local loss tolerance by a constant factor if necessary so that the global loss bound follows from the local one. \(\square\)
+
+## A projective polarity construction that cannot improve the fifteen-edge lower coefficient
+
+Let \(B\) be a set of directions in \(\operatorname{PG}(3,q)\), and fix a nondegenerate symmetric bilinear form \(\langle\cdot,\cdot\rangle\) on \(\mathbb F_q^4\). Take as vertices all nonzero vectors \(x\) with projective direction \([x]\in B\), with adjacency \(\langle x,y\rangle=1\) for distinct vertices. This is the affine representation of an ovoid-cone polarity construction with its apex and the polar hyperplane of its apex removed. In this construction, for any fixed \(\eta>0\), if \(|B|\ge(1+\eta)q^2\), then \(K_{4,4}-e\) occurs for all sufficiently large \(q\).
+
+First suppose a projective line \(\ell\) contains at least five directions in \(B\). The planes \(u^\perp\) for directions \(u\in\ell\) cover the projective space, with their off-axis sets \(u^\perp\setminus\ell^\perp\) partitioning its complement of the line \(\ell^\perp\). Choose \(u\) so that \(|B\cap(u^\perp\setminus\ell^\perp)|\ge (|B|-q-1)/(q+1)\). An affine line \(L\) in the two-dimensional vector subspace of \(\ell\), with direction \(u\) and avoiding the zero vector, contains one vector of each projective direction in \(\ell\setminus\{u\}\). Thus it contains four vertices. Each direction of \(B\cap(u^\perp\setminus\ell^\perp)\) has a unique vector \(y\) with \(\langle x,y\rangle=1\) for every \(x\in L\). This supplies four vertices distinct from the four chosen on \(L\), giving \(K_{4,4}\).
+
+Hence assume every projective line meets \(B\) in at most four points, in which case \(|B|=O(q^2)\) by counting the lines through any point of \(B\). Call the lines with at least three points of \(B\) rich, and write \(\mathcal L\) for their set. At each point of \(B\), at least \((|B|-1-(q^2+q+1))/2=\Omega_\eta(q^2)\) lines through that point are rich. This counts \(|B|-1\) other points, with at most one per nonrich line and at most three per rich line. As each rich line contains at most four points of \(B\), \(|\mathcal L|=\Omega_\eta(q^4)\).
+
+There are \(\Omega_\eta(q^7)\) ordered pairs \((\ell,m)\in\mathcal L^2\) in which \(\ell\) meets the polar line \(m^\perp\) in one point. To see this, for any set \(\mathcal D\) of lines let \(d_{\mathcal D}(P)\) be its incidence count at \(P\). The point-line incidence matrix \(I\) has \(II^{\mathsf T}=(q^2+q)I_{\mathrm{id}}+J\), where \(I_{\mathrm{id}}\) is the identity matrix and \(J\) is all ones. Thus the squared deviation of \(d_{\mathcal D}\) from its mean is at most \((q^2+q)|\mathcal D|=O(q^6)\). The scalar product of the incidence counts for \(\mathcal L\) and \(\mathcal L^\perp\) is then their means' product times the number of points, with error \(O(q^6)\). The main term is \(\Omega_\eta(q^7)\), and equal lines overcount by only \(O(q^5)\).
+
+Write \(u=\ell\cap m^\perp\) and \(v=m\cap\ell^\perp\). Each intersection is a single point, since the restricted bilinear pairing of the two two-dimensional spaces has rank one. There are \(O(q^6)\) ordered pairs with \(u\in B\): for each rich \(\ell\) there are at most four such \(u\), and then \(m\) lies in the plane \(u^\perp\), with \(O(q^2)\) choices. The same bound holds for \(v\in B\). Also there are only \(O(q^5)\) ordered pairs with \(|B\cap(u^\perp\setminus\ell^\perp)|<10\). In fact \(m\subset u^\perp\) and \(m\ne\ell^\perp\), so any rich such \(m\) has at least two \(B\)-points off \(\ell^\perp\). For any choice of \(u\) and \(\ell\) through it, there are \(O(1)\) lines determined by two such points. There are \(O(q^5)\) choices of \((u,\ell)\). Discard the analogous pairs for \(v\), too.
+
+Take a remaining pair. Choose linear functions \(\lambda\) on the space of \(\ell\) and \(\mu\) on the space of \(m\) for which the restricted pairing is \(\lambda(x)\mu(y)\), since it has rank one. The affine lines \(\lambda(x)=1\) and \(\mu(y)=1\) avoid zero and have respective direction points \(u,v\). Each line therefore contains at least three vertices, and the two lines are complete to each other across chosen distinct vertices. If the lines meet, a common vector would be in \(\ell\cap m\); its restricted pairing with itself would be one. To avoid any possible overlap, one can discard all pairs \(\ell,m\) that intersect directly. Here is a bound for that discard under the polar-incidence condition: for fixed \(\ell\) and \(u\in\ell\), the line \(m\) lies in \(u^\perp\). If \(\ell\not\subset u^\perp\), \(m\) must pass through the unique intersection of \(\ell\) with that plane, giving \(O(q)\) choices of \(m\). If \(\ell\subset u^\perp\) but the restriction to \(\ell\) is not identically zero, there is at most one such \(u\), giving \(O(q^2)\) additional choices. Totally isotropic lines \(\ell\) number at most \(O(q^3)\): each lies in \(P^\perp\) for any of its points \(P\) and there are at most \(q+1\) lines through such \(P\) in that plane. Even allowing \(O(q^3)\) possible \(m\) per totally isotropic line, the total discard is \(O(q^6)\).
+
+Finally \(|B\cap(u^\perp\setminus\ell^\perp)|\ge10\) lets one choose a fourth vertex adjacent to the three chosen on \(\ell\), and the symmetric plane condition allows the other fourth vertex adjacent to the three chosen on \(m\). Avoid previously chosen vertices in both choices, using the same unique scalar per direction as above. The only possibly missing cross edge is between these last two vertices. This gives \(K_{4,4}-e\). Thus enlarging only the set of directions in this cone construction cannot yield a fixed improvement over the coefficient \(1/2\). Indeed when \(|B|\le(1+o(1))q^2\), its order is \((q-1)|B|\), each degree is at most \(|B|\), and the edge coefficient is at most \(\tfrac12(1+o(1))\). \(\square\)
+
+## A quantitative gap for complete bipartite patterns and their edge deletions
+
+For fixed \(2\le r\le s\), there is a positive constant \(c_{r,s}\) such that for all sufficiently large \(n\),
+\[
+ \operatorname{ex}(n;K_{r,s})-\operatorname{ex}(n;K_{r,s}-e)\ge c_{r,s}n^{2/r}.
+\]
+Take an extremal \(K_{r,s}-e\)-free graph \(G\), with \(m=O_{r,s}(n^{2-1/r})\) by the complete-bipartite upper bound. Choose uniformly a \(p\)-edge matching in the complete graph on its vertices, for \(p=\lfloor\delta n^{2/r}\rfloor\) and a small fixed \(\delta>0\). The expected number of chosen edges already in \(G\) is \(O(pm/n^2)=o(p)\). Two distinct matching edges conflict if, on the same four endpoints, there is a two-edge matching of \(G\) different from the chosen pair. Each pair of disjoint edges of \(G\) gives at most two candidate conflicts, and any fixed pair of disjoint edges has probability \(O(p^2/n^4)\) of being chosen. Hence the expected number of conflicts is at most \(O(p^2m^2/n^4)\le O_{r,s}(\delta p)\). Choose \(\delta\) so that some matching has fewer than \(p/2\) chosen old edges and conflicts combined. Remove the old edges and one edge from every surviving conflict. Add the remaining at least \(p/2\) edges to \(G\).
+
+Any \(K_{r,s}\) in the augmented graph uses at least two added edges, since otherwise \(G\) already contained \(K_{r,s}-e\). They would be disjoint, and the two alternative edges across the same \(2+2\) vertices of the copy belong to \(G\), because added edges form a matching. This contradicts the absence of conflicts. The inequality follows. In the top comparison of #766, use \(r=\lfloor k/2\rfloor\), \(s=\lceil k/2\rceil\). In the last eight-vertex comparison it gives a gap of order at least \(n^{2/3}\) to the \(K_{3,5}\) candidate.
+
+## Theorem Y. The thirteen-to-fourteen step on ten vertices
+
+Every fourteen-edge bipartite graph on ten vertices contains at least one of \(K_{2,3}\), \(Q_3-v\), and the domino \(D\). In particular,
+\[
+ f(n;10,13)=(1/2+o(1))n^{3/2},\qquad
+ f(n;10,14)\ge(0.5180\ldots-o(1))n^{3/2}.
+\]
+The first formula is Theorem U. For the second use Füredi's \(K_{2,3}\) bound, the twofold polarity blow-up for \(Q_3-v\) (Theorem D), and the domino lower bound in Theorem R.
+
+**Classification.** Suppose the pattern is \(K_{2,3}\)-free. A split \(2+8\) or \(3+7\) is impossible by counting neighbor pairs on the smaller side. In particular \(3+7\) gives at least seven pairs at fourteen edges, more than the capacity of six. For a split \(4+6\), a degree-four column forces all other columns to have degree at most two. At fourteen edges they then use five distinct pairs. Two such pairs intersect in a single row and give a domino with the degree-four column. If there are three degree-three columns, they miss distinct rows, and the three columns give \(Q_3-v\). Otherwise to reach fourteen edges there must be two degree-three columns with two common rows and four degree-two columns. Write the triples as \(abc\) and \(abd\). A degree-two column \(ab\) gives \(K_{2,3}\), and any of \(ac,bc,ad,bd\) gives a four-cycle sharing exactly an edge with the four-cycle on \(a,b\) and the two triples. Thus without a domino all four degree-two columns would use \(cd\), again giving \(K_{2,3}\).
+
+In a split \(5+5\), a full column leaves at most thirteen edges in total by the bound of two on every other column. At a degree-four column \(C\), every other column shares at most two neighbors with \(C\). If \(D\) is absent, the shared pairs for columns meeting \(C\) twice must be pairwise disjoint, as equal pairs give \(K_{2,3}\) and pairs meeting at one row give a domino. Hence at most two such columns are possible. A second degree-four column is impossible because two four-sets on five rows intersect in at least three rows. To reach fourteen edges, there must now be two degree-three columns and two degree-two columns. The degree-three columns have disjoint pairs in \(C\) and both meet the outside row. Each degree-two column must meet the outside row and a row of \(C\). Such a degree-two column and the degree-three column containing that same pair yield a four-cycle sharing exactly an edge with the cycle between the degree-three column and \(C\), giving \(D\). This rules out degree four on either side by symmetry. With all degrees at most three, each side has degrees \(3,3,3,3,2\). Counting row pairs across columns gives at least thirteen incidences across ten possible pairs. So there are at least three four-cycles, because each pair has codegree at most two. In a \(K_{2,3}\)-free graph any two distinct four-cycles sharing an edge must share exactly that edge, so in a domino-free graph the cycles are edge-disjoint. At maximum degree three they must then be vertex-disjoint, impossible for three cycles on ten vertices. This finishes the classification. \(\square\)
+
+### The eleven-to-twelve step on nine vertices
+
+For all sufficiently large \(n\),
+\[
+ f(n;9,12)=\operatorname{ex}(n;W_2(K_3)).
+\]
+Indeed the only twelve-edge bipartite pattern on nine vertices avoiding \(K_{2,3}\), \(Q_3-v\) and the domino is \(W_2(K_3)\). For the \(3+6\) split, each column must have degree two, with each of the three pairs used exactly twice. This follows because twelve edges require at least six pair incidences, and equality in the capacity of six requires uniform degree two. A \(2+7\) split contains \(K_{2,3}\). In the \(4+5\) split a degree-four column forces all four other columns to have degree two, with distinct row pairs. Two intersecting pairs give a domino with the full column. If there are at least three degree-three columns then three of them give \(Q_3-v\). Otherwise the only possible degrees are \(3,3,2,2,2\). The two degree-three columns share a row pair and, exactly as in the \(4+6\) argument of Theorem Y, a degree-two column outside their two missed positions gives a domino or \(K_{2,3}\). The single pair of missed positions can be used at most twice. Thus all alternatives have a lower coefficient above \(1/2\), while Theorem V supplies \(1/2\) for \(W_2(K_3)\).
+
+Moreover \(W_2(K_3)\) contains a four-cycle after deletion of any one vertex. Joining an added universal vertex to an extremal \(C_4\)-free graph on \(n-1\) vertices therefore avoids \(W_2(K_3)\) and yields
+\[
+ f(n;9,12)\ge \operatorname{ex}(n-1;C_4)+n-1
+ \ge \operatorname{ex}(n;C_4)+n-O(\sqrt n).
+\]
+For the second inequality delete a vertex of minimum degree in an extremal \(C_4\)-free graph on \(n\) vertices and use the \(C_4\) upper bound.
+
+The exact comparison follows because \(W=W_2(K_3)\) is edge-transitive. Permutations of the three branch vertices take any core edge to any other and can swap its two endpoints. The two internal vertices for each core edge can also be swapped independently. These automorphisms act transitively on the twelve subdivision edges. Fix any edge \(e\in E(W)\) and take an extremal \((W-e)\)-free graph on \(n\) vertices. Adding any missing edge cannot create \(W\): deleting the newly added edge from such a copy would give a copy of \(W-e\) already present. The \((W-e)\)-free graph has a missing edge for large \(n\). Therefore
+\[
+ f(n;9,11)\le \operatorname{ex}(n;W-e)<\operatorname{ex}(n;W)=f(n;9,12)
+\]
+for all sufficiently large \(n\). This proves strictness even though both leading coefficients are \(1/2\). \(\square\)
+
+## Theorem Z. A smaller upper coefficient at thirteen edges on nine vertices
+
+Take three branch vertices \(a,b,c\) and one vertex joined to all three. For each of the pairs \(ab,ac\) add two new common neighbors, and for \(bc\) add one new common neighbor, all distinct. Call the resulting nine-vertex thirteen-edge graph \(J^*\). Then
+\[
+ f(n;9,13)\le\operatorname{ex}(n;J^*)\le
+ \left(\sqrt{\frac57}+o(1)\right)n^{3/2}.
+\]
+The coefficient is \(0.84515\ldots\), below the earlier \(\sqrt3/2\) bound. The first argument below obtains \(\sqrt{29/10}/2\). The final refinement gives the stated bound.
+
+### Incidences between pairs of codegree at least six
+
+In a \(J^*\)-free graph \(G\), let \(P\) denote the graph of pairs whose codegree is at least six. Fix a receiver pair \(u,v\) of vertices of \(G\), and put \(S=N(u)\cap N(v)\). Consider a path \(b-a-c\) of two edges of \(P[S]\). Use \(u\) as the common neighbor of the three branches \(a,b,c\), and \(v\) as the single additional common neighbor for \(b,c\). For each of \(ab,ac\), every pair codegree is at least six. After excluding \(u,v\) and the third branch vertex, each pair has at least three available witnesses. One can select two per pair with all four distinct unless both available sets are identical sets of size three. In this exception \(a,b,c\) themselves form a triangle in \(G\), both sending pairs have codegree exactly six, and the available three, together with \(u,v\), are five common neighbors of the triangle. Each such triangle is determined by an edge of codegree six and one of its common neighbors, and there are \(O(e(G))\) of them. Each supports at most a bounded number of these incidences, since all its common neighbors belong to the common neighborhood of a pair of codegree six.
+
+So by deleting a total of \(O(e(G))\) incidences over all receivers, the induced graphs \(P[S]\) become matchings. This can be done by deleting both edges of every exceptional two-edge path. Double counting opposite pairs gives
+\[
+ \sum_{c(x,y)\ge6}\binom{c(x,y)}2
+ \le \sum_{x<y}\lfloor c(x,y)/2\rfloor+O(e(G)).
+\]
+Since \(\binom j2\ge(5/2)j\) for \(j\ge6\), this bounds the global square-sum of codegrees by \(O(n^2)\). In particular the sum of squared degrees is \(O(n^2)\).
+
+### Discarding large witnesses in one neighborhood
+
+Fix \(K\ge7\). For an opposite pair \(x,y\) and a witness \(v\in N(x)\cap N(y)\), remove from its additional witnesses those \(w\) with \(c(v,w)>K\). At most one is removed for each \(v\), because the argument above cannot have an exceptional path of pairs of codegree at least six if either pair has codegree greater than \(K\). Also, for a fixed receiver \(x,y\), an edge of codegree greater than \(K\) in its common neighborhood has no adjacent edges of \(P\) there. Let \(A_j\) count the pairs of codegree \(j\), for \(j=2,3\), whose common neighborhood contains an edge of codegree greater than \(K\). They each lose two ordered witness contributions. The matching count restricted to sending pairs of codegree between six and \(K\) now gives
+\[
+ \sum_{6\le c(x,y)\le K}\binom{c(x,y)}2+A_2+A_3
+ \le \sum_{x<y}\lfloor c(x,y)/2\rfloor+O(e(G)).
+\tag{Z.1}
+\]
+
+In \(N(v)\) put edges of weight two at pairs with at least two remaining additional witnesses, weight one at pairs with exactly one, and zero elsewhere. A triangle with two edges of weight two and another positive edge would give \(J^*\) with common neighbor \(v\), unless a branch vertex is a witness or two distinct pairs share an allowed witness. The first event across all neighborhoods is counted by \(O(\sum_{vw\in E(G)}c(v,w)^2)=O(n^2)\): count the two other branches adjacent to a branch witness \(w\in N(v)\). The second event is bounded by \(\sum_{v,w:\,v\ne w,\ c(v,w)\le K}\binom{c(v,w)}3=O_K(n^2)\), using the square-sum bound.
+
+Consequently deleting \(o(n^2)\) local edges summed over \(v\) makes every local weighted graph free of such triangles, for each fixed \(K\). To justify this, neighborhoods of size at most \(\eta\sqrt n\) have \(O(\eta^2 n^2)\) edges altogether. In larger neighborhoods \(O_K(n^2)\) bad triangles in total is \(o(n^{5/2})\), so only \(o(n)\) vertices with \(d(v)\ge\eta\sqrt n\) can have bad triangle density exceeding any fixed positive tolerance. One may first trim the graph to \(\Delta=O(\sqrt n)\), losing at most an arbitrarily small fixed multiple of \(n^{3/2}\) by the degree square-sum bound. Then the exceptional vertices have only \(o(n^2)\) local edges altogether. In the remaining neighborhoods use triangle removal on three copies of \(N(v)\), where the first copy is joined to the other two by weight-two edges and the latter two copies are linked by all positive edges. Projecting the deletions back gives the assertion after letting the tolerances and \(\eta\) tend to zero. All degree, incidence, and codegree counts here refer to the trimmed graph when trimming is used.
+
+A weighted graph on \(d\) vertices with no triangle of that type has total weight at most \(d^2/2\). If it has no weight-two edge this is immediate. Otherwise remove the endpoints of a weight-two edge. Each other vertex contributes at most two to the removed weight, and the edge itself contributes two. The bound follows by induction, since \(d^2/2-(d-2)^2/2=2d-2\). Summing this over the neighborhoods and using \(\sum_v d(v)^2/2=\sum_{x<y}c(x,y)+e(G)\) gives
+\[
+ \sum_{c(x,y)\ge3}c(x,y)-N_1-2A_2-2A_3\le o(n^2),
+\tag{Z.2}
+\]
+where \(N_1\) is the number of pairs of codegree one. Indeed a codegree-one pair has zero local weight at its sole witness, a codegree-two pair has total weight two except for the two losses counted by \(A_2\), a codegree-three pair has total weight six except for the two losses counted by \(A_3\), and a codegree of at least four contributes weight two at every witness.
+
+### Combining the two counts
+
+For nonnegative integers \(j\) set \(r(0)=0\), \(r(1)=-1\), \(r(2)=0\), and \(r(j)=j\) for \(j\ge3\). Put \(s(j)=\mathbf 1_{j\ge6}\binom j2-\lfloor j/2\rfloor\). The elementary inequality
+\[
+ j\le\frac{29}{10}+\frac9{20}r(j)+\frac{13}{200}s(j)
+    -\frac{167}{200}\mathbf 1_{j\in\{2,3\}}
+\]
+holds for all \(j\). For \(j\le5\) check the six values directly. For \(j\ge6\), it suffices to verify \((11/20)j-(13/200)(\binom j2-\lfloor j/2\rfloor)\le29/10\); the maxima of the even and odd quadratics on the integers occur at ten and nine, respectively.
+
+Sum the inequality over pairs with codegree at most \(K\). Use (Z.1) with coefficient \(13/200\) and (Z.2) with coefficient \(9/20\), with \(\sum_{c>K}c=O(n^2/K)\) by the square-sum bound. The total coefficient of \(A_2+A_3\) on the upper side is \(2(9/20)-13/200=167/200\), and it is absorbed by the displayed indicator term. Thus \(\sum_{x<y}c(x,y)\le(29/10)\binom n2+o(n^2)+O(n^2/K)\). In deriving this bound \(K\) is fixed during the limit in \(n\). Let \(K\) tend to infinity and let any trimming loss tend to zero. Cauchy applied to the degree sum proves the result. \(\square\)
+
+### Refinement using codegree-five senders
+
+In the opposite-pair argument take \(P\) to include all pairs of codegree at least five. Call a codegree-five pair closed if its five common neighbors have at least three common neighbors. Reconsider a path \(b-a-c\) of two sending edges in a receiving common neighborhood \(S=N(u)\cap N(v)\), with the same assignment of \(u,v\) in \(J^*\). The witness pools for \(ab,ac\) each have size at least two after exclusions. If the embedding fails their union has size at most three, so the pools intersect and the three branches have at least three common neighbors, including \(u,v\). Also both sending codegrees are at most six.
+
+If some excluded branch vertex was itself a possible witness, one of the two sending pairs is an edge of \(G\). For example, if \(c\) was available for \(ab\), then \(ac\) is an edge of \(G\). The third branch is adjacent to three vertices in the common neighborhood of that sending pair, a set of size at most six. Every triple has codegree at most five since \(K_{3,6}\) contains \(J^*\). Thus there are a bounded number of completions per such edge of \(G\), including the choice of receiver among pairs of the at most six common neighbors. There are \(O(e(G))\) exceptional paths of this kind. Remove their sending incidences as before. In any other surviving path the two pools each have size at least three, and failure forces them to be identical sets of size three. The two sending pairs then both have codegree five and identical common neighborhoods, and they are both closed.
+
+It follows that on each receiver's common neighborhood the surviving sending graph consists of isolated sending edges and components of closed sending edges with the same common neighborhood. Such a component has at most five vertices, since each is adjacent to the five vertices of the shared common neighborhood and \(K_{6,5}\) contains \(J^*\). An isolated sending edge of a nonclosed pair occupies one matching slot. Each component on \(j\le5\) vertices occupies at least one matching slot per five of its edges, in the sense that \(\binom j2/5\le\lfloor j/2\rfloor\). Over disjoint components these slots sum to at most the floor of half the common-neighborhood size. Therefore (Z.1) holds with the summand replaced by \(\binom{c(x,y)}2\) for nonclosed codegree-five pairs and codegrees from six to \(K\), and by \(2\) for closed codegree-five pairs. The contributions \(A_2,A_3\) still each occupy a separate matching slot. Equation (Z.2) is unchanged.
+
+For each pair, let \(s(j)\) now denote the revised incidence charge minus \(\lfloor j/2\rfloor\); for \(j<5\) the charge is zero. With \(r(j)\) as above, the inequality
+\[
+ j\le \frac{20}{7}+\frac37 r(j)+\frac1{14}s(j)
+     -\frac{11}{14}\mathbf 1_{j\in\{2,3\}}
+\]
+holds in both type-five cases. For \(j\le5\) this is direct, and for \(j\ge6\) it follows from \(8j-\binom j2+\lfloor j/2\rfloor\le40\), checked separately on even and odd \(j\). The coefficient of \(A_2+A_3\) is now \(2(3/7)-1/14=11/14\), so the same summation gives the upper bound \(20/7\) in place of \(29/10\) for the mean codegree. This proves the improved edge coefficient. \(\square\)
+
+### The remaining fourteen-edge exceptional pattern on nine vertices
+
+Every fourteen-edge bipartite pattern on nine vertices contains \(K_{2,4}\), \(K_{3,3}\) or \(J_{\mathrm{dis}}\), or is the cube with one added vertex adjacent to two vertices on one side. The split \(2+7\) is immediate. In the \(3+6\) split, avoiding \(K_{2,4}\) requires each pair of rows to miss at least three positions between them, which is impossible with four missing positions total. In a \(4+5\) split, a full row would force the other three rows to have degree three, since each misses at least two positions and there are six holes. Two of their triples overlap in at least two vertices, since three three-sets on five points cannot meet pairwise in at most one. They give \(K_{3,3}\) if equal and \(J_{\mathrm{dis}}\) otherwise, using the full row. With a full column and no other full column, the four others have a total of ten entries and thus at least two degree-three columns. These, with the full column, give the same alternatives with the sides exchanged. Two full columns themselves give \(K_{2,4}\).
+
+The columns therefore have degrees \(3,3,3,3,2\). If the four triples miss distinct rows, there is a cube and one added degree-two column. Otherwise a triple \(T\) occurs at least twice, and three such copies give \(K_{3,3}\). If it occurs exactly twice, the other triples \(U,V\) must miss distinct rows of \(T\), since otherwise they make a \(K_{2,4}\) on a pair from \(T\). The two copies of \(T\) and the columns \(U,V\), restricted to the three rows in \(T\), give \(J_{\mathrm{dis}}\). This proves the claim. The first three alternatives have lower coefficients at least \(\sqrt3/2\) at the \(n^{3/2}\) scale. The cube extension is the remaining obstruction to using Theorem Z for \(f(n;9,13)<f(n;9,14)\).
+
+## A quantitative upper error for subdivisions with a bipartite core
+
+Under the hypotheses of Theorem V for \(W_t(B)\), now suppose \(B\) is bipartite with parts of sizes \(r,s\) and \(t\ge2\). Then
+\[
+ \operatorname{ex}(n;W_t(B))\le
+ \frac{\sqrt{t-1}}{2}n^{3/2}+O_{B,t}\bigl(n^{3/2-1/(4rs+2)}\bigr).
+\]
+Use the same square-sum bound and trim at maximum degree \(n^{1/2+\eta}\), with \(\eta=1/(4rs+2)\). The number of deleted edges is \(O(n^{3/2-\eta})\). In the pair graph \(R\) of codegree at least \(t\), the bad-branch count is now \(O(n^{v(B)-1/2+\eta})\), since the triple-collision count is at most \(\sum_v d(v)^3=O(n^{5/2+\eta})\). The two-branch case follows directly from \(K_{2,t}\).
+
+If \(R\) has edge density \(p=2e(R)/n^2\), iterated Jensen bounds below the number of homomorphisms of \(K_{r,s}\) by \(p^{rs}n^{r+s}\). At most \(O(n^{r+s-1})\) of them identify vertices, and every injective one includes a copy of \(B\) that can be completed in at most \(n^{r+s-v(B)}\) ways. Hence \(p^{rs}=O(n^{-1/2+\eta})\). By Cauchy the codegree excess over \(t-1\) has total \(O(n^2\sqrt p)\), and the degree moment bounds
+\[
+ 2e(G)\le \sqrt{t-1}\,n^{3/2}
+ +O\!\left(n^{3/2-\eta}+n^{3/2-(1/2-\eta)/(2rs)}\right).
+\]
+The two error exponents agree by the choice of \(\eta\). \(\square\)
+
+## Large common neighborhoods force dense linear triple systems
+
+Let \(F=K_{4,4}-M_2\), \(q=n^{1/3}\), and fix \(\epsilon>0\). Suppose \(G\) is an \(n\)-vertex \(F\)-free graph with at least \((1/2+\epsilon)n^{5/3}\) edges. For all sufficiently large \(n\), there is a spanning subgraph of \(G\) with at least \((1/2+\epsilon/2)n^{5/3}\) edges and a linear three-uniform hypergraph \(\mathcal H\) on that subgraph's vertex set with the following properties. Linearity means that a vertex pair belongs to at most one hyperedge. All neighborhoods and codegrees below are in the subgraph.
+
+- There are \(\Omega_\epsilon(n^2)\) hyperedges \(A\), each with common neighborhood \(S_A\) of size \(\Theta_\epsilon(q)\).
+- For \(\Omega_\epsilon(n^2)\) pairs \(P=\{x,y\}\), the common neighborhood \(S_P\) has size \(\Theta_\epsilon(q)\) and \(\mathcal H[S_P]\) has \(\Omega_\epsilon(q^2)\) hyperedges.
+- If \(A\in\mathcal H[S_P]\), every vertex \(z\in S_A\setminus P\) has \(N(z)\cap S_P=A\). In particular, the additional common-neighbor sets \(S_A\setminus P\) of those hyperedges are pairwise disjoint.
+- There are \(\Omega_\epsilon(n^3)\) configurations of three hyperedges \(A_{ab},A_{ac},A_{bc}\) on six vertices, with two of the hyperedges meeting in each of the distinct vertices \(a,b,c\) as indicated by their subscripts. All three hyperedges have exactly two common witnesses in the graph, meaning \(|S_{A_{ab}}\cap S_{A_{ac}}\cap S_{A_{bc}}|=2\).
+
+**Proof.** By Theorem M, \(\sum_v d(v)^2=O(n^{7/3})\) and \(C_4(G)=O(n^{8/3})\). Discard edges at vertices with degree greater than \(Cq^2\), losing \(O(n^{5/3}/C)\) edges. Then prune vertices successively while their positive degrees are below \(\delta q^2\), losing at most \(\delta n^{5/3}\) further edges. Choose \(C\) large and \(\delta\) small in terms of \(\epsilon\). Keep discarded vertices as isolates. The density bound after trimming is as claimed, with all nonzero degrees between \(\delta q^2\) and \(Cq^2\).
+
+If \(A\) is any triple with \(|S_A|\ge5\), every \(w\notin A\) has at most two neighbors in \(S_A\). Three neighbors and a fourth vertex of \(S_A\) distinct from \(w\) give \(K_{4,4}-e\), which contains \(F\). Consequently \(|S_A|\delta q^2\le 3|S_A|+2n\), so \(|S_A|=O_\epsilon(q)\). Further, if \(A\ne B\) and both common neighborhoods have size at least five, then \(|S_A\cap S_B|\le2\). Indeed, a vertex in \(B\setminus A\) cannot have three neighbors in \(S_A\). Theorem Q's extension count with this maximum triple codegree shows that the total number of \(K_{3,3}\) copies is \(O_\epsilon(q n^{8/3})=O_\epsilon(n^3)\). Its initial pointwise inequality also gives
+\[
+ 2\sum_{P}\binom{c(P)}3\le\sum_v\binom{d(v)}3+\sum_v t_v=O_\epsilon(n^3).
+\]
+Here the degree bound handles the first term and the \(K_{3,3}\) count handles the second. Hence \(\sum_P c(P)^3=O_\epsilon(n^3)\).
+
+Theorem Q gives \(\sum_{A:c(A)\ge\gamma q}\binom{c(A)}3=\Omega_\epsilon(n^3)\) for some \(\gamma>0\). Each summand is \(O_\epsilon(n)\), so there are \(\Omega_\epsilon(n^2)\) such triples. For a fixed pair \(R\), consider the triples of this type containing \(R\). The sets \(S_A\) for these triples lie in \(S_R\) and pairwise intersect in at most one vertex. If two shared two vertices, choose those vertices and one additional private vertex from each of \(S_A,S_B\), avoiding the four vertices of \(A\cup B\). This is possible by the bound of two on the intersection and the lower bound \(\gamma q\) on the sizes. With \(A\cup B\) as the rows and the four chosen vertices as the columns, these edges form \(F\). Therefore the number of eligible triples containing \(R\) is at most \(\binom{c(R)}2/\binom{\lceil\gamma q\rceil}2\). The number touching any pair of codegree greater than \(Kq\) is at most
+\[
+ O_\epsilon(q^{-2})\sum_{R:\,c(R)>Kq} c(R)^2=O_\epsilon(n^2/K).
+\]
+Choose \(K\) sufficiently large and discard those triples. There are still \(\Omega_\epsilon(n^2)\) candidates and each pair lies in at most a constant number of them. A greedy selection that keeps one triple and discards all others sharing a pair with it gives the linear \(\mathcal H\).
+
+Now \(\sum_P e(\mathcal H[S_P])=\sum_{A\in\mathcal H}\binom{c(A)}2=\Omega_\epsilon(n^{8/3})\). Linearity gives \(e(\mathcal H[S_P])\le \binom{c(P)}2/3\). The pairs of codegree greater than \(Lq\) contribute only \(O_\epsilon(n^{8/3}/L)\), again by the cube moment on pair codegrees. Choose \(L\) large enough. Each other pair contributes at most \(O_\epsilon(q^2)\), so \(\Omega_\epsilon(n^2)\) of them must contribute \(\Omega_\epsilon(q^2)\), and these have \(c(P)=\Theta_\epsilon(q)\).
+
+If \(A\subseteq S_P\), then \(P\subseteq S_A\). For \(z\in S_A\setminus P\), every \(w\in N(z)\cap S_P\) is adjacent to all three vertices of \(P\cup\{z\}\) in \(S_A\). By the at-most-two-neighbor property such \(w\) must belong to \(A\). The reverse inclusion follows from \(z\in S_A\). This proves the disjointness assertion.
+
+Finally, for each of the \(\Omega_\epsilon(n^2)\) pairs \(P\) with a dense \(\mathcal H[S_P]\), form the graph of pairs covered by its hyperedges, on \(S_P\). It has \(\Omega_\epsilon(q^2)\) edge-disjoint triangles, one per hyperedge. The triangle removal lemma gives \(\Omega_\epsilon(q^3)\) triangles. Only \(O_\epsilon(q^2)\) are hyperedges, and any other triangle uses pairs from three distinct hyperedges. By linearity the three hyperedges have the asserted six distinct vertices. The three neighborhoods share \(P\) and, by their pairwise intersection bound, no third witness. Thus any configuration is counted at only one \(P\). Summing gives the asserted number. \(\square\)
+
+These configurations alone do not force \(F\): the graph formed from two vertices complete to the six vertices, with one additional neighbor of each of the three selected triples, avoids \(F\). More generally, with two full columns and all other columns supported on triples of a linear hypergraph, a copy of \(F\) would need two of those triples to meet in at least two rows. An argument ruling out the dense case needs to use the compatibility of the triple systems for different pairs \(P\).
+
+## Arbitrary vertex restrictions in the four-dimensional bilinear construction
+
+Let \(B\) be any nondegenerate symmetric bilinear form on \(\mathbb F_q^4\). For \(U\subseteq\mathbb F_q^4\setminus\{0\}\), take the graph with vertex set \(U\) and edges \(xy\) for distinct \(x,y\) with \(B(x,y)=1\). If this graph avoids \(K_{4,4}-e\), then \(|U|\le(1+o(1))q^3\) as \(q\to\infty\). In particular subsets of size \(\Theta(q^3)\) in this construction cannot improve the leading lower coefficient \(1/2\) for \(K_{4,4}-e\). The set \(U\) may be chosen arbitrarily, including with incomplete scalar fibers.
+
+In this construction \(K_{4,4}-e\)-freeness and \(K_{4,4}-M_2\)-freeness are equivalent. To see the reverse implication from the larger pattern to the smaller avoidance condition, fix rows \(a,b\) and columns \(p,r\) that span a four-cycle in the relation \(B=1\). Their opposite-pair common fibers are the affine planes
+\[
+ P=\operatorname{aff}\{a,b\}^{*},\qquad R=\operatorname{aff}\{p,r\}^{*}.
+\]
+The two pairs consist of linearly independent vectors, as a pair of distinct proportional vectors cannot both pair to one with a third vector. Put \(e=b-a\) and \(g=r-p\). Choose \(f\) so that \(e,f\) is a basis of the directions of \(R\), and \(h\) so that \(g,h\) is a basis of the directions of \(P\). For \(X=a+t e+s f\in R\) and \(Y=p+u g+v h\in P\), the defining orthogonality equations give
+\[
+ B(X,Y)=1+sv B(f,h).
+\]
+The coefficient \(B(f,h)\) is nonzero. If it vanished, the two direction spaces would be entirely orthogonal, which by nondegeneracy would give \(\langle p,r\rangle^{\perp_B}=\langle a,b\rangle\), contrary to \(B(a,p)=1\). It follows that across the two common fibers every edge has one endpoint in the original affine row line or the original affine column line, and every cross pair with such an endpoint is related. Here \(\perp_B\) denotes ordinary linear orthogonality for \(B\).
+
+For an occurrence of \(K_{4,4}-M_2\) choose its four full vertices as \(a,b,p,r\). The two other rows and the two other columns have a matching of size two across their \(2\times 2\) block. In the relation just described, a block with a matching of size two has at least three of its four edges. Thus the eight vertices already contain \(K_{4,4}-e\), proving the equivalence. The preceding tangent-plane construction avoids both patterns.
+
+**Proof.** If the size assertion fails for some fixed \(\eta>0\), pass to an induced subgraph with \(n=|U|=\lceil(1+\eta)q^3\rceil\). In the ambient graph on nonzero vectors, including loops when \(B(x,x)=1\), the adjacency matrix \(A\) has degree \(q^3\). For two independent vectors the common-neighbor count is \(q^2\), and for distinct proportional vectors it is zero. Consequently \(A^2=q^2(J-R)+q^3 I\), with \(R\) the block matrix of the partition into one-dimensional directions, equal to one within each block. On vectors perpendicular to the all-ones vector, \(A\) has operator norm at most \(q^{3/2}\) since \(R\) is positive semidefinite. Restricting to \(U\) and removing loops yields
+\[
+ e(G)=\frac{q^3}{2(q^4-1)}n^2+O(q^{3/2}n)
+      =\left(\frac{(1+\eta)^{1/3}}{2}+o(1)\right)n^{5/3}.
+\]
+The graph-independent supersaturation bound (Q.1) therefore gives \(\Omega_\eta(n^3)=\Omega_\eta(q^9)\) copies of \(K_{3,3}\). We show that avoidance of \(K_{4,4}-e\) bounds that count by \(O_\eta(q^8)\).
+
+### Dual affine lines and planes
+
+For an affine subspace \(X\) write \(X^*=\{y:B(x,y)=1\text{ for all }x\in X\}\). If \(X\) avoids zero, \(X^*\) is an affine subspace of dimension \(3-\dim X\), also avoiding zero. This follows by imposing orthogonality to the direction space of \(X\) and one independent equation with right side one. Symmetry and the dimension formula give \((X^*)^*=X\). If \(X\) contains zero then \(X^*\) is empty. In particular there is a bijection between affine lines avoiding zero and affine planes avoiding zero.
+
+Every \(K_{3,3}\) has one collinear side. If one side is affinely independent then its affine plane has a common-neighbor set in an affine line, so the other side is collinear. The line on a collinear side cannot contain zero. For such a line \(L\), put \(b_L=|U\cap L|\) and \(s_L=|U\cap L^*|\). It suffices to bound
+\[
+ \sum_{L:\,b_L\ge3}\binom{b_L}3\binom{s_L}3.
+\]
+There are only \(O_\eta(q^5)\) lines with \(s_L\le(1+\eta/2)q\). Indeed a uniformly random affine plane has mean intersection size \(n/q^2\) with \(U\), and variance at most \(n/q^2=O_\eta(q)\). For the variance, the inclusion indicators of distinct points have nonpositive covariance, since given one point there is probability \((q^2-1)/(q^4-1)\le q^{-2}\) of including a second. Chebyshev and the \(O(q^6)\) total affine planes bound the number of planes below the threshold. Restricting to planes avoiding zero and using duality gives the line count.
+
+For each such line with \(s_L<8\), its summand is \(O(q^3)\). If \(s_L\ge8\), then \(b_L\le3\): four points of \(U\cap L\) could be joined to four points of \(U\cap L^*\) chosen disjointly, giving \(K_{4,4}\). So the summand is also \(O_\eta(q^3)\) for \(8\le s_L\le(1+\eta/2)q\). All lines up to the threshold contribute \(O_\eta(q^8)\).
+
+### Counting rich lines in their dual planes
+
+Consider a line \(L\) with \(b_L\ge3\) and \(s_L>(1+\eta/2)q\). For large \(q\) it has \(b_L=3\). An affine line \(M\subseteq L^*\) with \(b_M\ge3\) can supply a triple of \(U\cap M\) disjoint from \(U\cap L\), except when \(M=L\) or \(M\) has exactly three selected points and its intersection with \(L\) is one of them. In the former case \(b_M=3\), and in the latter there are only \(O(s_L)\) such \(M\). To see the latter bound, each of the three selected points of \(L\) lies on \(O(s_L)\) lines of \(L^*\) with another selected point.
+
+If \(M\) can supply a disjoint triple and \(s_M\ge8\), form the complete bipartite graph between the triples on \(L\) and \(M\). Choose a fourth vertex on each side, using \(U\cap M^*\) and \(U\cap L^*\), respectively, and avoiding all previously chosen vertices. Each choice has at least eight candidates. This gives \(K_{4,4}-e\), with only the edge joining the two new vertices possibly missing. Thus aside from the \(O(s_L)\) exceptions of size three, every rich \(M\subseteq L^*\) has \(s_M\le7\).
+
+For all affine lines \(M\) in the plane \(L^*\), the sum of \(b_M(b_M-1)\) is \(s_L(s_L-1)\), and the sum of \(b_M\) is \(s_L(q+1)\). Hence the sum of \(b_M(b_M-2)\) on lines with \(b_M\ge3\) is at least \(s_L(s_L-q-2)=\Omega_\eta(s_L^2)\). The exceptional lines of size three contribute only \(O(s_L)\). Assign the remaining weight \(b_M(b_M-2)\) to the corresponding lines \(M\) with \(s_M\le7\).
+
+Each such \(M\) receives weight from at most \(\binom72\) lines \(L\). In fact \(L\subseteq M^*\), and any receiving \(L\) is determined by two of the at most seven points of \(U\cap M^*\). The sum of the weights \(b_M(b_M-2)\) on all rich lines in the ambient space is at most \(n(n-1)\), since any two distinct points of \(U\) determine exactly one affine line. We obtain
+\[
+ \sum_{\substack{L:\ b_L\ge3\\s_L>(1+\eta/2)q}}s_L^2=O_\eta(n^2)=O_\eta(q^6).
+\]
+These lines have \(b_L=3\) and \(s_L\le q^2\), so their total contribution to the \(K_{3,3}\) count is \(O_\eta(q^8)\) as well. This contradicts (Q.1).
+
+The ambient matrix estimate applied at \(n=\Theta(q^3)\) and \(n\le(1+o(1))q^3\) gives \(e(G)\le(1/2+o(1))n^{5/3}\). \(\square\)
+
+### A finite-field error bound
+
+In fact \(K_{4,4}-e\)-freeness in this bilinear construction implies
+\[
+ |U|\le q^3+O(q^{8/3}).
+\]
+It suffices to consider \(n=(1+\eta)q^3\) with \(0<\eta\le1\) and \(\eta\ge Cq^{-1/3}\), taking an induced subset if needed. The preceding upper count of \(K_{3,3}\) copies, with its dependence on \(\eta\) retained, is \(O(\eta^{-2}q^8)\). In more detail, the number of affine planes of size at most \((1+\eta/2)q\) in \(U\) is \(O(\eta^{-2}q^5)\) by the variance bound. Their inverse dual lines contribute \(O(\eta^{-2}q^8)\). The lines above the threshold have rich-line weight at least a constant times \(\eta s_L^2\) in \(L^*\) after exceptions, since \(\eta q\) tends to infinity. Their contribution is \(O(\eta^{-1}q^8)\) by the weighted sum.
+
+For the lower count, let \(D=n/q\) and use the vector of degree deviations \(\mathbf w=\mathbf d-D\mathbf1\) in the induced simple graph. The same ambient operator estimate as above gives \(\|\mathbf w\|_2=O(q^3)\) and \(\|A_G\|=O(q^2)\). In the first estimate, replacing \(q^3/(q^4-1)\) by \(1/q\) and discarding loops contributes only lower-order terms. With \(X=\{v:d(v)<D/2\}\), this gives \(|X|=O(q^2)\), \(\sum_{v\in X}d(v)=O(q^4)\), and
+\[
+ \sum_{v\in X}b_v
+ \le D\sum_{v\in X}d(v)+|\mathbf1_X^{\mathsf T}A_G\mathbf w|
+ =O(q^6),
+\]
+where \(b_v\) is from Theorem Q. At every other vertex use \((d(v)^3+6t_v)^{1/3}\le d(v)+2t_v/d(v)^2\) in the pointwise inequality there. Summing gives
+\[
+ \frac{(2e(G))^2}{n}-2e(G)
+ \le \sum_v b_v
+ \le 2e(G)n^{2/3}+O(q^6)+O(q^{-2})\sum_v t_v .
+\]
+The ambient edge estimate gives \(2e(G)/n=D+O(q^{3/2})\). Since \(D-n^{2/3}=\bigl((1+\eta)-(1+\eta)^{2/3}\bigr)q^2\) is at least a positive constant times \(\eta q^2\), the last display forces \(\sum_v t_v=\Omega(\eta q^9)\) in the indicated range of \(\eta\). Each \(K_{3,3}\) is counted six times. Comparing with \(O(\eta^{-2}q^8)\) yields \(\eta^3=O(1/q)\), proving the stated bound. \(\square\)
+
+### A sharper error bound from line-plane incidences
+
+In fact \(|U|\le q^3+O(q^{5/2})\) in the same construction. It suffices to prove this for \(n=|U|\) in \([q^3,2q^3]\), taking an induced subset if necessary.
+
+First prune vertices of degree less than \(n/(4q)\), with this threshold fixed at the original order. Only \(O(q^2)\) vertices are pruned. To see this, write \(X\) for the set of deleted vertices. The ambient spectral estimate gives
+\[
+ \sum_{v\in X}d_G(v)=\frac{n}{q}|X|+O(q^3\sqrt{|X|}),
+ \qquad
+ e(G[X])\le\frac{|X|^2}{2q}+O(q^{3/2}|X|).
+\]
+The number of edges lost is the degree sum in the original graph over \(X\) minus \(e(G[X])\). It is at most \(n|X|/(4q)\) by the pruning rule, while \(|X|\le n\). Substitution gives \(q^2|X|=O(q^3\sqrt{|X|})\), so \(|X|=O(q^2)\). In the remaining graph, relabel its vertex set as \(U\) and its order as \(n\). If a triple has a common neighborhood \(S\) of size at least five, every vertex outside the triple has at most two neighbors in \(S\), since otherwise there is a \(K_{4,4}-e\). Summing the minimum degrees over \(S\) gives \(|S|=O(q)\).
+
+Use the affine line-plane duality above. Let \(\mathcal L\) be the set of affine lines \(L\) avoiding zero with \(b_L\ge3\) and \(s_L\ge8\). Every such line has \(b_L=3\) and \(s_L=O(q)\). There are \(O(q|\mathcal L|)\) incidences \(M\subseteq L^*\) with \(L,M\in\mathcal L\). In fact, if the selected triples of \(L,M\) are disjoint, they supply a \(K_{3,3}\) extending to \(K_{4,4}-e\), as in the earlier proof. Otherwise \(M\) contains a selected point of \(L\), and is determined by that point and one other selected point in \(L^*\). There are at most \(3s_L\) possibilities for each \(L\).
+
+The incidence matrix between all affine lines and affine planes in \(\mathbb F_q^4\) has second singular value at most \(\sqrt q(q+1)\). Here is a direct calculation. Split the line and plane vector spaces by additive characters of translations of \(\mathbb F_q^4\). For each character indexed by a linear functional \(\xi\), the normalized character vector for a direction exists precisely when that direction lies in \(\ker\xi\). An affine line lies on exactly one affine plane of each compatible direction through it. The matrix on this character block is thus \(\sqrt q\) times the containment matrix of one-dimensional and two-dimensional directions in \(\ker\xi\). For \(\xi=0\), the row Gram matrix of the latter containment matrix has diagonal \(q^2+q+1\) and all off-diagonal entries one. Away from the constant vector this gives singular value \(\sqrt{q^2+q}\) before multiplication by \(\sqrt q\). For \(\xi\ne0\) the directions lie in a three-dimensional space and the row Gram matrix has diagonal \(q+1\), off-diagonal one and largest eigenvalue \((q+1)^2\). This gives the claimed bound.
+
+The constant-vector incidence density is \(\Theta(q^{-4})\). Apply the singular value estimate to \(\mathcal L\) and \(\{L^*:L\in\mathcal L\}\), which have the same cardinality by duality. The incidence count is at least \(\Omega(q^{-4}|\mathcal L|^2)-O(q^{3/2}|\mathcal L|)\). Its upper bound \(O(q|\mathcal L|)\) therefore yields \(|\mathcal L|=O(q^{11/2})\). In the \(K_{3,3}\) count \(\sum_L\binom{b_L}{3}\binom{s_L}{3}\), the lines in \(\mathcal L\) now contribute at most \(O(q^{17/2})\). The lines with \(s_L\le7\) contribute \(O(qn^2)=O(q^7)\), since \(b_L\le q\) and each pair of points lies on a unique line. Hence the total is \(O(q^{17/2})\).
+
+The pointwise inequality of Theorem Q, using \((d(v)^3+6t_v)^{1/3}\le d(v)+2t_v/d(v)^2\) and the minimum degree after pruning, gives for \(m=e(G[U])\)
+\[
+ \frac{(2m)^2}{n}-2m
+ \le 2m n^{2/3}+O(q^6)+O(q^{-2})\sum_v t_v
+ \le 2m n^{2/3}+O(q^{13/2}).
+\]
+Since \(2m=\Theta(q^5)\) and \(2m/n=n/q+O(q^{3/2})\) by the ambient spectral estimate, it follows that \(n/q-n^{2/3}=O(q^{3/2})\). For \(n\ge q^3\) this gives \(n-q^3=O(q^{5/2})\), and for \(n<q^3\) the bound is already true. Restoring the pruned \(O(q^2)\) vertices completes the proof. \(\square\)
+
+## The fifteen-to-sixteen step on eleven vertices
+
+Take the doubled subdivision \(W_2(K_3)\) with branch vertices \(a,c,d\), and let \(x\) be one of the two internal vertices on the paths between \(c,d\). Add a new length-three path from \(a\) to \(x\), using two fresh vertices. The resulting graph \(H\) has eleven vertices and fifteen edges. We prove
+\[
+ f(n;11,15)=(1/2+o(1))n^{3/2},\qquad
+ f(n;11,16)\ge(0.5180\ldots-o(1))n^{3/2}.
+\]
+In particular \(15\to16\) is strict for all sufficiently large \(n\).
+
+### A path added to a multiple subdivision
+
+More generally, let \(B\) be a fixed simple graph on \(h\ge3\) vertices with a distinguished edge \(cd\) and a third vertex \(a\) adjacent in \(B\) to at least one of \(c,d\). Let \(t\ge2\), and form \(F\) from \(W_t(B)\) by adding a length-three path with fresh internal vertices between \(a\) and one of the witnesses \(x\) of \(cd\). Then
+\[
+ \operatorname{ex}(n;F)=\left(\frac{\sqrt{t-1}}2+o(1)\right)n^{3/2}.
+\]
+The lower bound follows since \(F\) contains \(K_{2,t}\).
+
+**Codegree moments.** Let \(G\) be \(F\)-free. Take a fixed threshold \(K_0>h+t e(B)+3\), and let \(P\) consist of pairs of codegree greater than \(K_0\). For every common neighborhood \(S=N(p)\cap N(q)\), the graph \(P[S]\) contains no \(K_{h+1}\). Such a clique would supply the \(h\) branch vertices and the additional vertex \(b\) of the new path \(a-u-b-x\), using \(p\) as \(x\). All these \(h+1\) vertices are in \(N(p)\), so the necessary edges from \(x\) are present. Fill the remaining subdivision paths and the pair \(ab\) greedily from the heavy codegrees, avoiding all already selected vertices. Thus the same incidence count as in Theorem V bounds \(\sum_{u<v}c(u,v)^2=O_{B,t}(n^2)\) and \(\sum_v d(v)^2=O_{B,t}(n^2)\).
+
+**Many candidate branch embeddings.** Suppose instead that \(2e(G)/n^{3/2}\ge\sqrt{t-1}+\epsilon\) along a sequence. Trim edges at vertices of degree greater than \(C\sqrt n\), with \(C\) large enough to lose at most \(\epsilon n^{3/2}/4\), by the degree moment. Henceforth use this trimmed graph. Let \(R\) consist of pairs of codegree at least \(t\). There must be \(\Omega(n^h)\) copies of \(B\) in \(R\). Otherwise along a subsequence graph removal followed by the weighted partition proof in Theorem V, using the square-sum bound just proved, gives \(2e(G)\le(\sqrt{t-1}+o(1))n^{3/2}\). In this application the proof only uses the square-sum bound and the assumed scarcity of \(B\) in \(R\).
+
+Discard copies of \(B\) with a witness that is a branch vertex or available for two distinct branches' pairs. As in Theorem V these events affect \(o(n^h)\) copies, since they require either a two-edge path among three branch vertices or three branch vertices with a common neighbor. Thus the witness pools for different edges are disjoint and avoid all branch vertices. Choose an arbitrary witness \(x\) of \(cd\) for a retained copy. None of the witnesses of \(cd\) is adjacent to \(a\), since \(ac\) or \(ad\) is an edge of \(B\).
+
+**Avoiding all previously chosen vertices.** We first discard copies where some witness \(z\) of another edge of \(B\) has \(c(x,z)>K\) for some witness \(x\) of \(cd\). Here \(K\) is a sufficiently large fixed constant. If that other edge is disjoint from \(cd\), then fixing \(x,z\) gives at most \(\Delta(G)^4 n^{h-4}=O(n^{h-2})\) choices of the branch vertices. The number of pairs \(x,z\) in question is \(O(n^2/K^2)\). If the edges share an endpoint, that endpoint must be in \(N(x)\cap N(z)\), giving at most \(c(x,z)\Delta(G)^2 n^{h-3}\) choices. Since \(\sum_{c(x,z)>K}c(x,z)=O(n^2/K)\), this second discard costs \(O(n^h/K)\).
+
+We also discard copies where a branch vertex \(z\in N(a)\) has \(c(x,z)>K\) for some witness \(x\) of \(cd\). If \(z=c\) or \(d\), after fixing \(x,z\) the other endpoint of \(cd\) belongs to \(N(x)\) and \(a\) belongs to \(N(z)\). This gives \(O(\Delta(G)^2 n^{h-3})=O(n^{h-2})\) choices. If \(z\) is a branch vertex distinct from \(a,c,d\), then \(c,d\in N(x)\), giving the same bound. This discard costs \(O(n^h/K^2)\). Choose \(K\) so that a positive proportion on the \(n^h\) scale of branch embeddings survives the two discards.
+
+Fix \(L> (h+t e(B))(K+1)\). A retained copy with a witness \(x\) of \(cd\) satisfying \(|N(x)\cap N_R(a)|\le L\) occurs in only \(O(n^{h-1/2})\) branch embeddings. For each \(a,x\), whichever of \(c,d\) is adjacent to \(a\) in \(B\) must be in this set of at most \(L\) vertices. The other endpoint has at most \(C\sqrt n\) choices in \(N(x)\), and the remaining branches have at most \(n^{h-3}\) choices. This accounts for all such embeddings. Hence there is a surviving copy with \(|N(x)\cap N_R(a)|>L\). Choose the witnesses for its \(W_t(B)\) arbitrarily, taking \(x\) as one of the witnesses of \(cd\).
+
+At most \(h+t e(B)\) members of \(N(x)\cap N_R(a)\) are vertices already chosen. An already chosen vertex \(z\) can obstruct a new pair \(a,b\) only if \(z\in N(a)\) and \(b\in N(x)\cap N(z)\). Every such \(z\) has \(c(x,z)\le K\) by the discards and the fact that no witness of \(cd\) belongs to \(N(a)\). Thus at most \((h+t e(B))K\) other choices of \(b\) are obstructed. Since the set has size greater than \(L\), some new \(b\) has an unused common neighbor \(u\) with \(a\). This gives \(a-u-b-x\), producing \(F\) and proving the asymptotic. \(\square\)
+
+### The sixteen-edge lower bound
+
+In a bipartite graph avoiding both \(K_{2,3}\) and the domino, any two distinct four-cycles are edge-disjoint. If they share an edge, a further shared vertex would give \(K_{2,3}\), while otherwise they give a domino. At sixteen edges the graph therefore contains at most four four-cycles. For either part with size \(s\), the sum of the numbers of neighbor pairs over vertices of the other part is at most \(\binom{s}{2}+4\), because pair codegrees are at most two and every pair of codegree two corresponds to one four-cycle.
+
+For eleven vertices, the \(2+9\) and \(3+8\) splits already force \(K_{2,3}\) by the pair capacity \(2\binom{s}{2}\), and the split \(1+10\) cannot have sixteen edges. In the \(4+7\) split, the minimum number of pairs from the seven degrees is \(2\binom32+5\binom22=11>\binom42+4\). In the \(5+6\) split, the minimum is \(4\binom32+2\binom22=14=\binom52+4\). Equality requires four edge-disjoint four-cycles using all sixteen edges, hence all degrees even. Six even degrees summing to sixteen give at least \(2\binom42+4\binom22=16\) pairs, a contradiction. Thus every sixteen-edge bipartite pattern contains \(K_{2,3}\) or the domino. Their lower bounds, together with the quadratic lower bound for nonbipartite patterns, give the stated coefficient. At fifteen edges the four-cycle lower bound is proved in Theorem W. This completes the strict comparison.
+
+## The seventeen-to-eighteen step on twelve vertices
+
+We have \(f(n;12,17)=(1/2+o(1))n^{3/2}\) and \(f(n;12,18)\ge(0.5180\ldots-o(1))n^{3/2}\). The proof gives the same seventeen-edge leading coefficient after any fixed number of leaves are attached, with the corresponding increase in both the number of vertices and the number of edges.
+
+**Upper bound.** Start with \(W_2(K_3)\) and add three vertices \(b,u_1,u_2\) with edges \(au_1,au_2,bu_1,bu_2,bx\), where \(a\) is the third branch vertex and \(x\) is a subdivision witness for \(cd\). This gives twelve vertices and seventeen edges. The preceding path proof applies with two witnesses on the pair \(ab\). In the moment proof a heavy \(K_4\) inside a common neighborhood supplies all branch vertices and \(b\), and its heavy pair \(ab\) supplies both new witnesses. In the embedding proof, \(ab\) lies in \(R\) and has at least two witnesses. The same exclusions of candidates \(b\) ensure that *none* of its common neighbors with \(a\) is among the already chosen vertices. Thus both new witnesses can be chosen. To attach leaves, first discard vertices of degree less than the total pattern order, losing \(O(n)\) edges, and greedily extend the embedded core. The lower coefficient at seventeen edges follows from the \(C_4\)-free pair bound. The splits with smaller part at most four cannot contain seventeen edges with codegrees at most one. In the \(5+7\) split, the seven degrees would contribute at least \(13>\binom52\) neighbor pairs, and in the \(6+6\) split at least \(16>\binom62\). So every bipartite pattern contains a four-cycle, and polarity graphs give the lower bound.
+
+**Classifying the eighteen-edge exception.** Let \(J\) be bipartite with twelve vertices and eighteen edges and avoid both \(K_{2,3}\) and the domino. It has at most four edge-disjoint four-cycles, so for each side of size \(s\) the opposite side contributes at most \(\binom{s}{2}+4\) neighbor pairs. If \(s\le 3\) is the smaller side, the degree sum is impossible or even the capacity \(2\binom{s}{2}\) fails. For \(s=4\) the minimum opposite pair count is \(12>6+4\), and for \(s=5\) it is \(15>10+4\). In the \(6+6\) split the minimum is eighteen on each side, attained only if all six degrees are three. There must therefore be at least three four-cycles. If there are four, only two edges lie outside them, and each side has at most two vertices of odd degree. At least four of its six degrees differ from three. The identity \(\sum_i\binom{d_i}{2}=18+\tfrac12\sum_i(d_i-3)^2\) then gives at least twenty pairs, exceeding the capacity \(15+4\).
+
+If there are three four-cycles, the pair bound is eighteen and all degrees are three. No two of the cycles share a vertex, since they are edge-disjoint. Each cycle occupies one square \(L_i\times R_i\) for \(i=0,1,2\), and the remaining six edges form a matching between the left and right parts, with no edge going from \(L_i\) to \(R_i\). If there are remaining edges in both directions between a pair of squares, those edges together with two square edges form another four-cycle. Thus between any two squares there is at most one direction, and each square still has two incoming and two outgoing matching edges. Up to reversal and relabeling, all remaining edges are the three matchings \(L_i\to R_{i+1}\), with indices modulo three and two edges per matching.
+
+**A construction avoiding the exception.** Take a \(C_4\)-free graph on \(N\) vertices with \((1/2+o(1))N^{3/2}\) edges. Replace each vertex by an independent pair, and each edge by any three of the four edges between its pairs. A four-cycle in the resulting graph must project two opposite vertices to the same base vertex, since the base graph is \(C_4\)-free. Precisely one opposite pair projects this way, since no edge block is complete. In a putative copy of \(J\) two of its three squares must collapse opposite pairs on the same side of the bipartition of \(J\). Suppose it is the left side and the squares are \(i,j\), with the matching directed \(L_i\to R_j\). The two doubled fibers occupied by \(L_i,L_j\) are distinct because the squares are disjoint. The two vertices of \(R_j\) project to distinct common neighbors of these fibers, coming from the matching and the square edges. This gives a four-cycle in the base. For two squares collapsed on the right, use the two vertices of \(L_i\) and the two fibers occupied by \(R_i,R_j\) to give the same contradiction. Thus the construction is \(J\)-free and gives \(\operatorname{ex}(n;J)\ge(3/2^{5/2}-o(1))n^{3/2}\), using \(N=\lfloor n/2\rfloor\) and padding. Every other eighteen-edge pattern is nonbipartite or contains \(K_{2,3}\) or the domino. Their earlier lower bounds complete the comparison. \(\square\)
+
+## The first strict comparison from a cycle-rank bound
+
+The step \(k+1\to k+2\) is strict for \(11\le k\le13\) and \(17\le k\le21\). Within these ranges the exponent gaps are
+\[
+\begin{array}{c|cc}
+k & f(n;k,k+1) & f(n;k,k+2)\\\hline
+11,12,13 & O(n^{5/4}) & \Omega(n^{4/3})\\
+17,18,19,20,21 & O(n^{7/6}) & \Omega(n^{6/5}).
+\end{array}
+\]
+
+**Cycle-rank lemma.** If a graph has cycle rank at least three and girth at least \(g\), it has at least \(2g\) edges. First pass to a subgraph of cycle rank exactly three, by keeping a spanning forest and exactly three additional edges. Remove bridges and isolated vertices. If there are two edge-disjoint cycles then the result follows. Otherwise the remaining graph is connected and has no cut vertex, since distinct cyclic components or distinct blocks each supply edge-disjoint cycles. If a vertex \(v\) had four distinct neighbors, take a spanning tree of the graph with \(v\) removed. Its paths can pair those four neighbors by two edge-disjoint paths: the symmetric difference of the paths for an arbitrary pairing has exactly those four odd-degree vertices and is a forest, hence decomposes into two such paths. Attaching their endpoints to \(v\) gives two edge-disjoint cycles. Thus every vertex has degree two or three. Cycle rank three implies \(\sum_v(d(v)-2)=4\), so suppressing degree-two vertices gives a cubic multigraph on four vertices. A loop or pair of parallel edges would be a cycle of at most two edges in this multigraph, leaving cycle rank at least one on deleting those edges. That would lift to two edge-disjoint cycles in the original graph. Hence the suppressed graph is \(K_4\). Its four triangles, lifted through the subdivisions, each have length at least \(g\), and their combined length is twice the number of edges. This proves the lemma.
+
+For the upper bounds take \(\theta_{4,3}\) on eleven vertices or \(\theta_{6,3}\) on seventeen vertices, with paths of length four or six, respectively, and attach a pendant path to use the required \(k\) vertices. The resulting pattern has \(k+1\) edges. The Faudree–Simonovits theta bound and Lemma 1 give the two upper estimates. A pattern on \(k\) vertices with \(k+2\) edges has cycle rank at least three. In the first range \(k+2<16\), so any bipartite pattern has an even cycle of length at most six. In the second range \(k+2<24\), so it has one of length at most ten. The incidence graphs of [generalized quadrangles and hexagons](https://www.combinatorics.org/files/Surveys/ds16/ds16v2-2011.pdf#page=14) give the asserted lower bounds by avoiding all of the respective short cycles. The hexagon graphs have order \(\Theta(q^5)\), degree \(q+1\) and girth twelve, and the quadrangle graphs have order \(\Theta(q^3)\), degree \(q+1\) and girth eight. In both cases powers of two and padding with isolates suffice for a bound at every large order. Nonbipartite patterns have quadratic lower bounds. This proves the strict steps. \(\square\)
+
+### Cycle rank four
+
+A graph of cycle rank at least four and girth at least \(g\) has at least \(9g/4\) edges. Consequently the step \(k+2\to k+3\) is strict for \(k=14,22,23\). Use \(\theta_{4,4}\) on fourteen vertices for the first case and \(\theta_{6,4}\) on twenty-two vertices for the other two, attaching a leaf when \(k=23\). Because \(k+3\) is less than \(9g/4\) for \(g=8,12,12\), respectively, the preceding short-cycle lower bounds again exceed the theta upper bounds.
+
+To prove the rank-four bound, reduce to cycle rank four as before. The argument works with nonnegative edge lengths and with loops and parallel edges, as long as all cycles have length at least \(g\). For rank one the total length is at least \(g\). For rank two, add the lengths of the three nonzero cycle-space elements. Each is a union of cycles and has length at least \(g\), and each edge is counted at most twice. This gives \(3g/2\).
+
+Remove bridges, suppress vertices of degree two, and replace each vertex of degree \(d>3\) with a path of \(d-2\) vertices joined by zero-length edges. Assign the incident edges so that every new vertex has degree three. After contraction of the new edges a simple cycle projects to a nonempty closed trail in the original graph, so it retains length at least \(g\). Total length and cycle rank are unchanged by suppression and splitting. If the resulting cubic multigraph has a bridge then the two components on deleting it have positive cycle ranks summing to four. Nonempty components that were already disconnected can be treated the same way. Splits into ranks two and two give total length at least \(3g\). For a split into one and three the rank-three part has length at least \(2g\): after discarding any bridges it is either split into lower positive ranks or it reduces to a cubic multigraph of order four. In the latter case a loop or parallel pair and a remaining cycle give \(2g\), while for \(K_4\) the four triangles give \(2g\) as above.
+
+The connected bridgeless rank-four case is a cubic multigraph on six vertices. It has no loop since the other edge at a vertex with a loop would be a bridge. If it has two parallel edges, their cycle uses length at least \(g\), and what remains has rank at least two and length at least \(3g/2\). Otherwise the graph is simple. Its complement is either a six-cycle or a pair of triangles, so the graph is the triangular prism or \(K_{3,3}\). In \(K_{3,3}\) each edge belongs to four of the nine four-cycles, giving the bound \(9g/4\). In the prism let \(U\) be the sum of the lengths on its two triangles and \(V\) the sum on its three other edges. The two triangles give \(U\ge2g\), while the three rectangular faces give \(U+2V\ge3g\). Thus \(U+V\ge5g/2\). This proves the rank-four bound. \(\square\)
+
+### Cycle rank five
+
+A graph of cycle rank at least five and girth at least \(g\) has at least \(8g/3\) edges. Consequently \(f(n;17,20)=o(f(n;17,21))\) and \(f(n;27,30)=o(f(n;27,31))\).
+
+As in the rank-four proof, pass to rank five and work on cubic multigraphs with nonnegative edge lengths and every cycle of length at least \(g\). A bridge or a disconnected split gives at least \(g+9g/4\) or \(3g/2+2g\) from the earlier rank bounds. A loop in a connected cubic multigraph gives a bridge unless the whole component is the loop. If there is a double edge, its cycle takes length at least \(g\). In the connected bridgeless case remove its two ends and their four incident edges. The remainder stays connected, since otherwise the two attachments to the double edge would be bridges. It has rank three and length at least \(2g\).
+
+In the simple case, contract a triangle of length \(T\ge g\) if one exists. For its vertices \(i,j\) let \(d_{ij}\) be the shorter of the two triangle distances. Put length \((d_{ij}+d_{ik}-d_{jk})/2\) on the attachment at vertex \(i\), in addition to its original length, where \(j,k\) are the other two vertices. This preserves the shortest lifted length of a cycle using any two attachments. All other cycle lengths are unchanged. The new rank-four graph has length at most the old length minus \(T/2\), since the lengths added sum to \(\frac12\sum_{i<j}d_{ij}\le T/2\). The old length was therefore at least \(9g/4+g/2\).
+
+A triangle-free simple cubic graph of order eight must have a four-cycle. Otherwise the vertices within distance two of any vertex would number at least \(1+3+6=10\). The other four vertices induce a triangle-free graph with four edges, because each vertex of the first cycle has one edge to the rest. They therefore induce another four-cycle, and the remaining edges are a perfect matching between the two cycles. The oppositions on the first cycle are carried by the matching either to the oppositions on the second or to one of the two other pairings of its vertices. Those two pairings are interchanged by a rotation. Thus there are two graphs up to isomorphism, the cube and the eight-cycle with four opposite chords. The latter has the two disjoint four-cycles \((0,1,5,4)\) and \((2,3,7,6)\), whose matching does not preserve opposition.
+
+For the cube, counting the six faces with weight \(1/2\) gives total cycle weight \(3\) and counts every edge once. For the eight-cycle with opposite chords, count the four cycles \((i,i+1,i+5,i+4)\) for \(0\le i<4\) with weight \(1/3\), and the eight cycles \((i,i+1,i+2,i+3,i+4)\) with weight \(1/6\), modulo eight. Each perimeter edge is counted with total weight \(1/3+4/6=1\), and each chord with weight \(2/3+2/6=1\). The total cycle weight is \(8/3\). This proves the girth bound in every case.
+
+At \(k=17\) take \(\theta_{4,5}\) as the twenty-edge pattern, and at \(k=27\) take \(\theta_{6,5}\) as the thirty-edge pattern. Their upper bounds are \(O(n^{5/4})\) and \(O(n^{7/6})\), respectively. At the next edge counts, a bipartite pattern has rank at least five and either a cycle of length at most six for \(k=17\), since \(21<8\cdot8/3\), or at most ten for \(k=27\), since \(31<8\cdot12/3\). The generalized-quadrangle and generalized-hexagon constructions above give the larger lower bounds \(\Omega(n^{4/3})\) and \(\Omega(n^{6/5})\). Nonbipartite patterns again have quadratic lower bounds. \(\square\)
+
+## The sixteen-to-seventeen step on nine vertices
+
+Let \(J=K_{4,5}-M_4\), where the four removed edges form a matching. Then \(\operatorname{ex}(n;J)=o(n^{5/3})\). The earlier nine-vertex classification and Brown's construction give
+\[
+ f(n;9,16)=o(f(n;9,17)),\qquad f(n;9,17)=\Theta(n^{5/3}).
+\]
+
+### An unbalanced incidence-graph bound
+
+Fix \(r\ge2\), and let \(\mathcal B\) be a fixed simple \(r\)-uniform hypergraph with at least one edge. Write \(I(\mathcal B)\) for its bipartite incidence graph, with one witness vertex for each hyperedge. Take host parts of sizes \(m,N\), with the vertex side of \(\mathcal B\) required to embed in the part of size \(m\). If \(m,N\to\infty\) with \(N=o(m^r)\), the maximum number of edges in a host avoiding this oriented incidence graph is
+\[
+ o\bigl(m N^{1-1/r}\bigr).
+\]
+
+**Moment bound.** Let \(\mathcal R_K\) be the \(r\)-graph of \(r\)-sets in the \(m\)-vertex part that have at least \(K\) common witnesses, where \(K>e(\mathcal B)\) is fixed. It contains no \(\mathcal B\), since otherwise distinct witnesses could be chosen greedily. In particular it excludes the complete \(r\)-graph on \(h=v(\mathcal B)\) vertices. In any set of size at least \(h\), a positive fraction of the \(r\)-sets are absent from \(\mathcal R_K\): count \(h\)-sets, each of which contains an absent \(r\)-set. Thus for a witness vertex \(b\) of degree \(d_b\) in the \(N\)-vertex part,
+\[
+ e(\mathcal R_K[N(b)])\le (1-\xi)\binom{d_b}{r}+O_{\mathcal B}(1)
+\]
+for a fixed \(\xi>0\). Summing over \(b\) counts the incidences of high-codegree \(r\)-sets with their witnesses. The \(r\)-sets outside \(\mathcal R_K\) contribute at most \((K-1)\binom mr\) further incidences. Therefore \(\sum_b\binom{d_b}{r}=O_{\mathcal B}(m^r+N)\), and also \(\sum_b d_b^r=O_{\mathcal B}(m^r+N)\).
+
+**Trimming and removal.** Suppose \(e(G)\ge\epsilon m N^{1-1/r}\) along a sequence. Remove the edges at right vertices of degree greater than \(L m N^{-1/r}\), with \(L\) a sufficiently large fixed constant. The loss is at most
+\[
+ \frac{\sum_b d_b^r}{(L m N^{-1/r})^{r-1}}
+ =O_{\mathcal B}\bigl(L^{1-r}m N^{1-1/r}\bigr),
+\]
+since \(N=o(m^r)\). So the graph still has a positive constant times \(m N^{1-1/r}\) edges. In the trimmed graph \(\sum_b d_b^{r+1}=O_{\mathcal B,L}(m^{r+1}N^{-1/r})=o(m^{r+1})\). Let \(\mathcal R\) be the \(r\)-graph of \(r\)-sets with any witness. An apparent embedding of \(\mathcal B\) in \(\mathcal R\) yields \(I(\mathcal B)\) unless two distinct hyperedges share a witness. Such an event requires at least \(r+1\) branch vertices in one neighborhood. When \(h\ge r+1\), there are at most \(O_{\mathcal B}(m^{h-r-1}\sum_b d_b^{r+1})=o(m^h)\) such apparent embeddings. When \(h=r\), the bound follows directly since \(I(\mathcal B)\) is a star.
+
+By the [hypergraph removal lemma](https://www.math.uni-hamburg.de/home/schacht/2009/gen_removal.pdf#page=2), delete \(o(m^r)\) hyperedges from \(\mathcal R\) to make it \(\mathcal B\)-free. Call \(r\)-sets of codegree between one and \(K-1\) light. In each large \(N(b)\), a fixed small \(s\)-set contains a complete \(r\)-graph on \(h\) vertices all of whose edges are light, for an \(s\) depending only on \(r,h\). This is the finite hypergraph Ramsey theorem applied to the light and high-codegree coloring. A high-codegree complete \(r\)-graph on \(h\) vertices would contain \(\mathcal B\), so only the light option is possible. Averaging over \(s\)-sets gives \(\Omega_{\mathcal B}(d_b^h)\) light complete \(r\)-graphs on \(h\) vertices for each \(d_b\ge s\). Each requires a deletion, and any one deleted \(r\)-set hits at most \(O_{\mathcal B}(d_b^{h-r})\) of them. Therefore at least \(\Omega_{\mathcal B}(d_b^r)\) light sets must be removed inside \(N(b)\) for such \(b\).
+
+Each deleted light set occurs in at most \(K-1\) witness neighborhoods. Summing yields \(\sum_b d_b^r=o(m^r)+O_{\mathcal B}(N)=o(m^r)\), contradicting the lower bound \(e(G)^r/N^{r-1}=\Omega(m^r)\). This proves the unbalanced bound. \(\square\)
+
+### Applying the bound to the cone over the cube
+
+The cube is \(I(\mathcal B)\) for the complete three-uniform hypergraph on four vertices. In \(J\), one column is complete to the four cube rows, and deleting it leaves the cube. If an \(n\)-vertex \(J\)-free graph has at least \(\epsilon n^{5/3}\) edges, take a bipartite cut retaining at least half the edges, then prune vertices of degree less than \(\epsilon n^{2/3}/4\). There are still edges. For a remaining vertex \(v\), take its neighborhood as the left part of size \(m\ge\epsilon n^{2/3}/4\), and use the vertices in the same part as \(v\), excluding \(v\), on the right. Pad this right side to \(N=n\). The link has at least \(m(\epsilon n^{2/3}/4-1)\) edges. It must be cube-free, since a cube in this link together with \(v\) would give \(J\). But \(N=o(m^3)\), so the unbalanced bound gives \(o(m n^{2/3})\) edges, a contradiction. The lower estimate at seventeen edges was proved above. \(\square\)
+
+### Adding universal witnesses to incidence graphs
+
+The same bound applies more generally to the following construction. Let \(r\ge3\), let \(\mathcal B\) be any fixed simple \(r\)-uniform hypergraph, and add \(s\) further witnesses to \(I(\mathcal B)\), each joined to every branch vertex, with \(0\le s\le r-2\). For the resulting \(F\),
+\[
+ \operatorname{ex}(n;F)=o(n^{2-1/r}).
+\]
+If \(s=0\), use a bipartite cut and the unbalanced lemma with both sides padded to size \(n\). Otherwise suppose an \(F\)-free graph has at least \(\epsilon n^{2-1/r}\) edges. Take a bipartite cut and prune low-degree vertices as above to leave minimum positive degree \(\delta n^{1-1/r}\) and \(\Omega_\epsilon(n^{2-1/r})\) edges. Counting \(s\)-sets inside the neighborhoods of vertices in one part gives \(\Omega_{\epsilon,s}(n^{s+1-s/r})\) incidences, since each positive degree \(d\) contributes \(\binom ds=\Omega_{\epsilon,s}(d n^{(s-1)(1-1/r)})\). There are at most \(\binom ns\) distinct \(s\)-sets, so one has \(m=\Omega_{\epsilon,s}(n^{1-s/r})\) common neighbors. The link between them and the opposite part, excluding the fixed \(s\) vertices, has at least \(m(\delta n^{1-1/r}-s)\) edges. Since \(m^r=\Omega_{\epsilon,s}(n^{r-s})\) and \(r-s\ge2\), this link contains the oriented \(I(\mathcal B)\) by the unbalanced lemma. The fixed vertices supply the new witnesses. \(\square\)
+
+The classification of the sixteen-edge patterns on nine vertices now gives \(f(n;9,16)=\operatorname{ex}(n;J)\) for all sufficiently large \(n\). The other bipartite candidates contain \(K_{3,3}\).
+
+On ten vertices this argument also gives \(f(n;10,18)=o(n^{5/3})\). To construct the pattern, add a degree-two witness to the cone over the cube. Its four original branches and one extra branch support four distinct triples from the cube, and a fifth triple consisting of the new witness's two neighbors together with the extra branch. Add the universal witness to all five branches and then omit the extra branch. The ten-vertex graph obtained this way has eighteen edges and is a subgraph of a graph covered by the preceding universal-witness bound with \(r=3\) and \(s=1\). In comparison, every twenty-one-edge bipartite pattern on ten vertices contains \(K_{3,3}\). The possible splits are \(3+7,4+6,5+5\). The first is complete. In the second one can remove a row incident with a missing edge if any, then remove at most two columns containing the remaining missing edges. In the third one can remove two rows covering at least two of the four missing edges, then remove at most two columns. Thus \(f(n;10,18)=o(f(n;10,21))\).
+
+## Induced subgraphs of projective polarity graphs
+
+Let \(\pi\) be any polarity of \(\operatorname{PG}(4,q)\), and join distinct points when each lies in the polar hyperplane of the other. If the induced subgraph on \(U\) is \(K_{4,4}-e\)-free, then \(|U|\le q^3+O(q^{5/2})\). In particular, at orders \(|U|=\Theta(q^3)\) the leading edge coefficient is at most \(1/2\). Within this class of induced subgraphs, avoidance of \(K_{4,4}-e\) is equivalent to avoidance of \(K_{4,4}-M_2\).
+
+For the equivalence, take the four full vertices of a copy of \(K_{4,4}-M_2\). Let \(L\) be the line through its two full rows and \(M\) the line through its two full columns. The two sides lie in the polar planes \(M^\pi,L^\pi\), respectively. For a row \(x\in M^\pi\setminus L\), its polar hyperplane intersects \(L^\pi\) exactly in \(M\): it contains \(M\), and it cannot contain all of \(L^\pi\) since \(x\notin L\). Rows in \(L\) are adjacent to every distinct vertex in the column plane. Thus among distinct cross pairs in these planes an edge is present precisely when the row lies in \(L\) or the column lies in \(M\). If the remaining two rows and two columns span a matching, there are at least three edges in their \(2\times2\) block, proving the equivalence.
+
+The proof of the sharper error bound for the affine construction applies with projective lines and planes. Here are the needed spectral estimates. Include loops at the absolute points in the ambient adjacency matrix \(A\). Each polar hyperplane has \(q^3+q^2+q+1\) points. Two distinct polar hyperplanes meet in a plane of \(q^2+q+1\) points, so \(A^2=q^3I+(q^2+q+1)J\), where \(J\) is the all-ones matrix. The nonconstant operator norm is therefore \(q^{3/2}\), and the constant density differs from \(1/q\) by \(O(q^{-5})\). Removing the loops changes each degree by at most one. The same pruning argument at \(|U|\in[q^3,2q^3]\) discards only \(O(q^2)\) vertices and gives minimum degree \(\Omega(q^2)\).
+
+Write \(I_{LP}\) for line-plane incidence and \(I_{pL}\) for point-line incidence. Two distinct lines lie in a common plane exactly when they intersect, and that plane is unique. Consequently \(I_{LP}I_{LP}^{\mathsf T}=q^2I+I_{pL}^{\mathsf T}I_{pL}\). Two distinct points determine one line, and a point is on \(q^3+q^2+q+1\) lines. This gives \(I_{pL}I_{pL}^{\mathsf T}=(q^3+q^2+q)I+J\). In particular the second singular value of \(I_{LP}\) is \(\sqrt q(q+1)\). The density of line-plane incidence is \(\Theta(q^{-4})\), since each line is in \(q^2+q+1\) planes and there are \(\Theta(q^6)\) planes.
+
+Every \(K_{3,3}\) has a collinear side because three noncollinear points have a polar line as their common-neighbor subspace. Duality gives a bijection from lines to planes. After the pruning, any triple has \(O(q)\) common neighbors by the same minimum-degree argument as in the affine case. If a line has at least three selected points and its polar plane has at least eight, the line has exactly three selected points, or it would yield a \(K_{4,4}\). For two such lines with one in the other's polar plane, their selected triples must intersect, or they extend to \(K_{4,4}-e\). Thus the same incidence count bounds the number of these lines by \(O(q^{11/2})\), and the same split into polar planes with at most seven or at least eight selected points bounds the number of \(K_{3,3}\) copies by \(O(q^{17/2})\). Applying (Q.1) in its pointwise form and solving for \(|U|\) as in the affine case gives the asserted error. \(\square\)
+
+For example, on any selected set of points \((x,a)\in\mathbb F_q^3\times\mathbb F_q\) with the relation \(B(x,y)=a+b\) for a nondegenerate symmetric \(B\), use the projective chart \([x:a:1]\) and the form \(B(x,y)-au-bt\) on vectors \((x,a,t),(y,b,u)\). This includes odd-characteristic distance rules in which \(Q(x-y)\) is the sum of one offset assigned to each endpoint. The bound allows arbitrary choices of the vertices and offsets in that relation.
+
+## An edge-deletion obstruction for quadratic distance layers
+
+Fix \(r\ge2\). For odd prime powers \(q\), take \(r\) layers each consisting of \(\mathbb F_q^3\). Fix a nondegenerate ternary quadratic form \(Q\) and nonzero distance parameters \(s_{ij}=s_{ji}\) for two layers \(i,j\), allowing \(i=j\). In the host graph, join distinct vertices \((i,x),(j,y)\) when \(Q(x-y)=s_{ij}\). Any spanning subgraph without \(K_{4,4}-e\) has at most
+\[
+ \frac{3r}{4}q^5+O_r(q^4)
+\]
+edges. Consequently its leading edge coefficient at order \(n=rq^3\) is at most \(3/(4r^{2/3})<1/2\). The parameters and the form may vary with \(q\). The same bound holds when the subgraph is only required to avoid \(K_{4,4}\).
+
+**A complete bipartite subgraph with two columns per layer.** Fix a row layer \(i\) and a vector \(v\) with \(Q(v)\ne0\). Let \(v^\perp\) denote the orthogonal complement for the polar form of \(Q\). There is an \(h\ne0\) such that all the numbers \((s_{ij}-h)/Q(v)\) are nonzero squares for sufficiently large \(q\). Indeed, with \(r'\) distinct distance parameters in row \(i\), expand the product of the \(r'\) factors \((1+\chi((s_{ij}-h)/Q(v)))/2\), where \(\chi\) is the quadratic character. Excluding \(h=0\) and the parameters costs \(O_r(1)\). Each nonempty character product has a squarefree polynomial with distinct roots, so the [Weil character-sum bound](https://page.mi.fu-berlin.de/szabo/PDF/SubgraphsPNG.pdf#page=35) gives \(q/2^{r'}+O_r(\sqrt q)\) admissible values.
+
+Choose \(a_j\ne0\) with \(a_j^2=(s_{ij}-h)/Q(v)\). Take as rows the \(C\) vertices \((i,z)\) with \(z\in v^\perp\) and \(Q(z)=h\). The binary restriction is nondegenerate. It is a scalar multiple of either a split product or a quadratic extension norm, so \(C=q-1\) or \(q+1\), respectively. The two columns in layer \(j\) have coordinates \(\pm a_jv\). These are distinct within each layer and outside the row set. All \(2rC\) possible edges are present in the host, since \(Q(z\pm a_jv)=h+a_j^2Q(v)=s_{ij}\).
+
+**Averaging over the host.** In a \(K_{4,4}\)-free subgraph at most \(3\binom{2r}{4}\) rows of this block retain four or more edges, since each four columns have at most three common rows. The block therefore retains at most \(3C+O_r(1)\) edges. Apply all translations and all orthogonal transformations simultaneously to the coordinates in every layer. For fixed \(i,j\), this action is transitive on oriented host edges from layer \(i\) to layer \(j\). To check transitivity on possible difference vectors \(u,w\) of the same nonzero norm, reflect in \(u-w\) if this difference has nonzero norm. If \(u\ne w\) and the difference has zero norm, then \(Q(u+w)=4Q(u)\ne0\), so the reflection in \(u+w\) followed by central inversion works. Translation then fixes the initial coordinate. Thus if \(\rho_{ij}\) is the retained fraction of oriented edges of type \(i\) to \(j\), the mean block edge count over this action is \(2C\sum_j\rho_{ij}\). It follows that \(\sum_j\rho_{ij}\le 3/2+O_r(1/q)\).
+
+Each oriented class in the host has size \(q^5+O(q^4)\). For this estimate diagonalize the ternary form and slice by one coordinate. In all but at most two slices the corresponding binary level is nonzero and has \(q\pm1\) points as above. The remaining zero levels contain at most \(2q\) points each. Summing the retained sizes over ordered \(i,j\) counts every edge twice, giving the claimed bound. \(\square\)
+
+### A full layer with a partial second layer
+
+In the same distance model with two layers, keep all of the first layer's vertices and any \(\alpha q^3\) vertices of the second, where \(0\le\alpha\le1\) may depend on \(q\). Allow arbitrary deletions of edges. A \(K_{4,4}\)-free result has at most
+\[
+ \left(\frac12+\frac34\alpha+\frac18\alpha^2+o(1)\right)q^5
+ \le \left(\frac12+o(1)\right)((1+\alpha)q^3)^{5/3}
+\]
+edges. This rules out an improvement by partial duplication even when the old layer's edges are altered to accommodate the new vertices.
+
+**Chords common to two concentric spheres.** For a nonzero radius \(r\), write \(S_r=\{z:Q(z)=r\}\). For points \(m+v,m-v\in S_r\), put \(d=Q(v)\). Their chord contains a corresponding pair on \(S_t\) whenever \(d\ne0\) and \(d(t-r+d)\) is a nonzero square. Indeed the midpoint satisfies \(Q(m)=r-d\) and \(m\perp v\), so the other pair is \(m\pm a v\) with \(a^2=(t-r+d)/d\). This is a bijection on eligible unordered pairs, with inverse interchanging \(r,t\). In any translate of both spheres the rule depends only on the original pair and the radii, since the common midpoint and half-difference are computed in the same coordinates.
+
+Let \(\Gamma_{rt}\) be the graph of eligible pairs on \(S_r\). For arbitrary \(V\subseteq S_r\), uniformly in the two radii,
+\[
+ e(\Gamma_{rt}[V])\ge \frac14|V|^2-O(q^{7/4}|V|).
+ \tag{1}
+\]
+If \(r=t\), the only excluded distinct pairs have \(Q(v)=0\), with \(O(q)\) possibilities at any vertex by the nondegenerate binary restriction on its orthogonal complement. If \(r\ne t\), the degree is \(q^2/2+O(q)\): for fixed \(y\in S_r\), each level of \(B(y,z)\) on the sphere has \(q\pm1\) points except for at most two levels with \(O(q)\) points. Here \(B\) is the polar form of \(Q\). Eligibility at \(z\) is the nonzero-square condition on \(g(b)=d(d+t-r)\) with \(b=B(y,z)\) and \(d=(2r-b)/4\). The quadratic character sum for this squarefree polynomial gives \(q/2+O(1)\) eligible values of \(b\).
+
+For two points \(y_1,y_2\) spanning a nondegenerate plane, put \(b_i=B(y_i,z)\). The number of \(z\in S_r\) with prescribed \((b_1,b_2)\) is \(1+\chi(h(b_1,b_2))\), where \(h\) is the remaining level of the quadratic form after orthogonal projection onto that plane, scaled by the nonzero norm of a basis of its orthogonal complement. As a polynomial in \(b_2\), \(h\) is quadratic with nonzero leading coefficient. Its discriminant vanishes at at most two values of \(b_1\), since the first projection constraint leaves a line in the plane and the tangent levels have \(b_1^2=4r^2\). Expanding the two square indicators, the term from the constant one gives \(q^2/4+O(q)\). In the term containing \(\chi(h)\), sum over \(b_2\) first. Except at \(O(1)\) values of \(b_1\), neither \(h\) nor \(h g(b_2)\) is a square up to a scalar. For the latter condition to fail, the two distinct roots of \(g\) would both have to be roots of \(h\). At a fixed root of \(g\), \(h\) is a nonzero quadratic in \(b_1\), because \(y_2\) has nonzero norm. The [Weil character-sum bound](https://page.mi.fu-berlin.de/szabo/PDF/SubgraphsPNG.pdf#page=35) bounds the remaining contribution by \(O(q^{3/2})\), with the excluded zeros of the indicators costing \(O(q)\). Thus the codegree is \(q^2/4+O(q^{3/2})\). For each \(y_1\), the exceptional \(y_2\) with degenerate span number only \(O(q)\): they satisfy \(B(y_1,y_2)=\pm2r\) and belong to a translate of the zero level in a nondegenerate binary plane. Subtracting \(J/2\) from the adjacency matrix of \(\Gamma_{rt}\), the square of the resulting symmetric matrix has absolute row sums \(O(q^{7/2})\) by the degree and codegree estimates. Its operator norm before squaring is \(O(q^{7/4})\), proving (1).
+
+**Charging missing edges.** Fix a layer for a row vertex \(x\) and call the other two roles its targets, one in each layer. Among the target sphere at radius \(r\), let \(b_x\) be the number of retained neighbors. Let \(L_x\) count all points of the ambient target sphere at radius \(t\) that are missing as neighbors, including vertices deleted from that target. An eligible chord of retained neighbors at radius \(r\) either has both mates retained at radius \(t\), or is charged to a missing mate. Each missing mate is on at most \(b_x/2\) such chords. The line through that mate and one radius-\(r\) endpoint determines the second endpoint uniquely, so the pairs charged to that mate are disjoint. If \(m_x\) is the number with both mates retained, (1) gives
+\[
+ m_x\ge \frac14 b_x(b_x-2L_x)-O(q^{7/4}b_x).
+\]
+Over row vertices in the fixed layer, \(\sum_xm_x=O(q^6)\). Each unordered pair in the radius-\(r\) layer determines its potential mates independently of the row vertex. The resulting four columns have at most three common row neighbors. Therefore \(\sum_x(b_x-2L_x)_+=O(q^{19/4})\). In fact with a sufficiently large fixed \(C\), the nonnegative part of \(b_x-2L_x-Cq^{7/4}\) has square at most \(4m_x\), and Cauchy's inequality then gives the claim.
+
+**Combining the targets.** Write the retained cross edge count as \(c q^5\), and the two internal counts as \((1/2-\Delta)q^5\) and \(s q^5\), in order. The sphere size estimate gives \(c\le\alpha+O(q^{-1})\). Take rows in the first layer, with \(b_x\) counting cross neighbors. The preceding missing-edge bound gives \(c\le4\Delta+o(1)\). Apply it again with rows in the second layer, now taking \(b_x\) to count internal neighbors and the missing mates in the full first layer. This gives \(s\le\alpha-c+o(1)\).
+
+The internal distance graph in a subset of size \(\alpha q^3\) of a layer has \(s\le\alpha^2/2+o(1)\). For this estimate, diagonalize the ternary form. Fourier eigenvalues of a nonzero-radius sphere at nontrivial additive characters are \(O(q^{3/2})\): expand the equality of the norm to the radius by additive character orthogonality, and bound the product of three quadratic Gauss sums by \(q^{3/2}\) in each nonzero term. The constant term has eigenvalue \(q^2+O(q)\), so summing on the selected set gives the assertion.
+
+The total coefficient is now at most \(1/2+(3/4)c+\min\{\alpha-c,\alpha^2/2\}+o(1)\). The maximum in \(c\) occurs at \(c=\alpha-\alpha^2/2\) and gives the claimed coefficient. Finally, the second derivative of \((1+\alpha)^{5/3}/2\) on \([0,1]\) is at least \((5/9)2^{-1/3}>1/4\), and its derivative at zero is \(5/6\). This proves the last comparison. \(\square\)
+
+## An induced-subgraph obstruction for affine neighborhoods
+
+Let \(V\) be a vector space over \(\mathbb F_3\) of order \(M\to\infty\). Suppose a symmetric relation on \(V\) has affine fibers \(S_x=\{y:x\sim y\}\), with empty fibers allowed. Its simple graph has the edges of the relation between distinct vertices. Suppose that \(|S_x\cap S_y|\le C M^{1/3}\) for every distinct \(x,y\), where \(C\) is fixed. For any \(U\subset V\), if the simple graph induced by \(U\) is \(K_{4,4}-e\)-free then it has \(o(M^{5/3})\) edges. This applies to vertex restrictions of symmetric affine-bilinear equations in characteristic three, with the stated pair-codegree bound.
+
+For an affine line \(L\), write \(S_L=\bigcap_{x\in L}S_x\). It is affine or empty, and equals \(S_x\cap S_y\) for any two distinct points \(x,y\) of \(L\). Indeed, symmetry and the affine fiber property imply that a point related to two points of \(L\) is related to all of \(L\). Call \(L\) rich if all three of its points belong to \(U\).
+
+We use the following consequence of [Meshulam's cap-set bound](https://www.sciencedirect.com/science/article/pii/0097316595900241). For each fixed \(\eta>0\), a subset of density at least \(\eta\) in a large affine space of size \(P\) over \(\mathbb F_3\) contains \(\Omega_\eta(P^2)\) lines. Choose a fixed dimension in which every set of density at least \(\eta/2\) contains a line. A uniform random affine subspace of that dimension has expected subset density at least \(\eta\), so a positive proportion have density at least \(\eta/2\). The affine group is transitive on lines, and the subspace contains a fixed number of lines, which gives the claimed count by averaging.
+
+Write \(D=M^{1/3}\). If the graph induced by \(U\) has at least \(\epsilon M^{5/3}\) edges, counting wedges gives \(\sum_{\{x,y\}\subset U}|S_x\cap S_y\cap U|=\Omega_\epsilon(M^2 D)\). Since the summands are bounded by \(CD\), at least \(\Omega_{\epsilon,C}(M^2)\) pairs have \(\Omega_\epsilon(D)\) common neighbors in \(U\). Their common fibers have density bounded below in \(U\), in the sense that a positive fraction of each fiber lies in \(U\). Thus each pair sees \(\Omega_{\epsilon,C}(D^2)\) rich lines in its common fiber. Double counting gives
+\[
+\sum_{L\ {\rm rich}}\binom{|S_L\cap U|}{2}=\Omega_{\epsilon,C}(M^2D^2).
+\]
+There are \(O(M^2)\) lines total and every term is \(O_C(D^2)\). Hence there are \(\Omega_{\epsilon,C}(M^2)\) rich lines \(L\) with \(|S_L\cap U|=\Omega_{\epsilon,C}(D)\). Each has \(\Omega_{\epsilon,C}(D^2)\) rich lines \(L'\subset S_L\), by the same density argument. At most \(O_C(D)\) lines in \(S_L\) meet \(L\), so there are \(\Omega_{\epsilon,C}(M^2 D^2)\) such ordered pairs of disjoint rich lines.
+
+For each such pair, \(L\subset S_{L'}\) by symmetry. If \(|S_{L'}\cap U|\ge8\), choose one extra vertex in \(S_{L'}\cap U\) and then one in \(S_L\cap U\), distinct from each other and from the six vertices of the two lines. These eight vertices give \(K_{4,4}-e\). If that pattern is absent, each \(L'\) can therefore receive only \(O(1)\) lines \(L\), as \(|S_{L'}\cap U|\le7\). This bounds the total by \(O(M^2)\), a contradiction. \(\square\)
+
+## Two sufficient conditions for a failure of strictness
+
+If a minimizer at a fixed admissible \((k,l)\) with \(l+1\le\lfloor k^2/4\rfloor\) can be chosen with at least two isolated vertices for an unbounded sequence of \(n\), then strict monotonicity fails at that step. Indeed some fixed \(l\)-edge pattern \(H\) with no isolated vertices and at most \(k-2\) vertices attains the minimum after padding along an unbounded subsequence. It contains a cycle because \(l>k\), so \(\operatorname{ex}(n;H)/n\to\infty\) by the random deletion lower bound. Every graph with more than \(\operatorname{ex}(n;H)\) edges contains \(H\) and an edge disjoint from that copy, since only \(O_H(n)\) edges can meet its vertices. Hence \(\operatorname{ex}(n;H\cup K_2)=\operatorname{ex}(n;H)\) for all sufficiently large \(n\). Pad \(H\cup K_2\) up to \(k\) vertices to conclude \(f(n;k,l+1)=f(n;k,l)\) on the subsequence.
+
+There is a corresponding test with one isolated vertex if the same padded pattern \(H\) is a minimizer for all sufficiently large \(n\). Fix \(D>k\) and let \(n\) range over strict record values of \(\operatorname{ex}(n;H)-Dn\). These exist without bound since \(\operatorname{ex}(n;H)/n\to\infty\). Any graph with more than \(\operatorname{ex}(n;H)\) edges at such an order can be pruned to minimum degree at least \(D\) while still carrying more than \(\operatorname{ex}(m;H)\) edges at its remaining order \(m\). Indeed, deleting \(n-m\) vertices costs fewer than \(D(n-m)\) edges, and the record property gives \(\operatorname{ex}(n;H)-D(n-m)\ge\operatorname{ex}(m;H)\). A copy of \(H\) extends to \(H\) with a new leaf at any chosen root. Thus the two forbidden graphs have equal extremal numbers at the record orders, giving a counterexample at \((k,l)\). Neither criterion supplies an exact minimizer with the necessary isolates.
+
+## Bounded cost of pendant extensions and an induced-matching gap
+
+If \(F\) is connected and contains a cycle, and \(F^+\) is obtained from \(F\) by adding a fixed sequence of leaves, then
+\[
+ 0\le \operatorname{ex}(n;F^+)-\operatorname{ex}(n;F)=O_{F^+}(1).
+\]
+Put \(D=v(F^+)\). By random deletion, \(\operatorname{ex}(t;F)/t\to\infty\), so fix \(T\) with \(\operatorname{ex}(t;F)\ge Dt\) for all \(t\ge T\). In an \(F^+\)-free graph on \(n\) vertices, prune vertices of degree less than \(D\) until \(n-t\) vertices remain. The residue is \(F\)-free by greedy leaf extension, and at most \(Dt\) edges were lost. For \(t\ge T\), connectedness gives \(\operatorname{ex}(n-t;F)+\operatorname{ex}(t;F)\le\operatorname{ex}(n;F)\), by taking a disjoint union of two \(F\)-free graphs. Thus there are at most \(\operatorname{ex}(n;F)\) edges in that case. For \(t<T\) the additive cost is at most \(DT\). \(\square\)
+
+For a separate exact gap, suppose \(F\) is bipartite and every graph obtained by deleting an induced matching from a fixed graph \(J\) still contains \(F\). The empty matching is allowed. Here an induced matching means the subgraph on its endpoints has exactly the matching edges. Then
+\[
+ \operatorname{ex}(n;J)\ge\operatorname{ex}(n;F)+
+ \left\lfloor\frac{n^2}{2(2\operatorname{ex}(n;F)+n)}\right\rfloor.
+\]
+Take an extremal \(F\)-free graph on \(n\) vertices with \(m\) edges. In a random vertex order, vertices that precede all their neighbors form an independent set with expected size \(\sum_v1/(d(v)+1)\ge n^2/(2m+n)\). Add a matching within such an independent set. Any copy of \(J\) in the enlarged graph uses new edges that come from an induced matching of \(J\): the endpoints of those edges lie in the old independent set and their only new edges to one another are the matching edges. Removing the induced matching from \(J\) would embed \(F\) in the old graph. This contradiction proves the gap. It tends to infinity since \(F\) is bipartite and \(\operatorname{ex}(n;F)=o(n^2)\). \(\square\)
+
+Consequently a connected bipartite cyclic core \(F\) can serve as an exact comparison at an \(l\to l+1\) step even when its upper bound uses pendant vertices: first choose the leaves to give a \((k,l)\)-pattern. The lower bound for each \((k,l+1)\)-pattern follows if it satisfies the induced-matching condition for \(F\) or has an independently known gap tending to infinity over \(\operatorname{ex}(n;F)\).
+
+## Splitting vertices and adding independent vertices to the elliptic cone
+
+Write \(V=\mathbb F_q^4\), let \(Q\) be an elliptic nondegenerate quadratic form, and let \(U_0=\{z\ne0:Q(z)=0\}\). The old graph joins distinct \(x,y\in U_0\) at pairing \(B(x,y)=1\). Here \(N_0=|U_0|=(q^2+1)(q-1)\). Write \(J=K_{4,4}-e\).
+
+**Bounded splitting.** Replace each old vertex \(u\) by a set of at most \(b\) vertices, possibly empty. Between two replacement sets one may use an arbitrary bipartite graph whenever the corresponding old vertices were adjacent. If the result \(G\) on \(N\) vertices avoids \(J\), then
+\[
+ e(G)\le \tfrac12 N^{5/3}+O_b(q^{9/2}).
+\]
+In particular there is no gain in leading coefficient when \(N\asymp q^3\).
+
+Apply the bounded-fiber bound above, with \(U_i\) the set of old vertices having at least \(i\) replacements. This bounds the edge count by \(\sum_{i=1}^b e(G_0[U_i])+O_b(q^{9/2})\), where \(G_0\) is the old graph. Its adjacency estimate from the cone modification argument gives
+\[
+ \sum_i e(G_0[U_i])
+ \le \tfrac12(q^2/N_0)\sum_i |U_i|^2+\tfrac q2N .
+\]
+Set \(s=N/N_0\). Since \(0\le |U_i|/N_0\le1\) and \(\sum_i |U_i|/N_0=s\), the sum of the squared ratios is at most \(\min(s,s^2)\le s^{5/3}\). Also \(q^2N_0=N_0^{5/3}+O(q^4)\). The bound follows since \(N=O_b(q^3)\). \(\square\)
+
+**Independent extension at the original pairing.** Suppose \(q>5\) is odd. Adjoin an independent set \(D\subset V\setminus(U_0\cup\{0\})\), with old-to-new edges exactly at \(B=1\). The graph avoids \(J\) if and only if every affine line avoiding zero and having nonisotropic direction contains at most three points of \(U_0\cup D\). If it avoids \(J\), the set of projective directions represented in \(D\) has size \(O(q^2)\).
+
+First, an affine line avoiding zero meets \(U_0\) in at most two points. Otherwise the restriction of \(Q\) vanishes identically on the line, giving a totally isotropic plane because the line avoids zero. An elliptic form has no such plane. It follows that any three distinct old vertices with a common neighbor are linearly independent: pairing against the common neighbor turns any linear dependence into an affine dependence. Their common neighbors lie on an affine line \(L=x+\mathbb F_q v\) avoiding zero. In particular the old graph avoids \(K_{3,3}\).
+
+In a copy of \(J\), new vertices on opposite sides would have to occupy the single missing cross pair. The remaining six old vertices would give \(K_{3,3}\), so at least one side is entirely old. Its three full vertices force all four vertices of the other side onto a common line \(L\) as above. The old vertices adjacent to two distinct points of \(L\) satisfy \(B(v,y)=0\) and \(B(x,y)=1\). If \(v\) is isotropic, the only isotropic direction in \(v^\perp\) is the direction of \(v\), so at most one old vertex meets both equations. Thus \(L\) has nonisotropic direction.
+
+Conversely a line of nonisotropic direction \(v\) avoiding zero has at least \(q-1\) old common neighbors. To see this, restrict to the nondegenerate three-dimensional space \(v^\perp\) and let \(x_0\ne0\) be the orthogonal projection of \(x\) to this space. If \(x_0\) is nonisotropic, imposing \(B(x_0,y)=1\) reduces \(Q(y)=0\) to a nonzero norm level on the nondegenerate binary complement of \(x_0\). This has either \(q-1\) or \(q+1\) solutions, by the split binary form and the quadratic field norm, respectively. If \(x_0\) is isotropic, take an isotropic partner with pairing one in \(v^\perp\). After fixing the coordinate of this partner at one, each choice in the one-dimensional complement determines a unique coordinate of \(x_0\), giving \(q\) solutions. None of the old common neighbors can be on \(L\), since self-pairing of an old vertex is zero. Thus four selected points on \(L\) give \(K_{4,4}\) and hence \(J\).
+
+Let \(P\) be the set of represented new directions, choose one vector in \(D\) for each of them and let \(m=|P|\). A projective secant of the old quadric has two old directions, which are the coordinate axes in the associated two-dimensional vector space. If two selected representatives in distinct new directions lie on such a secant, their coordinates are both nonzero. Unless their difference is along one of the two old axes, their affine line meets both axes in nonzero points, avoids zero, and has nonisotropic direction. The two old axis points and the two representatives would violate the line bound. So every such pair of representatives has isotropic difference.
+
+For each old direction \(o\), there are \(q^2\) projective secants through \(o\). Each new direction lies in \(q+1\) old tangent planes, since its polar plane cuts the old quadric in a conic. It therefore lies on a secant with exactly \(q^2-q\) choices of old direction. Summing pairs over secants through old directions and using Cauchy on the secant occupancies gives at least
+\[
+ \frac{m^2(q^2-q)^2}{4q^2(q^2+1)}-\frac{m(q^2-q)}4
+\]
+unordered representative pairs related by a projective secant. The factor \(1/2\) for counting each secant twice is included here. On the other hand the additive graph on \(V\) with differences in \(\{z:Q(z)=0\}\), including loops, has constant eigenvalue \(|U_0|+1\) and all other eigenvalues of magnitude at most \(q^2\). Indeed insert the additive character formula for the equation \(Q(z)=0\). The zero multiple contributes nothing at nontrivial frequency, and each nonzero multiple is a product of four one-dimensional quadratic Gauss sums of absolute value \(\sqrt q\). Thus the number of unordered pairs of representatives with isotropic difference is at most
+\[
+ \frac{|U_0|+1}{2q^4}m^2+\frac{q^2}{2}m.
+\]
+The lower bound on the secant pairs and the upper bound on the isotropic differences imply \(m=O(q^2)\). In particular, if the independent extension has \(o(q)\) vertices per direction uniformly, then it contributes \(o(q^3)\) new vertices. A direction with at least three selected scalars cannot lie on a secant together with any other represented direction, since the two coordinate agreements can accommodate at most two of its scalars. This gives a further restriction on extensions with large scalar fibers. \(\square\)
+
+## Arbitrary independent extensions of sublinear order
+
+Keep the full elliptic cone and adjoin \(t\) independent vertices with arbitrary old neighborhoods. If the result avoids \(K_{4,4}-e\), it has \(O(tq^2+t^{2/3}q^3)\) new edges. In particular an independent extension of size \(o(q^3)\) cannot improve the leading coefficient.
+
+For a pair of old vertices \(a,b\), put \(S=N_A(a)\cap N_A(b)\) and \(d_x(S)=|N(x)\cap S|\) for each new \(x\). If a new vertex has at least four neighbors in \(S\), each triple among them is contained in no other new vertex's neighborhood. Otherwise the original pair, the two new vertices, and those three columns plus a fourth neighbor of the first new vertex give the fifteen-edge pattern. Hence
+\[
+ \sum_{x:\,d_x(S)\ge4}\binom{d_x(S)}3\le\binom{|S|}3=O(q^3).
+\]
+Average over old pairs. Each old neighbor of \(x\) contributes at the \(\binom{q^2}{2}\) pairs inside its own old neighborhood, so the average \(d_x(S)\) is \(p d(x)\) with \(p=\binom{q^2}{2}/\binom{|U_0|}{2}=\Theta(q^{-2})\). Jensen gives \(\sum_x (p d(x)-3)_+^3=O(q^3)\). Hölder then gives \(p\sum_xd(x)\le3t+O(t^{2/3}q)\), proving the bound. \(\square\)
+
+## Exact cost of one new vertex on the full elliptic cone
+
+For odd \(q\ge7\), add a vertex \(x\) with an arbitrary old neighborhood \(S\subseteq U_0\) to the full elliptic cone. Keeping \(K_{4,4}-M_2\)-avoidance is possible with \(|S|=q^2-1\), and this is the maximum. Keeping \(K_{4,4}-e\)-avoidance is possible with \(S=U_0\), since deleting any vertex of the fifteen-edge pattern leaves a \(K_{3,3}\).
+
+**Upper bound for the matching deletion.** For an old vertex \(a\), write \(S_a=S\cap N_A(a)\). Index \(N_A(a)\) by \(z\in\mathbb F_{q^2}\), using coordinates with \(a=(1,0,0)\) in which the old vertex with index \(z\) is \((\mathrm N(z),1,z)\). Two such vertices are adjacent exactly when \(\mathrm N(z-z')=1\). A circle means a nonzero norm level about a specified center in this affine plane. Two distinct circles, a circle and a line, or two distinct lines intersect in at most two points. The circle centered at the index of \(b\) with radius squared one is denoted \(C_b\).
+
+Fix any \(b\in S_a\). Use the old point-line incidence coordinates for the pair \(a,b\) from the local maximality proof. The index of \(b\) becomes zero. Every other column with index \(z\) corresponds to the line \(\mathrm{Tr}(u z^q)=\mathrm N(z)\). If three such lines are not projectively concurrent, one meets the other two in distinct finite points. The corresponding two old rows, together with \(a,x\), and the three columns together with \(b\), give the matching deletion, provided all eight vertices are distinct. This distinctness holds when the three selected columns are outside \(N_A(b)\), since both added rows from the intersections belong to \(N_A(b)\setminus\{a\}\).
+
+It follows that the lines of the points indexed by \(S_a\setminus(C_b\cup\{b\})\) are in a pencil. Indeed, any two determine a common projective point, and every other line must pass through it. Concurrency at a finite point \(u\) gives the equation \(\mathrm N(z-u)=\mathrm N(u)\) for the indices \(z\). Concurrency at infinity forces the indices \(z\) to lie on a line through zero. In the original coordinates this shows that \(S_a\subseteq C_b\cup D_b\) with \(D_b\) a circle or line through \(b\).
+
+Suppose \(|S_a|>8\). The pairs \(\{C_b,D_b\}\) are pairwise intersecting as sets of components. Otherwise the intersection of their two unions would contain at most eight points. A family of pairwise intersecting two-element sets has a common element or uses only three elements in total. Here the latter alternative is impossible since the \(C_b\) are all distinct. Thus a common component \(D\) contains every \(b\in S_a\) except possibly one for which \(C_b=D\).
+
+There can be no such exception \(b_0\). If it existed, \(S_a\) would contain \(b_0\) and at least eight points of its unit circle. Choose one of those circle points as the full column \(b_1\), and use the incidence coordinates rooted at \(a,b_1\). The other circle points give a pencil through the row represented by \(b_0\), because \(b_0\) is adjacent to each of their old vertices and to \(b_1\). The line of the column \(b_0\) does not pass through that row. Choose two further circle points outside \(N_A(b_1)\) whose lines are nonparallel to the line of \(b_0\). The adjacency restriction excludes at most two points by the distinct-circle intersection bound, and the parallel restriction excludes at most one line from the pencil. The line of \(b_0\) meets the two selected lines in distinct points. With \(b_0\) as the second full column and \(b_1\) as the first, these intersections give the two required rows of the matching deletion. They cannot coincide with \(b_0\) by adjacency to it, or with the two other columns by their exclusion from \(N_A(b_1)\). This contradiction proves that \(S_a\) lies in one circle or line.
+
+Now \(|S_a|\le q+1\) also when \(|S_a|\le8\). Double counting \(S\)-to-old incidences gives \(q^2|S|\le |U_0|(q+1)=q^4-1\), hence \(|S|\le q^2-1\).
+
+**Attainment.** Take all old vectors whose directions lie in a projective plane cutting the elliptic quadric in a conic. There are \(q+1\) such directions, giving \(|S|=(q+1)(q-1)\). In a matching-deletion copy, \(x\) must be full, since deleting a deficient vertex from \(K_{4,4}-M_2\) leaves \(K_{3,3}\). Let \(a\) be the other full row and \(b\) one full column. Under the incidence coordinates for \(a,b\), the projective plane condition on the column \((\mathrm N(z),1,z)\) is a linear equation in \(\mathrm N(z)\) and the two coordinates of \(z\), with zero constant term because \(b\) has index zero. Thus its indices are on a line or circle through zero and the incidence lines of the three other columns are projectively concurrent. They cannot supply two distinct finite intersections on the line for the remaining full column. This rules out the copy and proves attainment. \(\square\)
+
+## Dense saturated graphs avoiding the adjacent deletion
+
+Let \(J=K_{4,4}-e\) and \(F'=K_{4,4}-S_2\), where \(S_2\) consists of two incident edges. At an unbounded sequence of orders \(N\) there are \(K_{3,4}\)-free, hence \(F'\)-free, graphs with \((1/2+o(1))N^{5/3}\) edges in which adding any nonedge gives \(J\). Thus \(F'\)-avoidance and density at Brown's coefficient do not guarantee a single-edge augmentation.
+
+### Using a saturated graph inside scalar fibers
+
+Use coordinates \((a,b,z_1,z_2)\) with \(Q=ab-z_1^2+D z_2^2\) for a nonsquare \(D\), and the polar form \(B(x,y)=Q(x+y)-Q(x)-Q(y)\). Take an odd prime power \(q\) with \(-3\) a nonzero square. The cone with distinct vertices adjacent at \(B=1\) has \(q^2+1\) scalar fibers of size \(q-1\). Let \(T=-T\subseteq\mathbb F_q^*\) have even size \(s\). Retain the vectors with first coordinate in \(T\) in every direction except the direction of \((0,1,0,0)\); in this last direction retain the vectors \((0,b,0,0)\) with \(b\in T^{-1}\). The retained set \(U\) has size \(N=(q^2+1)s\).
+
+Suppose \(L\) is a \(K_{3,4}\)-free \(J\)-saturated graph on \(s\) vertices with a perfect matching. Place a copy of \(L\) in every retained scalar fiber, mapping the perfect matching to the antipodal pairs. Keep every old edge between retained vertices. The existing scalar-fiber construction proves that the resulting graph avoids \(J\). Its proof applies after restriction of the old cone. The result also avoids \(K_{3,4}\). Indeed, in an occurrence of \(K_{3,4}\) with two same-fiber vertices on one side, both parts are in that fiber, by the at-most-one old neighbor per other fiber. Otherwise its fiber edges form a matching. At least two are needed because the old graph is \(K_{3,3}\)-free. For two matched rows \(x_1,x_2\) with columns \(a_1x_1,a_2x_2\), the old cross pairings imply \(a_1=a_2=a\) and \(B(x_1,x_2)=1/a\). The third row \(x_3\) has pairing \(1/a\) with both \(x_1,x_2\). There is at least one unmatched column \(y\); all its edges to the three rows are old. The four vectors \(x_1,x_2,x_3,y/a\) have equal nonzero pairings, excluded by the same Gram determinant argument as in the scalar-fiber construction.
+
+In-fiber nonedges are saturated by \(L\). We show that cross-fiber nonedges are saturated if \(q\ge307\) and \(d=q-1-s\le q/50\).
+
+### Completing a cross-fiber nonedge
+
+Fix retained \(x,y\) in different directions, with \(\tau=B(x,y)\ne1\). Ellipticity gives \(\tau\ne0\). Choose a retained cone vector \(u\) with \(B(x,u)=-1\), \(B(y,u)=1\), and put \(v=-u\). Then \(uv\) is an in-fiber edge and \(xv,uy\) are old edges. Over the full cone there are \(q+1\) choices of \(u\), since the orthogonal complement of the hyperbolic plane \(\langle x,y\rangle\) is an anisotropic plane, and the two pairing equations give a nonzero norm level there.
+
+For any distinct-direction retained roots, a two-pairing conic at right-hand sides in \(\{1,-1\}\) loses at most \(2d+1\) vertices in passing from the full cone to \(U\). If its two defining normals span a plane containing the infinity direction, one normal is in that direction, since the only two isotropic directions in the plane of the normals are those of the normals. The first coordinate on the conic is then the signed reciprocal of its retained scalar, and is in \(T\). Otherwise imposing any finite first coordinate gives an affine line avoiding zero and hence at most two solutions. The infinity direction contributes at most one omitted vector. This proves the loss estimate, gives a retained choice of \(u\), and shows that the conics
+\[
+ R=\{a\in U_0:B(y,a)=B(v,a)=1\},\qquad
+ C=\{b\in U_0:B(x,b)=B(u,b)=1\}
+\]
+each lose at most \(2d+1\) vertices. The two conics are disjoint since they prescribe opposite pairings with \(u\), and neither contains any root \(x,y,u,v\).
+
+In the old bipartite graph between \(R\) and \(C\), each vertex has at most two neighbors. For example, imposing adjacency to \(a\in R\) on \(C\) gives a line avoiding zero. The equation cannot hold identically on the affine plane of \(C\): that would require \(a\in\langle x,u\rangle\), whose only old directions are \(x\) and \(u\), neither yielding a member of \(R\). The other side is symmetric. For \(a\in R\), set \(h=-B(a,x)\). The neighbor discriminant (2) in the two-conic argument reduces to \(D_0(h)=h(h-4)\) after dividing by the square of \(B(x,u)\).
+
+The conic equation for \(R\) takes the form \(r^2=\kappa E(h)\), where
+\[
+ E(h)=(1-h-\tau)^2-4\tau h,\qquad \kappa\ne0.
+\]
+For a direct calculation, put \(w=y+x+\tau u\). It is perpendicular to \(x,u\) and has \(Q(w)=\tau\). Take a nonzero \(j\) perpendicular to \(\langle x,u,w\rangle\). The two pairing equations for \(R\) give \(a=x+hu+\frac{1-h-\tau}{2\tau}w+rj\), and \(Q(a)=0\) gives \(\kappa=-1/(4\tau Q(j))\). Both \(E,D_0\) have distinct roots, and \(E(0)=(1-\tau)^2\ne0\), so \(ED_0\) is not a square. The quadratic sums of the first two polynomials have magnitude one, and the Weil bound gives magnitude at most \(3\sqrt q\) for the product. Expanding \((1+\chi(\kappa E(h)))(1-\chi(D_0(h)))/4\) and discarding roots of the two polynomials shows that at least \((q-2-3\sqrt q)/4-2\) values of \(h\) give two points in \(R\) with two neighbors each in \(C\). On the other side, at most four vertices of \(C\) have degree one: their discriminant is \(Y(Y+4)\) with \(Y=B(b,y)\), and each value of \(Y\) occurs at most twice on \(C\).
+
+Thus at least \(q-3\sqrt q-14\) old edges \(ab\) with \(a\in R,b\in C\) have both endpoints of degree two. Each gives a path \(c,b,a,f\) by extending at both ends. Each vertex lies on at most four of these paths when they are counted by their middle edges. Since \(q-3\sqrt q-14>4(4d+2)\) under the stated bounds, one path survives the restriction to \(U\). Adding \(xy\) now gives \(J\) with rows \(x,u,a,c\) and columns \(y,v,b,f\); only \(cf\) can be missing. This proves cross-fiber saturation.
+
+### Starting and iterating the construction
+
+Start at \(q=7\) with every scalar fiber the clique on six vertices. The resulting graph has order \(300\), has a perfect matching and avoids \(K_{3,4}\) and \(J\) by the arguments above. To certify the cross-fiber nonedges in this small field, use \(D=3\) in \(Q\) and normalize \(x=(1,0,0,0)\), \(y=(0,\tau,0,0)\) by an isometry of the quadratic space. The following witnesses use \(v=-u\), \(B(x,u)=-1\), \(B(y,u)=1\), and give the indicated old path in \(R,C\).
+
+| \(\tau\) | \(u\) | \(c\) | \(b\) | \(a\) | \(f\) |
+| --- | --- | --- | --- | --- | --- |
+| 2 | \((4,6,1,2)\) | \((4,5,4,1)\) | \((1,1,2,6)\) | \((4,2,5,1)\) | \((6,1,3,6)\) |
+| 3 | \((5,6,0,2)\) | \((5,5,2,0)\) | \((3,1,3,4)\) | \((5,1,2,4)\) | \((4,1,2,0)\) |
+| 4 | \((2,6,1,1)\) | \((2,5,3,3)\) | \((2,1,3,0)\) | \((2,1,4,0)\) | \((3,1,4,4)\) |
+| 5 | \((3,6,0,1)\) | \((3,3,3,0)\) | \((1,1,2,1)\) | \((3,5,2,6)\) | \((2,1,3,0)\) |
+| 6 | \((6,6,0,3)\) | \((6,3,3,2)\) | \((6,1,2,2)\) | \((6,1,2,5)\) | \((4,1,3,5)\) |
+
+Use \(q=307\) at \(s=300\), obtaining order \(28\,275\,000\). At that order use \(q=28\,275\,031\). These primes are \(1\bmod 3\), are above the input orders, and satisfy \(d\le q/50\). After these steps the new order exceeds \(8\cdot10^9\). From then on, for every input order \(s\) there is a prime \(s<q\le1.01s\) with \(q\equiv1\bmod3\), by the explicit estimate for \(\theta(x;3,1)\) of [Bennett, Martin, O'Bryant and Rechnitzer](https://arxiv.org/abs/1802.00085). The smallest eligible prime has \(q/s\to1\) by the prime number theorem in this progression. For primes \(q\equiv1\bmod3\) the discriminant \(-3\) is square because the field has nontrivial cube roots of unity. At each step the graph retains a perfect matching from the copies of the input graph, so the construction continues.
+
+Finally \(s/q\to1\), and the retained old graph has \((1/2+o(1))N^{5/3}\) edges by the cone adjacency estimate. The in-fiber edges number at most \(O(q^4)\). This proves the claimed dense saturated examples. \(\square\)
+
+## Fifteen-edge copies in Quintero's full two-system matrix
+
+The [two-system matrix of Quintero](https://github.com/king-tero/separating-k33-k44-turan/blob/main/PROOF.md) contains a \(4\times4\) submatrix with fifteen ones for every sufficiently large field order \(q\). This submatrix uses two trace columns and two norm columns. In the doubled graph these give an actual \(K_{4,4}-e\), with the two norm columns belonging to the extra vertex set. The construction's \(K_{4,4}\)-free lower bound therefore does not carry over to \(K_{4,4}-e\) by keeping all the norm columns.
+
+Use the cited coordinate model over \(k=\mathbb F_q\), \(q\) even. Let \(\delta\in k\) have absolute trace one, write \(\theta^2=\theta+\delta\) in the quadratic extension, and let \(n(a,b)=a^2+ab+\delta b^2\). Old labels are the nonzero zeros of \(Q(a,b,c,d)=n(a,d)+b(c+d)\). The trace relation is \(B(X,Y)=1\), for the polar form of \(Q\). The norm relation is \(n(H(X,Y),B(X,Y))=1\), where \(H(X,Y)=ac'+ca'+\delta(bd'+db')\).
+
+Take the trace columns \(Y_0=(0,\delta,0,1)\) and \(Y_1=(1,\delta,0,1)\). Their old common rows include
+\[
+ R(t)=\frac{(t,1,t^2,0)}{f(t)},\qquad f(t)=1+t+\delta t^2,\qquad
+ R(\infty)=(0,0,\delta^{-1},0).
+\]
+Here \(f(t)\ne0\) by anisotropy of \(n\). Substitution shows that the rows are on the cone and both polar pairings are one. The row parameters are distinct and the row labels have fourth coordinate zero, unlike either trace column.
+
+For a norm column \(Z=(a,b,c,d)\) put \(g_1=c+d\theta,\ g_2=a+b\theta\), and let \(\lambda=u+v\theta=g_2/g_1\). We take \(n(c,d)=1/\delta\) and \(n(u,v)=\delta^3\). Every such \(\lambda\) can be realized by an old label \(Z\). In fact \(a=uc+\delta vd,\ b=vc+(u+v)d\) gives
+\[
+ Q(Z)=(u^2+v)c^2+(\delta^2v^2+\delta v+\delta+u+v)d^2 .
+\]
+There is a nonzero solution \((c,d)\) since this is the square of a linear equation over \(k\). Rescale it to norm \(1/\delta\), using the bijective squaring map. This gives \(g_2=\lambda g_1\) and a nonzero null label.
+
+Now \(R(0)\) and \(R(\infty)\) are adjacent to all norm columns so obtained. For finite \(t\ne0\), the norm test at \(R(t)\) reduces to
+\[
+ v t^2+(u+\delta+1)t+1=0.
+\tag{N.1}
+\]
+Indeed the numerator of \(H(R(t),Z)+\theta B(R(t),Z)\) is \(g_2t^2+g_1(t+\theta)\). Its norm equals \(f(t)^2\) precisely when the norm of \(\lambda t^2+t+\theta\) equals \(\delta f(t)^2\). Subtracting the right side and dividing by \(t\) gives (N.1).
+
+For a common nonzero root \(t\) of two columns with distinct \(\lambda\), set \(c_t=\delta+1+1/t\). Then \(u=tv+c_t\), and \(n(u,v)=\delta^3\) becomes
+\[
+ (t^2+t+\delta)v^2+c_tv+c_t^2+\delta^3=0.
+\]
+When \(c_t\ne0\) this has two distinct solutions exactly when
+\[
+ \operatorname{Tr}_{k/\mathbb F_2}\!\left(\frac{\delta^3(t^2+t+\delta)}{c_t^2}\right)=1,
+\tag{N.2}
+\]
+using \(\operatorname{Tr}(t^2+t+\delta)=1\). If \(\delta=1\), the left side is the absolute trace of \(t^3\). Since \(q\) is then an odd power of two, cubing permutes \(k^*\), and (N.2) has \(q/2\) solutions.
+
+Otherwise put \(g=(\delta+1)t+1\). The excluded values \(t=0,c_t=0\) correspond to \(g=1,0\), respectively. Expanding the rational function in (N.2), its coefficients at \(g^{-1}\) and \(g^{-2}\) are \(\delta^3/(\delta+1)^3\) and \(\delta^6/(\delta+1)^4\). Inside the trace, the \(g^{\pm2}\) terms can be replaced by their square-root coefficients times \(g^{\pm1}\). Thus the trace is that of a constant plus \(A g+B/g\) for some \(A\), with \(B=\delta^4/(\delta+1)^3\ne0\). The additive Weil bound for Kloosterman sums gives \(q/2+O(\sqrt q)\) choices for (N.2), with the case \(A=0\) following from the sum of a nontrivial additive character over \(k^*\).
+
+On the norm circle \(n(u,v)=\delta^3\), there is at most one label with \(v=0\), and at most two with \(u+\delta+1=0\). Exclude their at most six nonzero roots from consideration. For a remaining \(t\) satisfying (N.2), its two distinct labels \(\lambda,\lambda'\) give two quadratics (N.1) with nonzero leading coefficients, nonzero derivative and constant term one. Both have a second finite nonzero root, and the second roots differ since the common root and constant coefficient would determine the entire quadratic if both roots agreed. Choose the second root \(t'\) of the first polynomial. The rows \(R(0),R(\infty),R(t),R(t')\) and columns \(Y_0,Y_1,Z_\lambda,Z_{\lambda'}\) give the fifteen-edge pattern, with only the last pairing missing. \(\square\)
+
+### Restricting the norm columns
+
+Keep all the trace labels and any set \(\mathcal D\) of norm labels in Quintero's construction. If the resulting graph avoids \(K_{4,4}-e\), then \(|\mathcal D|=O(q^{11/4})\). In particular a restriction of this form cannot retain the positive gain in the leading coefficient.
+
+Fix the old row \(E=(0,1,0,0)\). For any norm column \(Z=(a,b,c,d)\) adjacent to \(E\) we have \(n(c,d)=1/\delta\). Again write \(\lambda=(a+b\theta)/(c+d\theta)=u+v\theta\). The formula for \(Q(Z)\) above is the square of a nontrivial linear form in \(c,d\): otherwise the cone would contain the full two-dimensional \(k\)-space with \(a+b\theta=\lambda(c+d\theta)\), contradicting ellipticity. Thus there is exactly one such column for each \(\lambda\), using the norm condition to fix the scalar. Apart from \(\lambda=0\), the labels split into \(q-1\) norm circles \(n(u,v)=\kappa\) of size \(q+1\).
+
+Fix one circle and choose \(b_0\ne0\) with \(\kappa=\delta b_0^2\). A second common row for the entire circle is \((0,0,b_0^{-1},0)\). More generally take trace columns \((A,b_0,1+d,d)\) and \((A+d,b_0,1+d,d)\), with \(d\ne0\) and \(n(A,d)=b_0\). They have old common rows
+\[
+ R_d(t)=\frac{(t,1,t^2,0)}{1+dt+b_0t^2},\qquad R_d(\infty)=(0,0,b_0^{-1},0).
+\]
+The denominator has no zero since \(n(A,d)=b_0\) implies \(\operatorname{Tr}_{k/\mathbb F_2}(b_0/d^2)=1\). Substituting as before shows that a column \(\lambda=u+v\theta\) of the circle is adjacent to \(R_d(t)\) for \(t\ne0,\infty\) exactly when
+\[
+ v t^2+(u+1+\delta d^2)t+1=0.
+\tag{N.3}
+\]
+
+For a pair of distinct labels \(\lambda=u+v\theta,\lambda'=u'+v'\theta\) with \(v\ne v'\), set \(t=(u+u')/(v+v')\). If \(t\ne0\), the two equations (N.3) have this common root upon choosing \(\delta d^2=u+vt+1+1/t\). The trace columns exist precisely when
+\[
+ \operatorname{Tr}_{k/\mathbb F_2}
+ \frac{\delta b_0 t}{v t^2+(u+1)t+1}=1 ,
+\tag{N.4}
+\]
+with a nonzero denominator. Exclude the at most three labels with \(v=0\) or \(u=1\), and exclude pairs for which \(t\) is zero or infinite or \(vt^2=1\) or \(v't^2=1\). For all remaining pairs satisfying (N.4), both polynomials have a distinct second root and their second roots are different. As above these pairs give \(K_{4,4}-e\), using \(E\), \(R_d(\infty)\), \(R_d(t)\) and one row at a second root. So the chosen norm columns form an independent set in the graph of these pairs.
+
+We show that this graph on the circle has degrees \(q/2+O(\sqrt q)\) and codegrees \(q/4+O(\sqrt q)\) for all but \(O(1)\) other labels at each fixed label. For a fixed \(\lambda\), its partner is parametrized by
+\[
+ z=\lambda'=\frac{\kappa}{\lambda}\frac{t+\theta}{t+\overline\theta},
+\]
+since \(t=(u+u')/(v+v')\) implies \(\lambda\lambda'=\kappa (t+\theta)/(t+\overline\theta)\). This parametrizes the full circle by \(\mathbb P^1(k)\). The exclusions affect only \(O(1)\) partners. In particular \(v't^2=1\) is a polynomial condition of degree at most four after clearing the denominator \(t^2+t+\delta\), and is nonidentically zero by evaluating at \(t=0\). Condition (N.4) is an additive character test on a rational function with two simple poles, because \(v\ne0\) and \(u\ne1\). The Weil bound gives the stated degree.
+
+For the codegrees, compare the two rational functions of the same partner coordinate \(z\). Their sum has a simple pole unless their pole sets coincide. There are only \(O(1)\) labels \(\lambda\) that can have a pole at any given geometric point \(z\) on the projective circle. To check this for \(z\ne0,\infty\), use \(\lambda\) itself as a geometric coordinate with conjugate expression \(\kappa/\lambda\), and put \(c=z/\kappa\). In the pole equation \(vt^2+(u+1)t+1=0\) substitute
+\[
+ t=\frac{\theta+\overline\theta c\lambda}{1+c\lambda},
+ \qquad v=\lambda+\kappa/\lambda,\qquad
+ u=\overline\theta\lambda+\theta\kappa/\lambda .
+\]
+After clearing denominators and cancelling the nonzero factor \(\lambda\), the equation is
+\[
+ (\overline\theta+\theta\kappa c)
+ +(\theta+c+\kappa\overline\theta c^2)\lambda
+ +(\overline\theta c+\theta c^2)\lambda^2=0 .
+\]
+The polynomial is nonzero. Its constant and leading coefficients can both vanish only when \(c=\overline\theta/\theta\) and \(\kappa=1\), and then its middle coefficient, multiplied by \(\theta^2\), is one. At \(z=0,\infty\), the parameter \(t\) is \(\theta\) or \(\overline\theta\), and a pole there requires \(v=1/\delta,\ u=1+1/\delta\), at most one label. This proves the claimed pole bound. Expanding the two trace indicators and applying Weil to the sum of the rational functions gives the codegree estimate, with boundedly many exceptions per row.
+
+Let \(M_c\) be the adjacency matrix of this graph on the circle and \(J_c\) the all-ones matrix of the same size. The absolute row sums of \((M_c-J_c/2)^2\) are \(O(q^{3/2})\) by the degree and codegree estimates, with diagonal and exceptional entries \(O(q)\). Hence \(\|M_c-J_c/2\|=O(q^{3/4})\). Its independent sets have size \(O(q^{3/4})\), by testing on the indicator of an independent set. Including the bounded label exclusions and summing over the circles gives \(|\mathcal D\cap N_N(E)|=O(q^{7/4})\).
+
+Finally the two-system incidence matrix has a transitive row action that preserves the column types. In quadratic-extension coordinates \(\alpha=a+b\theta,\ \beta=c+d\theta\), the cone equation is
+\[
+ Q(X)=\operatorname{Tr}_{K/k}
+       \left(\overline\theta^{\,2}\alpha^2+\alpha\beta+\delta\beta^2\right)=0
+ \qquad(K=k(\theta)).
+\]
+The binary form inside the trace is anisotropic over \(K\), since the absolute trace of \(\delta\overline\theta^{\,2}\) is one. Identify the two coordinates with a quadratic field extension \(L/K\) under which that form is a nonzero multiple of \(\mathrm N_{L/K}\). Multiplication of row vectors by any \(h\in L^*\) with \(c_h=\mathrm N_{L/K}(h)\in k^*\) preserves the cone and acts transitively on its nonzero labels. On each column type multiply instead by \(h/c_h\). The determinant over \(K\) between a row and a column is then unchanged, since multiplication by \(h\) has determinant \(c_h\). Both the trace and the norm tests are therefore unchanged. The certificates used here require all trace-to-row incidences; this ensures distinct original vertices even after the row and trace-column relabelings, since a row cannot be trace-adjacent to itself.
+
+It follows that \(|\mathcal D\cap N_N(X)|=O(q^{7/4})\) uniformly for every old row \(X\). Count these incidences over all \(M=(q^2+1)(q-1)\) rows. Every selected norm column has degree \(q^2\), so \(|\mathcal D|q^2=O(Mq^{7/4})\), as claimed. \(\square\)
+
+### A bound allowing edge deletions
+
+In the same construction, with at least \(\epsilon M\) norm labels retained for a fixed \(\epsilon>0\), avoiding \(K_{4,4}-e\) requires deleting \(\Omega_\epsilon(q^5)\) old or cross edges. In particular the coefficient \(0.5170643\ldots\) of the two-system construction cannot be approached by retaining any subset of its norm labels and deleting edges, with at most a matching inside the extra layer.
+
+For each old root \(X\), relabel to \(E\) using the transitive row action above. If \(m_{X,b_0}\) is the number of selected norm neighbors in the circle indexed by \(b_0\), the bad-pair graph supplies
+\[
+ \frac14 m_{X,b_0}^2-O(q^{3/4}m_{X,b_0})
+\]
+unordered pairs giving the stated certificates. The sum of the \(m_{X,b_0}\) over all roots and circles is \(|\mathcal D|q^2-O(M)\), as only one label per neighborhood belongs to \(\lambda=0\). Cauchy across at most \(Mq\) groups gives \(\Omega_\epsilon(q^6)\) certificates after the \(O(q^{3/4}|\mathcal D|q^2)=o(q^6)\) error. Count them with their old root \(X\) and their unordered pair of norm columns, choosing a second root of just one of the two polynomials (N.3) for each pair.
+
+Every edge belongs to only \(O(q)\) of these certificates. To see this, write \(\overline r\) for the conjugate over \(K\) in the multiplication model \(L\) above. Under the simultaneous row and column relabeling, the value \(\omega=\overline r\,y\) of a row-to-column edge is invariant, since the row is multiplied by \(h\) and the column by \(h/\mathrm N_{L/K}(h)\). For any fixed \(\omega\) and column label \(y\), the row label is determined by \(r=\overline\omega\,y/\mathrm N_{L/K}(y)\). The actual row and its normalized label determine the multiplier uniquely.
+
+First consider a trace edge. If its row is the root \(E\) in the normalized certificate, the given actual edge fixes the multiplier and the trace column. The trace column fixes \(b_0,d\) and the unordered pair of trace columns. There are \(O(q)\) choices of the common root \(t\); for each, the two norm columns are determined by the norm circle and the linear equation (N.3). If the edge's normalized row is \(R_d(\infty)\), its direction is fixed. A fixed \(\omega\) then fixes the direction of the trace column, and the trace test with \(E\) fixes its scalar. This again leaves \(O(q)\) choices. If the edge's normalized row is one of the other two finite rows, its last coordinate is zero. The invariant equation imposes a nontrivial homogeneous linear constraint on \(y\), since multiplication by \(\overline\omega\) is invertible and \(\mathrm N_{L/K}(y)\in k^*\). Together with \(B(E,y)=1\), this leaves an affine plane avoiding zero, or no solutions. The plane has at most \(2q\) null labels, by the line bound for the elliptic cone. For each possible \(y\), the row and its parameter are fixed. If it is the common root \(t\), the unordered pair of norm columns is determined. If it is the other root \(t'\), at most two norm labels in the circle satisfy (N.3) at \(t'\). Each determines the common root as its other root and then determines the other label. This proves the bound for trace edges.
+
+For a norm edge at the root \(E\), the normalized column is fixed and has at most \(q\) partners in its circle. For a norm edge at \(R_d(\infty)\), the invariant fixes the direction of the column and the norm test with \(E\) fixes its scalar, so the same bound holds. At a finite row other than \(E\), the invariant gives a nontrivial homogeneous linear equation on the normalized norm column \(Z=(a,b,c,d)\) in addition to \(n(c,d)=1/\delta\) and \(Q(Z)=0\). This gives \(O(q)\) possibilities. If the linear equation has a nonzero coefficient at \(b\), eliminate \(b\) in \(Q\), leaving a quadratic in \(a\) for each of the \(q+1\) pairs \(c,d\). If its coefficient at \(b\) is zero but that at \(a\) is nonzero, it fixes \(a\) and \(Q\) fixes \(b\) unless \(c=d\), an exception for at most one \(c,d\). Otherwise the equation cuts the norm conic of \(c,d\) in at most two points, each leaving at most \(2q\) choices of \(a,b\). For each resulting column the row and its parameter are fixed. That parameter and (N.3) determine \(d\) in the trace columns, and then the common root and other norm column are determined up to the two possible roles of the finite row. This proves the claimed edge bound.
+
+To avoid the fifteen-edge pattern, every certificate counted must lose an edge. The two estimates give the deletion lower bound. The normalized edge count before deleting edges is asymptotic to \((1/2+\alpha)/(1+\alpha)^{5/3}\) when \(|\mathcal D|/M\to\alpha\). It has a unique maximum at \(\alpha=1/4\), so near its maximum the deletion lower bound applies with \(\epsilon\) bounded away from zero. This gives a fixed strict loss from that maximum. \(\square\)
+
+## Exact equalities from attaching a sparser graph
+
+For fixed graphs \(F,B\), if
+\[
+ \operatorname{ex}(n;F)>\operatorname{ex}(n;B)+v(F)n,
+\]
+then \(\operatorname{ex}(n;F\sqcup B)=\operatorname{ex}(n;F)\). Indeed, an \((F\sqcup B)\)-free graph containing \(F\) becomes \(B\)-free after deleting the vertices of a copy of \(F\). The lost edges number at most \(v(F)n\). A graph avoiding \(F\) attains the reverse inequality. Thus, for example, any \(F\) with \(\operatorname{ex}(n;F)=\omega(n^{3/2})\) has exactly the same extremal number as \(F\sqcup P_4\) and \(F\sqcup C_4\) at every sufficiently large order.
+
+There is a connected variant at infinitely many orders. Fix a vertex of \(F\) and form \(F^{\square}\) by identifying it with one vertex of a new four-cycle. If \(\operatorname{ex}(n;F)=\omega(n^{3/2})\), then
+\[
+ \operatorname{ex}(n;F^{\square})=\operatorname{ex}(n;F)
+\]
+at every sufficiently large strict record of \(\operatorname{ex}(n;F)-C n^{3/2}\), where \(C=v(F)+5\). These records are unbounded. To prove this, in an \(F^{\square}\)-free graph on \(n\) vertices, prune vertices of degree below \(\sqrt n+v(F)+3\). The residue is \(F\)-free: given a copy of \(F\), remove its vertices other than the designated root \(v\). The remaining minimum degree is at least \(\sqrt n+4\). If there were no four-cycle through \(v\), the sets \(N(u)\setminus\{v\}\) for \(u\in N(v)\) would be pairwise disjoint, but their total size would exceed \(n\). If \(t>0\) vertices were pruned, the strict record condition gives
+\[
+ \operatorname{ex}(n;F)-\operatorname{ex}(n-t;F)
+ >C(n^{3/2}-(n-t)^{3/2})\ge Ct\sqrt n .
+\]
+This exceeds the cost of pruning. If \(t=0\), the host itself avoids \(F\). Both cases give the desired upper bound, and \(F\subseteq F^{\square}\) gives the lower bound.
+
+In particular, if \(F\sqcup P_4\) attains \(f(n;v(F)+4,e(F)+3)\) at arbitrarily large orders under the growth hypothesis, then the next step fails at those orders. For the connected variant, a pendant path with three new vertices takes the place of \(P_4\), and the equality criterion applies if the resulting pattern minimizes at unboundedly many of the indicated records. These criteria require proving the minimizing property against all patterns at the corresponding parameters.
+
+## An upper coefficient for repeated witnesses on partite hypergraphs
+
+Let \(r\ge3\) and let \(\mathcal B\) be a fixed simple \(r\)-uniform \(r\)-partite hypergraph with at least one edge. Form \(F\) from \(I(\mathcal B)\) by giving each hyperedge \(t\ge2\) separate witnesses. Then
+\[
+ \operatorname{ex}(n;F)\le
+ \left(\frac{\max\{t-r+1,0\}^{1/r}}2+o(1)\right)n^{2-1/r}.
+\]
+In particular, for \(r=t=3\) the leading coefficient is exactly \(1/2\), since \(F\) contains \(K_{3,3}\).
+
+Let \(S_P\) be the common neighborhood of \(P\) in an \(F\)-free graph \(G\), and put \(c(P)=|S_P|\) for every vertex set \(P\). Fix \(K>t e(\mathcal B)+v(\mathcal B)\). The \(r\)-graph \(\mathcal R_K\) of \(r\)-sets with \(c(A)\ge K\) is \(\mathcal B\)-free by greedy witness selection. A fixed positive proportion of the \(r\)-sets of every \(S_P\) of size at least \(h=v(\mathcal B)\) are missing from \(\mathcal R_K\), by counting \(h\)-sets. For \(|P|=r-1\), the missing \(r\)-sets contribute at most \(\binom{K-1}{r-1}\binom nr\) incidences summed over \(P\). Consequently
+\[
+ \sum_{|P|=r-1}\binom{|S_P|}{r}=O(n^r),\qquad
+ \sum_{|A|=r}\binom{c(A)}{r-1}=O(n^r),\qquad
+ \sum_v d(v)^r=O(n^r).
+\]
+The first estimate includes an additive \(O(n^{r-1})\) from small neighborhoods. The second is double counting. The third follows from \(\sum_v\binom{d(v)}r=\sum_{|A|=r}c(A)\) and \(j=O_r(1+\binom{j}{r-1})\) for nonnegative integers \(j\).
+
+Trim degrees above \(C n^{1-1/r}\) for a large fixed \(C\), losing \(O(C^{1-r}n^{2-1/r})\) edges. In the trimmed graph the \(r\)-graph \(\mathcal R_t\) of sets with \(c(A)\ge t\) has \(o(n^r)\) edges. If it were dense along a subsequence, partite hypergraph supersaturation gives \(\Omega(n^h)\) embeddings of \(\mathcal B\) in it. An embedding extends to \(F\) whenever its hyperedges have pairwise disjoint witness pools that avoid all branch vertices. A branch vertex serving as a witness accounts for \(O(n^{h-r-1}\sum_v d(v)^r)=O(n^{h-1})\) embeddings. A witness common to two distinct hyperedges accounts for at most \(O(n^{h-r-1}\sum_v d(v)^{r+1})=o(n^h)\), by the degree cap. If \(h=r\), there is only one hyperedge and neither collision is possible. Thus a positive density of \(\mathcal R_t\) would give \(F\).
+
+The sets \(A\) with \(t\le c(A)<K\) now contribute \(o(n^r)\) to the \((r-1)\)-st binomial moment. For the sets of codegree at least \(K\), use the partite hypergraph Turán theorem inside each \(S_P\) with \(|P|=r-1\) to get \(e(\mathcal R_K[S_P])=o(|S_P|^r)\) as \(|S_P|\to\infty\), uniformly over the neighborhoods. For each small fixed tolerance, the bounded-size neighborhoods contribute only \(O(n^{r-1})=o(n^r)\). The others contribute at most the tolerance times \(\sum_{|P|=r-1}|S_P|^r=O(n^r)\). Double counting again gives
+\[
+ \sum_{\substack{|A|=r\\c(A)\ge t}}\binom{c(A)}{r-1}=o(n^r).
+\]
+
+Finally put \(s=r-2\) and \(\tau=\max\{t-r+1,0\}\). For each \(s\)-set \(P\) put \(b_P=\sum_{v\notin P} c(P\cup\{v\})\), and put \(E_P=\sum_{A\in\binom{S_P}{r},\ c(A)\ge t}(c(A)-s)\). The preceding moment estimate gives \(\sum_{|P|=s}E_P=(s+1)\sum_{|A|=r,\ c(A)\ge t}\binom{c(A)}{s+1}=o(n^r)\). Counting witnesses outside the fixed roots gives
+\[
+ \sum_{v\notin P}\binom{c(P\cup\{v\})}{r}
+ =\sum_{A\in\binom{S_P}{r}}(c(A)-s)
+ \le\tau\binom{c(P)}r+E_P .
+\]
+Using \(r!\binom jr\ge(j-r+1)_+^r\), Jensen's inequality, and the subadditivity of \(x^{1/r}\), we obtain
+\[
+ b_P\le (r-1)n+\tau^{1/r} n^{1-1/r}c(P)
+       +n^{1-1/r}(r!E_P)^{1/r}.
+\]
+Sum over \(P\) and apply Hölder to the \(E_P\) terms. The error is \(o(n^{r-1+1/r})\). Also \(\sum_P b_P=\sum_u(d(u)-s)\binom{d(u)}s\) and \(\sum_P c(P)=\sum_u\binom{d(u)}s\). Since the sequences \(d(u)\) and \(\binom{d(u)}s\) have the same order, the former sum is at least \((2e(G)/n-s)\sum_P c(P)\). If \(e(G)=\Omega(n^{2-1/r})\) along a subsequence then Jensen gives \(\sum_Pc(P)=\Omega(n^{r-2+2/r})\). Dividing by this sum gives \(2e(G)/n\le(\tau^{1/r}+o(1))n^{1-1/r}\). Orders with \(e(G)=o(n^{2-1/r})\) already satisfy the claim. Let \(C\) grow after the asymptotic estimate to recover the untrimmed bound. \(\square\)
