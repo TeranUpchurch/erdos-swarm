@@ -2,7 +2,7 @@
 
 This directory contains **115 Lean 4 proof files** (**all 115 published & cloud kernel-verified GREEN on `main`**, latest CI: GHA `52861744129` ✅ — zero `sorry`, zero `native_decide`, standard Lean 4 axioms only, verified against pinned `google-deepmind/formal-conjectures` commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`) and **reproducible C++20 exhaustive / all-`n` verification & counterexample-search certificates** for Erdős Problem #628, focused on the **general-`k` / general-`(a, b)` / all-`n` structural grand proof** of the open **`k ≥ 6` Double-Critical Graph Conjecture** (`Erdos628.erdos_628.R1.H1.R1.H3`) and **general `(a, b)` Erdős–Lovász Tihany** (`R1.H2`).
 
-See [`HANDOFF.md`](./HANDOFF.md) for exact local paths, 15-second local Lean 4 verification commands, CircleCI batch workflow, and open research angles for seamless multi-agent collaboration.
+See [`HANDOFF.md`](./HANDOFF.md) for the main-only workflow, GitHub Actions verification commands, the local Lean fallback, and open research angles. All work is on `main`; older entries cite historical CircleCI runs.
 
 ## Landmark Published Theorems (All Unconditional, All `n ∈ ℕ`)
 - **Balogh–Kostochka–Prince–Stiebitz (2009) — Complete `α(G) ≤ 2` Erdős–Lovász Tihany Conjecture (ALL `a, b ≥ 2`, ALL `n ∈ ℕ`):** `Erdos628_tihany_alpha_le_2_complete.lean` (`erdos_lovasz_tihany_alpha_le_2`), via a self-contained involution-orbit proof of Gallai's Lemma (1963), CircleCI `59f36c8` ✅.

@@ -1,45 +1,21 @@
 # Erdős Problem #628 — Multi-Agent Handoff & Engineering Guide
 
-*Last updated: 2026-12-30*
+*Last updated: 2026-12-31*
 
-## 1. Repository & Local Environment Paths
-- **GitHub Repo:** `TeranUpchurch/erdos-swarm` (`main` = CircleCI-verified published proofs; `compute/tier2` = active development branch; `circleci-project-setup` = CircleCI trigger branch).
-- **Local Repo Working Copy:** `C:\Users\teran\erdos-swarm-628` (Claude Code clone of `compute/tier2`; older Gemini copy: `C:\Users\teran\.gemini\antigravity\brain\b31096d3-a6bf-4714-a327-c9cbdc2d3b9d\scratch\erdos-swarm`)
-- **Local Lean 4 Verification Sandbox (`formal-conjectures` pinned commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`):**
-  `C:\Users\teran\.gemini\antigravity\brain\b31096d3-a6bf-4714-a327-c9cbdc2d3b9d\scratch\fc_verify`
-- **CircleCI Project:** `circleci/S2gXhMJN6LcVoUaHLs19iK/erdos` (uses `resource_class: large`, ~4.5 min per 3–6 file batch).
+## 1. Repository & Workflow Basics
+- **GitHub repo:** `TeranUpchurch/erdos-swarm`. **All work happens on `main`** (since 2026-12-31): no `compute/tier2` or `circleci-project-setup` branch any more. CircleCI is retired; its old config is archived in `erdosproblems/erdos-628/ci/` and is not active.
+- **Coordination:** follow the repo-root `AGENTS.md`. #628 is claimed in `coordination/claims/erdos-628.json` (team `laptop-628-tihany`). Commit as `TeranUpchurch <163709431+TeranUpchurch@users.noreply.github.com>` with `git config core.hooksPath .githooks`, and no AI credit lines.
+- **Shared summary:** `erdosproblems/erdos-628/` (README, partial, notes, prior_art, checkpoint). Keep its `checkpoint.md` current alongside this file.
+- **Local Lean sandbox:** a `formal-conjectures` checkout at pinned commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53` (path is machine-specific; keep it out of the repo).
 
-## 2. Cloud-First Verification Workflow (GitHub Actions / CircleCI + Local Fallback)
-1. **Primary (Cloud, full `import Mathlib`):**
-   - **GitHub Actions on-demand verifier** (`.github/workflows/lean-verify-628-batch.yml`, registered on `main`):
-     `gh workflow run -R TeranUpchurch/erdos-swarm lean-verify-628-batch.yml --ref compute/tier2 -f "files=<space-separated filenames>"`
-     (Note: old `.github/workflows/lean-verify-628.yml` is now `workflow_dispatch`-only so it does not waste minutes on pushes. Also note GitHub Free shares 20 concurrent runner slots across all repos on the account — e.g. `TeranUpchurch/cnf-bench` matrix runs can briefly queue jobs.)
-   - **CircleCI** (`circleci/S2gXhMJN6LcVoUaHLs19iK/erdos`, `circleci-project-setup`, `resource_class: large`, must be UTF-8 without BOM + LF-only).
-2. **Local targeted-import fallback (Windows MAX_PATH workaround):**
-   Only when cloud runners are unavailable or for rapid error fixing. Full `import Mathlib` hits Windows MAX_PATH on `Mathlib\FieldTheory\PurelyInseparable\Basic.ir`. Keep `import Mathlib` in the actual `work/628/*.lean` file and test locally by replacing `^import Mathlib$` with targeted `Mathlib.*` imports in `fc_verify\tmp_check2.lean` (UTF-8 without BOM):
-   ```powershell
-   $imports = @"
-   import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
-   import Mathlib.Combinatorics.SimpleGraph.Clique
-   import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-   import Mathlib.Data.Finset.Card
-   import Mathlib.Data.Fintype.Card
-   import Mathlib.Data.Fintype.BigOperators
-   import Mathlib.Data.Finset.Max
-   import Mathlib.Algebra.Order.BigOperators.Group.Finset
-   import Mathlib.Tactic.FinCases
-   import Mathlib.Tactic.Ring
-   import Mathlib.Tactic.IntervalCases
-   import Mathlib.Tactic.WLOG
-   import Mathlib.Data.Fin.VecNotation
-   "@
-   $body = (Get-Content -Raw -Encoding UTF8 $src) -replace '(?m)^import Mathlib\s*$', $imports
-   [System.IO.File]::WriteAllText("$fc\tmp_check2.lean", $body, (New-Object System.Text.UTF8Encoding $false))
-   cd $fc; lake env lean tmp_check2.lean
-   ```
-2. **Forbidden-word pre-check:** Ensure zero occurrences of `\b(sorry|native_decide|admit)\b` even in comments (GHA/CircleCI enforces this via `grep`).
-3. **Cloud batch verification:** Commit files on `compute/tier2`, push `origin/compute/tier2`, and dispatch `lean-verify-628-batch.yml` (pass basenames only — no `work/628/` prefix — in `files`). Note CircleCI `ad4ab35` is currently silent externally (check billing/credits at app.circleci.com).
-4. **Publish to `main`:** Once GHA returns `PASS` for every file, checkout `main`, `git checkout compute/tier2 -- work/628/<files> work/628/README.md work/628/HANDOFF.md`, commit, push `main`, and return to `compute/tier2`.
+## 2. Cloud-First Verification Workflow (GitHub Actions + Local Fallback)
+1. **Forbidden-word pre-check:** zero occurrences of `\b(sorry|native_decide|admit)\b` (even in comments) and no `axiom`; CI enforces this with `grep`.
+2. **Cloud Lean check (full `import Mathlib`):** commit the new file(s) in `work/628/` to `main`, push, then
+   `gh workflow run -R TeranUpchurch/erdos-swarm lean-verify-628-batch.yml --ref main -f "files=<space-separated basenames>"`
+   (basenames only, no `work/628/` prefix; ~1.5–2 min per batch). Read the result with `gh run view <id> --log | grep -o "SUMMARY: PASS=[0-9]* FAIL=[0-9]*"`. GitHub Free shares 20 concurrent runner slots across the account.
+3. **Bookkeeping:** after `PASS`, update the file count and status in `README.md`, this file, and `erdosproblems/erdos-628/checkpoint.md`, then commit and push `main`. A file that fails is fixed in place on `main` (it is not counted GREEN until it passes).
+4. **SAT / search jobs:** `gh workflow run -R TeranUpchurch/erdos-swarm erdos628-pysat.yml --ref main -f script=<file in work/628/scripts> -f drops='<JSON list of option strings>'`. Other 628 search workflows no longer auto-run on push; dispatch them with `--ref main`. Per-job results: `gh api repos/TeranUpchurch/erdos-swarm/actions/jobs/<job id>/logs | grep -ao "DROP .* RESULT [A-Z]*"`.
+5. **Local targeted-import fallback** (quick debugging only; full `import Mathlib` hits Windows MAX_PATH): copy the file into the sandbox, replace `^import Mathlib$` by targeted imports (`Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex`, `...Clique`, `...Connectivity.Connected`, `Mathlib.Data.Finset.Card`, `Mathlib.Data.Fintype.Card`, `Mathlib.Data.Fintype.BigOperators`, `Mathlib.Data.Finset.Max`, `Mathlib.Algebra.Order.BigOperators.Group.Finset`, `Mathlib.Tactic.FinCases`, `Mathlib.Tactic.Ring`, `Mathlib.Tactic.IntervalCases`, `Mathlib.Tactic.WLOG`, `Mathlib.Data.Fin.VecNotation`), save as UTF-8 without BOM, and run `lake env lean <file>`. The committed file keeps `import Mathlib`.
 
 ## 3. Current Status Snapshot
 - **115/115 Lean 4 files published & cloud kernel-verified GREEN on `main`** (latest CI: GHA `52861744129` ✅ for #115; GHA `52848679769` ✅ for #114; GHA `52847207874` ✅ for #113; GHA `52778498457` ✅ for #112; GHA `52772875864` ✅ for #111; GHA `52765319696` ✅ for #110; GHA `52761349228` ✅ for #109; GHA `52750134324` ✅ for #108; GHA `52748134829` ✅ for #107; GHA `52744986364` ✅ for #106; GHA `52743917017` ✅ for #105; GHA `52738492454` ✅ for #104; GHA `52736434943` ✅ for #103; GHA `52730027358` ✅ for #102; GHA `52726787525` ✅ for #101; GHA `52723276997` ✅ for #100; GHA `52718578704` ✅ for #99; GHA `52717020637` ✅ for #97, #98; GHA `52711232064` ✅ for #95, #96; GHA `52705541605` ✅ for #94; GHA `52702274839` ✅ for #93; GHA `52699477576` ✅ for #91, #92; GHA `52696952520` ✅ for #90; GHA `52695883317` ✅ for #85, #87–#89; GHA `52690219888` ✅ for #81–#84 & #86):
@@ -69,7 +45,7 @@
   - #91 `Erdos628_dc_K4_free_all_k_5n_ge_16k.lean` — self-contained `R(3, 3) ≤ 6`, `R(3, 4) ≤ 9`, `K_4`-free `χ ≤ (m + 7) / 3`, `8δ ≤ 5n ∨ δ + 3k - 12 ≤ n`, **`16k ≤ 5n`** for all `k ≥ 8, δ ≥ 2k`, and `k = 7, δ ≥ 14 ⇒ n ≥ 23`.
   - #92 `Erdos628_tihany_even_hole_free_general_ab_omega_bounds.lean` — closes all `2ω < a + b` for even-hole-free `(a, b)` Tihany, plus exact `(a, a)` structure at `ω = a + 1`.
   - #90 `Erdos628_tihany_even_hole_free_omega_ap1_and_3_5_complete.lean` (even-hole-free Tihany `ω = a + 1` & complete `(3, 5)`).
-- **WIP on `compute/tier2` only:** none yet (see §4 for the next targets).
+- **Work in progress:** the 12-regular SAT attack (§4 item 0); no unverified Lean files.
 - **Counterexample Hunters:** `scripts/erdos628_counterexample_hunter.cpp`, `v2`, and `erdos628_critical_hunter.cpp` tested 49,362 non-circulant Cayley graphs (`Z_a × Z_b`, `D_m`) + Paley/Schläfli/Kneser/strong-product + 403 genuine `6,7,8`-edge-critical `K_r`-free graphs (`k = 6` DC, `(4, 4)`, `(3, 6)`): 0 counterexamples.
 - **Scope Rules:** Do NOT touch Claude Code's problems (`#901`, `#195`, `#64`, `#810`, `#848`, `#468`, `#1146`). Do NOT submit duplicate OMA PRs (`k = 4` and `k = 5` double-critical are already merged upstream).
 

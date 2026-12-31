@@ -29,6 +29,9 @@ fixed = {}
 for v in W + A: fixed[(X, v)] = True
 for v in B: fixed[(X, v)] = False
 fixed[(X, Y)] = True
+# A and B are cliques: x, y and two non-adjacent vertices of A would be a claw at x (same for B at y)
+for P in (A, B):
+    for u, v in itertools.combinations(P, 2): fixed[(u, v)] = True
 for v in W + B: fixed[(Y, v)] = True
 for v in A: fixed[(Y, v)] = False
 TRUE = pool.id('TRUE'); cl.append([TRUE])
@@ -249,6 +252,8 @@ if 'cube' in opts:
     bits = cm.bit_length() - 1
     AB = A + B
     pairs = [adj(u, v) for u, v in itertools.combinations(AB, 2) if abs(adj(u, v)) != TRUE][:bits]
+    if 'cubeAB' in opts:  # cube on the A-B cross edges instead (the only free A u B pairs once A, B are cliques)
+        pairs = [adj(a, b) for a in A for b in B][:bits]
     for b, lit in enumerate(pairs):
         assum.append(lit if (ci >> b) & 1 else -lit)
 with Cadical153(bootstrap_with=cl) as s:
