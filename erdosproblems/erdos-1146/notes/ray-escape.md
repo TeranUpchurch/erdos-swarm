@@ -64,3 +64,47 @@ by $w(t)\le4\pi^2\|t\|^2$.
 The obstruction is concentrated in the real-place strip. Any
 attempt to use the limiting measure must retain information about
 the individual rows or weight these outer labels more heavily.
+
+## Even a large interior count and small unweighted error can coexist
+
+The example above already has unweighted rescaling error $O(1/L)$:
+changing the label list costs $O(1/k)$ before division by $q$.
+One can also force the full sum to exceed the $k\log k$ threshold
+of [edge detection](edge-detection.md) by an unbounded factor.
+
+Here is an elementary variant. Let $L=\lfloor\sqrt k\rfloor$ and
+choose the **odd** integer $a$ uniformly in $[2^L,2^{L+1})$.
+Use $\alpha=a/2^k$ and its reflection. For most choices,
+$q(\alpha)\sim4L/k$ and the variance-weighted laws converge weakly
+to $w(t)\,dt/2$. In this statement convergence for random $a$ means
+convergence in probability on each fixed Fourier test. We may fix
+a deterministic sequence by diagonal selection.
+
+Indeed fix a nonzero integer $m$. In each row with at least $L+1$
+positions consider the average of
+$\exp(2\pi i m a 2^{-h-\theta_j})$ over
+$H_m\le h\le L$ with $2^{H_m}>8|m|$.
+For distinct indices $h<h'$ the absolute expectation of their
+cross term is $O_m(2^{h-L})$: sum a geometric progression of length
+$2^{L-1}$ with ratio of angle in turns
+$2m(2^{-h}-2^{-h'})2^{-\theta_j}$, of absolute value between
+$|m|2^{-h-1}$ and $1/4$. Consequently the expected squared
+modulus of this row average is $O_m(1/L)$, since
+$\sum_{h\le L}(L-h)2^{h-L}=O(1)$.
+The bound is uniform in the row, so averaging rows costs no
+independence assumption by Jensen. The omitted first positions
+are negligible. Only $O(L)$ rows are short and their total is
+$O(L^2)=o(kL)$. In the test weighted by $w$, positions $h>L$
+cost $O(1)$ per row by geometric decay. Applying these calculations
+to the finitely many modes in each $w(t)\exp(2\pi i m t)$ proves
+the assertion, including the normalization by testing with $w$.
+
+The same argument gives mean $w$ tending to 2 on the pure binary
+row restricted to $0\le h\le L$. Thus this variant fails the
+individual-label requirement too. Its unweighted rescaling error
+is $O(1/L)$, whereas its mass off zero grows like $k/(4L)$:
+the only zero phase is the label $2^k$. In fact the first $L+1$
+positions per long row have asymptotically uniform phases before
+weighting and contain asymptotically all the weighted mass.
+This is why increasing just the total count cannot repair the
+exchange of limits.

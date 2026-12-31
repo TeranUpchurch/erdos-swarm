@@ -36,6 +36,28 @@ def check(k, L):
     assert peak > 1 and abs(D-1) < .2
 
 
+def odd_test(k):
+    from random import Random
+    rng = Random(k)
+    L = int(k**.5)
+    rows = int(k/log2(3))+1
+    for _ in range(3):
+        a = rng.randrange(2**L+1, 2**(L+1), 2)
+        total = third = 0.
+        for j in range(rows):
+            I = k-(3**j).bit_length()+1
+            den = 1 << (k-I)
+            v = (3**j)*a
+            for h in range(min(I, L+18)+1):
+                phase = (v % den)/den
+                total += 4*sin(pi*phase)**2
+                third += 4*sin(3*pi*phase)**2
+                den *= 2
+        print("odd", k, "mean per active site", total/(rows*L), "D(3)", third/total)
+        assert 1.5 < total/(rows*L) < 2.5 and abs(third/total-1) < .2
+
+
 if __name__ == "__main__":
+    odd_test(1600)
     for width in (4, 8):
         check(50000, width)

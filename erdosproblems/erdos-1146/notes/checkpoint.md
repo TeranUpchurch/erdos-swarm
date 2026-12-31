@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2026-12-31, desktop Codex. [Odd numerator variant](ray-escape.md#even-a-large-interior-count-and-small-unweighted-error-can-coexist) shows vanishing unweighted error and counts well above k log k still permit escape. Three seeded tests at exponent 1,600 passed. Both examples violate individual-label tests. Next keep the label information when passing to a limit. No full proof.
+
 2026-12-31, desktop Codex. [Edge detection](edge-detection.md) gives either a positive average on one of three edges or a full sum at least of order k log k. It yields vanishing total variation rescaling error even for the extended measures retaining exact zeros. [Checker](../scripts/check_edge_detection.py) passed 31 unit orbits and 16,365 predecessor tests. The asymptotic argument still needs independent review. Next test escape of near-zero mass under this stronger invariance. No full proof.
 
 2026-12-31, desktop Codex. [Ray escape](ray-escape.md) constructs actual smooth-label frequency laws with diverging punctured mass and a finite limiting measure, even passing all low ternary-row tests. [Finite check](../scripts/check_ray_escape.py) found top-label mean near 2 at k=50,000, excluding these laws from genuine counterexamples. Next exploit all three boundary strips simultaneously. No full proof.
