@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2026-12-31, desktop Codex. [Balanced layers](balanced-layers.md) gives a uniform profile with a one-third limiting relative drop satisfying scalar layer growth and whole-layer union inequalities in both directions at all times. [Checker](../scripts/check_balanced_layers.py) passed 3,072 comparisons. Next leave scalar growth and use collisions between actual smooth steps at a subgroup cut. No full proof.
+
 2026-12-31, desktop Codex. [Fiber skew](fiber-skew.md) combines both global trims into a moment condition with positive slack. An asymmetric uniform profile passes both original constraints and fails this one. [Numerical check](../scripts/check_fiber_skew.py) reproduced both signs at two resolutions. Next tackle symmetric profiles at density one half where the skew test vanishes. No full proof.
 
 2026-12-31, desktop Codex. [Global trim](global-trim.md) charges only the positive part of the local rate deficit. [Checker](../scripts/check_global_trim.py) passed 1,972 exact cases, 1,412 nonempty removals, 16 in the small-parameter range and zero positive net gaps. These tests check the mechanism but miss the hard sign. Next test synthetic positive gaps and use both directions to bound allowable skewness. No full proof.
