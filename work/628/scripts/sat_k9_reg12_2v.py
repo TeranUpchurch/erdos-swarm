@@ -8,7 +8,7 @@ Optional global class-count constraint (pat=Z|P2|P4): every vertex off N[x] u N[
 neighbours in each other colour class (claw-free + 12-regular), so 14|I_i| = 2(n-2) + d_i(x) +
 d_i(y) - Def_i, hence e_i = d_i(x)+d_i(y)-Def_i are congruent mod 14 with sum 0: patterns
 Z (all 0), P2 (six 2, colour 0 = -12), P4 (five 4, colours 0,1 = -10).
-Usage: python sat_k9_reg12_2v.py "d=3[,opt...]"   opts: noK9, nopm, nodeg1, nopath, pat=..."""
+Usage: python sat_k9_reg12_2v.py "d=3[,opt...]"   opts: noK9, nopm, nodeg1, nopath, pat=..., odd=L, cube=i/m, cubeAB, cap=c, nosym"""
 import itertools, sys
 from pysat.formula import IDPool
 from pysat.card import CardEnc, EncType
@@ -34,6 +34,23 @@ for P in (A, B):
     for u, v in itertools.combinations(P, 2): fixed[(u, v)] = True
 for v in W + B: fixed[(Y, v)] = True
 for v in A: fixed[(Y, v)] = False
+# odd=L: G is not quasi-line (the quasi-line case is Balogh-Kostochka-Prince-Stiebitz 2009), so some
+# vertex x has a non-bipartite non-adjacency graph on N(x); take a shortest odd cycle C there (it is
+# induced, length L in {5,7,9,11}) and y on C. Then C = y, A[0], W[0], ..., W[L-4], A[1], since the
+# non-neighbours of y in N(x) are exactly A and an induced cycle meets them only next to y.
+if 'odd' in opts:
+    L_ = int(opts['odd'])
+    assert L_ % 2 == 1 and 5 <= L_ <= 11 and d >= 2 and L_ - 3 <= len(W)
+    Ccyc = [Y, A[0]] + W[:L_ - 3] + [A[1]]
+    for i_, u_ in enumerate(Ccyc):
+        for j_ in range(i_ + 1, L_):
+            v_ = Ccyc[j_]
+            consec = (j_ - i_ == 1) or (i_ == 0 and j_ == L_ - 1)
+            key_ = (min(u_, v_), max(u_, v_))
+            if key_ in fixed:
+                assert fixed[key_] == (not consec), (u_, v_)
+            else:
+                fixed[key_] = not consec
 TRUE = pool.id('TRUE'); cl.append([TRUE])
 def adj(u, v):
     if u > v: u, v = v, u
