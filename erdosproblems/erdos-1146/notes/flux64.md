@@ -51,6 +51,11 @@ The integer elimination in phase I produces a rational solution
 with 74 positive variables. Its nonnegativity and every equation
 are checked directly with exact fractions. The symmetries preserve
 the equations as in the order-32 argument. This verifies joint
-feasibility without a per-edge cap. The enumeration does not
+feasibility without a per-edge cap. A second run also enforces
+weight at most $1/2$ on every edge and gives a certificate with
+92 positive edges. In scaled units the checker adds an equation
+setting the variable plus a nonnegative slack to 32 whenever
+its class budget exceeds 32. Smaller class budgets enforce the
+cap already by nonnegativity. The enumeration does not
 control unbounded orders. Next test the dual by allowing a cut
 price for each valuation and height simultaneously.

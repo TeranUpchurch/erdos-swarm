@@ -52,14 +52,21 @@ def winner():
     f=min(leaders)
     assert leaders <= {f[i:]+f[:i] for i in G}
     return f
-def certificate(f):
+def certificate(f,cap=False):
     from math import gcd
     W=budgets(f)
     E=[(x,(x+s)%n,((s&-s).bit_length()-1,f[x])) for x in G for s in sorted(S)
        if f[(x+s)%n]==f[x]+1]
     rows=[[int(y==i)-int(x==i) for x,y,k in E]+[n*f[i]-sum(f)] for i in range(n)]
     rows+=[[int(k==key) for x,y,k in E]+[W[key]] for key in sorted(set(W)|{k for x,y,k in E})]
-    m,p=len(rows),len(E)
+    capped=[i for i,(x,y,k) in enumerate(E) if cap and W[k]>32]
+    rows=[r[:-1]+[0]*len(capped)+r[-1:] for r in rows]
+    p=len(E)+len(capped)
+    for j,i in enumerate(capped):
+        r=[0]*p+[32]
+        r[i]=r[len(E)+j]=1
+        rows.append(r)
+    m=len(rows)
     tab=[[v*(1 if row[-1]>=0 else -1) for v in row[:-1]]+
          [int(i==j) for j in range(m)]+[abs(row[-1])] for i,row in enumerate(rows)]
     obj=[sum(c)-int(p<=j<p+m) for j,c in enumerate(zip(*tab))]
@@ -94,11 +101,12 @@ def certificate(f):
         return False
     assert min(sol.values())>=0
     assert all(sum(a*sol.get(i,0) for i,a in enumerate(row[:-1]))==row[-1] for row in rows)
-    print('verified',len(E),sum(x>0 for x in sol.values()))
+    print('verified',len(E),sum(sol.get(j,0)>0 for j in range(len(E))))
     return True
 
 if __name__=='__main__':
     assert not list(span_two())
     f=winner()
     assert certificate(f)
+    assert certificate(f,cap=True)
     print('maximum variance 1543/4096')
