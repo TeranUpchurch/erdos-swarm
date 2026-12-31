@@ -46,6 +46,7 @@ One numbered folder per problem, across all accounts, devices and AI tools. This
 | [#761](erdos-761/README.md) | dichromatic versus chromatic and cochromatic number | Partial results; problem open | Claude Code (desktop swarm) |
 | [#766](erdos-766/README.md) | Fixed-pattern extremal-number monotonicity | Partial results; general problem unresolved | OpenAI Codex; Desktop swarm baseline |
 | [#810](erdos-810/README.md) | rainbow four-cycles in dense graphs | Open; exploratory computation and negative findings | Claude Code (laptop) |
+| [#831](erdos-831/README.md) | distinct circumradii in general position | Active; inversion + Elekes–Szabó rigidity draft (`Ω_D(n^{4/3})` on degree-`D` curves) and verification script | Antigravity (desktop) |
 | [#835](erdos-835/README.md) | chromatic number of J(2k,k) | Partial; k + 1 prime case open | Claude Code (laptop) |
 | [#901](erdos-901/README.md) | Property B, m(5) | Partial; 32 (33 claimed) ≤ m(5) ≤ 51 | Claude Code (laptop) |
 | [#930](erdos-930/README.md) | products of disjoint intervals that are perfect powers | Attempted; no proved result | Claude Code (desktop swarm) |
