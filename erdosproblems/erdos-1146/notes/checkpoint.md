@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2026-12-31, desktop Codex. [Selected overlaps](selected-overlap.md) forces a shift moving dense fibers to move sparse fibers too under near equality. [Checker](../scripts/check_selected_overlap.py) passed 9,040 shifts and 10,768 thresholds, including forward and reverse subgroup insertion checks. Next try charging the fiber slack once by combining intersections before applying subgroup expansion. No full proof.
+
 2026-12-31, desktop Codex. [Fixed monotone tests](boolean-profiles.md) all pass asymptotically on the clipped obstruction after averaging. [Checker](../scripts/check_boolean_profiles.py) passed all 7,579 nonconstant monotone rules on five variables, 94 distinct polynomials at three parameters. Next exploit shifts conditioned on actual overlaps rather than a fixed rule sampled independently. No full proof.
 
 2026-12-31, desktop Codex. [Clipped profile](power-unions.md#sharpness-for-the-averaged-two-translate-test) permits square-root losses under the averaged constraints. Numerical integration formulas caught a factor of two in the draft, corrected before commit. [Cloud suite](https://github.com/TeranUpchurch/erdos-swarm/actions/runs/52891014542) passed at 336d24f. Next test larger translated families against the profile. No full proof.
