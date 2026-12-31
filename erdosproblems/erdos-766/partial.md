@@ -3449,3 +3449,19 @@ For vertex deletion, circles left with fewer than four old points each require \
  =O(RM^2/q^3+q^2M).
 \]
 On any other compatible circle there are at most three new vertices, since four would give \(K_{4,4}\) using only retained cross edges. Lift a sphere of center \(x\) and radius \(r_x\) to \((x,r_x-Q(x))\in\mathbb F_q^4\). The new labels whose spheres contain a fixed nonzero-radius circle lie on an affine line: their centers lie on its normal line, and the lifted last coordinate varies affinely along that line by the radius equation. The two old centers for the circle lift to points on the same line with radius \(s\). For any discarded old center, the lines through its lift containing at least two new labels number at most \(M\), since their new labels away from that common point are disjoint. Each good circle of this kind supplies at most three compatible pairs. A compatible pair not yet charged needs a discarded endpoint center, since otherwise its complete bipartite witness survives. Thus \(M^2=O(RM^2/q^3+q^2 M+RM)\); taking \(\delta\) small proves the vertex-deletion bound.
+
+## A matching comparison with the three-edge path deletion
+
+Put \(H=K_{4,4}-E(P_4)\), where the missing edges form a three-edge path. Then
+\[
+ \operatorname{ex}(n,K_{4,4}-e)\ \ge\ \operatorname{ex}(n,H)+\Omega(n^{2/3}).
+\]
+This compares \(J\) with a thirteen-edge pattern rather than either of the two fourteen-edge candidates.
+
+Take an extremal \(H\)-free graph \(G\). Since \(H\subset F\), Theorem M gives \(e(G)=O(n^{5/3})\) and \(\sum_x d(x)^2=O(n^{7/3})\). Choose a uniform maximum matching on the complete vertex set. The expected number of pairs that are already edges of \(G\) is \(O(n^{2/3})\). Call two matching pairs conflicting when there are at least two old edges between them. Two disjoint old edges form a potential conflict only if their four endpoints are matched across the old edges, with probability \(O(n^{-2})\). Two old edges sharing a vertex form a potential conflict only if their other endpoints are matched to each other, with probability \(O(n^{-1})\). By summing over the two types, the expected number of conflicts is
+\[
+ O\bigl(e(G)^2/n^2+\textstyle\sum_x d(x)^2/n\bigr)=O(n^{4/3}).
+\]
+Thus some realization has \(\Omega(n)\) pairs that are not old edges and \(O(n^{4/3})\) conflicts. In their conflict graph take an independent set of size \(\Omega(n^{2/3})\) by the degree-sum independence bound, and add all its pairs as edges of \(G\).
+
+Every copy of \(J\) in the resulting graph would use a matching of new edges. It cannot use three: each pair of its new edges has at most one old cross edge between its endpoints and would demand a missing entry, whereas \(J\) misses only one. If it uses exactly two, the missing edge lies between their endpoints, so the two added edges together with the missing edge are the three-edge path of deletions. Removing the new edges would give \(H\) in \(G\). If it uses exactly one, removing it leaves either \(F\) or \(F'\), both containing \(H\), since their two deletions can be extended to the three-edge path. Using no new edge is also impossible. This proves the inequality.
