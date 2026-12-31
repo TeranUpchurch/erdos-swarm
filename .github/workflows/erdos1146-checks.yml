@@ -16,6 +16,16 @@ jobs:
           persist-credentials: false
       - run: python3 -B notes/check_boundary_lift.py
       - run: python3 -B scripts/check_power_unions.py
+      - run: |
+          python3 -B scripts/check_boolean_profiles.py
+          python3 -B scripts/check_selected_overlap.py
+          python3 -B scripts/check_trimmed_supply.py
+          python3 -B scripts/check_global_trim.py
+          python3 -B scripts/check_fiber_skew.py
+          python3 -B scripts/check_balanced_layers.py
+          python3 -B scripts/check_long_block_stop.py
+          python3 -B scripts/check_increment_limit.py
+          python3 -B scripts/check_mixed_smoothing.py
       - run: python3 -B scripts/check_stack_variation.py
       - run: python3 -B notes/boundary_scan.py
       - run: python3 -B notes/check_lift_blocks.py --large
