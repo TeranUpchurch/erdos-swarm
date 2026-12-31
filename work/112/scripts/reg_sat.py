@@ -8,6 +8,7 @@ t(v) of triangles through v.  In the regular case e(I(0)) = 50 + t(0), and MOAI 
 gives t(0) <= 17.  Options:
   tmin       vertex 0 has the fewest triangles: t(0) <= t(u) for every u (regular case only).
   split2=F:S:C  like cubes=, but refine each cube by the I-attachment of x1 and x2 (needs lexI).
+  splitk=CODE:K:i:m  solve the K-level refinement subcubes of cube CODE with index = i (mod m).
   solver=X   pysat solver name (default cadical153; e.g. cadical195, kissat404, glucose4).
   arctri     every arc lies in a directed triangle (implied in the regular case).
   aux        add implied counting constraints (Lemma 2 cuts and e(I) = 50 + |B|).
@@ -242,6 +243,68 @@ def split2(code):
         if -TRUE in asm: continue
         out.append(asm)
     return out
+def splitk(code, K):
+    """Refine a B-cube by the I-attachment of x_1..x_K (P = {1..5}), using the lexI order.
+    Under lexI the vertices of I are sorted by the pairs (a(x,y), a(y,x)) for x = 1, 2, ..., 10, with
+    non-adjacent < in-neighbour < out-neighbour. So, processing x = 1..K in turn, each current block of
+    consecutive I-vertices (equal patterns so far) splits into three consecutive sub-blocks (non, in, out)
+    for x, and only the sizes need choosing. x has exactly 4 in-neighbours and 5 - deg_B(x) out-neighbours
+    in I (regular case). Returns a list of assumption lists, one per complete choice."""
+    c = int(code, 16)
+    degB = lambda i: sum((c >> (5 * i + j)) & 1 for j in range(5))
+    base = b_assumptions(code)
+    pat = {0: (0, 0), 1: (0, 1), 2: (1, 0)}
+    def lits(x, y, t):
+        o, i_ = pat[t]
+        return [a(x, y) if o else -a(x, y), a(y, x) if i_ else -a(y, x)]
+    res = []
+    def comps(sizes, tot):
+        # all ways to give each block (u, v, w) with u+v+w = size, column sums = tot
+        if not sizes:
+            if tot == [0, 0, 0]: yield []
+            return
+        n = sizes[0]
+        for u in range(min(n, tot[0]) + 1):
+            for v in range(min(n - u, tot[1]) + 1):
+                w = n - u - v
+                if w <= tot[2]:
+                    for rest in comps(sizes[1:], [tot[0] - u, tot[1] - v, tot[2] - w]):
+                        yield [(u, v, w)] + rest
+    def rec(xi, blocks, asm):
+        # blocks: list of (start, length) over I
+        if xi > K:
+            res.append(asm); return
+        r = 5 - degB(xi - 1)
+        tot = [19 - 4 - r, 4, r]
+        if min(tot) < 0: return
+        for ch in comps([L for _, L in blocks], tot):
+            nb = []; na = list(asm)
+            for (st, L), (u, v, w) in zip(blocks, ch):
+                pos = st
+                for t, cnt in enumerate((u, v, w)):
+                    for q in range(cnt): na += lits(xi, I[pos + q], t)
+                    if cnt: nb.append((pos, cnt))
+                    pos += cnt
+            na = [l for l in na if l != TRUE]
+            if -TRUE in na: continue
+            rec(xi + 1, nb, na)
+    rec(1, [(0, 19)], list(base))
+    return res
+if 'splitk' in opts:
+    # splitk=CODE:K:i:m  solve the subcubes of CODE (K refinement levels) with index = i mod m
+    assert 'lexI' in opts and 'mixed' not in opts, 'splitk relies on lexI and the regular case'
+    code, K, ii, mm = opts['splitk'].split(':'); K = int(K); ii = int(ii); mm = int(mm)
+    subs = splitk(code, K); t0_ = time.time(); res = 'UNSAT'; n = 0
+    print('SUBS', code, K, len(subs), flush=True)
+    with Solver(name=SOLVER, bootstrap_with=cl) as s:
+        for k, asm in enumerate(subs):
+            if k % mm != ii: continue
+            t1_ = time.time(); r = s.solve(assumptions=asm); n += 1
+            print('SUB', code, K, k, len(subs), 'SAT' if r else 'UNSAT', '%.1fs' % (time.time() - t1_), flush=True)
+            if r:
+                res = 'SAT'; write_witness(set(l for l in s.get_model() if l > 0)); break
+    print('PART', code, K, ii, mm, res, n, '%.1fs' % (time.time() - t0_), flush=True)
+    print('DROP', arg, 'RESULT', 'DONE', flush=True); sys.exit(0)
 if 'split2' in opts:
     assert 'lexI' in opts and 'mixed' not in opts, 'split2 relies on lexI and the regular case'
     fn, st, cnt = opts['split2'].rsplit(':', 2); st = int(st); cnt = int(cnt)
