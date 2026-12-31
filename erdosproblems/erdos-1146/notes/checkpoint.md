@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2026-12-31, desktop Codex. [Long block stopping](long-block-stop.md) extends the product estimate to incomplete blocks with adaptive widths, charging exceptional jumps once. [Exact checker](../scripts/check_long_block_stop.py) passed 694 binary and smooth cases, with no strict improvement from splitting at the root. A single-step-only control lacks positive subgroup expansion and was excluded. Next test compressed large examples and determine if adaptive cost control is equivalent to the original bound. No complete proof.
+
 2026-12-31, desktop Codex, usage-stop handoff. [Stopped digit blocks](block-stop.md) bounds the odds from below by 1/(4 sqrt(m)) for m blocks covering every signed difference. Checked projected signed coverage for each remaining exponent 1 through 4096 with the stated width rule. This verifies coverage only. The argument is an unreviewed draft and the lower bound decays. Next try bounding the conditional product loss directly on longer blocks with incomplete signed coverage. Test whether the missing pairs can be charged to the change in conditional boundary density across the block so those charges telescope. Scalar iteration alone permits the balanced obstruction below. No complete proof or submission.
 
 2026-12-31, desktop Codex. [Balanced layers](balanced-layers.md) gives a uniform profile with a one-third limiting relative drop satisfying scalar layer growth and whole-layer union inequalities in both directions at all times. [Checker](../scripts/check_balanced_layers.py) passed 3,072 comparisons. Next leave scalar growth and use collisions between actual smooth steps at a subgroup cut. No full proof.
