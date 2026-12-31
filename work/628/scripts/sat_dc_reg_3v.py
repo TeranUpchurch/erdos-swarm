@@ -104,7 +104,7 @@ for N in CENTRES:
 # K_k-free: no (k-1)-clique inside a centre's neighbourhood
 if 'noKk' not in opts:
     for N in CENTRES:
-        for S in itertools.combinations(N, kk - 1):
+        for S in itertools.combinations(N, kk - 2 if 'kk1' in opts else kk - 1):   # kk1: omega <= k-2
             c_ = [-adj(a, b) for a, b in itertools.combinations(S, 2)]
             if TRUE not in c_: cl.append(c_)
 
@@ -256,6 +256,12 @@ def colouring(c, u, Nc, Nu, Aset):
                 cl.extend([[-a_, p1, p2], [a_, -p1], [a_, -p2]])
                 lits.append(a_)
         xor_even(lits)
+        if 'pair' in opts:   # def_j(I_i) - def_i(I_j) = 2(|I_i| - |I_j|)
+            sp_ = {'Z': set(), 'P2': {0}, 'P4': {0, 1}}[pat]
+            off_ = -2 if (i in sp_ and j not in sp_) else 0
+            pa_ = [pool.id(('Pa', c, u, tt, v, i, j)) for v in Rin for tt in (1, 2)]
+            pb_ = [pool.id(('Pb', c, u, tt, v, i, j)) for v in Rin for tt in (1, 2)]
+            eq(pa_ + [-x_ for x_ in pb_], off_ + len(pb_))
     special = {'Z': set(), 'P2': {0}, 'P4': {0, 1}}[pat]
     for v in R:                                                      # isolated-vertex swaps
         for i in range(K):

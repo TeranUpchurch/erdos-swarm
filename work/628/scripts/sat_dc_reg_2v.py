@@ -88,7 +88,7 @@ if 'odd' in opts and 'ymax' in opts:
         le([-adj(c_, u) for u in NX if u != c_], d)
 # K9-free in the model
 if 'noK9' not in opts:
-    for S in itertools.combinations(V, kk):
+    for S in itertools.combinations(V, kk - 1 if 'kk1' in opts else kk):   # kk1: omega <= k-2 (double_critical_cliqueFree_pred)
         cl.append([-adj(a, b) for a, b in itertools.combinations(S, 2)])
 def pm_and_deg1(N):
     if 'nopm' not in opts:
@@ -292,6 +292,13 @@ if 'pat' in opts:
                     cl.extend([[-a_, p1, p2], [a_, -p1], [a_, -p2]])
                     lits.append(a_)
             xor_even(lits)
+            # pair: e(I_i, I_j) counted from both sides gives def_j(I_i) - def_i(I_j) = 2(|I_i| - |I_j|)
+            if 'pair' in opts:
+                sp_ = {'Z': set(), 'P2': {0}, 'P4': {0, 1}}[pat]
+                off_ = -2 if (i in sp_ and j not in sp_) else 0
+                pa_ = [pool.id(('Pa', t, v, i, j)) for v in R for t in (1, 2)]
+                pb_ = [pool.id(('Pb', t, v, i, j)) for v in R for t in (1, 2)]
+                eq(pa_ + [-x_ for x_ in pb_], off_ + len(pb_))
 if 'nopath' not in opts:
     S_ = W + A; T_ = W + B
     for i in range(K):
