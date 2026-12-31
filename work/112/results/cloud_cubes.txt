@@ -1,0 +1,3 @@
+# run 52940569565 (1-process, cadical195, tmin,lexI), salvaged at cancel
+CUBE 32a6d6 UNSAT 4286.2s
+CUBE 31f38c UNSAT 0.8s
