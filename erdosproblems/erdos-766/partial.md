@@ -2344,3 +2344,38 @@ Using \(r!\binom jr\ge(j-r+1)_+^r\), Jensen's inequality, and the subadditivity 
        +n^{1-1/r}(r!E_P)^{1/r}.
 \]
 Sum over \(P\) and apply Hölder to the \(E_P\) terms. The error is \(o(n^{r-1+1/r})\). Also \(\sum_P b_P=\sum_u(d(u)-s)\binom{d(u)}s\) and \(\sum_P c(P)=\sum_u\binom{d(u)}s\). Since the sequences \(d(u)\) and \(\binom{d(u)}s\) have the same order, the former sum is at least \((2e(G)/n-s)\sum_P c(P)\). If \(e(G)=\Omega(n^{2-1/r})\) along a subsequence then Jensen gives \(\sum_Pc(P)=\Omega(n^{r-2+2/r})\). Dividing by this sum gives \(2e(G)/n\le(\tau^{1/r}+o(1))n^{1-1/r}\). Orders with \(e(G)=o(n^{2-1/r})\) already satisfy the claim. Let \(C\) grow after the asymptotic estimate to recover the untrimmed bound. \(\square\)
+
+## Rectangular restrictions of the four-dimensional bilinear construction
+
+Let \(B\) be a nondegenerate symmetric bilinear form on \(\mathbb F_q^4\). Use two disjoint graph parts labelled by arbitrary sets \(U,V\subseteq\mathbb F_q^4\setminus\{0\}\), and put an edge across the parts exactly when \(B(u,v)=1\). The two label sets may overlap. Put \(N=|U|+|V|\), and assume \(N=\Theta(q^3)\). If the graph is \(K_{4,4}-e\)-free, then
+\[
+ e(G)\le (2^{-4/3}+o(1))N^{5/3} < (0.397+o(1))N^{5/3}.
+\]
+Thus the rectangular construction at this scale cannot improve the coefficient \(1/2\) used in the eight-vertex comparison. This extends the construction audit to independent choices of the two label sets. It gives no unrestricted upper bound on \(\operatorname{ex}(N,K_{4,4}-e)\).
+
+**Proof.** Pass to any subsequence on which \(|U|/q^3\to a\) and \(|V|/q^3\to b\). The ambient matrix estimate in *Arbitrary vertex restrictions in the four-dimensional bilinear construction* applies to two different indicator vectors, including labels appearing on both sides. It gives
+\[
+ e(G)=|U||V|/q+O\bigl(q^{3/2}\sqrt{|U||V|}+|U||V|/q^5\bigr).
+\]
+In particular the normalized edge count tends to \(ab/(a+b)^{5/3}\).
+
+Suppose first that \(a,b>1\). We show there are \(O_{a,b}(q^8)\) copies of \(K_{3,3}\). As in the symmetric model each copy has a collinear side. Consider lines \(L\) on the \(U\) side, with \(h_L=|U\cap L|\) and \(s_L=|V\cap L^*|\). The line of a collinear triple with a common neighbor avoids zero. Its dual plane \(L^*\) consists of labels pairing to one with every point of \(L\). The contribution of \(L\) to our count is \(\binom{h_L}{3}\binom{s_L}{3}\).
+
+Choose \(0<\eta<(b-1)/2\). The number of affine planes meeting \(V\) in at most \((1+\eta)q\) points is \(O_b(q^5)\). A uniform affine plane has mean \(|V|/q^2\), pairwise nonpositive inclusion covariance and variance at most the mean. Chebyshev's inequality and the \(O(q^6)\) total number of planes give the count. Duality is injective, so there are only \(O_b(q^5)\) lines with \(s_L\le (1+\eta)q\). If \(s_L\ge4\), then \(h_L\le3\) by \(K_{4,4}\)-avoidance. If \(s_L\le3\), use \(h_L\le q\). Each such line contributes \(O_b(q^3)\).
+
+Now consider \(L\) with \(h_L\ge3\) and \(s_L>(1+\eta)q\). We have \(h_L=3\) for large \(q\). For any affine line \(M\subseteq L^*\) with \(h'_M=|V\cap M|\ge3\), write \(s'_M=|U\cap M^*|\). The line \(M\) avoids zero because \(L^*\) does. If \(s'_M\ge4\), the complete \(3\times3\) block between the selected triples on \(L,M\) extends by choosing a fourth vertex on each side from the two dual planes. Only the last cross edge is unspecified, giving \(K_{4,4}-e\). Consequently \(s'_M\le3\). The lines \(M\subset L^*\) with \(h'_M\ge3\) have total weight
+\[
+ \sum_{M:\,h'_M\ge3}h'_M(h'_M-2)
+ \ \ge\ s_L(s_L-1)-s_L(q+1)
+ \ \ge\ c_b s_L^2
+\]
+for a constant \(c_b>0\) and large \(q\). The first inequality counts ordered pairs and incidences on all lines of that affine plane and discards the nonpositive terms. Each \(M\) charged in this way lies on the dual of at most one counted \(L\). Indeed \(L\subseteq M^*\) by symmetry, and the three selected points on \(L\) are then all the points of \(U\cap M^*\), so identify the line. Over all affine lines on the \(V\) side the total positive weight is at most \(|V|(|V|-1)\), as a pair determines its line. It follows that \(\sum_L s_L^2=O_b(q^6)\) over these large contributors. Since \(s_L\le q^2\), their total triple-pair count is \(O_b(q^8)\). Interchanging \(U,V\) gives the same estimate on the other possible collinear side, proving the copy bound.
+
+Counting from triples in \(V\), the average number of common neighbors in \(U\) is
+\[
+ \frac{\sum_{u\in U}\binom{d(u)}{3}}{\binom{|V|}{3}}
+ \ \ge\ a-o(1)
+\]
+by degree convexity and the edge estimate. If \(a>2\), the inequality \(\binom{c}{3}\ge c-2\) for integer \(c\ge0\) gives \(\Omega_{a,b}(q^9)\) copies of \(K_{3,3}\), a contradiction. Likewise \(b\le2\). In this regime \(ab/(a+b)^{5/3}\le (a+b)^{1/3}/4\le 2^{-4/3}\).
+
+Finally, if \(a\le1\) and \(a>0\), write \(r=b/a\). The normalized edge count is \(a^{1/3}r/(1+r)^{5/3}\), bounded by \((3/2)/(5/2)^{5/3}<2^{-4/3}\) by maximizing in \(r\ge0\). The argument is symmetric if \(b\le1\); when either limit is zero the normalized edge count tends to zero. The subsequence argument covers all permissible sequences. \(\square\)
