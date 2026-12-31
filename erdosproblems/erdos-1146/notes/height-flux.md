@@ -72,3 +72,30 @@ detect joint infeasibility here. The actual smooth labels at
 this order include 6. Next test whether closing a label family
 under doubling suffices or whether the stronger condition fails
 even for the original smooth steps at larger orders.
+
+## Exhaustion at order 32
+
+[Order-32 check](check_flux32.py) passed joint rational certificates
+for all 23 maximizing lists in the normalized enumeration. The
+maximum variance is $384/32^2=3/8$. This is a finite result only.
+Translations commute with pair sorting up to translation of the
+children. Reflection together with negation of heights reverses
+the edges and swaps the two children, reversing the height budgets
+with them. Thus joint feasibility survives the reductions below.
+
+Translate a minimum to zero and subtract its height. Two steps
+reach every residue except 23, and three reach all. For span
+three this forces a unique minimum and maximum. The one-step
+neighbors after the minimum and before the maximum have fixed
+heights, leaving six binary choices. Twenty lists maximize.
+For span two put the smaller extreme class at height zero by
+reflection and negation if needed. For a zero set of size $a$,
+only sites outside its step neighborhood may be at height two.
+If their available count is $b<a$ prune all supersets. Otherwise
+the best number of twos is $t=\min(b,a+16)$ by maximizing
+$32(a+t)-(a-t)^2$. Enumerating all optimal choices when this
+score can match the incumbent gives three more lists with
+$a=3,t=11$. Smaller spans have variance at most $1/4$.
+Every candidate counted as a winner admits the original shifts
+by the stated restrictions. The LP solver checks each nonnegative
+solution against the original divergence and budget equations.

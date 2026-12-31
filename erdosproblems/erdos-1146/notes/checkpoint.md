@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2026-12-31, desktop Codex. [Order 32](height-flux.md#exhaustion-at-order-32) exhausted smooth maximizers up to translation and reflected negation. All 23 normalized lists at maximum variance 3/8 passed joint rational flow certificates. No general proof. Resume by checking whether doubling closure prevents the forbidden budget at an individual site, then test joint cuts with several valuations. Run 53015327466 was queued at last check and covers only the earlier arithmetic workflow.
+
 2026-12-31, desktop Codex. [Height flux](height-flux.md) realizes all sorted vertical budgets using any one smooth step per valuation, with exact demand summed by height. Joint pointwise demand passed rational certificate checks for the smooth maximizing samples through order 16, but fails for labels 0 through 5 at order eight. Next test doubling closure and larger smooth examples. No full proof. Run 53015327466 was still queued at last check.
 
 2026-12-31, desktop Codex. [Rank transport](rank-transport.md) lifts whole tight words from every sorted rank of any quotient, preserving their weights and mixing endpoint demands inside tied groups. Exact single-edge comparisons passed 282,822 cases. The obstruction is antisymmetric residual demand on equal pairs. Next try bounding it by a cumulative cost across levels. No full proof.
