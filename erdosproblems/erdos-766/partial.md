@@ -3598,3 +3598,149 @@ If \(r/q^2\to\infty\), the error in (C.3) and the bound (C.1) using \(b=O(r/q^2)
  -\theta^2/2-3\theta/2+\sqrt{2\theta(\theta+1)}<9/20.
 \]
 For the strict inequality, compare the square root with \(\theta^2/2+3\theta/2+9/20\) and square. The difference is \(\theta^4/4+3\theta^3/2+7\theta^2/10-13\theta/20+81/400\), positive since the remaining quadratic has negative discriminant. The antipodal gain divided by \(q^3\) tends to \(1/2\), proving the second range. These comparisons leave arbitrary \(D\) and intermediate deletion sizes unresolved, and do not provide a reduction from general graphs to the pairing model.
+
+## Safe matching edges from four-side coverage
+
+Let \(G\) avoid \(F=K_{4,4}-M_2\). A nonedge \(xy\) is unsafe for \(J=K_{4,4}-e\) exactly when it has the following certificate in one orientation. There are disjoint sets \(A,C\) of three rows and four columns, with \(x\notin A\cup C\), such that \(G[A,C]\) is complete, \(y\in C\), and \(x\) has exactly two neighbors in \(C\). These neighbors are distinct from \(y\). Sufficiency follows by adjoining \(x\) and the new edge. Necessity follows because the missing edge of the new \(J\) must meet the added edge, or else removing the added edge leaves \(F\). Orient the deficient endpoint as \(x\).
+
+It follows that vertices outside the four-vertex side of every \(K_{3,4}\) form a clique in an \(F\)-free, \(J\)-saturated graph, so there can be at most seven such vertices. More generally an independent set of such vertices supports any matching as a simultaneous safe addition: the certificate excludes a single new matching edge, and two would leave both cross entries between their endpoints absent. There is a separate local test even for vertices that do lie on a four-side. The same certificate requires a \(K_{3,2}\) between three old neighbors of \(y\) and two old neighbors of \(x\). Thus if \(N(x)\subseteq N(y)\) and the graph induced by \(N(y)\) has no \(K_{2,3}\), then \(xy\) is safe. This condition also applies with \(x,y\) exchanged, and to comparable neighborhoods in a triangle-free host.
+
+One can insert a certificate locally while retaining \(F\)-avoidance, provided the three attachment vertices have no original common neighbor. Fix a triple \(T=\{y,p,q\}\) of original vertices with empty common neighborhood. Adjoin a vertex \(w\) and three vertices \(A\), putting in the complete bipartite graph between \(A\) and \(T\cup\{w\}\), with no other new edges. Every nonedge \(xy\) from an original vertex \(x\notin T\) adjacent to \(p,q\) now gives \(J\) on addition. Yet the graph remains \(F\)-free. A copy contained on the gadget side is impossible because that side has just seven labels. Any spanning copy would be split by at most three roots. In \(F\), deleting fewer than three vertices leaves a connected graph. Deleting three can disconnect it only by isolating a single deficient vertex whose entire three-vertex neighborhood was deleted. Indeed a mixed deletion of three vertices leaves a \(2+3\) bipartition whose two vertices on the smaller side share a neighbor and have every other vertex attached to at least one of them. A deletion wholly on one side leaves a star with at most one isolated vertex. If the isolated vertex lies in the original graph it would be a common neighbor of \(T\). If it lies on the gadget side, the other side of \(F\) must have two original vertices complete to \(T\), since one of its two missing edges is incident with the isolated vertex and only one other entry can be missing. Both possibilities are excluded. The insertion can be repeated at distinct original triples with empty common neighborhood because the new vertices are complete to at most their own three original roots. This produces certificates for selected old nonedges but gives no saturation guarantee for the new vertices.
+
+## Decorating the distinguished axis
+
+In the construction with both tangent decorations, one may replace the antipodal matching on the distinguished axis \(\langle u\rangle\setminus\{0\}\) by any \(J\)-free graph. The complement of the axis retains the old antipodal matching and the new vertical-fibre decorations. The graph remains \(J\)-free. This gains \(\operatorname{ex}(q-1;J)-(q-1)/2\) beyond the preceding bound with both decorations, at the same order \(q^3\) and over the same fields.
+
+As before, a copy spanning multiple fibres has at most one row and at most one column in each fibre, since outside any fibre a vertex has at most one neighbor in it. If there is no added axis edge in a proposed copy, both existing decorations were already proved safe. An added antipodal axis edge can also be used in the earlier proof because a spanning copy uses only one edge from that fibre. A copy entirely inside a fibre is ruled out by construction. It remains to rule out a spanning copy with an axis edge whose scalar ratio is not minus one. If the copy has no vertex from \(D\), the scalar-fibre theorem applies directly.
+
+No vertex of \(D\) is adjacent to the axis. With both ends of the axis edge used, there can be just one vertex of \(D\) in the copy, and it supplies the sole missing edge, with the opposite axis endpoint. Thus no new vertical edge is used. If another old added edge were present, it would be antipodal. Both cross entries between its matched pair and the axis pair would be present, since the missing entry already meets \(D\). Symmetry of the pairing forces their scalar ratios to agree, contrary to the ratio on the axis edge. Hence that edge is the only addition. Orient its deficient end as a row. The three other rows are old cone vertices and pair to one with all four columns. These rows are affinely independent, as no line avoiding the origin contains three old cone vertices. Their dual affine line would contain four selected labels including both a point of the axis and a point of \(D\), which the tangent-line argument excludes.
+
+The [exhaustive checker](scripts/check_tangent_decorations.py) now also tests the complete graph on the axis at \(q=7\). It gives 9,444 edges on 343 vertices without \(J\), compared with 9,432 before this extra decoration.
+
+## A stronger edit cost on a retained cone core
+
+Use the full old elliptic cone over an odd field and its pairing-one graph \(A\). Delete \(r\) original edges and add arbitrary previously absent edges, obtaining an \(F=K_{4,4}-M_2\)-free graph. There are absolute constants \(c,C>0\) such that, for \(r\le c q^5\) and large \(q\), a set \(Z\) of at most \(Cr/q^2\) vertices meets all but at most \(Cr/q^2\) of the added edges. If every vertex loses at most \(\epsilon q^2\) old edges for a sufficiently small \(\epsilon>0\), one may take \(Z\) empty. This strengthens the earlier \(O(r/q)\) bound on additions at low-loss endpoints by using the degree cap in a dense retained core.
+
+Let \(B\) consist of the vertices that lose more than \(\epsilon q^2\) old edges. Then \(b=|B|\le2r/(\epsilon q^2)\). Starting from \(B\), add vertices to \(Z\) as long as they have more than \(\epsilon q^2\) old neighbors already in \(Z\). If \(b>0\) and the process reached \(2b\) vertices, it would have more than \(\epsilon q^2 b\) old edges on that set. The cone spectral inequality instead gives
+\[
+ e_A(Z)\le \frac{q^2(2b)^2}{2|U_0|}+qb<\epsilon q^2 b
+\]
+for sufficiently small \(c\) and large \(q\), a contradiction. For \(b=0\) no vertex is added. Thus \(|Z|\le 2b\). All vertices outside \(Z\) lose at most \(\epsilon q^2\) old edges by the edit and at most \(\epsilon q^2\) old neighbors by restricting to the complement of \(Z\). The resulting graph on that complement has minimum degree at least \((1-2\epsilon)q^2\) and order \(\Theta(q^3)\). Its maximum degree is \(O(q^2)\) by the minimum-degree cap for \(F\)-free graphs.
+
+Use the [local maximality certificate count](partial.md#local-maximality-of-the-elliptic-cone-for-the-matching-deletion) on just the added edges outside \(Z\). Let \(M\) be this set, with size \(m\). In the notation of that argument, \(\|d_M\|_2=O(q\sqrt m)\) by the degree cap just established. With \(\|d_R\|_2=O(q\sqrt r)\) and \(p=\Theta(1/q)\), the deleted-edge upper count is thus
+\[
+ O(\epsilon m q^5)+O(mr)+O(q^4\sqrt{mr}).
+\]
+The first term is the loss at an endpoint of an added edge, and the last two come from multiplying the bounds on \(\langle R,AMA\rangle\) and \(\langle RA,AM\rangle\) by \(q^2\). The original certificates number \(\Omega(mq^5)\), and each must use a deleted edge. Choosing first \(\epsilon\) and then \(c\) sufficiently small absorbs the first two terms. If \(m>0\), the remaining inequality gives \(m=O(r/q^2)\), and the assertion is immediate when \(m=0\). This concerns edits to the specified cone graph and places no structural restriction on an arbitrary \(F\)-free extremizer.
+
+## Two expanded cross neighborhoods in one tangent fibre
+
+In the tangent construction with the full old cone, allowing two pairing values per new label cannot increase the degree of multiple labels in the same vertical fibre. More precisely, let \(q\) be sufficiently large and odd, and fix \(z_0\) of norm one. Let \(d=(a,0,z_0)\) and \(e=(c,0,z_0)\) be distinct new labels. Suppose the old neighbors of \(d\) include all the cone vertices with \(B(d,-)\in I\), and likewise \(e\) with a set \(K\), where each of \(I,K\subseteq\mathbb F_q\) has at least two elements. Then there is a \(K_{4,4}\), whatever edges are placed within the new set. In particular this rules out merging two different antipodal pairs from the same pair of opposite vertical fibres by taking unions of their cross neighborhoods.
+
+Choose two assignments \((\lambda_i,\mu_i)\in I\times K\), \(i=1,2\), with distinct nonzero differences. Such choices exist because the difference set of two two-element sets in an odd field has at least three elements. If it had only two, two distinct translates of a two-element set would coincide, impossible for a nonzero translation of odd order. Set \(b_i=(\lambda_i-\mu_i)/(a-c)\), so the \(b_i\) are nonzero and distinct. Normalize the last coordinate of an old point with nonzero second coordinate \(b\) as \(bw\), writing that point as \((bN(w),b,bw)\). Choose a nonzero trace-zero element \(\theta\in\mathbb F_{q^2}\). Then \(\Delta=\theta^2\) is nonsquare, and \(N(s+\theta t)=s^2-\Delta t^2\) for \(s,t\in\mathbb F_q\).
+
+The cone points that meet assignment \(i\) are exactly those whose second coordinate is \(b_i\) and whose normalized coordinate is
+\[
+ w=z_0(s_i+\theta t),\qquad s_i=(a-\lambda_i/b_i)/2,
+\]
+as \(t\) varies. For each \(i\) we will select the two points with \(t=\pm u_i\) for a nonzero \(u_i\). An old vertex with second coordinate \(\beta\ne0\) and normalized coordinate \(z_0 s\) is adjacent to these two points precisely when
+\[
+ \beta b_i\bigl((s_i-s)^2-\Delta u_i^2\bigr)=1.
+\tag{T.1}
+\]
+This uses the identity \(B((bN(w),b,bw),(\beta N(v),\beta,\beta v))=b\beta N(w-v)\) for cone points.
+
+Choose \(s\in\mathbb F_q\) and define
+\[
+ s'=\frac{2(b_1s_1-b_2s_2)}{b_1-b_2}-s.
+\]
+Then
+\[
+ b_1\bigl((s_1-s)^2-(s_1-s')^2\bigr)
+ =b_2\bigl((s_2-s)^2-(s_2-s')^2\bigr).
+\]
+Choose \(s\ne s'\) such that \(D_s=b_1(s_1-s)^2-b_2(s_2-s)^2\ne0\), excluding at most three values because \(b_1\ne b_2\). Now solve
+\[
+ \Delta(b_1u_1^2-b_2u_2^2)=D_s.
+\]
+The nondegenerate binary quadratic equation at a nonzero value has at least \(q-1\) solutions. Exclude the \(O(1)\) solutions with a zero coordinate or with either \((s_1-s)^2-\Delta u_1^2=0\) or \((s_1-s')^2-\Delta u_1^2=0\). For a remaining solution, (T.1) determines a nonzero \(\beta\) which works for both \(i\) at \(s\), and the displayed identity gives another such vertex at \(s'\). These two old columns are distinct and meet all four old rows, which are distinct since \(u_1,u_2\ne0\) and \(b_1\ne b_2\). No old column equals an old row because the required pairing is one and an old label pairs to zero with itself. The other two columns \(d,e\) meet all four rows by their assigned values. This proves the obstruction.
+
+### Expansion across distinct last-coordinate directions
+
+There is a stronger obstruction across independent last coordinates. Let \(d,e\) be tangent-plane labels with linearly independent last coordinates over \(\mathbb F_q\). With the full old cone present, suppose \(d\) accepts two distinct pairing values and \(e\) accepts one nonzero pairing value. Then there is already a \(K_{4,4}\). In particular no single label in the full tangent extension can be given a second complete pairing level while retaining all the original edges.
+
+Write \(P=\langle d,e\rangle\). The projection of \(P\) onto the last coordinates is an isomorphism, so \(P\) is an anisotropic binary plane for \(Q\). Write \(W=P^\perp\), a hyperbolic binary plane. Choose two independent pairing assignments \((\lambda_1,\mu),(\lambda_2,\mu)\), using \(\mu\ne0\) and \(\lambda_1\ne\lambda_2\). In \(P\) they give two linearly independent points \(w_1,w_2\) solving the corresponding pairing equations. The old rows for assignment \(i\) have form \(w_i+y\) with \(y\in W\) and \(Q(y)=-Q(w_i)\ne0\).
+
+For a point \(s\in P\setminus\{0\}\), choose \(p_W\in W\) with \(Q(p_W)=-Q(s)\), and use the old column \(p=s+p_W\). On assignment \(i\), adjacency to \(p\) imposes \(B(p_W,y)=1-B(s,w_i)\) on the hyperbola \(Q(y)=-Q(w_i)\). In hyperbolic coordinates, substituting one coordinate using the nonzero norm gives a quadratic with discriminant
+\[
+ f_i(s)=(1-B(s,w_i))^2-4Q(s)Q(w_i).
+\]
+Thus a nonzero square yields two distinct old rows adjacent to \(p\) in that assignment.
+
+For sufficiently large odd fields choose \(s\) so that both \(f_i(s)\) are nonzero squares. Each \(f_i\) is an absolutely irreducible polynomial of degree two on \(P\). Indeed in a basis consisting of \(w_i\) and a perpendicular vector, the square term in the \(w_i\)-coordinate cancels, leaving a nonzero linear term in that coordinate and a nonzero quadratic term in the perpendicular coordinate. The two polynomials are nonproportional, by their constant term one and their independent linear parts \(-2B(-,w_i)\). Slice the plane by lines parallel to any direction where both quadratic parts are nonzero. Away from \(O(1)\) slices, the two one-variable quadratics are squarefree and have disjoint roots, since their discriminants and resultant are nonzero polynomials in the slice label. The single and product character sums, using the one-variable Weil bound, have total \(O(q^{3/2})\). Expanding the two square conditions gives \((1/4+o(1))q^2\) admissible labels.
+
+Let \(v_0\in P\) be the unique point with \(B(v_0,w_i)=1\) for both \(i\). Also avoid \(s=0\), \(B(s,v_0)=0\), and \(B(s,v_0)=Q(v_0)\), excluding only \(O(q)\) labels. The affine line from \(p\) through \(v_0\) meets the old cone again at a point distinct from \(p\). Indeed its norm equation has nonzero linear coefficient \(B(p,v_0-p)=B(s,v_0)\) and nonzero quadratic coefficient \(Q(v_0-p)=Q(v_0)-B(s,v_0)\). Both \(p\) and \(v_0\) pair to one with the four selected rows, two from each of the disjoint assignment planes. The second old cone point therefore gives a second old column adjacent to all four. The two new columns \(d,e\) are adjacent to them by construction, which gives the required \(K_{4,4}\).
+
+## Robust degree bound for an arbitrary extra vertex
+
+Keep the old elliptic cone over an odd field and delete an arbitrary set \(R\) of old edges. Add a vertex with old neighborhood \(S\), without requiring its cross edges to have a bilinear form. For every fixed \(\epsilon>0\) there is \(c_\epsilon>0\) such that if \(|S|\ge (1+\epsilon)q^2\) and at most \(c_\epsilon q^4\) deleted old edges meet \(S\), then the graph contains \(F=K_{4,4}-M_2\), for all sufficiently large \(q\). Consequently deleting \(o(q^4)\) old edges, or deleting \(o(q^3)\) old vertices and keeping the surviving old edges, leaves a uniform upper bound \((1+o(1))q^2\) on the old degree of every added vertex in an \(F\)-free extension.
+
+It suffices to take \(0<\epsilon<1/2\) and trim \(S\) to size \(\lceil(1+\epsilon)q^2\rceil\). Write \(t_x=|N_A(x)\cap S|\) for the degrees into \(S\) in the complete old graph \(A\). The cone spectral bound gives
+\[
+ \sum_x(t_x-\bar t)^2\le q^2|S|=O(q^4),\qquad
+ \bar t=q^2|S|/|U_0|=(1+\epsilon+o(1))q .
+\]
+In particular all but \(O_\epsilon(q^2)\) old vertices \(a\) have \((1+\epsilon/2)q\le t_a\le2q\). For each such root, write \(S_a=N_A(a)\cap S\). In the norm-plane coordinates for \(N_A(a)\), two distinct unit circles intersect at most twice. Thus the graph induced by \(S_a\) has all pair codegrees at most two, and \(O(t_a^{3/2}+t_a)\) edges by counting wedges. For all but \(O_\epsilon(\sqrt q)\) choices \(b\in S_a\), at least \((1+\epsilon/4)q\) other elements of \(S_a\) are not adjacent to \(b\).
+
+Use the old point-line incidence coordinates at the root edge \(ab\) from the local maximality argument. The remaining columns just selected give distinct affine lines avoiding the origin. If their number is \(t\), at least \(\binom t2(t-q-1)/3=\Omega_\epsilon(q^3)\) triples of lines are not concurrent even projectively, since each pair of lines determines a pencil containing at most \(q+1\) lines. For each such triple one of the lines meets the other two in distinct finite points. The two intersections give old rows \(x,y\) adjacent to \(b\) and to the indicated two lines each. They are distinct from the root \(a\) and from the four columns \(b\) and the three line labels. In particular the three selected line labels were chosen outside \(N_A(b)\), whereas both intersection rows are inside \(N_A(b)\). Together with \(a\) and the added vertex as the two full rows, this gives \(F\) before old-edge deletions. The count of these labelled certificates is \(\Omega_\epsilon(q^7)\).
+
+Every required old edge in a certificate meets a column in \(S\). For a fixed deleted edge from the full row \(a\) to a column, at most \(O(q^3)\) certificates use that role, since the other three columns come from \(S_a\). For a fixed deleted edge from one of the intersection rows \(x\) to a column, there are \(O(q t_x^2)\) certificates: choose its other two column neighbors in \(S_x\), including \(b\) if it has not already been fixed. These three distinct columns have at most two common old neighbors, since the old graph avoids \(K_{3,3}\). Choose \(a\) from them and then the fourth column from \(S_a\). There are also at most \(O(q^4)\) certificates in this role, by choosing \(a\) first among the at most \(q+1\) common old neighbors of \(x\) and the fixed column, and then choosing three columns from \(S_a\).
+
+Take a large constant \(T\). A row with \(t_x\le Tq\) costs at most \(O(T^2q^3)\) certificates per deleted edge. For the other rows, the variance inequality gives \(\sum_{x:t_x>Tq}t_x=O(q^3/T)\). Indeed for \(T\ge4\) each such \(t_x\) is at most \(4(t_x-\bar t)^2/(Tq)\). Hence the total loss from these large-degree rows is \(O(q^7/T)\), as there are at most \(t_x\) deleted edges from \(x\) to \(S\). First choose \(T\) large enough, then \(c_\epsilon\) small enough. The count of lost certificates is strictly below the original count, proving the claim.
+
+For a deletion of a set \(X\) of \(o(q^3)\) vertices, represent the deletion by erasing all their old edges. The retained \(S\) is disjoint from \(X\), and after trimming it has size \(O(q^2)\). The old cone incidence bound gives
+\[
+ e_A(S,X)\le q^2 |S||X|/|U_0|+q\sqrt{|S||X|}=o(q^4).
+\]
+The same claim therefore applies to these deletions. It is local to each added neighborhood and imposes no pairing restriction on it.
+
+**Second-order consequence.** At order \(q^3\), replace at most \(O(q^2)\) old labels by arbitrary vertices and allow \(o(q^4)\) further old-edge deletions. An \(F\)-free graph in this class has at most
+\[
+ \tfrac12 q^5+\tfrac12q^4+o(q^4)
+\]
+edges, with arbitrary edges into and among the replacements. In fact if \(r\) old vertices are deleted, the old edge count is at most \(e(U_0)-rq^2+O(q^3)\) by the cone spectral bound. There are \(t=q^2-q+1+r=O(q^2)\) replacement or extra vertices. The cross count is at most \(t(1+o(1))q^2\), since for each trimmed neighborhood the deleted old incidences cost \(o(q^4)\). The edges among these \(t\) vertices number \(O(t^{5/3})=o(q^4)\) by the unrestricted matching-deletion upper bound. Substitution gives the assertion. The tangent construction attains this second-order estimate within the specified class. It does not decide the strict inequality for this enlarged class.
+
+## Strict comparison for arbitrary independent additions to the full cone
+
+Over the odd fields of the tangent construction, retain the full old elliptic cone and add an independent set \(D\) of \(t=q^2-q+1\) vertices with arbitrary old neighborhoods. Among these graphs, every \(F=K_{4,4}-M_2\)-free graph is strictly sparser than the antipodal tangent \(J=K_{4,4}-e\)-free graph at the same order \(q^3\), for sufficiently large \(q\). This holds over the indicated fields with \(-3\) square. The same comparison permits any \(o(q^3)\) edges on \(D\). The proof uses an exact second-moment identity to show that old degree above the tangent value would require many large intersections with old scalar fibres.
+
+Let \(S\) be the old neighborhood of one added vertex, write \(s=|S|\), and let \(s_u\) count its points in old scalar fibre \(u\). Write \(t_x=|N_A(x)\cap S|\), with \(A\) the original cone adjacency. The one-vertex argument above gives \(t_x\le q+1\) for every old root \(x\), whether or not other added vertices are present, since it uses only \(S\) and old edges.
+
+For the cone adjacency, the subspace of vectors constant on scalar fibres acts by the complete graph on \(q^2+1\) directions. Its constant eigenvalue is \(q^2\), with eigenvalue \(-1\) off the constants. On the orthogonal complement of the fibre-constant subspace, every singular value is exactly \(q\). This follows from the multiplicative-character calculation above: on the affine chart, all nonconstant additive Fourier modes have Gauss sum of absolute value \(q\), and its constant mode and the infinity direction form a two-dimensional block with both singular values \(q\). In particular, writing \(N_0=(q^2+1)(q-1)\),
+\[
+ \begin{aligned}
+ \sum_x t_x^2
+ &=q^2\left(s-\frac{\sum_u s_u^2}{q-1}\right)
+   +\frac{\sum_u s_u^2}{q-1}
+   +(q^4-1)\frac{s^2}{N_0}\\
+ &=q^2s+(q+1)\left(s^2-\sum_u s_u^2\right).
+ \end{aligned}
+\]
+Since \(\sum_x t_x=q^2s\) and \(0\le t_x\le q+1\), it follows that
+\[
+ \sum_u s_u^2\ge s\left(s-\frac{q^3}{q+1}\right).
+\tag{S.1}
+\]
+
+Index these quantities now by \(d\in D\). Put \(k_d=(|S_d|-q^3/(q+1))_+\). If \(k_d>0\), then \(|S_d|=\Omega(q^2)\), and Hölder applied to (S.1) gives
+\[
+ \sum_u s_{d,u}^4\ \ge\
+ \frac{(\sum_u s_{d,u}^2)^3}{|S_d|^2}
+ \ \ge\ |S_d|k_d^3.
+\]
+For each scalar fibre \(u\), any four of its vertices have at most three common neighbors in \(D\), since four give \(K_{4,4}\). Thus \(\sum_d\binom{s_{d,u}}4\le3\binom{q-1}4\). Summing the resulting fourth-power estimates over the \(q^2+1\) fibres gives \(\sum_{d,u}s_{d,u}^4=O(q^6)\), including \(O(q^4)\) from the linear binomial errors. Therefore \(\sum_d k_d^3=O(q^4)\) and \(\sum_d k_d=O(q^{8/3})\). The cross edge count is at most
+\[
+ t\frac{q^3}{q+1}+O(q^{8/3})
+   = t(q^2-q)+O(q^{8/3}).
+\]
+The old edge count plus \(t(q^2-q)\) is precisely the undecorated tangent count. The antipodal construction adds \(N_0/2\) at the same order. Since \(q^{8/3}=o(q^3)\), this gives the strict comparison, even with \(o(q^3)\) internal edges among the added labels. There is still no reduction of unrestricted extremizers to this class.
