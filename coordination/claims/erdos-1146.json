@@ -1,0 +1,15 @@
+{
+  "problem": 1146,
+  "status": "active",
+  "owner_team": "teran-1146-transport",
+  "source": {
+    "tool": "OpenAI Codex",
+    "account": "shared research",
+    "device": "desktop"
+  },
+  "claimed_at_utc": "2026-12-31T02:48:21Z",
+  "updated_at_utc": "2026-12-31T02:48:21Z",
+  "scope": "Problem 1146 including boundary lifts and expansion",
+  "handoff": "erdosproblems/erdos-1146/notes/checkpoint.md",
+  "note": "Continuing the consolidated 1146 work on main."
+}
