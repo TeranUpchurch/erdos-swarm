@@ -1,0 +1,58 @@
+"""Exhaustive small odds minimizers. Desktop Codex, 2026-12-31."""
+from fractions import Fraction
+from functools import lru_cache
+
+
+def shift(x, h, n):
+    return ((x << h) | (x >> (n-h))) & ((1 << n)-1)
+
+
+@lru_cache(None)
+def minimum(n, steps):
+    best, pairs = None, []
+    for x in range(1, 1 << n):
+        y = x
+        for h in steps:
+            y |= shift(x, h, n)
+        if y == (1 << n)-1:
+            continue
+        u, v = x.bit_count(), y.bit_count()
+        value = Fraction(n*(v-u), u*(n-v))
+        if best is None or value < best:
+            best, pairs = value, []
+        if value == best:
+            pairs.append((x, y))
+    return best, pairs
+
+
+def check(n, steps):
+    mu, pairs = minimum(n, steps)
+    count = 0
+    for l in (2, 4, 8):
+        if l >= n:
+            break
+        a, _ = minimum(n//l, tuple(h//l for h in steps if h % l == 0))
+        if a == 0:
+            continue
+        a = float(a) if a is not None else 100.
+        for u, v in pairs:
+            x, y = u.bit_count()/n, v.bit_count()/n
+            d = max((shift(u, h, n) & ~u).bit_count()/n for h in range(0, n, l))
+            k = (1+mu*(1-y))/(1+mu*(x-d))
+            masks = [sum(1 << i for i in range(j, n, l)) for j in range(l)]
+            for r in (.125, .333, .5, .75, .99):
+                def moment(w):
+                    return sum(((w & m).bit_count()*l/n)**r for m in masks)/l
+                A, B = moment(u)-x, moment(v)-y
+                assert B <= k*A+1e-12
+                assert (r*a/(1+a)+1-k)*A <= y-x+1e-12
+                count += 1
+    return count
+
+
+if __name__ == "__main__":
+    total = sum(check(8, tuple(h for h in range(1, 8) if mask >> h & 1))
+                for mask in range(2, 256, 2))
+    for steps in ((1, 2, 4, 8), (1, 2, 3, 4, 6, 8, 9, 12)):
+        total += check(16, steps)
+    print(total, "moment comparisons passed")
