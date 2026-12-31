@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2026-12-31, desktop Codex. [Exact deck weights](exact-deck.md) proves the top valuation prescription at every order for mixed fraction at most two thirds. Checked 7,006 residual cuts. Next apply re-sorting to both repaired cuts for larger fractions and examine simultaneous next-valuation constraints. No full proof.
+
 2026-12-31, desktop Codex. [Capped order-64 flow](flux64.md#joint-equations) also succeeds with weight at most one half on each edge. The 92-edge rational certificate passed the original equations and slack checks. General feasibility is open. Next test dual prices with the same edge limits across all valuations. No full proof.
 
 2026-12-31, desktop Codex. [Order 64](flux64.md) has maximum variance 1543/4096 and a single symmetry class. Exact joint flow on 74 positive edges verified against all equations. Local checker passed. Next study dual cut prices across several valuation classes and test whether the pointwise guarantee follows from maximality. No general solution.
