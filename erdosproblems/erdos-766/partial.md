@@ -3364,3 +3364,34 @@ The asymptotic balanced link envelope cannot have intercept \(1\). For parts of 
 Start from the incidence graph of points and lines of a projective plane of order tending to infinity, with \(N\) vertices in each part and \((1+o(1))N^{3/2}\) edges. Duplicate a fraction \(p=1/6+o(1)\) of vertices of each part. Edges with exactly one duplicated endpoint become a two-edge star. With two duplicated endpoints replace the block by a perfect matching; with neither keep the edge. Choosing the two duplicate sets uniformly and independently at fixed sizes, the expected physical edge count is \((1+2p-p^2+o(1))N^{3/2}\), so some choice achieves this and has \(h=(1+p)N\).
 
 Every four-cycle projects to a closed walk with a repeated vertex on at least one side, since the base has no four-cycles. It uses the two clones of one base vertex and two unduplicated neighbors of that vertex. In fact a doubled-doubled matching block cannot be used in a cycle with such a repetition. Consequently any two four-cycles sharing a physical edge use the same pair of clones and cannot form a domino. This gives the stated coefficient. In the normalization of the spectral upper proof it gives \(M\ge1.0360367\ldots\) at \(z=0\). An argument using only the maximum edge count of one balanced domino-free link cannot reach Brown's \(1/2\) coefficient by that summation.
+
+## Spectral bound for variable-radius extensions
+
+In the [variable-radius extension of a quadratic distance graph](#variable-radius-extensions-of-quadratic-distance-graphs), the number of added vertices is \(O(q^2)\) if \(J\) is avoided. Keep the notation \(s\ne0\) for the old radius and \(r_x\) for the new label \(x\). As before the class \(r_x=s\) has size \(O(q^2)\), so restrict to the remaining \(M\) labels and write \(a=r_x-s,\ b=r_y-s,\ w=Q(y-x)\). The previous discriminant is
+\[
+ D_{r_x}(w,r_y)=(w-a-b)^2-4ab.
+\]
+
+Introduce the five-dimensional quadratic cone \(Q(v)-N(z)=0\) on \(\mathbb F_q^3\times\mathbb F_{q^2}\), where \(N\) is the binary anisotropic norm. Its additive convolution matrix has degree \(q^4\) and off-constant norm at most \(q^2\). For completeness, expand the indicator of the equation using a nontrivial additive character \(\psi\) of \(\mathbb F_q\). At a nonzero frequency the zero multiplier contributes zero, and the quadratic Gauss sum for multiplier \(t\ne0\) is a fixed scalar of magnitude \(q^{5/2}\) times \(\chi(t)\psi(-D/t)\), with \(D\) given by completing the square. Summing over \(t\ne0\) after division by \(q\) gives magnitude at most \(q^2\), since substitution \(t\mapsto t^{-1}\) gives an ordinary Gauss sum or zero. At the constant frequency the zero multiplier contributes \(q^4\) and the other terms cancel.
+
+Lift each new label \((x,a)\) to all \((x,z)\) with \(N(z)=a\). Each layer has \(q+1\) points because \(a\ne0\). For fixed \(u\) of norm \(a\), the number of points \(z\) with \(N(z)=b\) and \(N(z-u)=w\) is
+\[
+ 1-\chi\big((w-a-b)^2-4ab\big).
+\]
+Indeed the ratio \(z/u\) must have norm \(b/a\) and trace \((a+b-w)/a\). A nonsquare discriminant gives two conjugate roots, zero gives one, and a nonzero square gives no element with the specified conjugate pair. Consequently the cone incidence sum on the lifted set, divided by \(q+1\), is the sum of \(1-\chi(D_{r_x}(w,r_y))\) on the selected labels. The spectral estimate gives
+\[
+ \sum_{x,y}\chi(D_{r_x}(Q(y-x),r_y))=-M^2/q+O(Mq^2).
+\]
+
+The earlier coordinate-pair calculation bounds the number of ordered pairs with \(R=0\) and \(w\ne0\) by \(O(Mq^{3/2}+M^{3/2}q)\), and the same bound applies to \(D_{r_x}=0\). To recall the count, each fixed-center polynomial condition holds on \(O(q^3)\) of the \(q^4\) columns \((y,r_y)\), and two such rows share \(O(q^2)\) columns since they impose two quadratic equations in the squared distances and radius. Cauchy–Schwarz on the \(M\) selected columns gives the bound. Pairs with \(w=0\) contribute \(O(Mq^2)\). If \(M/q^2\) is arbitrarily large, these exceptional pairs are \(o(M^2)\) while the signed sum is \(o(M^2)\). There must be an eligible pair with positive sign, which gives \(K_{4,4}\) by the two-sphere certificate. This proves the \(O(q^2)\) bound.
+
+## A projective arc variant of the tangent construction
+
+Keep the old elliptic cone and its pairing-one graph. Let \(S\) be a set of directions in the tangent plane \(W=u^\perp\) containing \(u\), with at most three directions on every projective line. Adjoin all \(q-1\) nonzero scalar representatives of each direction in \(S\setminus\{u\}\). Keep all pairing-one cross edges and make the new vertices independent. The graph is \(J\)-free. A line outside \(W\) avoiding the origin contains at most two old labels and one new label. A line in \(W\) avoiding the origin contains at most three selected labels, since it meets each scalar direction at most once and its projective closure is a line. In a \(J\) copy, one of the central triples must be collinear by the four-dimensional duality calculation. It contains a new vertex, so the opposite full triple consists of old vertices and is affinely independent. Its dual line must then contain four of the selected labels, impossible.
+
+Each new direction contributes \(q-1\) vertices of cross degree \(q^2-q\), just as in the full tangent construction. For a concrete choice take \(q=3^{2m}\) with \(m\) odd and use the projective points of the smooth cubic \(Y^2Z=X^3-XZ^2\), moving its point at infinity to \(u\). No line contains four of its points. It has four points over \(\mathbb F_3\), hence the Frobenius polynomial is \(T^2+3\). The [elliptic curve point-count formula](https://www.staff.science.uu.nl/~oort0109/EigArt-HistpRH-2016.pdf) gives \(|S|=q+1+2\sqrt q\) on these fields. The construction has \(n=q^3+2q^{3/2}-2\sqrt q-1\) and
+\[
+ e=\tfrac12 q^2(q^2+1)(q-1)+(q+2\sqrt q)(q-1)(q^2-q)
+  =\tfrac12 n^{5/3}+\tfrac12 n^{4/3}+\tfrac13 n^{7/6}+O(n).
+\]
+This increases the lower-order term along this sequence and leaves the leading coefficient at \(1/2\).
