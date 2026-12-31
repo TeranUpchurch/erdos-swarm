@@ -39,7 +39,7 @@ One numbered folder per problem, across all accounts, devices and AI tools. This
 | [#589](erdos-589/README.md) | no-three-on-a-line subsets | Attempted; no proved result | Claude Code (desktop swarm) |
 | [#600](erdos-600/README.md) | edges in many triangles | Attempted; no proved result | Claude Code (desktop swarm) |
 | [#611](erdos-611/README.md) | clique transversals | Part (i) solved upstream (answer no); exploratory script only | Claude Code (laptop) |
-| [#628](erdos-628/README.md) | Erdős–Lovász Tihany conjecture | Active; partial results (115 Lean files), unresolved | Claude Code (laptop) |
+| [#628](erdos-628/README.md) | Erdős–Lovász Tihany conjecture | Active; 115 Lean files; claw-free double-critical k = 9 settled (computer-assisted) | Claude Code (laptop) |
 | [#644](erdos-644/README.md) | local 2-point transversals of k-uniform families | Partial; f(k,9) ≤ 0.6925k (conjectured 2/3) | Claude Code (desktop swarm) |
 | [#667](erdos-667/README.md) | cliques forced by local edge density | Attempted; no proved result | Claude Code (desktop swarm) |
 | [#669](erdos-669/README.md) | lines through exactly k points | Attempted; no proved result | Claude Code (desktop swarm) |
