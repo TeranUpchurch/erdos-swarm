@@ -1,0 +1,120 @@
+"""10-regular case of k(6,3): is there an oriented graph on 30 vertices with no transitive triangle,
+no independent 6-set, and out-degree = in-degree = 5 at every vertex?
+
+Normalisation: vertex 0 has N+(0) = {1..5}, N-(0) = {6..10}, non-neighbours I = {11..29}.
+N+(0) and N-(0) are independent and every arc between them points N+ -> N- (MOAI Lemma 1).
+Every triangle is a directed 3-cycle (no transitive triangle), and e(N+(v), N-(v)) is the number
+t(v) of triangles through v.  In the regular case e(I(0)) = 50 + t(0), and MOAI Lemma 2 (IRW 3.3)
+gives t(0) <= 17.  Options:
+  tmin       vertex 0 has the fewest triangles: t(0) <= t(u) for every u.
+  B=<hex>    fix the N+ -> N- arc matrix (bit 5*i+j: arc (1+i) -> (6+j)).
+  cubes=F:S:C  solve the B matrices on lines S..S+C-1 of file F under assumptions (incremental).
+  dump=f     write DIMACS and exit.
+Usage: python reg_sat.py "tmin[,B=...][,cubes=...][,dump=f.cnf]"
+"""
+import itertools, sys, time
+from pysat.formula import IDPool
+from pysat.card import CardEnc, EncType
+from pysat.solvers import Cadical153
+
+arg = sys.argv[1] if len(sys.argv) > 1 else ''
+opts = dict((o.split('=') + [''])[:2] for o in arg.split(',') if o)
+N = 30; q = 6
+P = list(range(1, 6)); M = list(range(6, 11)); I = list(range(11, 30))
+pool = IDPool(); cl = []
+TRUE = pool.id('T'); cl.append([TRUE])
+fixed = {}
+def fix(u, w, val): fixed[(u, w)] = val
+for w in range(1, N):
+    fix(0, w, w in P); fix(w, 0, w in M)
+for x, y in itertools.permutations(P, 2): fix(x, y, False)
+for x, y in itertools.permutations(M, 2): fix(x, y, False)
+for x in P:
+    for y in M: fix(y, x, False)
+def a(u, w):
+    if (u, w) in fixed: return TRUE if fixed[(u, w)] else -TRUE
+    return pool.id(('a', u, w))
+def add(c):
+    c = [l for l in c if l != -TRUE]
+    if TRUE in c: return
+    cl.append(c)
+for u, w in itertools.combinations(range(N), 2): add([-a(u, w), -a(w, u)])
+E = {}
+def e(u, w):
+    if u > w: u, w = w, u
+    if (u, w) not in E:
+        x, y = a(u, w), a(w, u)
+        if x == TRUE or y == TRUE: E[(u, w)] = TRUE
+        elif x == -TRUE and y == -TRUE: E[(u, w)] = -TRUE
+        else:
+            z = pool.id(('e', u, w)); E[(u, w)] = z
+            add([-z, x, y]); add([z, -x]); add([z, -y])
+    return E[(u, w)]
+for u, v, w in itertools.permutations(range(N), 3): add([-a(u, v), -a(v, w), -a(u, w)])
+for S in itertools.combinations(range(N), q):
+    add([e(x, y) for x, y in itertools.combinations(S, 2)])
+def card(lits, lo, hi):
+    lits = [l for l in lits if l != -TRUE]
+    t = sum(1 for l in lits if l == TRUE); lits = [l for l in lits if l != TRUE]
+    if hi is not None:
+        if hi - t < 0: cl.append([]); return
+        if len(lits) > hi - t: cl.extend(CardEnc.atmost(lits, hi - t, vpool=pool, encoding=EncType.seqcounter).clauses)
+    if lo is not None and lo - t > 0:
+        if len(lits) < lo - t: cl.append([]); return
+        cl.extend(CardEnc.atleast(lits, lo - t, vpool=pool, encoding=EncType.seqcounter).clauses)
+for v in range(N):
+    card([a(v, w) for w in range(N) if w != v], 5, 5)
+    card([a(w, v) for w in range(N) if w != v], 5, 5)
+def tri_lits(u):
+    """literals tr(u,x,y) <-> u -> x -> y -> u, one per ordered pair (x, y)."""
+    out = []
+    for x, y in itertools.permutations([w for w in range(N) if w != u], 2):
+        l1, l2, l3 = a(u, x), a(x, y), a(y, u)
+        if -TRUE in (l1, l2, l3): continue
+        nz = [l for l in (l1, l2, l3) if l != TRUE]
+        if not nz: out.append(TRUE); continue
+        t = pool.id(('tr', u, x, y))
+        for l in nz: add([-t, l])
+        add([t] + [-l for l in nz])
+        out.append(t)
+    return out
+if 'tmin' in opts:
+    # t(0) <= t(u) for every u, as one cardinality constraint: #tri(u) + #(absent N+ -> N- arcs) >= 25
+    t0 = [a(x, y) for x in P for y in M]
+    for u in range(1, N):
+        card(tri_lits(u) + [-l for l in t0], len(t0), None)
+def b_assumptions(code):
+    bits = int(code, 16); asm = []
+    for i, x in enumerate(P):
+        for j, y in enumerate(M):
+            l = a(x, y); asm.append(l if (bits >> (5 * i + j)) & 1 else -l)
+    return asm
+if 'B' in opts:
+    for l in b_assumptions(opts['B']): cl.append([l])
+print('vars', pool.top, 'clauses', len(cl), flush=True)
+if 'dump' in opts:
+    nv = max(max(abs(l) for l in c) for c in cl if c)
+    with open(opts['dump'], 'w', newline='\n') as f:
+        f.write('p cnf %d %d\n' % (nv, len(cl)))
+        for c in cl: f.write(' '.join(map(str, c)) + ' 0\n')
+    print('DUMPED'); sys.exit(0)
+def write_witness(m):
+    arcs = [(u, w) for u in range(N) for w in range(N) if u != w and (a(u, w) == TRUE or a(u, w) in m)]
+    with open(opts.get('out', 'witness_30.txt'), 'w') as f:
+        f.write('%d %d\n' % (N, len(arcs)))
+        for u, w in arcs: f.write('%d %d\n' % (u, w))
+    print('WITNESS', len(arcs), 'arcs', flush=True)
+if 'cubes' in opts:
+    fn, st, cnt = opts['cubes'].split(':'); st = int(st); cnt = int(cnt)
+    codes = [l.strip() for l in open(fn) if l.strip()][st:st + cnt]
+    with Cadical153(bootstrap_with=cl) as s:
+        for c in codes:
+            t0_ = time.time(); r = s.solve(assumptions=b_assumptions(c))
+            print('CUBE', c, 'SAT' if r else 'UNSAT', '%.1fs' % (time.time() - t0_), flush=True)
+            if r:
+                write_witness(set(l for l in s.get_model() if l > 0)); break
+    print('DROP', arg, 'RESULT', 'DONE', flush=True); sys.exit(0)
+with Cadical153(bootstrap_with=cl) as s:
+    r = s.solve()
+    print('DROP', arg, 'RESULT', 'SAT' if r else 'UNSAT', flush=True)
+    if r: write_witness(set(l for l in s.get_model() if l > 0))
