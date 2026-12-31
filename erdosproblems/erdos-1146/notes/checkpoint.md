@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2026-12-31, desktop Codex. [Increment limit](increment-limit.md) obtains a nonzero measure of stationary integer increments invariant off zero under grouping by two and three. [Checker](../scripts/check_increment_limit.py) covers frequencies through exponent 16 and finite drop bounds. The limit could come from bounded potentials. Next test whether removing bounded oscillations before normalization preserves long-range growth. No full proof.
+
 2026-12-31, desktop Codex. The [unsplit comparison](long-block-stop.md#limitation-of-optimizing-widths-alone) shows width optimization by itself changes cost only by an absolute factor for every size. This supersedes the need to test large examples for asymptotic savings. Next use relations across actual powers rather than optimizing widths. No full proof.
 
 2026-12-31, desktop Codex. [Long block stopping](long-block-stop.md) extends the product estimate to incomplete blocks with adaptive widths, charging exceptional jumps once. [Exact checker](../scripts/check_long_block_stop.py) passed 694 binary and smooth cases, with no strict improvement from splitting at the root. A single-step-only control lacks positive subgroup expansion and was excluded. Next test compressed large examples and determine if adaptive cost control is equivalent to the original bound. No complete proof.
