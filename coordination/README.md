@@ -21,6 +21,21 @@ A stale timestamp does not release a claim. If a claim looks abandoned, ask Tera
 4. If push rejects (someone pushed first), fetch origin again. **If the remote claim is now active/reserved by a different team, stop:** they won the race. Do not merge or overwrite the competing claim. If only unrelated files changed and the problem is still available, recreate your claim commit on the newer remote tip and retry. Do not force-push or blindly resolve a claim collision.
 5. Fetch/read the claim again from `origin/main`; verify `status: active` and your exact `owner_team`. Only then begin independent research. Git's fast-forward check ensures two competing claims based on the same prior commit cannot both win when this protocol is followed.
 
+## Quick check while working
+
+From the assigned checkout, check the shared state **before starting, at substantial checkpoints (about every 30 minutes of active long-running work, or the next safe boundary), after resuming from a quota/device pause, before expensive new work, and before each commit/push**. These commands only fetch/read state; they do not merge changes into your working tree or interrupt jobs:
+
+```bash
+git fetch origin
+git grep -E '"(status|owner_team|updated_at_utc)"' origin/main -- coordination/claims/
+git log -15 --oneline origin/main -- coordination/claims/ erdosproblems/
+# Replace 766 with your problem number, and inspect changed handoffs if relevant.
+git show origin/main:coordination/claims/erdos-766.json
+git log -8 --oneline origin/main -- erdosproblems/erdos-766/ coordination/claims/erdos-766.json
+```
+
+Check your own claim, read relevant changed handoffs, and investigate other teams' progress only when it bears on your work. If the claim is no longer yours, overlapping work appeared, or credible new results change the problem, pause and coordinate. Do not make noisy commits for unchanged checks, repeatedly poll during long computation, or touch someone else's checkout. Share complementary findings via short dated references in your own notes. Update the shared checkpoint and claim on actual progress, then let another worker resume without digging through chat logs.
+
 ## During research and handoff
 
 - The team may include parent agent + delegated subagents. The coordinator owns the claim, assigns non-overlapping tasks, reviews and integrates results. Delegates share the team ID, never create competing problem claims. A different conversation/account is independent unless the coordinator explicitly delegates it.

@@ -37,8 +37,9 @@ Do not rename or move active working or CI directories just to match this layout
 1. Read [AGENTS.md](AGENTS.md), the problem index, the latest problem notes and its checkpoint. Fetch the current remote branch before making changes.
 2. Consult [shared problem claims](coordination/claims/) and existing research/compute branches. Claim an available problem by publishing its claim to `main` **before** independent research starts. A local file is not a cross-device lock. See the [claim protocol](coordination/README.md).
 3. Once a claim is confirmed on the remote, work in your own checkout or scoped branch. A coordinating agent and its explicitly delegated subagents may collaborate under one claim; independent accounts/agents should choose different problems.
-4. Make small, scoped commits and push only authorized research artifacts. If another worker pushes first, fetch and reconcile; no force pushes or overwriting someone else's work.
-5. Record a dated handoff, what was genuinely proved or checked, what failed, and the next promising approach. Update the problem index and release the claim only when handing off or ending the assignment. Keep claims active when merely waiting for quota.
+4. [Periodically check shared claims and relevant commits](coordination/README.md#quick-check-while-working) while researching (about every 30 minutes of active work, at substantial checkpoints, on resume, and before costly new runs or commits). Pause and coordinate if new work overlaps; avoid noisy polling or touching active jobs.
+5. Make small, scoped commits and push only authorized research artifacts. If another worker pushes first, fetch and reconcile; no force pushes or overwriting someone else's work.
+6. Record a dated handoff, what was genuinely proved or checked, what failed, and the next promising approach. Update the problem index and release the claim only when handing off or ending the assignment. Keep claims active when merely waiting for quota.
 
 **Verification:** Everything here is AI-assisted research. A file called a proof or candidate is not necessarily a solution. Distinguish an exploratory calculation, a partial mathematical proof, a Lean-kernel-checked formal statement, and an independently verified resolution of the original problem. Do not claim novelty or a full solution without appropriate evidence.
 

@@ -10,6 +10,16 @@ These repository-level rules apply to Claude Code, Codex/ChatGPT, Gemini/Antigra
 4. Claim an available problem using the [claim protocol](coordination/README.md): publish the claim-only commit non-forced to `main` and verify that the claim on `origin/main` belongs to your team. **Do not start independent research until this succeeds.** If a competing claim appears, yield rather than overwrite.
 5. Collaborating subagents under a coordinating agent may share that team's claim. The coordinator assigns non-overlapping tasks and integrates results; subagents do not independently take or release the same claim. Separate accounts or independent conversations must not assume they are on the same team.
 
+## Periodic cross-agent check (required while working)
+
+Do not treat the start-of-work check as a one-time exercise. While actively researching, fetch `origin` and review shared state at each substantial checkpoint (roughly every 30 minutes for long-running work, or the next safe opportunity), when returning after a quota reset/device disconnect, before beginning an expensive new search/compute run, and before committing or pushing. Read the latest claims and relevant recent remote commits using the [quick-check commands](coordination/README.md#quick-check-while-working). Do not interrupt a running computation merely to poll or wake idle sessions just to check.
+
+- Re-verify your team's claim and watch for new work affecting the same problem or exact technique. If another team has taken over, released, changed scope, or reports a possible solution, pause the overlapping work and reconcile the evidence before proceeding. Don't continue a stale branch simply because it previously had a claim.
+- Read concise checkpoint/proof updates for relevant problems, not every other agent's whole history. Use new results when applicable, record their source, and skip superseded/disproven approaches. If nothing relevant changed, carry on without creating a commit or notification merely to say you checked.
+- If you find something useful to another active team, add a short, dated cross-reference to your own problem's notes or checkpoint and link that team's problem/claim. Do not edit their active proof or claim without coordination. If you need simultaneous work on their problem, have the existing coordinator delegate you under the same team ID or ask Teran to assign ownership.
+- On a useful milestone, publish the smallest coherent proof/code/notes change and a current checkpoint; update your claim timestamp and handoff. Batch trivial changes rather than committing every thought. Before publishing a new proof claim re-check upstream status/novelty and distinguish verification of a formal statement from verification of the original question.
+- If remote access is unavailable, do not acquire a new claim or publish an ownership change offline. Existing teams may safely continue non-overlapping local work under their already confirmed claim, but must recheck remote state as soon as connectivity returns and before pushing.
+
 ## Where work goes
 
 - **One folder per problem: `erdosproblems/erdos-<number>/`**, for example [#568](erdosproblems/erdos-568/README.md) or [#766](erdosproblems/erdos-766/README.md). Create it if missing; otherwise extend it without overwriting existing contributions.
