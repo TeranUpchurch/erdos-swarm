@@ -28,6 +28,8 @@
 
 **Local cube timings (laptop, CaDiCaL 1.5.3, `tmin,lexI`).** 1f7bde (|B| = 17) UNSAT in 2 s; 718fb9 (|B| = 13) UNSAT in about 21 min; 111110 (|B| = 5) and 3695d4 (|B| = 11) unfinished after more than 1 h. `aux` (exact counting equalities) gave no speed-up on 718fb9. Solver race on 718fb9: cadical195 606 s, glucose4 1169 s, cadical153 1254 s; kissat404 segfaults in pysat. The desktop is running cubes 2–6 (|B| = 6, 7) with no time limit, and the laptop is running 111110 and 3695d4. Options `arctri` (every arc lies in a directed triangle, from the desktop) and `solver=` are committed. The smallest-|B| cubes look hardest, so a lower bound on min t(v) (e.g. via m19, the minimum number of arcs in a free(5) graph on 19 vertices) would cut the most work.
 
+**Overnight split (2026-12-31).** The desktop runs cubesB_f lines 1–40 with no time limit (111318: UNSAT, 439 s). The laptop runs a 7-process local pool working backwards from line 1620 and stopping before line 40, with results in `work/112/results/laptop_cubes.txt`, committed in batches. The cloud run `52940569565` covers everything; a cube's result counts once any of the three has it. `split2` (refining a cube by x₂'s attachment under lexI) was tried and is unbalanced: on 718fb9, 2 of 32 subcubes took 97% of the time, 24 min in total against 10 min unsplit. Cubes stay the unit of work.
+
 **Plan:**
 1. Finish the symmetry sweep: any graph with a nontrivial automorphism has one of prime order, so lowering the fixed-point counts eventually covers every symmetric graph.
 2. The 10-regular case: fix v with N⁺(v) = {1..5}, N⁻(v) = {6..10}. Then e(I(v)) = 50 + e(N⁺, N⁻) ≤ 67. Run cube-and-conquer with DRAT.
