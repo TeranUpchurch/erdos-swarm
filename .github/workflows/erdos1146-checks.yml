@@ -15,6 +15,11 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -B notes/check_boundary_lift.py
+      - run: |
+          python3 -B notes/check_repaired.py
+          python3 -B notes/check_comparison_walk.py
+          g++ -std=c++17 -O3 -Wall -Wextra -fsanitize=undefined -fno-sanitize-recover=all notes/check_half16.cpp -o "$RUNNER_TEMP/half16"
+          "$RUNNER_TEMP/half16"
       - run: python3 -B scripts/check_power_unions.py
       - run: |
           python3 -B scripts/check_boolean_profiles.py

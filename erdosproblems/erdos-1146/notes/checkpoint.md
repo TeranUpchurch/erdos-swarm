@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2027-01-01 UTC, desktop Codex. [Order-16 counterexamples](half16.md) rule out even the total top flow budget for general binary-step families, including a doubling-closed smooth superset. Independent checks verified the nonbinary witness. Next use the actual smooth label restrictions or replace exact totals by cut-dependent upper bounds on projection gain. No counterexample to #1146 or to the original smooth flow question.
+
 2027-01-01 UTC, desktop Codex. [Many walks](many-walks.md) improves the equal-pair lower bound to a power of the group order. Checked the size inequality and all 697 patterns of up to three missing children. Next attack the loss per level or pivot to flows when equal pairs have positive density. General joint flow and #1146 remain open.
 
 2027-01-01 UTC, desktop Codex. [Comparison walks](comparison-walk.md) force more than any polynomial in the exponent many equal pairs at smooth maxima. [Integer checker](check_comparison_walk.py) constructed 277 walks and verified their steps, child indices and nonzero returns. Next reduce accumulated losses by comparing across several surviving children at once. The bound still permits vanishing hole density. No full proof.
