@@ -1,0 +1,63 @@
+name: erdos112-enum19
+# #112: list free(5) graphs on 19 vertices with at most MAXARCS arcs, minimum degree a+b,
+# with work/112/desktop/enum19.cpp.  The free(4) catalogues come from Schubr's Zenodo record
+# 24784731 (CC BY 4.0), checked against a SHA-256.  Each matrix entry is a first J line; the job
+# runs 4 processes, process i taking J lines [lo + i*per, lo + (i+1)*per) of the J file.
+on:
+  workflow_dispatch:
+    inputs:
+      jfile:
+        description: F4_12, F4_13 or F4_14
+        required: true
+        default: 'F4_12'
+      a:
+        required: true
+      b:
+        required: true
+      maxarcs:
+        required: true
+        default: '60'
+      los:
+        description: JSON list of first J lines (0-based), one per job (stride 4*per)
+        required: true
+      per:
+        description: J graphs per process
+        required: true
+permissions:
+  contents: read
+jobs:
+  enum:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        lo: ${{ fromJSON(inputs.los) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: catalogue
+        run: |
+          curl -sSL --retry 5 -o z.zip https://zenodo.org/api/records/24784731/files/Schubr_k63_thirty_vertex_degrees_package.zip/content
+          echo "086a5de387c7f29047326e78fee376fdff944b5ebf5871b06e3c01f8b4f1563d  z.zip" | sha256sum -c
+          unzip -q -j z.zip "data/${{ inputs.jfile }}.txt"
+      - name: build
+        run: g++ -O2 -std=c++17 -o enum19 work/112/desktop/enum19.cpp
+      - name: enumerate
+        run: |
+          for i in 0 1 2 3; do
+            s=$(( ${{ matrix.lo }} + i * ${{ inputs.per }} ))
+            tail -n +$(( s + 1 )) ${{ inputs.jfile }}.txt | head -n ${{ inputs.per }} > j_$i.txt
+            if [ -s j_$i.txt ]; then ( timeout 340m ./enum19 j_$i.txt ${{ inputs.a }} ${{ inputs.b }} ${{ inputs.maxarcs }} o_$i.txt > log_$i.txt 2>&1; echo "exit $?" >> log_$i.txt ) & fi
+          done
+          wait
+          cat log_*.txt
+          n=enum_${{ inputs.a }}${{ inputs.b }}_${{ inputs.maxarcs }}_${{ matrix.lo }}
+          cat o_*.txt > $n.txt 2>/dev/null || touch $n.txt
+          cat log_*.txt > $n.log
+          echo "graphs $(wc -l < $n.txt)"
+          if grep -q -v 'exit 0' <(grep exit $n.log); then echo "A PROCESS DID NOT FINISH"; exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: enum-${{ inputs.a }}${{ inputs.b }}-${{ inputs.maxarcs }}-${{ matrix.lo }}
+          path: enum_*
