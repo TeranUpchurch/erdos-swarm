@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2027-01-01 UTC, desktop Codex. [Matching repair](matching-repair.md) fixes exact eighths on matchings meeting at most 45 percent of orbits, or separately on the entire positive quarter direction with smooth labels. [Checker](check_matching_repair.py) passed 34,327 slices. The initial denser matching argument undercounted exceptional costs and was corrected before commit. Next address the negative direction or bypass dense matchings. No full proof.
+
 2027-01-01 UTC, desktop Codex. [Joint quarter repair](joint-quarter.md) caps both quarter directions at three eighths. Exact one eighth on all three directions passed all 412,195 order-16 tests for smooth supersets. Next try sharp repairs of cuts crossing more than one direction. No full proof.
 
 2027-01-01 UTC, desktop Codex. [Joint quarter repair](joint-quarter.md) gives exact one eighth on vertical rises, at least one eighth on both quarter directions and simultaneous half caps for doubled labels. [Local tests](check_joint_quarter.py) passed 162 orbit cases, 34,327 slices and 56,790 scalar tests. Next address upper bounds on the quarter surplus and extend to smaller steps. No full proof.
