@@ -88,10 +88,10 @@ Cube lines 2–6 of `work/112/scripts/cubesB_f.txt` (111308, 111318, 113098, 113
 
 **Verification:** AI-assisted computations, not peer reviewed; UNSAT results are uncertified until the LRAT pass.
 
-## Desktop paused (2026-12-31 evening)
+## Desktop status (resumed 2026-12-31, 18:04 PST)
 
-Paused for an app restart; the laptop keeps running. To resume:
+The mixed pool and the hourly commit are running again.
 - **Mixed-case pool:** 429 mixed cubes done, all UNSAT (`results/desktop_mixed_cubes.txt`). The remaining 20-cube batches are listed in `work/112/desktop/mixed_queue.txt`, one `LOG|OPTIONS` line for `reg_sat.py` each. The first 5 were interrupted and restart from scratch.
-- **H30 LRAT certification:** 2,116 of 3,461 instances UNSAT-CERTIFIED, no failures (`results/desktop_h30_lrat_cert.log`). `lrat_shard.py` resumes from this log.
+- **H30 LRAT certification: complete (2027-01-01).** All 3,461 gluing instances (F5_21: 2,197, F5_21_convreps: 1,262, F5_22: 2) are UNSAT-CERTIFIED, with no failures (`results/desktop_h30_lrat_cert.log`). CaDiCaL 1.9.5 wrote each LRAT proof and `lrat-check` checked it. So "every degree in a free(6) graph on 30 vertices is 9 or 10" now rests on checked proofs, given that `glue.py` encodes the gluing correctly.
 - **Regular cubes with |B| ≤ 9:** settled by gluing (see above); no local regular cubes are running.
 
