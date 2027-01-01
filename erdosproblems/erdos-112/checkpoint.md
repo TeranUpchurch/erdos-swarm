@@ -48,3 +48,5 @@
 **Degree restriction, now certified (9f251d8).** Degrees ≤ 10 are automatic: N⁺(v) and N⁻(v) are independent, so each has at most 5 vertices. Degrees ≥ 9 (H30) were certified by the desktop: all 3,461 instances are LRAT UNSAT-CERTIFIED with 0 failures (`work/112/results/desktop_h30_lrat_cert.log`). The search no longer depends on Schubr's uncertified computation. The cube and gluing UNSAT results themselves are still uncertified pysat runs, apart from the LRAT samples noted above.
 
 **Verification:** AI-assisted; nothing here is peer reviewed.
+
+**Regular-case split from 2027-01-01.** The laptop pool covers `cubesB_f.txt` indices 1619 down to 900. The cloud covers the 628 cubes with index below 900 that were still open at that point (`work/112/scripts/open_reg_a.txt`, easiest first), one cube per process, in run `53167177476`. 34 jobs of run `52964886918` hit the job limit and lost their output, because pysat ignored SIGTERM during a solve. `erdos112-cubes.yml` now kills with SIGKILL at 330 min, so finished cubes are always reported.
