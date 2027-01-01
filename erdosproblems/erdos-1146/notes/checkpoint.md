@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2027-01-01 UTC, desktop Codex. [Fractional repair](clique-interval.md) simultaneously bounds all three internal directions between one eighth and seven thirty-seconds. [Checker](check_clique_interval.py) verified 41,959 normalized lists and 24 patterns. Next reduce the common threshold variance by splitting the active blocks into independent components. Exact assignments and the full proof remain open.
+
 2027-01-01 UTC, desktop Codex. [Weighted matching](weighted-matching.md) handles every internal matching, including the negative quarter direction, by fixing three sixteenths on chosen edges and guaranteeing one sixteenth elsewhere inside each orbit. [Tests](check_weighted_matching.py) passed 686 local and 741,510 scalar cases. Next seek exact prescriptions beyond matchings. Equal eighths on every internal edge and the original problem remain open.
 
 2027-01-01 UTC, desktop Codex. [Direction components](direction-repair.md) forces any matching failure into a negative quarter component on over two fifths of all orbits. [Checker](check_direction_repair.py) verified all 36,728 locally eligible slices. Next target this last direction via the forced three midpoint steps. This remains partial and leaves unrestricted internal cuts open.
