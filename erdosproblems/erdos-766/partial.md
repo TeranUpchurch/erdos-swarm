@@ -4017,3 +4017,45 @@ The construction by line graphs of maximum degree seven cannot give saturated ex
 ### Quantitative thinning of a single norm level
 
 In the preceding single norm-circle calculation, set \(M=(q-2)(q-8)/24\) and \(S=q^2+1\), with \(q\ge32\). Multiply the self-perpendicular plane by each of the \(S\) norm-one elements, counting rotations with multiplicity. Each rotated plane has \(M\) full four-point sections. Each circle point is in exactly \(4M\) full sections summed over the rotations, by the regular action on the circle. For one rotation and any two full sections, the \(q\) copies of \(K_{4,4}\) using the two sections are vertex-disjoint: each of the eight heights is a translate of the parameter height. Hence if \(D_i\) height vertices are deleted in section \(i\), then \(D_i+D_j\ge q\) for every pair \(i,j\), so \(\sum_iD_i\ge qM/2\). Summing over rotations requires at least \(qS/8\) height deletions for \(J\)-avoidance. With height vertices retained but arbitrary edges deleted, two edges must be removed from each of the \(q\binom M2\) edge-disjoint copies per rotation. Any edge can appear in at most one copy per rotation and can appear in at most \(4M\) rotations by looking at either endpoint. This requires at least \(qS(M-1)/4\) edge deletions.
+
+
+### Linear augmentation by a single star
+
+The transversal criterion also allows every missing edge from one \(x\in U\) to \(U\setminus\{x\}\) to be added simultaneously. If a new copy uses one added edge, the individual safety proof applies. If it uses two or more, orient \(x\) as a row and remove it. Remove the column incident to the sole missing edge, or a column of choice if the missing edge meets \(x\) and its column can already be ignored. At least one new leaf remains among the three columns. Every remaining column is either an old neighbor of \(x\) or a new leaf, and hence lies outside \(Z\). Each remaining row is an old neighbor of the surviving leaf, so lies outside \(Z\) as well. The remaining old \(K_{3,3}\) contradicts the transversal. As a result the same linear-size hypothesis on \(U\) guarantees \(\Omega_\epsilon(n)\) added edges, with the earlier \(\Omega_\epsilon(n^{2/3})\) bound still available when the added graph is required to be a matching.
+
+## Multiplicative height quotients and arbitrary deletion on one side
+
+Let \(k=\mathbb F_q\), \(K=\mathbb F_{q^2}\), and \(H\le k^*\) have size \(h\ge2\). On \(K\times k^*/H\), join labels when \([\mathrm N(x+y)]=ab\), where \([\,\cdot\,]\) denotes the multiplicative coset, with undefined coset for zero. The same conclusion holds for the norm of \(x-y\). Keep the whole row side, and any set \(D\) of column labels, allowing row and column labels to refer to the same graph. There is an absolute \(C\) such that \(|D|>Cq^{5/2}/h\) forces a \(K_{4,4}\) with eight distinct labels and with columns in \(D\). In particular the complete quotient fails for all sufficiently large \(q\), uniformly over \(H\).
+
+**Odd characteristic.** Write \(K=k+k\omega\) with \(\omega^2=\delta\) nonsquare, and take a nonidentity \(\lambda\in H\). Group same-height column pairs by midpoint \(m\in K\) and direction \(dk\), where \(d\in K^*\) is a fixed representative per direction. In each cell, record \((T,a^{-1})\) if \(T\) is a nonzero square, \(a\) is a height coset and both column labels \((m\pm d\sqrt T,a)\) are kept. For records \((T,a^{-1}),(S,b^{-1})\), put \(t=S/T\). A lift \(r\) of \(a/b\) with \(r\ne1\) gives two common rows if
+\[
+ U_r=\frac{T-rS}{\delta(1-r)}
+\]
+is a nonzero square. For the sum model their centers are \(-m\pm d\omega\sqrt{U_r}\), and their common row height is \([\mathrm N(d)(T-\delta U_r)]/a\). The norm ratio at the two pairs of columns is \(r\). The difference model uses \(m\) instead of \(-m\). If both \(r\) and \(\lambda r\) satisfy the square condition, then \(T\ne S\) and their two values of \(U\) differ by injectivity of the fractional-linear expression in \(r\). This gives four distinct rows and four distinct columns.
+
+For a bound on the number of compatible records, use the weights on the group of differences \(k^{*2}\times k^*/H\) given by counting all lifts \(r\) with both square conditions. They define a convolution matrix on that group, using the coordinate \(a^{-1}\) above. Its constant Fourier eigenvalue is \((q-1)^2/8+O(q)\) and each nonconstant eigenvalue is \(O(q)\), uniformly in \(H,\lambda\). Indeed, substitute \(x=r,y=rt\), so the condition that \(t\) is a square has indicator \((1+\chi(x)\chi(y))/2\). Apart from \(O(q)\) exceptional pairs with \(x\) or \(y\) in \(\{1,\lambda^{-1}\}\), the other two conditions have product indicator
+\[
+ \tfrac14(1-\chi(1-x)\chi(1-y))
+             (1-\chi(1-\lambda x)\chi(1-\lambda y)).
+\]
+Here \(\chi\) is the quadratic character and the minus sign for each square test comes from dividing by the nonsquare \(\delta\). Extend a character \(\alpha\) of \(k^{*2}\) to \(k^*\) and let \(\beta\) be a character of \(k^*/H\), lifted to \(k^*\). The character of the difference in these variables is \((\beta/\alpha)(x)\alpha(y)\). Each summand with at least one factor of the form \(\chi(1-x)\) or \(\chi(1-\lambda x)\) factors into two one-variable multiplicative character sums of size \(O(\sqrt q)\). The shifted linear factors have distinct roots, different from zero, so the Weil bound applies also in the presence of the character at \(x\) or \(y\). The remaining constant-in-the-shifted-factors term vanishes unless the group character is trivial, when it contributes \((q-1)^2/8\). The exceptions contribute \(O(q)\).
+
+The group has size \((q-1)^2/(2h)\). Hence, among a set of \(s\) records, the total directed weight is at least \(c h s^2-C_1 q s\), by the Fourier expansion of its indicator and Parseval. For the sum model the prospective row line and column line are transverse and meet in at most one center, so at most one value of \(U\) can cause a row to coincide with a column. For each first record and second squared parameter \(S\ne T\), the lifts with either \(U_r\) or \(U_{\lambda r}\) equal to that forbidden value number at most two, and each determines the second height coset. Thus deleting all bad incidences removes weight \(O(qs)\). In the difference model the row and column lines meet only at \(m\) and no chosen center is \(m\). A cell with more than \(C_2q/h\) records therefore supplies the desired copy.
+
+**Characteristic two.** Group same-height column pairs by their nonzero difference \(d\in K^*\) and affine line \(m+dk\), fixing a representative \(m\) of each line. The two columns have coordinates \(m+dy,m+d(y+1)\), with common height \(a\). Record \((T,a^{-1})\) for \(T=y^2+y\) in the absolute trace-zero group \(A\) of \(k\). The row centers are \(m+dz,m+d(z+1)\), where \(z^2+z+\nu=0\) and \(\operatorname{Tr}_{k/\mathbb F_2}\nu=1\). These centers are outside the column line. Their norm incidences to the pair of columns are \(\mathrm N(d)(T+\nu)\). For two column records of parameters \(T,S\), the required ratio \(r\in a/b\) gives
+\[
+ \nu_r=\frac{T+rS}{1+r}= S+\frac{T+S}{1+r}.
+\]
+Require absolute trace one for both \(\nu_r\) and \(\nu_{\lambda r}\), where \(\lambda\in H\setminus\{1\}\). This again requires \(T\ne S\) and gives distinct row pairs.
+
+The lift-count kernel on \(A\times k^*/H\) has constant eigenvalue \(q(q-1)/8+O(q)\) and all other eigenvalues \(O(q)\). To see this, expand the product of the two trace indicators. Apart from the constant term, their additive frequencies on \(A\) are
+\[
+ (1+r)^{-1},\quad (1+\lambda r)^{-1},\quad (1+r)^{-1}+(1+\lambda r)^{-1}.
+\]
+The forbidden \(r=1,\lambda^{-1}\) contribute \(O(q)\) to the difference from expanding the constant term over all \(r\). Each displayed function is nonconstant of degree at most two. A prescribed additive frequency on \(A\) specifies its value modulo \(\mathbb F_2\), so it matches only \(O(1)\) values of \(r\). Additive orthogonality in \(T+S\in A\) bounds every nonconstant-term contribution by \(O(q)\). The constant term gives the displayed main eigenvalue only for the trivial group character. Thus a cell with more than \(C_2q/h\) records suffices here as well.
+
+In both characteristics, each unordered pair of retained columns at the same height gives one record, and there are at most \(2q^3\) cells. If \(D_a\) is the set at height \(a\), then these records number
+\[
+ \sum_a\binom{|D_a|}{2}\ge \tfrac12\left(\frac{h|D|^2}{q-1}-|D|\right).
+\]
+For \(|D|>Cq^{5/2}/h\) this forces a cell exceeding the indicated threshold. The kernel argument applies specifically to full rows, and leaves simultaneous arbitrary thinning on the two sides open.
