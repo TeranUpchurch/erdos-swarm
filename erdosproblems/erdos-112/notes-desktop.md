@@ -87,3 +87,11 @@ Orden's conditional bound and the laptop's {9, 10} degree restriction rest on H3
 Cube lines 2–6 of `work/112/scripts/cubesB_f.txt` (111308, 111318, 113098, 113284, 130b08) run here with `tmin,lexI,solver=cadical195`, with no time limit. Results are reported in `checkpoint.md` by the laptop session.
 
 **Verification:** AI-assisted computations, not peer reviewed; UNSAT results are uncertified until the LRAT pass.
+
+## Desktop paused (2026-12-31 evening)
+
+Paused for an app restart; the laptop keeps running. To resume:
+- **Mixed-case pool:** 429 mixed cubes done, all UNSAT (`results/desktop_mixed_cubes.txt`). The remaining 20-cube batches are listed in `work/112/desktop/mixed_queue.txt`, one `LOG|OPTIONS` line for `reg_sat.py` each. The first 5 were interrupted and restart from scratch.
+- **H30 LRAT certification:** 2,116 of 3,461 instances UNSAT-CERTIFIED, no failures (`results/desktop_h30_lrat_cert.log`). `lrat_shard.py` resumes from this log.
+- **Regular cubes with |B| ≤ 9:** settled by gluing (see above); no local regular cubes are running.
+
