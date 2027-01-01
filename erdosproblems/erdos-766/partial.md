@@ -4161,3 +4161,60 @@ The first is the configuration with \(F,E\) and the four-cycle of pairs, when bi
 On thirteen vertices with twenty-eight edges, a vertex of degree at most three can be dropped, leaving a twelve-vertex graph with at least twenty-five edges. Otherwise any bipartite pattern has split \(6+7\), since a part of size at least eight with minimum degree four would require at least thirty-two edges. All seven columns have degree four. Regard the two missing rows in each column as an edge of a seven-edge multigraph on the six rows. Avoiding \(K_{3,3}\) means no three vertices contain three of these edges. A repeated edge would have to be a double edge isolated on its endpoints, leaving at most four edges on the other four vertices: a remaining repeated edge would also be isolated, and if all remaining edges are simple use Mantel. Thus the multigraph is a simple triangle-free graph. If it is bipartite it has a dominating edge, meaning an edge whose endpoints' neighborhoods cover all six rows. In sizes \(2+4\) this joins a degree-four vertex and a degree-two vertex, and in sizes \(3+3\) it joins a full vertex on each side. Sizes \(1+5\) cannot support seven edges. Restricting to the four rows outside the hole edge of a dominating pair gives \(J_9\): that column is full, and each of the four outside rows has a hole edge to the dominating pair, which supplies its own omitted triple. If the hole graph is nonbipartite it consists of a \(C_5\) and the sixth vertex connected to two nonadjacent cycle vertices. In the original pattern take as root row the sixth vertex, which sees exactly the five columns of the cycle edges. Each of the other rows misses the two consecutive cycle-edge columns incident to it, so the five witnessed triples on the root neighborhood have complements forming a \(C_5\). This is the first forbidden configuration above.
 
 Consequently the same fixed-prime quotients supply \((\sqrt\ell/2-o(1))n^{3/2}\) lower bounds at both larger sizes, while nonbipartite patterns have quadratic lower bounds. Taking \(\ell\) arbitrarily large proves both strict comparisons.
+
+
+## Exact ratio certificates for the eight-vertex subgroup constructions
+
+Use the Füredi quotient of \(\mathbb F_q^2\setminus\{0\}\) by a multiplicative subgroup \(H\le\mathbb F_q^*\) of index greater than two, and write \(L=(H-1)\setminus\{0\}\). For \(t\notin\{0,1\}\) let \(D_t=\{x\in L:tx\in L\}\). Then the graph contains \(J=K_{4,4}-e\) exactly when some distinct \(t,u\notin\{0,1\}\) satisfy
+\[
+ |D_t|\ge3,\qquad |D_t\cap D_u|\ge2.
+\]
+For \(F=K_{4,4}-M_2\), the corresponding condition is that \(D_t,D_u\) meet and neither contains the other. To see necessity, root at a full column, parametrize its neighbor representatives \((1,s)\), and normalize two full rows to parameters \(0,1\). Any other column seeing both is represented by \((1,x)\) with \(x\in L\), and it sees row \(t\) exactly when \(x\in D_t\). The remaining two rows and three columns give the respective conditions. Conversely use those parameters as rows, the root \((1,0)\), and the three required columns \((1,x)\). Choose a scalar \(\gamma\) whose square is outside \(H\) and multiply all rows by \(\gamma\) and columns by \(\gamma^{-1}\). This preserves the pairings and separates row and column orbits by their first coordinates.
+
+One consequence is the unconditional obstruction
+\[
+ |H|\le (4/\sqrt7+o(1))\sqrt q
+\]
+for \(J\)-free subgroup quotients. Write \(m_t=|D_t|\) and \(Q_2=|\{t:m_t=2\}|\). If \(m_t\ge3\), then for any distinct \(x,y\in D_t\), \(r=y/x\) has \(m_r=2\). It has at least two witnesses \(x,tx\), and a third would give another \(u\notin\{0,1,t\}\) with \(x,y\in D_u\). For each ratio \(r\) of multiplicity two, there are only two directed assignments of these two witnesses to \(x,tx\). Therefore \(\sum_{m_t\ge3}m_t(m_t-1)\le 2Q_2\). For every nonnegative integer \(j\),
+\[
+ j\le 16/7+\tfrac17\bigl(j(j-1)\mathbf1_{j\ge3}-2\mathbf1_{j=2}\bigr).
+\]
+Summation over \(t\notin\{0,1\}\) bounds \((|H|-1)(|H|-2)\) by \(16(q-2)/7\).
+
+### Two fixed-ratio quotients that cannot improve the fifteen-edge lower bound
+
+Let \(r\) be an odd prime power and \(k=\mathbb F_{r^2}\), with conjugation over \(\mathbb F_r\). The quotients over \(k^2\) with
+\[
+ |H|=\tfrac32(r+1)\quad(r\equiv1\bmod3),\qquad
+ |H|=\tfrac43(r+1)\quad(r\equiv5\bmod12)
+\]
+contain \(J\) for sufficiently large \(r\) outside finitely many characteristics. Their unthinned coefficients would be \(\tfrac12(3/2)^{2/3}\) and \(\tfrac12(4/3)^{2/3}\), respectively. Neither can supply a larger \(J\)-free construction as stated.
+
+Take \(t\in\mathbb F_r\setminus\{0,1,1/2\}\) and seek \(A_i,V_i=1+t(A_i-1)\) in \(H\) for \(i=1,2\), with \(A_i\notin\mathbb F_r\) and distinct prescribed norms, the first being \(1\). Then the two conjugate pairs give four distinct elements of \(D_t\) by subtracting one. Also \(1+(1-t)(A_1-1)=A_1\overline{V_1}\) because \(N(A_1)=1\). Thus the first pair occurs in \(D_{1-t}\) as well.
+
+**The \(3(r+1)/2\) subgroup.** It contains \(\mu_3\subset\mathbb F_r^*\), and its intersection with the norm-one group is that group's squares. Fix \(w\in\mu_3\setminus\{1\}\). Prescribe \(N(A)=c^2\), \(N(V)=b^2\) for \((c,b)=(1,w),(w,1)\). The trace \(T\) of \(A\) is determined by
+\[
+ T=\frac{b^2-(1-t)^2-c^2t^2}{t(1-t)} .
+\]
+Let \(P=b^2-(1-(1+c)t)^2\), \(Q=b^2-(1-(1-c)t)^2\) and \(R=(b+1-(1+c)t)(b+1-(1-c)t)\). The requirements are
+\[
+ \chi(PQ)=-1,\quad \chi(Pc\,t(1-t))=1,\quad \chi(Rb(1-t))=1.
+\]
+The first is the nonsquare discriminant test for \(A\) to have two nonreal conjugate values. For the other two, a norm-one element \(z\ne-1\) is a square in the norm-one group exactly when its trace plus two is a nonzero square in \(\mathbb F_r\). In one direction use the trace of a square root; in the other divide \(1+z\) by a square root of its norm. Apply this test to \(A/c\) and \(V/b\); their trace-plus-two values are \(P/[ct(1-t)]\) and \(R/[b(1-t)]\).
+
+For \((c,b)=(1,w)\), the three equations prescribe the signs of \(t,w-1+2t,w+1-2t\) once the sign of \(1-t\) is fixed, since \(Q=w^2-1\) is constant. For \((w,1)\), the equations prescribe the sign of \(1-t\), then the signs of \(2-(1+w)t\) and \(2-(1-w)t\). Indeed \(PQ=(1-w^2)t^2 R\) for this pair and \(R\) is the product of the latter two linear factors. The resulting six linear factors have distinct roots in sufficiently large characteristic. Over the complex numbers the two extra roots \(2/(1\pm w)\) have absolute values greater than one and are distinct, whereas \(0,1,(1\pm w)/2\) are distinct and have absolute values at most one. The Weil bound after expansion of the six sign indicators gives \(r/64+O(\sqrt r)\) successful \(t\). This yields the claimed pairs. The sign test also gave at least ten parameters in each of ten sample prime fields between 1009 and 1117, including both residues \(1,7\bmod12\).
+
+**The \(4(r+1)/3\) subgroup.** It contains \(\mu_4\subset\mathbb F_r^*\), and its intersection with the norm-one group is that group's cubes. Fix \(i\in\mathbb F_r\) with \(i^2=-1\), and prescribe the same norm equations with \((c,b)=(1,i),(i,1)\). Impose that \(A/c\) and \(V/b\) have cube roots of norm one. These are equations over \(\mathbb F_r\), using the two real coordinates of each quadratic extension element and adjoining the four norm-one cube roots as variables.
+
+The resulting curve, after discarding finitely many points, is geometrically irreducible. Over the algebraic closure, split the norm into two conjugate coordinates, whose product is the specified norm. The two \(A\) equations give quadratic extensions of the rational function field in \(t\) with discriminants \(T^2-4c^2\) for the displayed \(T\). Their simple branch sets are \(\{(1+i)/2,(1-i)/2\}\) and \(\{1+i,1-i\}\), respectively, so they are independent outside finitely many characteristics. Let \(f_1,g_1,f_2,g_2\) denote the first split coordinates of \(A_1/c_1,V_1/b_1,A_2/c_2,V_2/b_2\). On the biquadratic function field they are independent modulo cubes. At the geometric places over \(t=0\), \(f_1\) has valuations \(1,-1\) and the other three have zero valuation, so any cube relation has first exponent zero modulo three. At \(t=1\), \(f_1,g_1\) have equal valuations \(1,-1\) on their two branches, and \(f_2,g_2\) also have equal valuations \(1,-1\) independently. The four sign combinations force the exponent of \(g_1\) and the sum of the exponents of \(f_2,g_2\) to vanish modulo three. At infinity \(f_2\) has valuation zero and \(g_2\) has valuations \(1,-1\), forcing its exponent to vanish. For these valuation checks, \(A_1\) has a simple pole or zero at both \(0\) and \(1\), and \(A_2\) has one at \(1\) but is finite and nonzero at \(0,\infty\). At infinity \(A_2\) tends to \(1\) or \(-1\), giving a simple zero or pole for \(1-t+tA_2\) by its constant nonzero norm. All the indicated places are unramified in the two quadratic extensions.
+
+The four Kummer adjunctions thus give a field of degree \(3^4\) over that biquadratic field. This is the function field of the split equations defining the norm-one cube roots. It proves the claimed geometric irreducibility on the open set where the constraints are nondegenerate. The fixed-degree Lang–Weil estimate gives an \(\mathbb F_r\)-point on that open set for all sufficiently large \(r\), and the resulting two conjugate pairs satisfy the ratio certificate. The proof applies to the full quotient and leaves arbitrary selective edge thinning unresolved.
+
+
+### Fixed ratios with denominator odd or twice odd
+
+More generally, fix coprime integers \(g\ge3\), \(m\ge1\) with \(4\nmid m\). For \(r\equiv1\bmod g\), \(m\mid r+1\), use the subgroup of order \(g(r+1)/m\) in \(\mathbb F_{r^2}^*\). In all sufficiently large odd fields outside finitely many characteristics this quotient contains \(J\). Its intersection with the norm-one group is the group of \(m\)-th powers there, and it contains \(\mu_g\) in the ground field. Take \(w\in\mu_g\) of order greater than two, and the same two pairs \((c,b)=(1,w),(w,1)\).
+
+For odd \(m\), the geometric Kummer proof for the \(4/3\) case works with \(m\)-th roots. The two quadratic branch sets are \(\{(1+w)/2,(1-w)/2\}\) and \(\{2/(1+w),2/(1-w)\}\). They are distinct (in characteristic zero the first set has modulus less than one and the second greater than one), and are disjoint from \(0,1,\infty\). The valuation argument at \(0,1,\infty\) is unchanged: at \(0\) only \(f_1\) has nonzero valuations; at \(1\) the signs on the two quadratic factors vary independently; at infinity \(f_2\) is finite and nonzero and \(g_2\) has valuations \(1,-1\). The valuations force all exponents in a relation modulo \(m\) to vanish because two is invertible modulo \(m\). Lang–Weil therefore gives simultaneous norm-one \(m\)-th roots.
+
+If \(m=2m_0\) with \(m_0\) odd, first impose square roots of norm one. The same six linear-factor sign prescription proved in the \(3/2\) case works for this \(w\), since the roots are distinct in characteristic zero and hence outside a finite set of characteristics. This gives \(\Omega(r)\) rational parameters. The square-root equations have finitely many components of bounded degree. At least one geometric component is defined over \(\mathbb F_r\), because an \(\mathbb F_r\)-point on an unpreserved component must also lie on a distinct conjugate component, and such intersections have bounded size. The function field of that component extends the biquadratic field by a power-of-two degree and all its ramification indices are powers of two, as it is a component of the multiquadratic adjunction. The same valuation tests imply independence modulo \(m_0\) over this field, since those indices are units modulo \(m_0\). Adjoining the four norm-one \(m_0\)-th roots gives a geometrically irreducible cover, with \(\mathbb F_r\)-points by Lang–Weil. A square and \(m_0\)-th power in the cyclic norm-one group is a \(2m_0\)-th power. Thus the two required conjugate pairs again give the ratio certificate.
