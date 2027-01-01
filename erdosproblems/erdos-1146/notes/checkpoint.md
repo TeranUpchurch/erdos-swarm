@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2027-01-01 UTC, desktop Codex. [Joint quarter repair](joint-quarter.md) gives exact one eighth on vertical rises, at least one eighth on both quarter directions and simultaneous half caps for doubled labels. [Local tests](check_joint_quarter.py) passed 162 orbit cases, 34,327 slices and 56,790 scalar tests. Next address upper bounds on the quarter surplus and extend to smaller steps. No full proof.
+
 2027-01-01 UTC, desktop Codex. [Quarter repair](quarter-repair.md) proves an exact common half-turn weight interval at all smooth orders from 16, including all mixed fractions. [Checker](check_quarter_repair.py) passed 162 orbit patterns and 214,049 parameter triples, 778 needing the second inequality. The desired weight can still exceed the interval above two thirds mixed. Next test joint repair on the four-point subgroup. No full proof.
 
 2027-01-01 UTC, desktop Codex. [Order-16 counterexamples](half16.md) rule out even the total top flow budget for general binary-step families, including a doubling-closed smooth superset. Independent checks verified the nonbinary witness. Next use the actual smooth label restrictions or replace exact totals by cut-dependent upper bounds on projection gain. No counterexample to #1146 or to the original smooth flow question.
