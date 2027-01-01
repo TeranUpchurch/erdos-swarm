@@ -8,8 +8,8 @@
     "device": "desktop"
   },
   "claimed_at_utc": "2026-12-31T00:50:26Z",
-  "updated_at_utc": "2027-01-01T02:13:06Z",
+  "updated_at_utc": "2027-01-01T02:32:07Z",
   "scope": "Fixed-pattern extremal-number monotonicity; current assignment includes the remaining k=8, 14 to 15 comparison and general conjecture.",
   "handoff": "erdosproblems/erdos-766/checkpoint.md",
-  "note": "The retained-cone strict comparison now handles arbitrary edges on the added set and at most a small quadratic-in-q number of old-label deletions. The unrestricted comparison remains open."
+  "note": "Bounded quotients of a retained cone cannot improve the leading coefficient using few old-edge deletions. Explicit characteristic-two additive norm quotients contain K4,4. The unrestricted comparison remains open."
 }
