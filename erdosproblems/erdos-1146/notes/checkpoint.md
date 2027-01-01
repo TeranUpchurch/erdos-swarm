@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2027-01-01 UTC, desktop Codex. [Hole projection](hole-projection.md) forces equal pairs to occupy a positive fraction of classes modulo dyadic moduli up to logarithmic size. Next try composition across smaller cosets to overcome the repeated-label cutoff. Full proof and general joint flow remain open.
+
 2027-01-01 UTC, desktop Codex. [Sparse equal pairs](sparse-equal.md) excludes one equal pair at smooth maxima from order 16 and excludes fully mixed or two opposite-parity equal pairs from order 32. Next handle concentrated holes by comparing wholly mixed subcosets. No full proof.
 
 2027-01-01 UTC, desktop Codex. [Mixed cosets](mixed-cosets.md) settle all joint flow demands in the fully mixed case by strong connectivity. Checked 278 orientations. Next bound the effect of equal pairs on that connectivity in the remaining large-deficit regime. Joint flow in general and the full problem remain open.
