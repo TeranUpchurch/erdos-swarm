@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2027-01-01 UTC, desktop Codex. [Comparison walks](comparison-walk.md) force more than any polynomial in the exponent many equal pairs at smooth maxima. [Integer checker](check_comparison_walk.py) constructed 277 walks and verified their steps, child indices and nonzero returns. Next reduce accumulated losses by comparing across several surviving children at once. The bound still permits vanishing hole density. No full proof.
+
 2027-01-01 UTC, desktop Codex. [Hole projection](hole-projection.md) forces equal pairs to occupy a positive fraction of classes modulo dyadic moduli up to logarithmic size. Next try composition across smaller cosets to overcome the repeated-label cutoff. Full proof and general joint flow remain open.
 
 2027-01-01 UTC, desktop Codex. [Sparse equal pairs](sparse-equal.md) excludes one equal pair at smooth maxima from order 16 and excludes fully mixed or two opposite-parity equal pairs from order 32. Next handle concentrated holes by comparing wholly mixed subcosets. No full proof.
