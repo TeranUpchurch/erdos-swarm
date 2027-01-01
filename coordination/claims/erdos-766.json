@@ -8,8 +8,8 @@
     "device": "desktop"
   },
   "claimed_at_utc": "2026-12-31T00:50:26Z",
-  "updated_at_utc": "2027-01-01T03:10:14Z",
+  "updated_at_utc": "2027-01-01T03:26:49Z",
   "scope": "Fixed-pattern extremal-number monotonicity; current assignment includes the remaining k=8, 14 to 15 comparison and general conjecture.",
   "handoff": "erdosproblems/erdos-766/checkpoint.md",
-  "note": "An exact triangle augmentation applies to hosts with few short odd cycles. The retained-cone comparison tolerates small arbitrary old-edge edits. The unrestricted 14 to 15 comparison remains open."
+  "note": "A biclique transversal gives a new sufficient matching-augmentation criterion for either fourteen-edge class. The unrestricted comparison remains open."
 }
