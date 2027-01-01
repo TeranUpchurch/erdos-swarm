@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2027-01-01 UTC, desktop Codex. [Joint quarter repair](joint-quarter.md) caps both quarter directions at three eighths. Exact one eighth on all three directions passed all 412,195 order-16 tests for smooth supersets. Next try sharp repairs of cuts crossing more than one direction. No full proof.
+
 2027-01-01 UTC, desktop Codex. [Joint quarter repair](joint-quarter.md) gives exact one eighth on vertical rises, at least one eighth on both quarter directions and simultaneous half caps for doubled labels. [Local tests](check_joint_quarter.py) passed 162 orbit cases, 34,327 slices and 56,790 scalar tests. Next address upper bounds on the quarter surplus and extend to smaller steps. No full proof.
 
 2027-01-01 UTC, desktop Codex. [Quarter repair](quarter-repair.md) proves an exact common half-turn weight interval at all smooth orders from 16, including all mixed fractions. [Checker](check_quarter_repair.py) passed 162 orbit patterns and 214,049 parameter triples, 778 needing the second inequality. The desired weight can still exceed the interval above two thirds mixed. Next test joint repair on the four-point subgroup. No full proof.

@@ -125,3 +125,20 @@ alone contributes $2c_s$. Thus $2u\le1-2c_s$. This proves the
 cap for labels having positive residual flow. A fixed weight
 or a floor with no residual flow also obeys the cap on active
 labels by the [component bound](flow-marginals.md).
+
+For the three floors here the subtracted divergence is exactly
+one half the deviation from the quarter-orbit mean, because
+each orbit has four vertices and range at most one. It rises
+by one half along every quarter rise. The same maximum argument
+therefore gives residual weight at most one quarter there, or
+**at most three eighths in total**.
+
+## Stronger finite test
+
+The [order-16 checker](check_half16.cpp) also fixes all three
+weights to one eighth, including both quarter directions.
+It deletes all three labels and uses the deviation formula
+above to subtract their divergence. For every superset of the
+smooth residues at order 16 all 412,195 normalized maximizing
+family/list tests passed, including 355 with span above one.
+This stronger exact conclusion is conjectural in general.

@@ -1,19 +1,22 @@
 // Exhaust order 16 with all binary steps. Desktop Codex, 2027-01-01.
 #include <algorithm>
 #include <cassert>
+#include <cstdlib>
 #include <iostream>
 using namespace std;
 constexpr int n=16, base=1|2|4|16|256, all=(1<<n)-1;
 int f[n], best[1<<n], bad[1<<n];
 long long tests, fails, lists;
 long long nonbinary, nonbinary_tests;
+long long joint, joint_tall;
 
-bool feasible(int S,int b,int sum,int &cut){
+bool feasible(int S,int b,int sum,int &cut,bool clique=false){
     int h[n], edges[n]={}, used[n][n]={};
     for(int i=0;i<n;i++){
-        h[i]=n*f[i]-sum-b*(f[i]-f[i^8]);
+        int assigned=clique ? 2*(3*f[i]-f[i^8]-f[i^4]-f[i^12]) : b*(f[i]-f[i^8]);
+        h[i]=n*f[i]-sum-assigned;
         for(int j=0;j<n;j++)
-            if((i^8)!=j && f[j]==f[i]+1 && (S>>((j-i+16)%16)&1))
+            if((clique ? i%4!=j%4 : (i^8)!=j) && f[j]==f[i]+1 && (S>>((j-i+16)%16)&1))
                 edges[i]|=1<<j;
     }
     for(;;){
@@ -76,9 +79,16 @@ void visit(int i,int pass,int sum,int sq,int S){
     if(best[S]!=val) return;
     int b=0;
     for(int x=0;x<8;x++) b+=f[x]!=f[x+8];
-    if(3*b<=n) return;
+    constexpr int extra=(1<<3)|(1<<6)|(1<<9)|(1<<12);
+    if(3*b<=n && (S&extra)!=extra) return;
     for(int T=S;;T=(((T^base)-1)&S)|base){
-        if(best[T]==val){
+        if(best[T]==val && (T&extra)==extra){
+            int cut;
+            ++joint;
+            joint_tall+=*max_element(f,f+n)>1;
+            if(!feasible(T,b,sum,cut,true)) std::abort();
+        }
+        if(best[T]==val && 3*b>n){
             int cut;
             ++tests;
             bool tall=*max_element(f,f+n)>1;
@@ -115,4 +125,6 @@ int main(){
     assert(lists==57082 && tests==449721 && fails==10248);
     assert(families==48 && doubling==24 && !smooth);
     assert(nonbinary_tests==4281 && nonbinary==8);
+    cout<<"smooth supersets joint tests "<<joint<<" tall "<<joint_tall<<endl;
+    assert(joint==412195 && joint_tall==355);
 }
