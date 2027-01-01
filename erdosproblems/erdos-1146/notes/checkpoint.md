@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2027-01-01 UTC, desktop Codex. [Sparse equal pairs](sparse-equal.md) excludes one equal pair at smooth maxima from order 16 and excludes fully mixed or two opposite-parity equal pairs from order 32. Next handle concentrated holes by comparing wholly mixed subcosets. No full proof.
+
 2027-01-01 UTC, desktop Codex. [Mixed cosets](mixed-cosets.md) settle all joint flow demands in the fully mixed case by strong connectivity. Checked 278 orientations. Next bound the effect of equal pairs on that connectivity in the remaining large-deficit regime. Joint flow in general and the full problem remain open.
 
 2027-01-01 UTC, desktop Codex. [Repaired cuts](repaired-loss.md) extend exact half-turn weights to larger mixed fractions under a projection deficit bound. Checked 20,820 cuts. Next handle fully mixed pairs with positive deficit via quotient orientation constraints. Simultaneous lower valuations remain open. No full proof.
