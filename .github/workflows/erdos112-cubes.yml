@@ -38,7 +38,7 @@ jobs:
           P=4; echo "cores $(nproc), processes $P"   # fixed so the start stride (4*per) never skips cubes
           for i in $(seq 0 $((P-1))); do
             s=$(( ${{ matrix.start }} + i * ${{ inputs.per }} ))
-            timeout 335m python -u reg_sat.py "${{ inputs.opts }},out=w_$i.txt,cubes=${{ inputs.file }}:$s:${{ inputs.per }}" > log_$i.txt 2>&1 &
+            timeout -s KILL 330m python -u reg_sat.py "${{ inputs.opts }},out=w_$i.txt,cubes=${{ inputs.file }}:$s:${{ inputs.per }}" > log_$i.txt 2>&1 &
           done
           wait || true
           cat log_*.txt | grep -a "^CUBE\|^WITNESS\|Error" || true
