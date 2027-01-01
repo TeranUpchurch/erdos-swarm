@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2027-01-01 UTC, desktop Codex. [Direction prices](direction-prices.md) sharpen both positive quarter and half-turn ceilings simultaneously via a shared random matrix. [Checker](check_direction_prices.py) passed 41,959 lists and 68 patterns. Next attack the three negative conflicts in a slice, or couple repairs on larger subgroups. Exact assignments and a uniform variance bound remain open. No full proof.
+
 2027-01-01 UTC, desktop Codex. [Fractional repair](clique-interval.md) simultaneously bounds all three internal directions between one eighth and seven thirty-seconds. [Checker](check_clique_interval.py) verified 41,959 normalized lists and 24 patterns. Next reduce the common threshold variance by splitting the active blocks into independent components. Exact assignments and the full proof remain open.
 
 2027-01-01 UTC, desktop Codex. [Weighted matching](weighted-matching.md) handles every internal matching, including the negative quarter direction, by fixing three sixteenths on chosen edges and guaranteeing one sixteenth elsewhere inside each orbit. [Tests](check_weighted_matching.py) passed 686 local and 741,510 scalar cases. Next seek exact prescriptions beyond matchings. Equal eighths on every internal edge and the original problem remain open.
