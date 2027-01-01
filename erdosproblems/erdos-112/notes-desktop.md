@@ -76,7 +76,9 @@ Orden's conditional bound and the laptop's {9, 10} degree restriction rest on H3
 - Each H is given as assumptions on the I(0) arcs, about 4 s per graph.
 - δ = 5: desktop 0–1299, laptop 1300–3244. All 3,245 UNSAT (`desktop_g19_d5.log`, `laptop_g19_d5.log`, `laptop_g19_d5b.log`).
 - δ = 6: all 61 UNSAT (`desktop_g19_d6_batch1.log`; the complete δ = 6 list has the same 61 classes as batch 1).
-- A sample will be dumped and LRAT-certified.
+- **LRAT sample (`cert_g19.py`):** the same base formula with H as unit clauses, solved by the CaDiCaL 1.9.5 binary with an LRAT proof, checked by `lrat-check`. All 61 δ = 6 calls and every 20th δ = 5 call (163) are UNSAT-CERTIFIED, about 15–20 s each (`desktop_g19_cert_d6.log`, `desktop_g19_cert_d5_every20.log`). Certifying all 3,306 would take about 15 core-hours.
+
+**Extending to 60 arcs (for |B| = 10): not pursued.** Type (3,2) alone gives 113,619 new classes at 60 arcs (from 266,591 labelled graphs), and gluing takes about 4.2 s per graph (100-graph sample, all UNSAT). That is about 130 core-hours for one type, comparable to solving the 72 open |B| = 10 cubes directly, so the cube run keeps those.
 
 **Result (uncertified).** In the 10-regular case every vertex has t(v) ≥ 10, so every cube with |B| ≤ 9 is UNSAT, including the slow low-|B| cubes. Only cubes with 10 ≤ |B| ≤ 17 remain.
 
