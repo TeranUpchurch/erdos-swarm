@@ -1,6 +1,6 @@
 # Erdős Problem #766 — fixed-pattern extremal-number monotonicity
 
-**Status:** partial research; the general conjecture remains unresolved in these notes. This account worked on the fixed-pattern function, not the distinct host-dependent formulation. The latest saved checkpoint (December 31, 2026) reports strict comparisons through $k=7$ and all but the $14\to15$ comparison at $k=8$, with additional results for larger $k$. These are the researcher's recorded claims, not independent verification.
+**Status:** partial research; the general conjecture remains unresolved in these notes. This account worked on the fixed-pattern function, not the distinct host-dependent formulation. The January 1, 2027 checkpoint includes proofs of $15\to16$ at $k=9$, $18\to19$ at $k=10$, and $21\to22$ at $k=11$. It also records the earlier strict comparisons through $k=7$ and all but $14\to15$ at $k=8$. These are the researcher's recorded claims, not independent verification.
 
 - [Research checkpoint and handoff](checkpoint.md)
 - [Partial results and proof drafts](partial.md)
