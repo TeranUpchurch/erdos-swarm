@@ -28,7 +28,7 @@ Moreover \(f(n;7,10)=(\sqrt3/2+o(1))n^{3/2}\).
 
 **Eight vertices.** Theorems H–J and edge transitivity settle \(9\to10\), \(10\to11\), \(11\to12\), \(12\to13\), \(13\to14\) and \(15\to16\). The remaining comparison is \(14\to15\). The spectral support-capacity estimate gives an unconditional fourteen-edge upper coefficient below \(0.536348\).
 
-**Nine through eleven vertices.** At \(k=9\), the steps \(10\to11\), \(11\to12\), \(12\to13\) and \(16\to17\) are strict, including \(11\to12\) where both leading terms are \(n^{3/2}/2\). At \(k=10\) the steps \(12\to13\) and \(13\to14\) are strict. At \(k=11\) the steps \(12\to13\), \(14\to15\) and \(15\to16\) are strict.
+**Nine through eleven vertices.** At \(k=9\), the steps \(10\to11\), \(11\to12\), \(12\to13\), \(15\to16\) and \(16\to17\) are strict, including \(11\to12\) where both leading terms are \(n^{3/2}/2\). At \(k=10\) the steps \(12\to13\), \(13\to14\) and \(18\to19\) are strict. At \(k=11\) the steps \(12\to13\), \(14\to15\), \(15\to16\) and \(21\to22\) are strict.
 
 **Twelve vertices.** The step \(17\to18\) is strict. Allowing a second witness on the new path from the eleven-vertex argument preserves the leading coefficient \(1/2\). A two-fold lift of a \(C_4\)-free graph in which every edge block has three edges handles the exceptional eighteen-edge pattern.
 
@@ -669,7 +669,7 @@ Use a six-cycle with a pendant leaf as the starting graph in the Erdős–Simono
 
 At seventeen edges, the only possible bipartition sizes are \(3+6\) and \(4+5\). In the first case there is at most one missing edge, so the pattern contains \(K_{3,3}\). In the second case there are three holes. Remove a row covering at least one and then at most two columns covering the others. The remaining entries contain \(K_{3,3}\). This gives the Brown lower bound, and \(K_{3,6}-e\) gives the upper bound by Kővári–Sós–Turán.
 
-At sixteen edges, the same argument leaves just one bipartite pattern without \(K_{3,3}\), namely \(K_{4,5}-M_4\) with a matching of four edges removed. Indeed, in sizes \(4+5\), if two of the four holes share a row, delete that row and at most two columns. If no holes share a row but two share a column, delete a row outside that column's holes, then cover the remaining three holes with at most two columns. A matching of four holes cannot be covered by one row and two columns. In sizes \(3+6\), the two holes leave at least four full columns. These facts identify the exceptional pattern without individually resolving the two adjacent steps.
+At sixteen edges, the same argument leaves just one bipartite pattern without \(K_{3,3}\), namely \(K_{4,5}-M_4\) with a matching of four edges removed. Indeed, in sizes \(4+5\), if two of the four holes share a row, delete that row and at most two columns. If no holes share a row but two share a column, delete a row outside that column's holes, then cover the remaining three holes with at most two columns. A matching of four holes cannot be covered by one row and two columns. In sizes \(3+6\), the two holes leave at least four full columns. These facts identify the exceptional pattern. The individual comparisons are proved in the later sixteen-to-seventeen and fifteen-to-sixteen sections.
 
 ## Theorem P. The fourteen-edge upper coefficient can be lowered
 
@@ -4059,3 +4059,65 @@ In both characteristics, each unordered pair of retained columns at the same hei
  \sum_a\binom{|D_a|}{2}\ge \tfrac12\left(\frac{h|D|^2}{q-1}-|D|\right).
 \]
 For \(|D|>Cq^{5/2}/h\) this forces a cell exceeding the indicated threshold. The kernel argument applies specifically to full rows, and leaves simultaneous arbitrary thinning on the two sides open.
+
+
+## The fifteen-to-sixteen step on nine vertices
+
+For the fixed-pattern minimum,
+\[
+ f(n;9,15)=\Theta(n^{3/2}),\qquad
+ \frac{f(n;9,16)}{n^{3/2}}\longrightarrow\infty .
+\]
+In particular the adjacent comparison is strict for every sufficiently large \(n\). The exceptional sixteen-edge pattern is the cone over the cube, \(J_9=K_{4,5}-M_4\), with the four holes forming a matching. The [sixteen-edge classification above](#the-sixteen-to-seventeen-step-on-nine-vertices) shows that every other bipartite candidate contains \(K_{3,3}\), whose extremal number is \(\Omega(n^{5/3})\). Nonbipartite candidates have quadratic lower bounds.
+
+**The fifteen-edge upper bound.** Use the graph \(H\) with branch rows \(v,a,b,c\) and five columns. All columns see \(v\), and their neighbors among \(a,b,c\) are two copies of \(\{a,b\}\), two copies of \(\{a,c\}\) and one copy of \(\{b,c\}\). This gives fifteen edges. Suppose a bipartite host on at most \(n\) vertices has minimum degree at least \(4\sqrt n\). Fix \(v\) on one side and set \(U=N(v)\), \(m=|U|\). Let the link here be the bipartite graph between \(U\) and the other vertices on \(v\)'s side, with \(e\) edges and degrees \(d(w)\) on that other side. Its edge count is at least \(m(4\sqrt n-1)\). A pair of \(U\) is heavy if it has at least five common witnesses in the link. A triangle of heavy pairs gives the required five distinct witnesses by a greedy choice. So in an \(H\)-free host the heavy-pair graph is triangle-free. Within each \(N(w)\cap U\), Mantel's theorem leaves at least \(d(w)^2/4-d(w)/2\) light pairs. Each light pair occurs at most four times. Consequently
+\[
+ \sum_w d(w)^2\le 2e+16\binom m2\le 2e+8m^2,\qquad
+ e\le 2n+\sqrt8\,m\sqrt n .
+\]
+The second inequality follows from Cauchy–Schwarz and the quadratic formula. Since \(m\ge4\sqrt n\), this contradicts the lower bound for large \(n\). A bipartite cut retaining at least half the edges followed by minimum-degree pruning now gives \(\operatorname{ex}(n;H)=O(n^{3/2})\). The lower bound for \(f(n;9,15)\) follows from monotonicity and the earlier nine-vertex lower bound at eleven edges.
+
+### Four points and regular polygons of prime order
+
+Let \(\ell\) be any odd prime and \(\mu_\ell\) the complex group of \(\ell\)-th roots of unity. If all four triples of a four-point set lie in direct affine images of \(\mu_\ell\), then the four images coincide. Here direct affine means a map \(z\mapsto u z+v\) with \(u\ne0\). Normalize the four points to \(0,1,r,s\). All triples are noncollinear. Each difference of two points has quotient by its complex conjugate in \(\mu_\ell\), since the quotient of any two such line-direction factors in the same regular polygon is in \(\mu_\ell\), and the triangles share edges with the initial triangle or with a triangle containing \(0,1\). In detail, the first two triangles \(0,1,r\) and \(0,1,s\) determine this assertion for their five edges using the normalized edge \(0,1\). The third triangle \(0,r,s\) supplies it for \(r,s\). Write the five factors in order as \(a=r/\overline r\), \(b=(r-1)/(\overline r-1)\), \(c=s/\overline s\), \(d=(s-1)/(\overline s-1)\), and \(e=(s-r)/(\overline s-\overline r)\).
+
+Fix a primitive root \(\zeta\) and denote their exponents by \(A,B,C,D,E\) in \(\mathbb Z/\ell\). The exponents \(A,B,C,D\) are nonzero. Noncollinearity in the four triples means that each of \(\{0,A,C\}\), \(\{0,B,D\}\), \(\{A,B,E\}\), and \(\{C,D,E\}\) consists of three distinct exponents. Solving for the two conjugates and substituting their difference gives
+\[
+ (c-e)(d-1)(b-a)=(a-e)(b-1)(d-c).
+\]
+After expansion, the positive exponents and negative exponents must agree as multisets. Indeed the difference of their counting polynomials has degree at most \(\ell-1\), vanishes at \(\zeta\), and has value zero at \(1\), so divisibility by \(1+X+\cdots+X^{\ell-1}\) forces it to be zero. The two lists are
+\[
+ \begin{array}{c|rrrrrr}
+ +&B+C+D&A+B+C&A+D&E+A+D&E+B&E+C\\
+ -&A+C+D&B+C&E+A&A+B+D&E+B+C&E+D.
+ \end{array}
+\]
+The first two positive entries can only match the third and sixth negative entries, by the distinctness conditions. One pairing gives \(E=B+C\) immediately. The other gives \(B+C+D=E+A\) and \(A+B+C=E+D\), hence \(2(D-A)=0\) and again \(E=B+C\). In the remaining matching, \(E+B\) and \(E+C\) must occupy \(A+C+D\) and \(A+B+D\), since their matches to \(B+C\) or \(E+B+C\) would force a zero exponent among \(B,C\). One pairing gives \(A+D=B+C\) immediately. The other gives \(2B=A+D=2C\), again implying \(A+D=B+C\). This says that the cross ratio \(r(s-1)/(s(r-1))\) equals its conjugate. The four points therefore lie on one circle. Each affine image of \(\mu_\ell\) through a triple has this circumcircle, and on a fixed circle one vertex specifies the full regular \(\ell\)-gon.
+
+**Transfer to finite fields.** For fixed \(\ell\), exclude finitely many rational characteristics. Then the same conclusion holds for affine copies of the order-\(\ell\) multiplicative subgroup in a finite field containing it. To justify the transfer, normalize two of the four points to \(0,1\). In each triangle, the ratio defined by an ordered pair and the third point is a value of the form \((\zeta^j-1)/(\zeta^i-1)\), with indices nonzero, distinct, and taken modulo \(\ell\). In particular the normalized third and fourth points \(r,s\) lift to a fixed finite list in \(\mathbb Q(\zeta)\). For every possible \(r,s\) and ordered choice of images of three roots for each of the four triangles, write all required equalities as equalities of elements of \(\mathbb Q(\zeta)\) after clearing the indicated nonzero denominators. Exclude the primes dividing the norms of those denominators or of any nonzero difference in these finitely many tests, and exclude \(\ell\). Reduction via a specified primitive \(\ell\)-th root in the finite field then preserves the truth of all tests. Any finite-field configuration lifts to the complex ones just proved, and equality of the four affine copies reduces back to equality of their finite-field copies.
+
+### A lower bound with arbitrarily large constants
+
+Use the Füredi quotient of \(k^2\setminus\{0\}\), where \(k=\mathbb F_q\) and \(q\equiv1\bmod\ell\). Its vertices are scalar orbits under the order-\(\ell\) group \(L\le k^*\), with distinct orbits adjacent when their representative dot product lies in \(L\). Each vertex has degree \(q\) up to deletion of its possible loop, because the affine line of vectors having dot product one with a fixed representative parametrizes the neighbor orbits without repetition. Thus with \(N=(q^2-1)/\ell\) vertices the edge count is \((\sqrt\ell/2+o(1))N^{3/2}\).
+
+In a proposed \(J_9\), root at the column \(v\) adjacent to all four rows. Choose the representatives of its neighbors on the affine line with dot product one, and parametrize this line by \(t\in k\). A different witness with at least one neighbor on the line acts by a nonconstant affine linear function \(t\mapsto a+bt\): a constant affine function with value in \(L\) would be another representative of \(v\), and every other constant has no neighbors there. The witnessed parameters are precisely the affine copy \((L-a)/b\). Different witness orbits give different affine copies. Indeed the mean of \(L\) is zero and its size is invertible in the field, so an affine map preserving \(L\) has zero translation, and its multiplier lies in \(L\). The four extra columns of \(J_9\) would witness the four triples in distinct affine copies, contradicting the finite-field polygon statement. Therefore the quotient is \(J_9\)-free.
+
+For fixed \(\ell\), choose primes \(q\equiv1\bmod\ell\) through the prime number theorem in arithmetic progressions, avoiding the finite exceptional set and taking \(q\le\sqrt{\ell n+1}\) with \(q\sim\sqrt{\ell n}\). Padding the graph with isolates gives \(\operatorname{ex}(n;J_9)\ge(\sqrt\ell/2-o(1))n^{3/2}\) for all large \(n\). Since odd primes \(\ell\) are unbounded, the ratio for \(J_9\) goes to infinity. The other sixteen-edge patterns have the uniform larger-exponent bound stated above, which proves the comparison.
+
+
+## Extensions at ten and eleven vertices
+
+The same \(n^{3/2}\)-scale separation proves
+\[
+ f(n;10,18)<f(n;10,19),\qquad
+ f(n;11,21)<f(n;11,22)
+\]
+for all sufficiently large \(n\). More generally \(f(n;k,3(k-4))=O_k(n^{3/2})\) for \(k\ge7\). For the upper bound take the same four branch rows as above and \(k-4\) columns, each adjacent to the root and a pair of the other three branch rows. Distribute the columns over the three pairs with at least one column per pair. The previous link argument applies with heavy threshold \(k-4\), because a heavy triangle lets us choose the \(k-4\) columns distinctly. The sum of squares bound becomes \(2e+4(k-5)\binom m2\), still forcing a fixed multiple of \(\sqrt n\) as the minimum-degree obstruction. This sharpens the earlier \(o(n^{5/3})\) upper bound at \(k=10,\ell=18\).
+
+For the lower bounds, every target bipartite pattern contains \(K_{3,3}\) or \(J_9\). A part of size at most two cannot support the required number of edges. A part of size three in either target has at most two holes and hence at least three full columns. For a part of size four, the opposite part has size \(b=6\) or \(7\), and the target size is \(3b+1\). If there is no full column, the maximum is \(3b\). One full column allows at most one column of each triple type without \(K_{3,3}\), hence gives at most \(4+12+2(b-5)=2b+6\le3b\) edges. Two full columns allow no triple and give at most \(2b+4\) edges. Three full columns contain \(K_{3,3}\).
+
+At ten vertices the remaining split is \(5+5\), with six holes. If a row has at least three holes, delete it and a second row meeting any remaining hole if necessary. At most two columns then cover the remaining holes. This yields \(K_{3,3}\), as does the transposed argument. If two rows each have two holes, deleting both again leaves at most two columns needed. Thus each side of the hole graph has exactly one degree-two vertex and four degree-one vertices. If the two degree-two vertices are nonadjacent, delete the degree-two row and a degree-one row missing the degree-two column in the hole graph. This leaves three holes of which two lie in that degree-two column. Deleting two columns yields \(K_{3,3}\). If the degree-two vertices are adjacent, deleting the degree-two row leaves four holes forming a matching, so the remaining graph is \(J_9\).
+
+At eleven vertices the remaining split is \(5+6\) with twenty-two edges. Without \(K_{3,3}\), \(\sum_j\binom{d_j}{3}\le2\binom53=20\) for the six column degrees \(d_j\). No degree can be five, as even the minimum for the five other degrees of total seventeen gives sum at least \(10+2\binom43+3\binom33=21\). The only possible degree lists are \(4,4,4,4,4,2\) and \(4,4,4,4,3,3\). In either case the missed rows of the degree-four columns are all distinct. If two miss the same row, any degree-four column missing another row yields \(K_{3,3}\) with them, and if all miss the same row any three yield \(K_{3,3}\). With five distinct missed rows, restrict to the neighborhood of a degree-four column. It is full there and each of the other four degree-four columns gives a different triple, yielding \(J_9\). With four degree-four columns, let \(x\) be the row none misses. Any degree-three column must miss \(x\), since otherwise its triple occurs in two degree-four columns as well, giving \(K_{3,3}\). Its other missed row \(a\) is the missed row of some degree-four column. Restrict to that column's neighborhood. The other three degree-four columns give three of the four triple types and the selected degree-three column gives the fourth. This again yields \(J_9\).
+
+Nonbipartite patterns have quadratic lower bounds. Thus both target minimums, divided by \(n^{3/2}\), tend to infinity.
