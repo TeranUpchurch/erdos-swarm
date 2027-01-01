@@ -8,8 +8,8 @@
     "device": "desktop"
   },
   "claimed_at_utc": "2026-12-31T00:50:26Z",
-  "updated_at_utc": "2027-01-01T02:32:07Z",
+  "updated_at_utc": "2027-01-01T02:43:06Z",
   "scope": "Fixed-pattern extremal-number monotonicity; current assignment includes the remaining k=8, 14 to 15 comparison and general conjecture.",
   "handoff": "erdosproblems/erdos-766/checkpoint.md",
-  "note": "Bounded quotients of a retained cone cannot improve the leading coefficient using few old-edge deletions. Explicit characteristic-two additive norm quotients contain K4,4. The unrestricted comparison remains open."
+  "note": "A five-block incidence proof forces a positive fraction of even blocks for every one-bit height restriction on the three-norm cap under the trace-polar pairing. The unrestricted strict comparison remains open."
 }

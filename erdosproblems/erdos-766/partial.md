@@ -3892,3 +3892,40 @@ For general \(2\le |H|<q\) we may assume \(|H|\le q/2\). Pick \(t\) such that \(
 since for any nonzero shift \(e\in H\), \(N(A+e)=N(A)\) is a nonconstant affine-linear equation with \(q\) solutions. The number of occupied coset/norm boxes at nonzero norms is at least \((q^2-1)^2/[q^2+(h-1)q]\) by Cauchy–Schwarz. For each quotient vertex this is its degree up to a possible loop, by translating the cosets by its center and dividing the norms by its height. The order is \(q^2(q-1)/h\), so the edge density is bounded below by a positive constant, and the order tends to infinity even at \(h=q^2\). The Kővári–Sós–Turán bound gives \(K_{4,4}\) for large \(q\).
 
 The [finite check](scripts/check_additive_norm_quotient.py) verifies the displayed witness for \(H=\{0,1\}\) at \(q=8,16,32\).
+
+### Five-block dependencies rule out arbitrary one-bit height restrictions
+
+For the three-norm-level cap and the trace-polar pairing above, the one-bit obstruction holds for **every** binary function \(f\) on the cap, over all sufficiently large \(q=2^m\) with \(m\) odd. In fact at least one fifth of the noncentral four-label blocks have even \(f\)-sum. The per-direction compatibility count in the previous one-bit argument then finds \(K_{4,4}\). This resolves the arbitrary binary-coloring case for this pairing.
+
+Write \(Q=|K|=q^2\) and \(C=\{\gamma\in E:N(\gamma)=1\}\). Choose one distinguished level \(c^2\in\mathbb F_4^\times\) and write the other levels \(a^2,b^2\), with \(a,b,c\in\mathbb F_4^\times\). Thus \(a+b=c\). For any \(\gamma\in C\), let \(x=a\gamma\) and \(y=b\gamma\). The chord involutions of the distinguished norm circle through \(x\) and through \(y\) commute. More explicitly, in units of \(c\gamma\) a point has coordinate \(p\in C\), and the chord through \(a/c\) sends \(p\) to
+\[
+ \frac{p+a/c}{1+(a/c)p}.
+\]
+This follows by imposing that the difference vectors from \(a/c\) to the two points are \(K\)-proportional and using \(\bar p=p^{-1}\). The involution fixes \(p=1\). On the coordinate \(z=1/(p+1)\) it acts by adding \(\alpha=a/(a+c)=a/b\). The chord through \(b/c\) acts by adding \(\beta=b/a\). These are the two generators of \(\mathbb F_4\) over \(\mathbb F_2\). The points of \(C\setminus\{1\}\) correspond exactly to \(z+\bar z=1\): this identity follows from \(\bar p=p^{-1}\), and conversely it implies \(N(1+1/z)=1\).
+
+For each \(z\) of trace one over \(K\), let \(p_0,p_1,p_2,p_3\) denote the four physical cap labels
+\[
+ c\gamma\left(1+\frac{1}{z+\lambda}\right),
+ \qquad \lambda=0,\alpha,\alpha+\beta,\beta,
+\]
+in this order. They are distinct and all have norm \(c^2\). The chords \(p_0p_1,p_2p_3\) pass through \(x\), and the chords \(p_1p_2,p_3p_0\) pass through \(y\). Define
+\[
+ x'=x+p_0+p_1,\quad x''=x+p_2+p_3,\qquad
+ y'=y+p_1+p_2,\quad y''=y+p_3+p_0.
+\]
+Whenever \(d\) is the difference of two points of the same norm, the affine \(K\)-line through them is the line \(B_N(d,w)=N(d)\). On it translation by \(d\) preserves the norm, by the polar identity in characteristic two. Thus the four chord blocks are
+\[
+ \{p_0,p_1,x,x'\},\quad \{p_2,p_3,x,x''\},\quad
+ \{p_1,p_2,y,y'\},\quad \{p_3,p_0,y,y''\}.
+\]
+The sum of the four distinguished points is
+\[
+ D=p_0+p_1+p_2+p_3=\frac{c\gamma}{z^4+z}\ne0.
+\]
+Here \(\sum_{\lambda\in\mathbb F_4}1/(z+\lambda)=1/(z^4+z)\) by logarithmic differentiation. The denominator is in \(K\) since conjugation sends \(z\) to \(z+1\), and it is nonzero since \(z\notin K\). We have \(x'+x''=y'+y''=D\). Both pairs therefore lie on the same line \(B_N(D,w)=N(D)\), giving a fifth block \(\{x',x'',y',y''\}\). These are five distinct noncentral blocks. Each of the ten labels occurs twice, so at least one of the five blocks has even \(f\)-sum.
+
+There are \(Q(Q+1)\) parameter pairs \((\gamma,z)\) for each of the three choices of distinguished level. For a fixed choice, a block among the four chords has at most eight parameter incidences. Choose which of its two nondistinguished points is \(x\) or \(y\), determining \(\gamma\). A fixed distinguished point of the block then belongs to one of the four shifts of \(z\), determining \(z\) up to four choices. A block used as the fifth block has at most four parameter incidences. Its same-level difference \(D\) determines \(\gamma\) uniquely since \(D\in\gamma K\) and \(C\cap K^\times=\{1\}\), and \(z^4+z=c\gamma/D\) has at most four roots. Over all choices a noncentral block is a chord for two choices and the fifth for one, so it has at most 20 incidences in total. Thus at least \(3Q(Q+1)/20\) blocks have even sum, which is a fifth of the \(3Q(Q+1)/4\) noncentral blocks. There are \(Q+1\) \(K\)-directions, so some direction has at least \(3Q/20\) even blocks, much larger than the earlier \(O(Q^{3/4})\) necessary bound for \(J\)-avoidance.
+
+There is also a deletion margin. If at most \((3/10-\epsilon)(Q+1)\) nonzero base labels are removed before the one-bit restriction, a fixed \(\epsilon>0\) still leaves \(\Omega_\epsilon(Q^2)\) parameter configurations with all ten labels present. Across all choices of distinguished level, each nonzero label occurs in exactly \(10Q\) parameter configurations. Rotation by \(C\) gives uniformity on its circle, and the level occurs in four positions when distinguished and in three positions for each of the other two choices. Subtract the parameter configurations meeting a deleted label and use the same bounded incidence count. There are still \(\Omega_\epsilon(Q)\) surviving even blocks in some direction. The previous compatibility count works with just those blocks, proving the same forbidden-pattern conclusion. This deletion margin does not cover all sparser base restrictions or arbitrary height subsets.
+
+The [finite verification](scripts/check_cap_five_block_parity.py) checks every parameter for one distinguished level at \(q=8\), yielding 1,040 distinct five-block dependencies. Each has ten distinct labels of multiplicity two.
