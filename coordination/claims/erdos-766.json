@@ -8,8 +8,8 @@
     "device": "desktop"
   },
   "claimed_at_utc": "2026-12-31T00:50:26Z",
-  "updated_at_utc": "2027-01-01T02:43:06Z",
+  "updated_at_utc": "2027-01-01T03:10:14Z",
   "scope": "Fixed-pattern extremal-number monotonicity; current assignment includes the remaining k=8, 14 to 15 comparison and general conjecture.",
   "handoff": "erdosproblems/erdos-766/checkpoint.md",
-  "note": "A five-block incidence proof forces a positive fraction of even blocks for every one-bit height restriction on the three-norm cap under the trace-polar pairing. The unrestricted strict comparison remains open."
+  "note": "An exact triangle augmentation applies to hosts with few short odd cycles. The retained-cone comparison tolerates small arbitrary old-edge edits. The unrestricted 14 to 15 comparison remains open."
 }
