@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2027-01-01 UTC, desktop Codex. [Mixed cosets](mixed-cosets.md) settle all joint flow demands in the fully mixed case by strong connectivity. Checked 278 orientations. Next bound the effect of equal pairs on that connectivity in the remaining large-deficit regime. Joint flow in general and the full problem remain open.
+
 2027-01-01 UTC, desktop Codex. [Repaired cuts](repaired-loss.md) extend exact half-turn weights to larger mixed fractions under a projection deficit bound. Checked 20,820 cuts. Next handle fully mixed pairs with positive deficit via quotient orientation constraints. Simultaneous lower valuations remain open. No full proof.
 
 2026-12-31, desktop Codex. [Exact deck weights](exact-deck.md) proves the top valuation prescription at every order for mixed fraction at most two thirds. Checked 7,006 residual cuts. Next apply re-sorting to both repaired cuts for larger fractions and examine simultaneous next-valuation constraints. No full proof.
