@@ -45,6 +45,6 @@
 3. The mixed 9/10 case.
 4. Any UNSAT result needs a checked proof (DRAT/LRAT) to be worth publishing.
 
-**Caveat:** the degree restriction {9, 10} rests on Schubr's computation, which has no outside certificate. A witness found under it is valid regardless; an UNSAT result under it is conditional.
+**Degree restriction, now certified (9f251d8).** Degrees ≤ 10 are automatic: N⁺(v) and N⁻(v) are independent, so each has at most 5 vertices. Degrees ≥ 9 (H30) were certified by the desktop: all 3,461 instances are LRAT UNSAT-CERTIFIED with 0 failures (`work/112/results/desktop_h30_lrat_cert.log`). The search no longer depends on Schubr's uncertified computation. The cube and gluing UNSAT results themselves are still uncertified pysat runs, apart from the LRAT samples noted above.
 
 **Verification:** AI-assisted; nothing here is peer reviewed.
