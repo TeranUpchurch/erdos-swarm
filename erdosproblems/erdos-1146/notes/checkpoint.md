@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2027-01-02 UTC, desktop Codex. [Reflected integer walks](reflected-walks.md) turn simultaneous near-stability into exact exclusions on one set of density tending to half. [Checks](check_reflected_walks.py) passed 10,308 ordered pair cases plus inverse branches and probability bounds. Next look for a uniform density deficit using the simultaneous linear equations. No full proof.
+
 2027-01-02 UTC, desktop Codex. [Integer walks](integer-walks.md) extend the witness to every positive multiplier up to nearly the inverse square root of the expansion ratio, with simultaneous rational walks and all inverse branches. [Tests](check_integer_walks.py) include 91 ratios and 2,184 size and divisibility cases. Next analyze joint stability under the new prime multipliers. No full proof.
 
 2027-01-02 UTC, desktop Codex. [Affine walks](affine-walks.md) establish a single witness for all depths and all inverse branches of repeated affine operations within an exponent window. [Tests](check_affine_walks.py) passed 5,876 exponent updates and 14,024 branch checks. Next test whether terminal-zero operations force escape or reduce to a projected shift problem. No full proof.
