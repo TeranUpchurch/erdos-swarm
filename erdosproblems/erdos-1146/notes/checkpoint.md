@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2027-01-02 UTC, desktop Codex. [Four maps](four-maps.md) remove the variance dependence of the saving on all three order-four flow ceilings by cancelling slice mean errors even on exceptional slices. [Checker](check_four_maps.py) passed all four-site inputs and ten equality patterns. Next optimize the full local inequality instead of using a small perturbation. No full proof.
+
 2027-01-02 UTC, desktop Codex. [Rectangle relation](rectangle-relation.md) forces signed arithmetic cancellation and excludes four-cycles within blocks sharing either prime exponent up to N/2. [Checked example](check_rectangle.py) has 16 contacts and one mixed rectangle at order 1,024 with general bits. Next address longer cycles or use relations spanning several blocks. No full proof.
 
 2027-01-02 UTC, desktop Codex. [Crossing cuts](crossing-cuts.md) lift alternating walks to shortest paths and force a degree imbalance on every subgraph at every cut. [Tests](check_cuts.py) passed 2,298 cuts and 4,596 comparisons. Next couple cuts by the residues of the paths, accounting for repeated valuations. No full proof.
