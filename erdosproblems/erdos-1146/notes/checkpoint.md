@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2027-01-02 UTC, desktop Codex. [Tail comparison](tail-prices.md) bounds the exceptional contribution using maxima of translates. The improved saving decays like the reciprocal of the standard deviation times a logarithm. Next investigate structural control of the exceptional sets. No full proof.
+
 2027-01-02 UTC, desktop Codex. [Price stability](price-stability.md) improves the ceiling saving to a constant divided by one plus the extremal variance. The local classification and the variance drop control near equality. Next bound exceptional covariance without paying for the whole variance. No full proof.
 
 2027-01-02 UTC, desktop Codex. [Price equality](price-equality.md) rules out exact saturation of the 55/288 ceiling for original smooth orders from 32. [Checker](check_price_equality.py) verified ten configurations, including two with six lows and six highs. Next quantify nonuniform midpoint patterns via many-walks.md. Exact joint flows and uniform variance remain unresolved.
