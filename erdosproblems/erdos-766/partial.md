@@ -4283,6 +4283,60 @@ All remaining edge counts in the earlier comparison are unchanged. The degree bo
 Finally move out every old label losing more than \(q^{7/6}\) old incidences, adding \(O(cq^2)\) labels to the new set. For originally added old-to-old edges use the earlier retained-core edit bound with the originally removed labels represented as isolated. Its loss parameter is \(O(cq^4+cq^{19/6})\), so \(O(cq^2)\) further moved labels account for all but \(O(cq^2)\) such additions. Delete the latter edges inside the retained core while carrying out the comparison and absorb them into its strict margin. This proves the edit bound after decreasing \(c\) if necessary.
 
 
+## Retained-cone comparison with up to order \(q^{27/8}\) old-edge edits
+
+The exponent \(19/6\) above can be increased to \(27/8\). There is an absolute \(c>0\) such that at order \(q^3\), for the same odd fields, every \(F\)-free graph obtained by removing at most \(cq^2\) old cone labels and at most \(cq^{27/8}\) edges between the surviving old labels, then adding arbitrary edges and labels, has strictly fewer edges than the antipodally decorated \(J\)-free tangent graph. This is a retained-core result.
+
+### An unbalanced \(F\)-free incidence bound
+
+Let an \(F\)-free bipartite graph have parts of sizes \(x,b\), with degree at least \(d\) at each vertex on the \(b\) side. If \(d^2/x\to\infty\) and \(x/d^{3/2}\to0\), then \(b=O((x/d)^2+x/d)\). The implicit constant is absolute once the two ratio conditions hold with sufficiently strong absolute constants.
+
+Trim the degrees on the \(b\) side to \(d\), and write \(S=\sum_{u\text{ on the }x\text{ side}}d(u)^2\). Then \(S\ge b^2d^2/x\). If \(S<2bd\), this already gives \(b<2x/d\). Otherwise the sum of pair codegrees on the \(b\) side is \((S-bd)/2\ge S/4\). For \(b\ge2\), a second application of Cauchy gives \(C_4\gg S^2/b^2\), using \(S/b^2\ge d^2/x\to\infty\) to absorb the linear term in the binomial coefficient. The claim is immediate for \(b=0,1\), since \(b>0\) requires \(x\ge d\).
+
+For an edge \(uv\) with \(v\) on the \(b\) side, its cross link between \(N(v)\setminus\{u\}\) and \(N(u)\setminus\{v\}\) is domino-free. In Theorem M the one-sided square bound with \(o_z\le d(z)\), applied to the part of size at most \(d\), gives \(e_{\rm link}^2/d=O(d(u)^2+e_{\rm link})\). Thus \(e_{\rm link}=O(d+d(u)\sqrt d)\). Every four-cycle contributes to the links at its four edges, so
+\[
+ C_4=O(bd^2+\sqrt d\,S), \qquad
+ S=O(b^{3/2}d+b^2\sqrt d).
+\]
+The second term in the bound on \(S\) can be absorbed, since \(S\ge b^2d^2/x\) and \(x/d^{3/2}\to0\). Comparing the first term with that same lower bound proves the claim.
+
+### Quantitative excess of one new neighborhood
+
+Suppose \(O(q^2)\) old labels are missing, let \(R\) be the deleted old edges between survivors, and put \(l(x)=d_R(x)\). For the old neighborhood \(S\) of an added vertex write \(D(S)=\sum_{x\in S} l(x)\). If \(|R|=o(q^4)\), then in an \(F\)-free extension,
+\[
+ |S|\le q^2+O\!\left(q^{3/2}+q^{2/3}D(S)^{1/3}\right).
+ \tag{RC.1}
+\]
+Use the certificate count in the robust degree bound above with a trimmed neighborhood \(S'\subseteq S\) of size \(\lceil(1+\delta)q^2\rceil\). For \(\delta\ge Cq^{-1/2}\), with large absolute \(C\), the excluded \(O(q^2/\delta^2)\) roots and \(O(\sqrt q/\delta)\) choices of the full column at each good root are small fractions of their respective counts. The nonconcurrent triple bound leaves \(\Omega(\delta q^7)\) certificates with absolute constants.
+
+Here we charge missing labels directly. For a missing label \(x\) in the full row role, at most \(O(q^4)\) certificates use it, since the four old columns come from its slice and it was a good root. In an intersection row role, put \(t_x=|N_A(x)\cap S'|\), where \(A\) is the original cone. The two per-edge certificate bounds in the robust proof give \(O(\min(qt_x^3,q^4t_x))\) certificates using \(x\) in that role, after summing over its \(t_x\) edges to the columns. For \(t_x\le4q\) this is \(O(q^4)\), so missing labels of this type lose \(O(q^6)\) certificates. For \(t_x>4q\) the bound is \(O(q^{5/2}t_x^2)\), splitting at \(t_x=q^{3/2}\). The cone variance estimate gives \(\sum_{t_x>4q}t_x^2=O(q^4)\), so this type costs \(O(q^{13/2})\) certificates even summed over every high-degree label.
+
+Each remaining deleted edge used by a certificate meets \(S'\), so the number of relevant deleted edges is at most \(D(S)\). The two degree buckets in the robust proof lose \(O(T^2 q^3D(S)+q^7/T)\) further certificates. Take \(T\) of order \((q^4/\max(1,D(S)))^{1/3}\), which tends to infinity. Setting \(\delta\) to a sufficiently large multiple of \(q^{-1/2}+1/T\) gives more certificates than losses and establishes (RC.1).
+
+### Applying both bounds to the exceptional sets
+
+Repeat the \(q^{19/6}\) proof with a cap \(q^{11/8}\) on the old-edge loss \(l(x)\) at every surviving label. Moving the labels exceeding this cap, and the labels used to absorb all but \(O(cq^2)\) old-to-old additions, increases the removed label count by \(O(cq^2)\). The latter step uses the same retained-core edit bound, with loss parameter \(O(cq^4+cq^{27/8})\) when removed labels are represented as isolates. Erase the \(O(cq^2)\) residual additions during the proof and add them back in the final count. Let \(L=|R|\le cq^{27/8}\) count the deletions between the resulting survivors.
+
+Keep the same low-loss threshold \(k=\kappa\sqrt q\) and let \(E=\{x:l(x)>k\}\). The planar slice and exact hyperplane proofs apply with the enlarged cap. The outsider losses are bounded by \(2l(z)\) in a set of \(\Omega(q^2)\) slice certificates and by \(l(z)\) in a set of \(\Omega(q^2)\) global roots, respectively. In the isotropic representative test the cap contributes \(o(q^2)\) losses in a neighborhood of order \(q^2\). All estimates on low-loss labels stay the same. The ideal-neighborhood third moment stays \(O(q^6)\), and the obstructed internal-link count becomes \(O(q^{23/12}L^{1/3})\). This is \(O(q^{35/12})=o(q^3)\) for \(L\le q^3\), and \(o(L)\) for \(L\ge q^3\).
+
+The neighborhoods exceptional from \(B_X\) or homogeneous hyperplanes still account for only \(O(q)\) added labels. Their cross excess over \(q^2-q\) is \(o(q^3)\) by (RC.1), and they meet \(o(q^3)\) internal edges by the bipartite four-set estimate across copies of the added labels. It remains to charge the \(b\) high neighborhoods having at least \(\epsilon q^2\) neighbors in \(E\). The old side in that bipartite graph satisfies \(x=|E|=O(L/\sqrt q)=O(q^{23/8})\). Thus both ratio conditions hold with \(d=\lceil\epsilon q^2\rceil\), and the unbalanced result gives
+\[
+ b=O\!\left(\frac{L^2}{q^5}+\frac{L}{q^{5/2}}\right).
+\]
+For \(L\le q^3\) this is \(O(q)\), and the same \(o(q^3)\) edge estimate applies. For \(L>q^3\), let \(t_x\) count the exceptional neighborhoods \(S_i\) containing old \(x\). The four-set count gives \(\sum_x(t_x-3)_+^4=O(b^4)\). By Hölder,
+\[
+ \sum_{i=1}^b D(S_i)=\sum_x l(x)t_x
+ =O\!\left(L+b(\max l)^{1/4}L^{3/4}\right)
+\]
+since \(\sum l=2L\) and \(\sum l^{4/3}\le(\max l)^{1/3}\sum l\). Applying (RC.1) and concavity, their total cross excess over \(b(q^2-q)\) is
+\[
+ O\!\left(bq^{3/2}+q^{2/3}b^{2/3}L^{1/3}
+            +q^{2/3}b(\max l)^{1/12} L^{1/4}\right).
+\]
+Here \(b=O(L^2/q^5)\). The first two terms are \(o(L)\) up to the stated cap. The last is \(O(L^{9/4}/q^{135/32})\le Cc^{5/4}L\). Internal edges meeting these labels number \(O(q^2+bq^{3/2})\), by counting four-neighbor sets on the exceptional side through the \(O(q^2)\) added labels. This applies across the two copies even if the sets of original added labels overlap, since a complete cross rectangle cannot use a label on both sides of a loopless graph. The internal count is \(o(L)\) when \(q^3<L\le cq^{27/8}\).
+
+Use the original edge count for the nonexceptional labels and links, keeping the explicit subtraction of \(L\) in the surviving old-edge term. Choose \(c\) small enough that \(Cc^{5/4}<1/2\), as well as small enough for the missing-label estimates. For \(L>q^3\) the subtraction absorbs the exceptional contributions and the obstructed links. For smaller \(L\) these terms cost \(o(q^3)\). The earlier margin \((1/2-O(c+c^2)+o(1))q^3\) remains positive in either case.
+
 ## Additive quotient with selected base labels
 
 Let \(k=\mathbb F_Q\) have characteristic two, let \(H\le(k,+)\), and choose a set \(X\subseteq k\). On \(X\times(k/H)\), join distinct labels \((x,u),(y,v)\) when \(u+v=[xy]\). This is the additive quotient incidence rule used by [Kang, Wang and Zhao, Section 2](https://arxiv.org/pdf/2612.24129v1#page=4) in a different characteristic and at a different scale. Put \(h=|H|\) and \(\rho=|X|/Q\). The order is \(N=|X|Q/h\), and every vertex has \(|X|\) neighbors before loop removal. Thus at constant \(\rho\) and fixed \(h^2/Q\) its leading coefficient at the \(N^{5/3}\) scale is
