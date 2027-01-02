@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2027-01-02 UTC, desktop Codex. [Rectangle relation](rectangle-relation.md) forces signed arithmetic cancellation and excludes four-cycles within blocks sharing either prime exponent up to N/2. [Checked example](check_rectangle.py) has 16 contacts and one mixed rectangle at order 1,024 with general bits. Next address longer cycles or use relations spanning several blocks. No full proof.
+
 2027-01-02 UTC, desktop Codex. [Crossing cuts](crossing-cuts.md) lift alternating walks to shortest paths and force a degree imbalance on every subgraph at every cut. [Tests](check_cuts.py) passed 2,298 cuts and 4,596 comparisons. Next couple cuts by the residues of the paths, accounting for repeated valuations. No full proof.
 
 2027-01-02 UTC, desktop Codex. [Binary crossing cores](crossing-core.md) cover even the longest chains. Failure forces large minimum degree with simultaneous prefix and suffix shortest paths in every schedule. [Checks](check_crossing.py) passed 209 passes and 2,111 crossings. Next choose stages by decreasing 2-adic valuation and analyze ties at the minimum on both certificates. No full proof.
