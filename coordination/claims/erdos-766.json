@@ -8,8 +8,8 @@
     "device": "desktop"
   },
   "claimed_at_utc": "2026-12-31T00:50:26Z",
-  "updated_at_utc": "2027-01-02T09:20:45Z",
+  "updated_at_utc": "2027-01-02T09:39:10Z",
   "scope": "Fixed-pattern extremal-number monotonicity; current assignment includes the remaining k=8, 14 to 15 comparison and general conjecture.",
   "handoff": "erdosproblems/erdos-766/checkpoint.md",
-  "note": "The retained-cone comparison handles up to order q^(7/2) old-edge deletions using approximate hyperplane containment. The unrestricted k=8 comparison and all-k statement remain open."
+  "note": "The retained-cone comparison permits q^(7/2) old-edge edits. A separate quantitative affine-line theorem covers arbitrary vector masks in the pairing-one model. The unrestricted comparison remains open."
 }
