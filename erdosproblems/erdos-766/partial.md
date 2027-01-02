@@ -3336,6 +3336,52 @@ In the same tangent graph, adding a single edge \(xy\) with \(y=\alpha x\), \(\a
 
 For \(t\in\mathbb F_q\setminus\{0,1\}\) choose \(v\in\mathbb F_{q^2}\) with \(N(v)=-1/[t(1-t)]\). The cone points with \(b=1\) and last coordinates \((1-t)v,-tv\) give \(p,q'\) with \(d=t p+(1-t)q'\) and \(k=B(p,q')=-1/[t(1-t)]\). As above the conic of old common neighbors of \(p,q'\) contains \(x\). For \(r\) in this conic the condition \(B(y,r)=1\) now gives norm one and trace \(2-k/\alpha\) for the perpendicular ratio. Its discriminant is \(k^2\alpha^{-2}\bigl(1+4\alpha t(1-t)\bigr)\). The quadratic in parentheses has distinct roots over the algebraic closure because \(\alpha\ne-1,0\), so for large \(q\) some \(t\ne0,1\) makes it nonsquare, by the quadratic character count. Both roots are then in \(\mathbb F_{q^2}\) and have norm one, giving the two required rows other than \(x\). A fourth row from the conic may be chosen to miss \(y\). These rows are distinct from the columns \(p,q',d,y\): the old isotropic \(p,q'\) have no loops, \(d\) is outside the cone, and \(y\) does not pair to one with \(p,q'\). Adding \(xy\) gives the required copy.
 
+## Arbitrary extra edges on the complete elliptic cone
+
+Over odd fields, a \(J=K_{4,4}-e\)-free supergraph of the complete old elliptic cone has at most \(O(q^4)\) extra edges on its old labels, even with arbitrary extra adjacencies. This does not compare the unrestricted Turán numbers.
+
+Let \(A\) be the old pairing-one adjacency and \(H\) the adjacency of the extra edges, with \(h\) edges. Discard the \(O(q^4)\) possible extra edges within scalar fibres. Thus an orientation \(xy\) of an extra edge has \(s=B(x,y)\ne0,1\). The cone has order \(N_0=\Theta(q^3)\), is \(q^2\)-regular, and \(A=\alpha\mathbf1\mathbf1^{\mathsf T}+E\) with \(\alpha=q^2/N_0\) and \(\|E\|\le q\). Write \(d\) for the degree vector of \(H\). Every vertex of the supergraph has degree \(O(q^2)\). For its neighborhood \(S\), any pair of other old labels has at most three common old neighbors in \(S\), since four would give \(K_{3,4}\) with the original vertex. Counting those pairs through the labels of \(S\) gives \(|S|\binom{q^2-1}{2}\le3\binom{N_0-1}{2}\). Hence \(\sum d(x)^2=O(q^2 h)\). Therefore the number of ordered alternating four-cycles is
+\[
+ \operatorname{tr}((AH)^2)
+ =\alpha^2(2h)^2+2\alpha d^{\mathsf T}Ed+\operatorname{tr}((EH)^2)
+ \ \ge\ c_0 h^2/q^2-O(q^2h).
+ \tag{AC.1}
+\]
+The last error uses \(\|EH\|_{\mathrm F}^2\le q^2\|H\|_{\mathrm F}^2\). All four labels of an alternating walk counted here are distinct because the old and extra edges are disjoint and loopless.
+
+Orient an alternating quadrangle with extra edges \(xy,zw\) and old edges \(xw,zy\). Cases in which \(x,z\) or \(y,w\) are proportional cost \(O(q^2h)\): for fixed \(xy\), proportionality fixes the other label of that pair from its old pairing-one requirement, leaving at most \(q^2\) choices for the last label. We now show that, for each \(xy\), all but \(O(q^2)\) of the remaining choices of \(z,w\) satisfying the old cross edges and \(B(z,w)\ne1\) supply a three-edge path between the old common neighborhoods
+\[
+ C=N_A(x)\cap N_A(z),\qquad D=N_A(y)\cap N_A(w).
+\]
+
+Put \(a=B(x,z)\ne0\), \(b=B(y,w)\ne0\), and \(t=B(z,w)\ne1\). The common neighborhood \(C\) is the affine conic with center \(p_0=(x+z)/a\) and with level \(-1/a\) in the anisotropic perpendicular plane to \(\langle x,z\rangle\). Likewise \(D\) has center \((y+w)/b\) and level \(-1/b\) in the perpendicular plane to \(\langle y,w\rangle\). For \(p\in C\), put \(u=B(p,y)\) and \(v=B(p,w)\). Its degree into \(D\) is at most two. In fact its perpendicular projection to the anisotropic plane for \(D\) has nonzero norm \(-uv/b\): a null old vector perpendicular to \(y\) or \(w\) would be proportional to that vector, and proportionality is incompatible with \(p\in C\) by \(s,t\ne1\). The binary line-section discriminant, after multiplying by \(b^2\), is
+\[
+ F(p)=(b-u-v)^2-4uv.
+\]
+The degree is two when \(F(p)\) is a nonsquare and one when it is zero. This follows by solving the pairing equation in the anisotropic plane with norm level \(-1/b\); the anisotropic binary form changes the square class of the usual discriminant by a nonsquare.
+
+We determine when \(F\) can be a square in the function field of \(C\) over \(\mathbb F_q\), including the possibility that it is zero. The affine conic has two conjugate points at infinity. The functions \(u,v\) are nonconstant affine-linear functions of \(p\) with simple poles at both points. Indeed \(y,w\) do not lie in \(\langle x,z\rangle\): the only null directions there are those of \(x,z\), ruled out by the extra-edge and old-cross requirements. Their perpendicular projections are therefore nonzero and an \(\mathbb F_q\)-linear functional on the anisotropic plane cannot vanish at just one of its conjugate directions at infinity. Both \(u\) and \(v\) have no rational zero on \(C\), as noted above, so each has one conjugate pair of distinct zeros.
+
+If \(F=\Delta^2\), the two functions \(b-u-v\pm\Delta\) have at most a simple pole at each point at infinity and product \(4uv\). Each must have two zeros, so they are proportional to \(u\) and \(v\), one to each, even when the two zero divisors coincide. Write the factors as \(\alpha_1 u,\alpha_2 v\) with \(\alpha_1\alpha_2=4\). It follows that
+\[
+ 2b=(2+\alpha_1)u+(2+\alpha_2)v.
+\]
+In particular \(v=\gamma u+d_0\) with \(\gamma\ne0\), and substitution gives \(b=d_0(1-1/\gamma)\). Neither coefficient \(2+\alpha_i\) can vanish, since that would make both vanish and \(b=0\).
+
+For fixed \(xy\), choose hyperbolic coordinates \(Q(a_0,b_0,Z)=a_0b_0+\mathrm N(Z)\) with \(x=(1,0,0)\), \(y=(0,s,0)\). Write
+\[
+ z=(1/s,-s\mathrm N(Z),Z),\qquad w=(-\mathrm N(W),1,W),
+\]
+as required by the old cross edges. For a fixed \(z\) with \(a=-s\mathrm N(Z)\ne0\), the dependence \(v=\gamma u+d_0\) says that the projections of \(w,y\) to \(\langle x,z\rangle^\perp\) are proportional by \(\gamma\). Their last coordinates are \(W-Z/a\) and \(-s Z/a\), respectively, so \(W=\kappa Z\) with \(\kappa=(1-s\gamma)/a\). Then \(b=a\kappa^2\), \(t=s\gamma^2\), and evaluation at the conic center gives
+\[
+ d_0=\frac{1+t-\gamma(s+1)}a=\kappa(1-\gamma).
+\]
+The square condition \(b=d_0(1-1/\gamma)\), with \(\kappa\ne0\), yields \((1-s)\gamma^2-\gamma+1=0\). There are at most two such \(w\) per \(z\), and hence \(O(q^2)\) choices per fixed \(xy\). Also \(F\) cannot be identically zero: then the two factors would be the same, so \(u,v\) would have the same zero divisor and be proportional, contrary to the relation with nonzero constant term \(2b\).
+
+For all other choices, the one-variable quadratic-character bound on the rational conic gives \(\Omega(q)\) points \(p\) of degree two into \(D\). If \(F\) is a nonsquare constant times a function square, the same assertion holds directly off its bounded set of zeros and poles. The degree-one vertices on either side number \(O(1)\), since the symmetric discriminant is also nonzero as a function and has bounded degree. The two conics share at most two labels. Indeed their affine planes are distinct since their hyperbolic spans are distinct, and their intersection is at most an affine line avoiding zero, with at most two cone labels. The spans cannot coincide because \(y\notin\langle x,z\rangle\). Remove the shared labels. There are still edges with degree two at both endpoints, giving a three-edge path, by the maximum degree two and the \(O(1)\) endpoints of degree one. The conics contain none of the four anchor labels, as follows from looplessness in their definitions and \(s,t\ne1\).
+
+Such a path on two points of \(C\) and two of \(D\), together with the anchors, gives \(J\): the anchors supply all four cross entries in their two-by-two block, each conic supplies the edges to its defining anchor pair, and the path supplies three entries of the last block. If \(h\) exceeds a sufficiently large multiple of \(q^4\), (AC.1) exceeds the aggregate \(O(q^2h)\) exclusions. Hence at least one such \(J\) exists, proving the stated bound.
+
 ## A bound for arbitrary fully retained projective directions
 
 Let \(S\subseteq\operatorname{PG}(3,q)\), take every nonzero vector over each direction in \(S\), and join distinct vectors at \(B=1\) for any nondegenerate symmetric bilinear form \(B\). If the graph avoids \(J=K_{4,4}-e\), then \(|S|\le q^2+O(q)\) uniformly over the form and over \(S\). Hence its edge coefficient at order \(((q-1)|S|)^{5/3}\) is at most \(1/2+O(1/q)\). This applies to arbitrary selections of directions with complete scalar fibres and all pairing-one edges.
@@ -3365,6 +3411,75 @@ Let \(\mathcal B=\{d:|S\cap d^\perp|\le7\}\). Point-plane incidence has off-cons
 The restriction of \(B\) between the two vector planes has rank one, with kernels \(d,e\). Choose affine lines in these planes, parallel to \(d,e\), on which the pairing is constantly one. There are three selected directions on each, supplying a complete three-by-three block. The old common neighbors of the three columns have one representative in each selected direction in \(e^\perp\setminus Q^\perp\), and the common neighbors of the three rows have one in each selected direction in \(d^\perp\setminus P^\perp\). Each set contains at least four directions, because \(d,e\notin\mathcal B\) and a projective line contains at most four selected directions. Choose a fourth row and a fourth column and apply the reciprocal scaling to separate the labels. This gives \(J\).
 
 Finally, each vertex has at most \(|S|\) neighbors and the order is \(N=(q-1)|S|\). The coefficient bound is \(\tfrac12(|S|/(q-1)^2)^{1/3}\le1/2+O(1/q)\), as claimed.
+
+## Affine-line mixing for four-dimensional pairing graphs
+
+There are absolute constants \(C,c>0\) with the following property. Let \(Cq^{-1/6}\le\epsilon\le1\), let \(X\subseteq\mathbb F_q^4\setminus\{0\}\) have \(|X|\ge(1+\epsilon)q^3\), and join distinct vectors at \(B=1\) for any nondegenerate symmetric bilinear form \(B\). The graph contains \(J=K_{4,4}-e\) even after arbitrary deletion of at most \(c\epsilon^4 q^4\) pairing edges. In particular a \(J\)-free full pairing graph has \(|X|\le q^3+O(q^{17/6})\), and at order \(N=\Theta(q^3)\) its leading edge coefficient is at most \(1/2\). There is no restriction on the number of selected vectors along a line.
+
+### The graph of reciprocal affine lines
+
+Take all affine lines \(L=a+\langle d\rangle\) avoiding zero as vertices of an auxiliary graph. Put
+\[
+ L^*=\{w:B(a,w)=1,\ B(d,w)=0\}.
+\]
+This is an affine plane avoiding zero. Connect \(L,M\) when \(M\subset L^*\).
+
+This is a symmetric relation; allow a loop at \(L\subset L^*\) for the auxiliary zero-one adjacency matrix \(A\). The number of lines is \(v=\Theta(q^6)\), and the row sum is \(D=q(q+1)\), the number of affine lines in a plane.
+
+Let \(P,R,E\) be three incidence matrices with columns indexed by the off-origin lines. Their rows are indexed, respectively, by nonzero points, projective directions, and two-dimensional linear subspaces. A column of \(P\) indicates the points on the line. A column of \(R\) indicates its direction. A column of \(E\) indicates its linear span with the origin. Then
+\[
+ A^2=q^2 I+P^{\mathsf T}P+R^{\mathsf T}R-E^{\mathsf T}E.
+\]
+For two distinct lines, a common reciprocal line exists precisely when their affine span is an affine plane avoiding zero, and then that common line is unique. The first two terms with incidence matrices indicate intersecting and parallel lines, respectively. The last subtracts the coplanar pairs whose common affine plane contains zero. On the diagonal, the incidence terms contribute \(q+1-1=q\), giving the row degree \(D\) as required.
+
+The row Gram matrix \(PP^{\mathsf T}\) counts off-origin lines through pairs of nonzero points. It equals \((q^3+q^2+q)I+\mathbf1\mathbf1^{\mathsf T}-P_0\), with \(P_0\) the block matrix of ones on scalar fibres: two different nonproportional points determine one such line, whereas proportional points determine none. Since \(P\) has constant row and column sums, this bounds the norm of \(P^{\mathsf T}P\) on the orthogonal complement of the constants by \(q^3+q^2+q\). Also \(R^{\mathsf T}R\) has norm \(q^3-1\), and the \(E^{\mathsf T}E\) term is subtracted and positive semidefinite. It follows that
+\[
+ \|A|_{\mathbf1^\perp}\|=O(q^{3/2}).
+ \tag{AL.1}
+\]
+
+### Reducing the line count to supersaturation
+
+The full pairing-one matrix on the nonzero vectors is \(q^3\)-regular and has off-constant singular values at most \(q^{3/2}\). Its square counts common neighbors, namely \(q^3\) on diagonal, zero for distinct proportional vectors, and \(q^2\) for independent pairs. Equivalently it is \(q^3 I+q^2\mathbf1\mathbf1^{\mathsf T}-q^2 P_0\), with \(P_0\) the block matrix of ones on scalar fibres. Hence in the full graph
+\[
+ e(X)=\frac{q^3|X|^2}{2(q^4-1)}+O(q^{3/2}|X|),
+\]
+absorbing removal of possible loops into the error.
+
+In a supposed \(J\)-free counterexample, restrict to \(\lceil(1+\epsilon)q^3\rceil\) labels. Fix a small absolute \(\lambda>0\), and remove the labels incident with more than \(k=\lambda\epsilon^3q\) deleted edges. This removes at most \((2c/\lambda)\epsilon q^3\) labels, so \(c\) sufficiently small leaves order \(N\ge(1+\epsilon/2)q^3\). The \(O(c\epsilon^4 q^4)\) deletions and the spectral error in the full pairing count give at least \((1/2+c_0\epsilon)N^{5/3}\) surviving edges for an absolute \(c_0>0\), since \(\epsilon\ge Cq^{-1/6}\). Prune at degree \(\delta q^2\), for a small absolute \(\delta>0\). The same coefficient lower bound holds for the remaining normalized size, by \(N^{5/3}-n^{5/3}\ge N^{2/3}(N-n)\) for \(n\le N\). The \(K_{3,4}\) upper bound and the absolute remaining edge count give \(|Y|=\Omega(N)\) for the remaining label set \(Y\). This graph has minimum degree at least \(\delta q^2\) and losses at most \(k\) per label. The unrestricted \(K_{3,3}\) supersaturation inequality (Q.1) gives at least \(c_2\epsilon^3q^9\) copies of \(K_{3,3}\) for an absolute \(c_2>0\): the surplus of the left-hand side over the leading term on the right is \(\Omega(\epsilon |Y|^{7/3})\), and the cubic-root term accounts for it.
+
+For each affine line \(L\) avoiding zero write \(s_L=|Y\cap L|\), \(t_L=|Y\cap L^*|\), counting geometric incidences even if an edge is deleted. Each actual \(K_{3,3}\) has a collinear triple on at least one side. Three linearly independent rows constrain common neighbors to an affine line, while three linearly dependent rows with a common neighbor form an affinely collinear triple, by evaluating their dependence at that neighbor. In either case the line avoids zero. Count these copies using the geometric rectangles \(Y\cap L,\ Y\cap L^*\), with the actual surviving edges.
+
+### High occupancy and variance estimates
+
+In a \(J\)-free graph every such rectangle contains at most \(4\bigl(\binom{s_L}{3}+\binom{t_L}{3}\bigr)\) copies of \(K_{3,3}\). In any copy, if both triples have at least five witnesses on their opposite sides, two extra witnesses can be chosen distinct from each other and from the original six, giving \(J\). This remains valid when the two rectangle label sets overlap: a witness adjacent to a triple cannot equal one of its labels in a loopless graph, and the two extra witnesses each have at least two choices after excluding the original six. Hence at least one triple has at most four witnesses and accounts for at most four copies.
+
+If \(s_L\ge4\) then \(t_L\le4k+7\): otherwise four points of \(Y\cap L\) lose at most \(4k\) of the opposite points to edge deletions and at most four to label overlap, leaving a \(K_{4,4}\). Also \(\sum_L\binom{s_L}{3}=O(q|Y|^2)=O(q^7)\) by unique lines through pairs. Thus the contribution of \(s_L\ge4\) rectangles to the \(K_{3,3}\) count is \(O(q^7+\lambda^3\epsilon^9q^9)\), using that there are \(O(q^6)\) affine lines.
+
+For \(s_L=3\), we claim the uniform cap
+\[
+ t_L=O_\delta(q^{3/2}+qk).
+ \tag{AL.2}
+\]
+To prove it, remove the three row labels and their broken incidences from \(Y\cap L^*\), yielding a set \(W\) adjacent to all three, with \(w=|W|\ge t_L-3k-3\). For a vertex \(x\notin L\), its pairing-one hyperplane meets \(L^*\) in a line \(M\) or is disjoint, by double duality. The number of surviving neighbors of \(x\) in \(W\) is at most three, or there is a \(K_{4,4}\). Hence a line \(M\) arising this way has \(|W\cap M|\le k+4\), counting the possible loop and the deleted edges. For fixed \(M\), there are at most \(q^2\) choices of \(x\in M^*\). The line occupancies of \(W\) in its affine plane have mean \(w/q\) and variance sum \(qw-w^2/q\le qw\) by counting pairs of points on their unique line. For \(w\ge2q(k+4)\), there are only \(O(q^3/w)\) lines with at most \(k+4\) points of \(W\). Their total surviving incidences from \(W\) to vertices outside \(L\) are at most \(O(q^5/w)\). The minimum-degree lower bound is \((\delta q^2-q)w\), allowing all \(q\) labels on \(L\) as neighbors. This yields \(w=O_\delta(q^{3/2})\) in that range, and proves (AL.2) in either case.
+
+Across all affine lines the dual count has variance
+\[
+ \sum_L(t_L-\mu)^2=O(q^7),\qquad \mu=O(q).
+ \tag{AL.3}
+\]
+Indeed, let \(b_d=|Y\cap d^\perp|\) and let \(\bar b\) be its mean over projective directions. The \(q^3\) linear forms on \(d^\perp\) have average occupancy \(b_d/q\) at value one. The tests at two independent nonzero \(w\)'s are independent and those at distinct proportional \(w\)'s have nonpositive covariance. The variance sum is therefore at most \(q^2 b_d\), which bounds \(\sum_{L\parallel d}(t_L-b_d/q)^2\) by the parametrization of the nonzero forms. Summing this uses \(\sum_d b_d=(q^2+q+1)|Y|=O(q^5)\). The point-plane matrix in projective space has off-constant singular value \(q\), since planes intersect in lines, and the scalar-fibre weights have squared sum at most \(q|Y|\). Thus \(\sum_d(b_d-\bar b)^2=O(q^3|Y|)=O(q^6)\). Multiplying by \(O(q^3)\) lines per direction and \(1/q^2\) accounts for the shift from \(b_d/q\) to \(\mu=\bar b/q\) in (AL.3).
+
+### Finding a surviving reciprocal pair
+
+For \(s_L=3\), the lines with \(t_L>C_1q\) for a sufficiently large fixed \(C_1\) contribute only
+\[
+ O_\delta\!\left((q^{3/2}+qk)\sum_L(t_L-\mu)^2\right)
+ =O_\delta(q^{17/2}+\lambda\epsilon^3q^9)
+\]
+copies, using \(t_L-\mu\ge t_L/2\), (AL.2), and the elementary bound \(\binom{t_L}{3}\) for the number of column triples. Those with \(t_L<3k+12\) contribute \(O(\lambda^3\epsilon^9q^9+q^6)\) copies. Choose \(\lambda\) sufficiently small and \(C\) sufficiently large to absorb these contributions and the \(s_L\ge4\) contribution into a small fraction of the supersaturation lower bound. Thus \(\Omega(\epsilon^3q^6)\) lines have \(s_L=3\) and \(3k+12\le t_L\le C_1q\), since each accounts for only \(O(q^3)\) copies. Discard the at most \(O(q^5)\) lines satisfying \(L\subset L^*\), using \(B(a,d)=B(d,d)=0\) to bound them by \(q^2\) offsets per direction.
+
+For a remaining family of size \(h\ge c_3\epsilon^3q^6\), (AL.1) counts at least \(Dh^2/v-O(q^{3/2}h)=\Omega(h^2/q^4)\) ordered reciprocal pairs, since \(\epsilon\ge Cq^{-1/6}\) with large \(C\). At most \(O(qh)\) pairs meet as affine lines: for \(L\not\subset L^*\) a reciprocal \(M\) meeting \(L\) must pass through the unique possible intersection point, with at most \(q+1\) choices. A fixed deleted pairing edge \(xy\) spoils only \(O(q^3)\) pairs in which it joins the two line triples. If \(x\in L,\ y\in M\), then \(L\) goes through \(x\) in a direction in \(y^\perp\), at most \(q^2+q+1\) choices, and \(M\) is a line through \(y\) in \(L^*\), at most \(q+1\) choices. The spoiled count is \(O(c\epsilon^4q^7)\), which is \(o(h^2/q^4)\) because \(\epsilon^2q\to\infty\). The meeting pairs similarly cost \(o(h^2/q^4)\). Thus a disjoint reciprocal pair has its complete three-by-three block intact. For each extra vertex choose a point in the appropriate dual plane that sees all three opposite line labels. Each choice excludes at most \(3k\) deleted incidences and at most seven already selected labels, while the dual occupancy is at least \(3k+12\). These eight labels give \(J\) regardless of the edge between the two extra vertices.
 
 ## Two complete elliptic cones with a separate cross pairing
 
