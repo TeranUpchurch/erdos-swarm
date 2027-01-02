@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2027-01-02 UTC, desktop Codex. [Price equality](price-equality.md) rules out exact saturation of the 55/288 ceiling for original smooth orders from 32. [Checker](check_price_equality.py) verified ten configurations, including two with six lows and six highs. Next quantify nonuniform midpoint patterns via many-walks.md. Exact joint flows and uniform variance remain unresolved.
+
 2027-01-02 UTC, desktop Codex. [Order-32 prices](prices32.md) bring all three ceilings down to 55/288 at once. [Exact test](check_prices32.py) passed 1,632 patterns. Earlier Actions 53075621105 succeeded on 52b648f. Next inspect patterns exceeding extra capacity 1/16 and retain the block-count variance. No full proof.
 
 2027-01-01 UTC, desktop Codex. Paused after [direction prices](direction-prices.md), no full proof. Last exploratory order-32 check found no compatible triple and double of negative quarter gap-two rises on opposite parities. Reproduce before relying on it. Enumerate normalized 16-slices of g as in check_clique_interval.py, include all rotations, retain at least two rises by 12 of size two (3,016 lists). Fix the even slice f with at least three and a rise at zero (21 lists). Test odd slice g plus an arbitrary constant by intersecting the upper and lower bounds from both directions of steps 1, 3, 9, 27 at all 16 positions. Next independently certify this check and combine compatible pairs of slice variances in check_direction_prices.py to lower the negative quarter ceiling. The three directions alone do not control the full variance. GitHub Actions 53075621105 on earlier commit 52b648f was still queued at last check.
