@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2027-01-02 UTC, desktop Codex. [Rank budget](rank-sort.md) gives simultaneous accounting across labels, including nonincrease on arbitrary chain stages. [Checker](check_rank_sort.py) charged 47,412 small maximizer swaps, but the binary digit choice misses six distance-function swaps at order 32. Next seek low-rank witnesses and a weighted charge for the upper fringe. Uniform variance remains open.
+
 2027-01-02 UTC, desktop Codex. [Equal-length replacements](dilation-sort.md) reduce all stages up to three quarters to disjoint unit swaps and bound inversion spans away from the upper fringe with finitely many exceptions. [Tests](check_dilations.py) passed 133,769 dilation instances and 292 site checks. Next control total swaps across stages and the exceptional large labels. No full proof.
 
 2027-01-02 UTC, desktop Codex. [Integer chain sorting](chain-sort.md) obtains an exact permutation cost with the joint maximum-drop contraction. [Tests](check_chain_sort.py) passed 144 schedules and 1,944 envelopes. Next study the remaining long chains and how unit swaps interact across scales. No full proof.
