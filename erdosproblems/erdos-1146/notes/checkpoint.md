@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2027-01-02 UTC, desktop Codex. [One-pass projection](one-pass.md) proves simultaneous contraction of every maximal displacement violation and a scheduling criterion for uniform variance. [Checks](check_one_pass.py) passed 12,714 displacement tests on 144 schedules. Next use contraction to charge many processed labels against common displacements. No full proof.
+
 2027-01-02 UTC, desktop Codex. [Isotonic flow](isotonic-flow.md) proves a general projection rule for any internal subgroup, with a simultaneous 1/12 to 1/3 interval on the five smooth steps of order eight. [Exact tests](check_isotonic8.py) passed 34,048 cases. Next study the price test for longer chains and scale-dependent floors. Uniform variance remains unproved.
 
 2027-01-02 UTC, desktop Codex. [Tail comparison](tail-prices.md) bounds the exceptional contribution using maxima of translates. The improved saving decays like the reciprocal of the standard deviation times a logarithm. Next investigate structural control of the exceptional sets. No full proof.
