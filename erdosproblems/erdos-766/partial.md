@@ -28,7 +28,7 @@ Moreover \(f(n;7,10)=(\sqrt3/2+o(1))n^{3/2}\).
 
 **Eight vertices.** Theorems H–J and edge transitivity settle \(9\to10\), \(10\to11\), \(11\to12\), \(12\to13\), \(13\to14\) and \(15\to16\). The remaining comparison is \(14\to15\). The spectral support-capacity estimate gives an unconditional fourteen-edge upper coefficient below \(0.536348\).
 
-**Nine through thirteen vertices.** At \(k=9\), the steps \(10\to11\), \(11\to12\), \(12\to13\), \(15\to16\) and \(16\to17\) are strict, including \(11\to12\) where both leading terms are \(n^{3/2}/2\). At \(k=10\) the steps \(12\to13\), \(13\to14\) and \(18\to19\) are strict. At \(k=11\) the steps \(12\to13\), \(14\to15\), \(15\to16\) and \(21\to22\) are strict. The \(24\to25\) step at \(k=12\) and \(27\to28\) step at \(k=13\) are also strict.
+**Nine through thirteen vertices.** At \(k=9\), the steps \(10\to11\), \(11\to12\), \(12\to13\) and \(16\to17\) are strict. At \(k=10\) the steps \(12\to13\) and \(13\to14\) are strict. At \(k=11\) the steps \(12\to13\), \(14\to15\) and \(15\to16\) are strict. The five previously claimed \(3k-12\to3k-11\) comparisons for \(9\le k\le13\) remain unresolved here. See the correction at the [nine-vertex section](#the-fifteen-to-sixteen-step-on-nine-vertices).
 
 **Twelve vertices.** The step \(17\to18\) is strict. Allowing a second witness on the new path from the eleven-vertex argument preserves the leading coefficient \(1/2\). A two-fold lift of a \(C_4\)-free graph in which every edge block has three edges handles the exceptional eighteen-edge pattern.
 
@@ -3336,6 +3336,36 @@ In the same tangent graph, adding a single edge \(xy\) with \(y=\alpha x\), \(\a
 
 For \(t\in\mathbb F_q\setminus\{0,1\}\) choose \(v\in\mathbb F_{q^2}\) with \(N(v)=-1/[t(1-t)]\). The cone points with \(b=1\) and last coordinates \((1-t)v,-tv\) give \(p,q'\) with \(d=t p+(1-t)q'\) and \(k=B(p,q')=-1/[t(1-t)]\). As above the conic of old common neighbors of \(p,q'\) contains \(x\). For \(r\) in this conic the condition \(B(y,r)=1\) now gives norm one and trace \(2-k/\alpha\) for the perpendicular ratio. Its discriminant is \(k^2\alpha^{-2}\bigl(1+4\alpha t(1-t)\bigr)\). The quadratic in parentheses has distinct roots over the algebraic closure because \(\alpha\ne-1,0\), so for large \(q\) some \(t\ne0,1\) makes it nonsquare, by the quadratic character count. Both roots are then in \(\mathbb F_{q^2}\) and have norm one, giving the two required rows other than \(x\). A fourth row from the conic may be chosen to miss \(y\). These rows are distinct from the columns \(p,q',d,y\): the old isotropic \(p,q'\) have no loops, \(d\) is outside the cone, and \(y\) does not pair to one with \(p,q'\). Adding \(xy\) gives the required copy.
 
+## A bound for arbitrary fully retained projective directions
+
+Let \(S\subseteq\operatorname{PG}(3,q)\), take every nonzero vector over each direction in \(S\), and join distinct vectors at \(B=1\) for any nondegenerate symmetric bilinear form \(B\). If the graph avoids \(J=K_{4,4}-e\), then \(|S|\le q^2+O(q)\) uniformly over the form and over \(S\). Hence its edge coefficient at order \(((q-1)|S|)^{5/3}\) is at most \(1/2+O(1/q)\). This applies to arbitrary selections of directions with complete scalar fibres and all pairing-one edges.
+
+Use the polarity \(P\mapsto P^\perp\) of \(B\). If a projective line \(P\) contains four selected directions and \(d\in P\) is a different direction, take an affine line parallel to \(d\) in its two-dimensional vector space, avoiding zero. Its four representatives have one common neighbor in each direction in
+\[
+ S\cap d^\perp\setminus P^\perp.
+\]
+Thus four such directions give \(K_{4,4}\). In this argument and the one below, the row representatives and column representatives can be multiplied by reciprocal global scalars to avoid overlap of their physical labels. Each pair of labels sharing a projective direction excludes at most two scalars, so a choice exists for sufficiently large \(q\).
+
+As \(d\) runs over \(P\), the planes \(d^\perp\) partition outside the line \(P^\perp\). If \(P\) has at least five selected directions, any \(d\) can be used with four other directions, so the \(K_{4,4}\) obstruction bounds \(|S|\le |S\cap P^\perp|+3(q+1)\le4(q+1)\). We may therefore assume every line has at most four selected directions. For a line \(P\) with exactly four, all but at most \(3(q+1)\) members of \(S\) lie in the union of the four planes \(d^\perp\) for \(d\in S\cap P\). If two distinct lines have exactly four selected directions, their two unions share at most one plane. Intersections of two different planes are lines, so \(|S|\le q^2+O(q)\) in that case. In the remaining case there is at most one four-secant.
+
+Let \(\mathcal L\) be the lines with exactly three selected directions, and put \(t=|\mathcal L|\). Counting other selected directions along the \(q^2+q+1\) lines through each \(x\in S\) gives
+\[
+ 3t\ \ge\ |S|(|S|-q^2-q-2)-8.
+\]
+Suppose that \(|S|\ge q^2+Cq\) for a sufficiently large absolute \(C\), so \(t\) is at least a large constant times \(q^3\). Write \(r(x)\) and \(s(x)\) for the numbers of lines through projective point \(x\) in \(\mathcal L\) and in \(\{Q^\perp:Q\in\mathcal L\}\), respectively. Both have mean \(\mu=(q+1)t/(q^3+q^2+q+1)\). The point-line incidence matrix has squared off-constant singular value \(q^2+q\), since two different points lie on just one common line. Thus
+\[
+ \sum_x (r(x)-\mu)^2,\ \sum_x(s(x)-\mu)^2=O(q^2t),
+ \qquad
+ \sum_x r(x)s(x)\ge (1+o(1))t^2/q-O(q^2t).
+\]
+This counts ordered \(P,Q\in\mathcal L\) with an intersection of \(P\) and \(Q^\perp\), weighted by the intersection size. Pairs \(P=Q^\perp\) contribute only \(O(qt)\).
+
+Let \(\mathcal B=\{d:|S\cap d^\perp|\le7\}\). Point-plane incidence has off-constant singular value \(q\), since different planes meet in a line. With \(|S|\ge q^2\), the mean plane occupancy is at least a constant times \(q\), and this variance bound gives \(|\mathcal B|=O(q^2)\). The contribution to \(\sum r(x)s(x)\) for \(x\in\mathcal B\) is \(O(t^2/q^2+q^2t)\), by the same point-line variance bound and Cauchy's inequality on \(\mathcal B\). The pairs whose intersection belongs to \(S\cap P\) contribute at most \(3(q^2+q+1)t\). Applying these exclusions symmetrically to \(Q\cap P^\perp\) costs the same orders of magnitude. For a large enough constant \(C\), we can therefore choose \(P,Q\) meeting each other's polar lines in single directions \(d=P\cap Q^\perp\) and \(e=Q\cap P^\perp\), neither selected nor in \(\mathcal B\).
+
+The restriction of \(B\) between the two vector planes has rank one, with kernels \(d,e\). Choose affine lines in these planes, parallel to \(d,e\), on which the pairing is constantly one. There are three selected directions on each, supplying a complete three-by-three block. The old common neighbors of the three columns have one representative in each selected direction in \(e^\perp\setminus Q^\perp\), and the common neighbors of the three rows have one in each selected direction in \(d^\perp\setminus P^\perp\). Each set contains at least four directions, because \(d,e\notin\mathcal B\) and a projective line contains at most four selected directions. Choose a fourth row and a fourth column and apply the reciprocal scaling to separate the labels. This gives \(J\).
+
+Finally, each vertex has at most \(|S|\) neighbors and the order is \(N=(q-1)|S|\). The coefficient bound is \(\tfrac12(|S|/(q-1)^2)^{1/3}\le1/2+O(1/q)\), as claimed.
+
 ## Two complete elliptic cones with a separate cross pairing
 
 Take two disjoint types, each indexed by all the nonzero vectors over the directions of an elliptic quadric in its own four-dimensional space over \(\mathbb F_q\). Within the first type use a nondegenerate symmetric bilinear relation at a fixed nonzero value, and for edges between the types use any nondegenerate bilinear pairing at a nonzero value. The graph contains \(K_{4,4}\) for large \(q\), regardless of the edges within the second type.
@@ -4063,19 +4093,15 @@ For \(|D|>Cq^{5/2}/h\) this forces a cell exceeding the indicated threshold. The
 
 ## The fifteen-to-sixteen step on nine vertices
 
-For the fixed-pattern minimum,
-\[
- f(n;9,15)=\Theta(n^{3/2}),\qquad
- \frac{f(n;9,16)}{n^{3/2}}\longrightarrow\infty .
-\]
-In particular the adjacent comparison is strict for every sufficiently large \(n\). The exceptional sixteen-edge pattern is the cone over the cube, \(J_9=K_{4,5}-M_4\), with the four holes forming a matching. The [sixteen-edge classification above](#the-sixteen-to-seventeen-step-on-nine-vertices) shows that every other bipartite candidate contains \(K_{3,3}\), whose extremal number is \(\Omega(n^{5/3})\). Nonbipartite candidates have quadratic lower bounds.
+The quotient argument below proves \(f(n;9,16)/n^{3/2}\to\infty\). The upper bound previously used to infer strictness at \(15\to16\) is withdrawn. The \(k=9\) comparison and the four analogous comparisons for \(k=10,11,12,13\) are open in this research record.
 
-**The fifteen-edge upper bound.** Use the graph \(H\) with branch rows \(v,a,b,c\) and five columns. All columns see \(v\), and their neighbors among \(a,b,c\) are two copies of \(\{a,b\}\), two copies of \(\{a,c\}\) and one copy of \(\{b,c\}\). This gives fifteen edges. Suppose a bipartite host on at most \(n\) vertices has minimum degree at least \(4\sqrt n\). Fix \(v\) on one side and set \(U=N(v)\), \(m=|U|\). Let the link here be the bipartite graph between \(U\) and the other vertices on \(v\)'s side, with \(e\) edges and degrees \(d(w)\) on that other side. Its edge count is at least \(m(4\sqrt n-1)\). A pair of \(U\) is heavy if it has at least five common witnesses in the link. A triangle of heavy pairs gives the required five distinct witnesses by a greedy choice. So in an \(H\)-free host the heavy-pair graph is triangle-free. Within each \(N(w)\cap U\), Mantel's theorem leaves at least \(d(w)^2/4-d(w)/2\) light pairs. Each light pair occurs at most four times. Consequently
+**Correction to the heavy-pair proof.** In the link from \(U=N(v)\) to the other vertices on \(v\)'s side, a heavy triangle of pairs in \(U\) chooses its three triangle vertices in \(U\). Its distinct common-neighbor witnesses lie on \(v\)'s side. The root contributes its three edges to the triangle vertices. The intended upper-bound pattern instead has the root on the triangle side and adjacent to all chosen witnesses. The link argument therefore does not embed that pattern. For \(k\ge10\) the claimed \(O_k(n^{3/2})\) upper bound at \(\ell=3k-12\) also contradicts the random-alteration lower bound
 \[
- \sum_w d(w)^2\le 2e+16\binom m2\le 2e+8m^2,\qquad
- e\le 2n+\sqrt8\,m\sqrt n .
+ f(n;k,\ell)=\Omega_{k,\ell}\bigl(n^{2-(k-2)/(\ell-1)}\bigr).
 \]
-The second inequality follows from Cauchy–Schwarz and the quadratic formula. Since \(m\ge4\sqrt n\), this contradicts the lower bound for large \(n\). A bipartite cut retaining at least half the edges followed by minimum-degree pruning now gives \(\operatorname{ex}(n;H)=O(n^{3/2})\). The lower bound for \(f(n;9,15)\) follows from monotonicity and the earlier nine-vertex lower bound at eleven edges.
+Indeed take a binomial random graph with edge probability a sufficiently small constant times \(n^{-(k-2)/(\ell-1)}\), and delete one edge per copy of the fixed forbidden graph. The expected number of edges exceeds the expected copy count by a positive multiple of the displayed power. The exponent at \(\ell=3k-12\) exceeds \(3/2\) for \(k\ge10\).
+
+The sixteen-edge pattern not containing \(K_{3,3}\) in the bipartite case is \(J_9=K_{4,5}-M_4\), the cone over the cube. The remaining bipartite candidates have a \(K_{3,3}\) lower bound and the nonbipartite candidates a quadratic lower bound.
 
 ### Four points and regular polygons of prime order
 
@@ -4102,17 +4128,12 @@ Use the Füredi quotient of \(k^2\setminus\{0\}\), where \(k=\mathbb F_q\) and \
 
 In a proposed \(J_9\), root at the column \(v\) adjacent to all four rows. Choose the representatives of its neighbors on the affine line with dot product one, and parametrize this line by \(t\in k\). A different witness with at least one neighbor on the line acts by a nonconstant affine linear function \(t\mapsto a+bt\): a constant affine function with value in \(L\) would be another representative of \(v\), and every other constant has no neighbors there. The witnessed parameters are precisely the affine copy \((L-a)/b\). Different witness orbits give different affine copies. Indeed the mean of \(L\) is zero and its size is invertible in the field, so an affine map preserving \(L\) has zero translation, and its multiplier lies in \(L\). The four extra columns of \(J_9\) would witness the four triples in distinct affine copies, contradicting the finite-field polygon statement. Therefore the quotient is \(J_9\)-free.
 
-For fixed \(\ell\), choose primes \(q\equiv1\bmod\ell\) through the prime number theorem in arithmetic progressions, avoiding the finite exceptional set and taking \(q\le\sqrt{\ell n+1}\) with \(q\sim\sqrt{\ell n}\). Padding the graph with isolates gives \(\operatorname{ex}(n;J_9)\ge(\sqrt\ell/2-o(1))n^{3/2}\) for all large \(n\). Since odd primes \(\ell\) are unbounded, the ratio for \(J_9\) goes to infinity. The other sixteen-edge patterns have the uniform larger-exponent bound stated above, which proves the comparison.
+For fixed \(\ell\), choose primes \(q\equiv1\bmod\ell\) through the prime number theorem in arithmetic progressions, avoiding the finite exceptional set and taking \(q\le\sqrt{\ell n+1}\) with \(q\sim\sqrt{\ell n}\). Padding the graph with isolates gives \(\operatorname{ex}(n;J_9)\ge(\sqrt\ell/2-o(1))n^{3/2}\) for all large \(n\). Since odd primes \(\ell\) are unbounded, the ratio for \(J_9\) goes to infinity. The other sixteen-edge patterns have the uniform larger-exponent lower bound stated above. This establishes the asserted lower bound at sixteen edges.
 
 
 ## Extensions at ten and eleven vertices
 
-The same \(n^{3/2}\)-scale separation proves
-\[
- f(n;10,18)<f(n;10,19),\qquad
- f(n;11,21)<f(n;11,22)
-\]
-for all sufficiently large \(n\). More generally \(f(n;k,3(k-4))=O_k(n^{3/2})\) for \(k\ge7\). For the upper bound take the same four branch rows as above and \(k-4\) columns, each adjacent to the root and a pair of the other three branch rows. Distribute the columns over the three pairs with at least one column per pair. The previous link argument applies with heavy threshold \(k-4\), because a heavy triangle lets us choose the \(k-4\) columns distinctly. The sum of squares bound becomes \(2e+4(k-5)\binom m2\), still forcing a fixed multiple of \(\sqrt n\) as the minimum-degree obstruction. This sharpens the earlier \(o(n^{5/3})\) upper bound at \(k=10,\ell=18\).
+The classifications below give \(f(n;10,19)/n^{3/2}\to\infty\) and \(f(n;11,22)/n^{3/2}\to\infty\). These survive the correction to the upper bounds for \(f(n;10,18)\) and \(f(n;11,21)\). The strict adjacent comparisons do not follow.
 
 For the lower bounds, every target bipartite pattern contains \(K_{3,3}\) or \(J_9\). A part of size at most two cannot support the required number of edges. A part of size three in either target has at most two holes and hence at least three full columns. For a part of size four, the opposite part has size \(b=6\) or \(7\), and the target size is \(3b+1\). If there is no full column, the maximum is \(3b\). One full column allows at most one column of each triple type without \(K_{3,3}\), hence gives at most \(4+12+2(b-5)=2b+6\le3b\) edges. Two full columns allow no triple and give at most \(2b+4\) edges. Three full columns contain \(K_{3,3}\).
 
@@ -4125,12 +4146,9 @@ Nonbipartite patterns have quadratic lower bounds. Thus both target minimums, di
 
 ## Extensions at twelve and thirteen vertices
 
-We have, for all sufficiently large \(n\),
-\[
- f(n;12,24)<f(n;12,25),\qquad
- f(n;13,27)<f(n;13,28).
-\]
-The upper bounds \(f(n;12,24),f(n;13,27)=O(n^{3/2})\) follow from the general four-branch upper bound above. For the lower bounds we use the same Füredi quotient for any fixed odd prime \(\ell\), in sufficiently large characteristic. It is also \(K_{3,3}\)-free. With a root witness and three branch parameters, two other witnesses would be distinct affine regular polygons carrying the same three points. Over the complex numbers the circumcircle and one vertex specify the polygon uniquely. The finite-characteristic transfer used above, with one normalized ratio and two witnesses, gives the same conclusion.
+The following pattern exclusions hold in the same Füredi quotient for fixed odd prime \(\ell\) and sufficiently large characteristic. They establish exclusions for all bipartite patterns at \((k,\ell_{\mathrm{edges}})=(12,25),(13,28)\). The earlier strict adjacent comparisons were based on the withdrawn upper bounds.
+
+The quotient is \(K_{3,3}\)-free. With a root witness and three branch parameters, two other witnesses would be distinct affine regular polygons carrying the same three points. Over the complex numbers the circumcircle and one vertex specify the polygon uniquely. The finite-characteristic transfer used above, with one normalized ratio and two witnesses, gives the same conclusion.
 
 ### Two more forbidden configurations in the quotient
 
@@ -4162,6 +4180,47 @@ On thirteen vertices with twenty-eight edges, a vertex of degree at most three c
 
 Consequently the same fixed-prime quotients supply \((\sqrt\ell/2-o(1))n^{3/2}\) lower bounds at both larger sizes, while nonbipartite patterns have quadratic lower bounds. Taking \(\ell\) arbitrarily large proves both strict comparisons.
 
+
+## Cyclotomic exclusion of thirty-one-edge bipartite patterns at fourteen vertices
+
+For every sufficiently large odd prime \(\ell\), the order-\(\ell\) Füredi quotient in sufficiently large characteristic avoids every bipartite graph with fourteen vertices and thirty-one edges. The characteristic exclusions may depend on \(\ell\). This is a construction exclusion at the \(n^{3/2}\) scale. It does not provide the upper bound needed for the \(30\to31\) comparison.
+
+If a pattern has a vertex of degree at most three, delete it and apply the earlier thirteen-vertex exclusion at twenty-eight edges. Otherwise both bipartition parts have size seven. Write columns as seven-bit masks on the row labels \(a,\ldots,g\) in that order. The possible column degree lists are \((7,4,4,4,4,4,4)\), \((6,5,4,4,4,4,4)\), and \((5,5,5,4,4,4,4)\). The [complete census and square-cycle verifier](scripts/check_fourteen_vertex_square_cycles.py) enumerates the masks with row degrees at least four and excludes \(K_{3,3}\), \(J_9\), and the root with five triples whose omissions form a five-cycle, in either orientation. It finds eighteen remaining types up to exchanging the parts or permuting vertices.
+
+### The square-cycle test
+
+For a proposed copy, let \(z_{ij}\in\mu_\ell\) be every prescribed edge evaluation, with vectors chosen in the two-dimensional space of the quotient. Any two distinct row vectors are nonproportional, since their row labels share a neighbor, and proportional vectors with two root-of-unity evaluations at that neighbor would be the same orbit. The same applies to column vectors. Therefore, for each complete square on row pair \(P=\{i,k\}\) and column pair \(Q=\{j,l\}\), the determinant
+\[
+ D_{PQ}=z_{ij}z_{kl}-z_{il}z_{kj}\ne0
+\]
+factors as the determinant of the two row vectors times the determinant of the two column vectors. Order both pairs consistently. On a cycle of the bipartite graph whose nodes are the row pairs and column pairs and whose edges are the complete squares, the products of \(D_{PQ}\) on alternate edges agree.
+
+We can impose these identities over the complex numbers without needing to lift any individual quotient vertex vector. For fixed \(\ell\), the finitely many choices of the prescribed roots give finitely many algebraic-integer differences of the two products. Exclude the rational primes dividing the norm of any nonzero difference. Hence every identity holding in the finite-field copy also holds for the corresponding complex roots. The determinants remain nonzero, since the two diagonal monomials in each are different roots. It suffices to consider fundamental cycles for a spanning forest of this square graph.
+
+Write the two diagonal products as \(\zeta^u,\zeta^v\), and put \(s=u+v\) and \(\delta=u-v\ne0\) modulo \(\ell\). The ratio of the determinant to its conjugate is \(-\zeta^s\), so each cycle yields a homogeneous linear equation equating the alternating sums of \(s\). The absolute value is \(|1-\zeta^\delta|\). The [prime-conductor circular unit basis](https://www.math.muni.cz/~bulik/publikace/Washington_group.pdf#page=2) gives multiplicative independence of \(|1-\zeta^j|/|1-\zeta|\) for \(2\le j\le(\ell-1)/2\). Both alternating sides have the same number of factors, so their multisets of \(\delta\) modulo sign must agree. When the multiset agreement is known, there is also a sign check. In
+\[
+ \zeta^u-\zeta^v=\zeta^{s/2}\bigl(\zeta^{\delta/2}-\zeta^{-\delta/2}\bigr)
+\]
+the powers \(1/2\) mean modular division by two, so each negated match in the \(\delta\)'s changes the sign. The total parity of negated matches across a cycle must be even.
+
+These checks are finite exact linear branching. Normalize edge exponents to zero on a spanning tree of the original pattern by independently scaling the row and column representatives by roots of unity. Take the span of the phase equations over \(\mathbb Q\). At a branch, reduce every \(\delta\) modulo the current span. A zero contradicts nonvanishing. On a cycle, cancel matches of equal reduced forms up to sign. If no forms remain, the sign parity must hold, using a consistent choice of sign for each resulting form class. Otherwise select an unmatched form on one side and branch on its equality to each remaining opposite form with either sign. Each branch increases the rank, because cancellation removed all matches already implied by the equations. A modular solution must follow at least one branch. The rational reductions and tests are valid over every sufficiently large \(\ell\): the finite tree of integer relations and its rational reductions exclude only finitely many primes dividing nonzero numerators or denominators. The program excludes sixteen types and leaves the following two.
+
+### Two geometric exclusions
+
+For \((15,23,43,89,101,115,126)\), root at the last column. The six root-neighbor parameters are \(b,c,d,e,f,g\), and the other witnessed sets are \(bcd,bce,bdf,deg,cfg,befg\). The witnessed triples place all fifteen chord factors in one coset of \(\mu_\ell\). Normalize the witness on \(b,e,f,g\) so these four parameters are unit roots. Neither \(c\) nor \(d\) can lie on the unit circle, since then its witnessed triple with two of the four roots uses the same polygon as that four-point witness. By the earlier cyclotomic four-point calculation, any three of the four roots on different lines through \(c\), together with \(c\), would be concyclic. Thus \(c\) is a diagonal point of the quadrangle, an intersection of two opposite chords. The same holds for \(d\), and they are distinct.
+
+The three diagonal points form a self-polar triangle for the unit circle. One elementary verification sends the four quadrangle vertices to the three coordinate points and \((1,1,1)\) in projective coordinates. The conic has equation \(A xy+B xz+C yz=0\) with \(A+B+C=0\), and the diagonal points \((1,1,0),(1,0,1),(0,1,1)\) are pairwise orthogonal for its polar form. Therefore the line through \(c,d\) is polar to the third diagonal point \(t\).
+
+Write \(A,B\) and \(C,D\) for the pairs of roots on the two chords that meet at \(t\). In complexified projective coordinates write \(t=(z,\bar z,w)\), with \(w=1\) if finite and \(w=0\) if infinite. The point can be represented with \(z\ne0\): the center lies on no chord of the odd regular polygon. The polar line has normal \(z\), so the factor of the line through \(c,d\) is \(-z/\bar z\). Since every chord factor is in \(-\mu_\ell\), putting \(\eta=z/\bar z\) gives \(\eta\in\mu_\ell\). For \(w=1\), the two chord equations \(z+AB\bar z=A+B\) and \(z+CD\bar z=C+D\) yield
+\[
+ \eta A+\eta B+CD A+CD B
+ =\eta C+\eta D+AB C+AB D .
+\]
+The multisets agree by the prime-order cyclotomic polynomial. The distinctness of \(A,B,C,D\) forces \(\eta A,\eta B\) to match \(AB C,AB D\), so \(\eta=AC=BD\) or \(\eta=AD=BC\). Reflection \(u\mapsto\eta\overline u\) pairs the endpoints across the two chords. The two chords joining mirror partners are parallel, making one of \(c,d\) infinite, a contradiction. For \(w=0\) the first homogeneous chord equation gives \(\eta=-AB\), outside \(\mu_\ell\), already a contradiction.
+
+For \((15,31,51,101,106,118,121)\), root at the column whose mask is \(118\). Its five parameters \(b,c,e,f,g\) have witnessed triples \(bce,bef,cfg,bfg,efg\). Again every pair factor belongs to one coset. A four-set containing two witnessed triples cannot be concyclic, so it must contain a collinear triple. The set \(befg\) forces \(beg\) collinear. In \(bcfg\), the triple \(bcg\) would then make \(bce\) collinear, so \(bcf\) is forced. In \(cefg\) the only possibilities are \(cef,ceg\); together with \(bcf\) or \(beg\), respectively, either would make \(bce\) collinear. This contradicts the witnessed triple \(bce\).
+
+The two geometric arguments transfer for fixed \(\ell\) by the earlier finite-prime procedure. For the first pattern, normalize the four-point witness to unit roots, then determine \(c,d\) by the witnessed triples sharing two already specified roots. For the second, the overlap chain of witnessed triples sharing two points specifies all five parameters after an initial affine normalization. All coordinate and witness tests take values in a fixed finite list of cyclotomic numbers, so excluding the rational primes dividing the relevant nonzero norms suffices.
 
 ## Exact ratio certificates for the eight-vertex subgroup constructions
 

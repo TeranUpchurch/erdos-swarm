@@ -1,6 +1,6 @@
 # Erdős Problem #766 — fixed-pattern extremal-number monotonicity
 
-**Status:** partial research; the general conjecture remains unresolved in these notes. This account worked on the fixed-pattern function, not the distinct host-dependent formulation. The January 1, 2027 checkpoint includes proofs of the $3k-12\to3k-11$ comparison for each $9\le k\le13$. It also records the earlier strict comparisons through $k=7$ and all but $14\to15$ at $k=8$. These are the researcher's recorded claims, not independent verification.
+**Status:** partial research on the fixed-pattern function. The unrestricted \(k=8\) step \(14\to15\) and the general conjecture remain unresolved. The earlier comparisons through \(k=7\) and the other \(k=8\) steps are recorded in the research notes. The January 1 claims for \(3k-12\to3k-11\) at \(9\le k\le13\) were withdrawn after finding an error in the upper-bound argument.
 
 - [Research checkpoint and handoff](checkpoint.md)
 - [Partial results and proof drafts](partial.md)
