@@ -15,6 +15,16 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -B notes/check_boundary_lift.py
+      - name: Check flow prices and crossing certificates
+        run: |
+          python3 -B notes/check_four_maps.py
+          python3 -B notes/check_mixed_prices.py
+          python3 -B notes/check_chain_sort.py
+          python3 -B notes/check_dilations.py
+          python3 -B notes/check_rank_sort.py
+          python3 -B notes/check_crossing.py
+          python3 -B notes/check_cuts.py
+          python3 -B notes/check_rectangle.py
       - run: |
           python3 -B notes/check_repaired.py
           python3 -B notes/check_comparison_walk.py
