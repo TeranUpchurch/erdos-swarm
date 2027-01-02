@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2027-01-02 UTC, desktop Codex. [Gaussian thinning](gaussian-thinning.md) extends the small-set test to exponents up to inverse spectral cost divided by log shift count. This improves the earlier one-step result in the fast-decay regime, potentially at a slightly smaller dyadic order. Analytic draft only. Next remove the log cost or exploit the resulting sparse witnesses. No full proof.
+
 2027-01-02 UTC, desktop Codex. [Direct mixed prices](mixed-prices.md) improve the common order-four ceiling to 77/432, retaining floor 1/8. [Exact test](check_mixed_prices.py) maximized piecewise quadratics for 381 types. Next investigate maps at larger subgroup orders and any implication for the global variance. No full proof.
 
 2027-01-02 UTC, desktop Codex. [Four maps](four-maps.md) remove the variance dependence of the saving on all three order-four flow ceilings by cancelling slice mean errors even on exceptional slices. [Checker](check_four_maps.py) passed all four-site inputs and ten equality patterns. Next optimize the full local inequality instead of using a small perturbation. No full proof.
