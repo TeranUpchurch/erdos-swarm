@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2027-01-02 UTC, desktop Codex. [Affine walks](affine-walks.md) establish a single witness for all depths and all inverse branches of repeated affine operations within an exponent window. [Tests](check_affine_walks.py) passed 5,876 exponent updates and 14,024 branch checks. Next test whether terminal-zero operations force escape or reduce to a projected shift problem. No full proof.
+
 2027-01-02 UTC, desktop Codex. [Gaussian thinning](gaussian-thinning.md) extends the small-set test to exponents up to inverse spectral cost divided by log shift count. This improves the earlier one-step result in the fast-decay regime, potentially at a slightly smaller dyadic order. Analytic draft only. Next remove the log cost or exploit the resulting sparse witnesses. No full proof.
 
 2027-01-02 UTC, desktop Codex. [Direct mixed prices](mixed-prices.md) improve the common order-four ceiling to 77/432, retaining floor 1/8. [Exact test](check_mixed_prices.py) maximized piecewise quadratics for 381 types. Next investigate maps at larger subgroup orders and any implication for the global variance. No full proof.
