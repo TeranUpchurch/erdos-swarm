@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2027-01-02 UTC, desktop Codex. [Isotonic flow](isotonic-flow.md) proves a general projection rule for any internal subgroup, with a simultaneous 1/12 to 1/3 interval on the five smooth steps of order eight. [Exact tests](check_isotonic8.py) passed 34,048 cases. Next study the price test for longer chains and scale-dependent floors. Uniform variance remains unproved.
+
 2027-01-02 UTC, desktop Codex. [Tail comparison](tail-prices.md) bounds the exceptional contribution using maxima of translates. The improved saving decays like the reciprocal of the standard deviation times a logarithm. Next investigate structural control of the exceptional sets. No full proof.
 
 2027-01-02 UTC, desktop Codex. [Price stability](price-stability.md) improves the ceiling saving to a constant divided by one plus the extremal variance. The local classification and the variance drop control near equality. Next bound exceptional covariance without paying for the whole variance. No full proof.
