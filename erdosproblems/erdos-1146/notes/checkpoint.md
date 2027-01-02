@@ -4,6 +4,8 @@ There is no full proof or disproof, formal verification, public solution claim, 
 
 ## Current position
 
+2027-01-02 UTC, desktop Codex. [Crossing cuts](crossing-cuts.md) lift alternating walks to shortest paths and force a degree imbalance on every subgraph at every cut. [Tests](check_cuts.py) passed 2,298 cuts and 4,596 comparisons. Next couple cuts by the residues of the paths, accounting for repeated valuations. No full proof.
+
 2027-01-02 UTC, desktop Codex. [Binary crossing cores](crossing-core.md) cover even the longest chains. Failure forces large minimum degree with simultaneous prefix and suffix shortest paths in every schedule. [Checks](check_crossing.py) passed 209 passes and 2,111 crossings. Next choose stages by decreasing 2-adic valuation and analyze ties at the minimum on both certificates. No full proof.
 
 2027-01-02 UTC, desktop Codex. [Rank budget](rank-sort.md) gives simultaneous accounting across labels, including nonincrease on arbitrary chain stages. [Checker](check_rank_sort.py) charged 47,412 small maximizer swaps, but the binary digit choice misses six distance-function swaps at order 32. Next seek low-rank witnesses and a weighted charge for the upper fringe. Uniform variance remains open.
